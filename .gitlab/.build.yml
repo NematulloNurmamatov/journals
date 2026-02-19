@@ -1,0 +1,49 @@
+stages: [ build ]
+
+variables:
+  BRANCH_PROD: "main"
+  BRANCH_DEV: "develop"
+  DOCKER_TLS_CERTDIR: ""
+  IMAGE_APP_PROD: "$CI_REGISTRY_IMAGE/app"
+  IMAGE_APP_DEV: "$CI_REGISTRY_IMAGE/app-dev"
+
+# -------- Common build template --------
+.build_app_base:
+  stage: build
+  image: docker:27
+  services: [ docker:27-dind ]
+
+  before_script:
+    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+
+  script:
+    - docker build -f Dockerfile -t "$IMAGE:sha-$CI_COMMIT_SHA" .
+    - docker push "$IMAGE:sha-$CI_COMMIT_SHA"
+    - docker tag "$IMAGE:sha-$CI_COMMIT_SHA" "$IMAGE:latest"
+    - docker push "$IMAGE:latest"
+
+# -------- DEV --------
+build_app_dev:
+  extends: .build_app_base
+  variables:
+    IMAGE: "$IMAGE_APP_DEV"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $BRANCH_DEV'
+      when: on_success
+    - if: '$CI_COMMIT_BRANCH == $BRANCH_DEV'
+      when: manual
+      allow_failure: true
+    - when: never
+
+# -------- PROD --------
+build_app_prod:
+  extends: .build_app_base
+  variables:
+    IMAGE: "$IMAGE_APP_PROD"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $BRANCH_PROD'
+      when: on_success
+    - if: '$CI_COMMIT_BRANCH == $BRANCH_PROD'
+      when: manual
+      allow_failure: true
+    - when: never

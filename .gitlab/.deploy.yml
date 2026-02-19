@@ -1,0 +1,94 @@
+stages: [ deploy ]
+
+variables:
+  BRANCH_DEV: "develop"
+  BRANCH_PROD: "main"
+
+  DEV_TARGET_PORT: "22"
+  PROD_TARGET_PORT: "22"
+
+
+# ---------- Common ----------
+.deploy_base:
+  stage: deploy
+  image: alpine:3.20
+
+  before_script:
+    - set -euo pipefail
+    - apk add --no-cache openssh-client bash
+    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+    - touch ~/.ssh/known_hosts && chmod 600 ~/.ssh/known_hosts
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
+    - chmod 600 ~/.ssh/id_ed25519
+
+    - echo "TARGET_HOST=$TARGET_HOST TARGET_PORT=$TARGET_PORT"
+
+    - |
+      cat > ~/.ssh/config <<EOF
+      Host target
+        HostName ${TARGET_HOST}
+        User ${TARGET_USER}
+        Port ${TARGET_PORT}
+        IdentityFile ~/.ssh/id_ed25519
+        IdentitiesOnly yes
+        StrictHostKeyChecking yes
+      EOF
+    - chmod 600 ~/.ssh/config
+
+    # target host fingerprintini known_hosts ga qo‘shamiz
+    - ssh-keyscan -p "$TARGET_PORT" -H "$TARGET_HOST" >> ~/.ssh/known_hosts
+
+  script:
+    - |
+      ssh -o BatchMode=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3 target "
+        set -euo pipefail
+        cd '${TARGET_PATH}'
+
+        export DOCKER_CONFIG=\$(mktemp -d)
+
+        echo '${CI_REGISTRY_PASSWORD}' \
+          | docker login '${CI_REGISTRY}' -u '${CI_REGISTRY_USER}' --password-stdin \
+          1>/dev/null
+
+        docker compose pull
+        docker compose up -d
+      
+        docker image prune -af
+
+        rm -rf \"\$DOCKER_CONFIG\"
+      "
+
+
+# ---------- DEV ----------
+deploy_dev:
+  extends: .deploy_base
+  variables:
+    TARGET_HOST: "$DEV_TARGET_HOST"
+    TARGET_USER: "$DEV_TARGET_USER"
+    TARGET_PORT: "$DEV_TARGET_PORT"
+    TARGET_PATH: "$DEV_TARGET_PATH"
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $BRANCH_DEV'
+      when: on_success
+
+    - if: '$CI_COMMIT_BRANCH == $BRANCH_DEV'
+      when: manual
+      allow_failure: true
+    - when: never
+
+
+# ---------- PROD ----------
+deploy_prod:
+  extends: .deploy_base
+  variables:
+    TARGET_HOST: "$PROD_TARGET_HOST"
+    TARGET_USER: "$PROD_TARGET_USER"
+    TARGET_PORT: "$PROD_TARGET_PORT"
+    TARGET_PATH: "$PROD_TARGET_PATH"
+
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $BRANCH_PROD'
+      when: manual
+      allow_failure: true
+    - when: never

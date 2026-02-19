@@ -1,0 +1,111 @@
+{
+    "common": {
+        "login": "Tizimga kirish",
+        "logout": "Chiqish",
+        "profile": "Profil",
+        "save": "Saqlash",
+        "cancel": "Bekor qilish",
+        "edit": "Tahrirlash",
+        "delete": "O'chirish",
+        "search": "Qidirish",
+        "loading": "Yuklanmoqda...",
+        "or": "yoki"
+    },
+    "auth": {
+        "logout": "Chiqish",
+        "logoutConfirmationTitle": "Tizimdan chiqish",
+        "logoutConfirmationDescription": "Haqiqatan ham tizimdan chiqmoqchimisiz?"
+    },
+    "home": {
+        "badge": "Ilmiy nashriyot platformasi",
+        "title": "Ilmiy maqolalaringizni",
+        "titleHighlight": "dunyoga taqdim eting",
+        "subtitle": "Journal SLIB - ilmiy maqolalar va tadqiqotlarni nashr qilish uchun zamonaviy platforma. Sifatli taqriz, tezkor nashr va global tarqatish imkoniyati.",
+        "getStarted": "Boshlash",
+        "learnMore": "Ko'proq bilish",
+        "stats": {
+            "articles": "Maqolalar",
+            "journals": "Jurnallar",
+            "authors": "Mualliflar"
+        },
+        "features": {
+            "title": "Platformaning imkoniyatlari",
+            "subtitle": "Ilmiy maqolalaringizni boshqarish va nashr qilish uchun barcha kerakli vositalar",
+            "upload": {
+                "title": "Maqola yuklash",
+                "description": "Ilmiy maqolalaringizni oson yuklang va boshqaring"
+            },
+            "review": {
+                "title": "Taqriz jarayoni",
+                "description": "Professional taqrizchilar tomonidan ko'rib chiqiladi"
+            },
+            "publish": {
+                "title": "Nashr qilish",
+                "description": "Sifatli jurnallarda maqolangizni nashr eting"
+            },
+            "global": {
+                "title": "Global tarqatish",
+                "description": "Butun dunyo bo'ylab ilmiy jamoatchilikka yetkazing"
+            }
+        },
+        "cta": {
+            "title": "Bugun boshlang!",
+            "subtitle": "Platformadan foydalanish uchun tizimga kiring",
+            "button": "Kirish"
+        },
+        "footer": "Barcha huquqlar himoyalangan."
+    },
+    "profile": {
+        "title": "Profil",
+        "id": "ID",
+        "fullName": "To'liq ism",
+        "phoneNumber": "Telefon raqam",
+        "email": "Email",
+        "scienceId": "Science ID",
+        "pin": "PIN (JSHSHIR)"
+    },
+    "validation": {
+        "required": "Bu maydon to'ldirilishi shart"
+    },
+    "journal": {
+        "description": {
+            "title": "Jurnal tavsifi",
+            "p1": "“TO'QIMACHILIK VA YENGIL SANOAT SOHASIDA INNOVATSION TADQIQOTLAR JURNALI” ilmiy texnik jurnali \"Research and Innovation Center\" MCHJ tomonidan 2021-yilda ta'sis etilgan bo'lib, to'qimachilik sohasidagi ilmiy tadqiqotlar natijalarini chop etishga ixtisoslashgan. Uning asosiy maqsadi to'qimachilik, yengil, paxta sanoati, ekologiya va mehnatni muhofaza qilish hamda sanoat iqtisodiyoti sohasidagi ilmiy va amaliy yutuqlarni yoritib borishdan iborat.",
+            "p2": "Nashr, soha bo'yicha falsafa doktori va fan doktori ilmiy darajasini olish uchun dissertatsiyalarning asosiy ilmiy natijalari e'lon qilinishi kerak bo'lgan taqrizlanadigan ilmiy nashrlar ro'yxatiga kiritilgan."
+        },
+        "info": {
+            "typeLabel": "Jurnal turi:",
+            "typeValue": "Ochiq",
+            "dateLabel": "Yaratilgan sana:",
+            "dateValue": "21-dek, 2021"
+        },
+        "tabs": {
+            "main": "Asosiy",
+            "author_rules": "Muallif uchun qoidalar",
+            "editorial": "Redaksiya"
+        }
+    },
+    "articles": {
+        "searchPlaceholder": "Maqola nomini izlash...",
+        "sort": "Saralash",
+        "sortOptions": {
+            "date": "Chop etilgan sana",
+            "views": "Ko'rishlar soni",
+            "rating": "Eng yuqori reyting"
+        },
+        "filter": "Filtrlash",
+        "accessType": "Nashr qilish modeli",
+        "languages": "Tillar",
+        "studyFields": "Kategoriya",
+        "dateFrom": "Dan",
+        "dateTo": "Gacha",
+        "tags": "Mashhur teglar",
+        "filterButton": "Natijani ko'rish",
+        "clearButton": "Tozalash",
+        "accessOptions": {
+            "open": "Ochiq kirish",
+            "closed": "Yopiq kirish"
+        },
+        "allLanguages": "Barchasi"
+    }
+}

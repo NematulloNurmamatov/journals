@@ -4,7 +4,7 @@ import { AuthorListParams, AuthorListResponse, CreateAuthorAffiliationResponseTy
 
 const url = {
     list: "/author/list",
-    createAffiliation: "/user/job",
+    createAffiliation: "/article-author-affiliation/create",
     searchAuthor: (science_id: string) => `/author/find-by-id/${science_id}`,
 };
 

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { Loader2 } from 'lucide-react';
 import { Button } from '@/components/ui';
 import arrowRightIcon from '@/assets/image/icon/arrow-right-up-line.svg';
 import { cn } from '@/lib/utils';
@@ -17,6 +18,8 @@ export interface GradientButtonProps {
   className?: string;
   containerClassName?: string;
   variant?: 'solid' | 'outline' | 'ghost' | 'error-outline';
+  isLoading?: boolean;
+  disabled?: boolean;
 }
 
 /**
@@ -34,6 +37,8 @@ export function GradientButton({
   className = '',
   containerClassName = 'bg-login-gradient',
   variant = 'solid',
+  isLoading,
+  disabled,
 }: GradientButtonProps) {
   const isOutline = variant === 'outline';
   const isGhost = variant === 'ghost';
@@ -41,14 +46,17 @@ export function GradientButton({
 
   const content = (
     <>
-      {leftIcon && <span className="mr-1 flex items-center">{leftIcon}</span>}
+      {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+      {!isLoading && leftIcon && <span className="mr-1 flex items-center">{leftIcon}</span>}
       {children}
-      {rightIcon && <span className="ml-1 flex items-center">{rightIcon}</span>}
-      {showArrow && !rightIcon && (
+      {!isLoading && rightIcon && <span className="ml-1 flex items-center">{rightIcon}</span>}
+      {!isLoading && showArrow && !rightIcon && (
         <Image src={arrowRightIcon} alt="" className="ml-2 w-4 h-4" />
       )}
     </>
   );
+
+  const isDisabled = disabled || isLoading;
 
   const baseButtonClasses = "inline-flex items-center justify-center gap-2 px-4 font-ibm-sans font-normal text-base transition-opacity cursor-pointer border-0";
 
@@ -68,14 +76,22 @@ export function GradientButton({
   const finalClassName = cn(baseButtonClasses, variantClasses, className);
 
   const buttonElement = href ? (
-    <Link href={href} className={finalClassName}>
-      {content}
-    </Link>
+    isDisabled ? (
+      <span className={cn(finalClassName, 'pointer-events-none opacity-50')}>
+        {content}
+      </span>
+    ) : (
+      <Link href={href} className={finalClassName}>
+        {content}
+      </Link>
+    )
   ) : (
     <Button
       type={type}
       variant="ghost"
       onClick={onClick}
+      disabled={isDisabled}
+      isLoading={isLoading}
       className={finalClassName}
     >
       {content}
@@ -90,7 +106,8 @@ export function GradientButton({
         !isGhost && !isErrorOutline && containerClassName,
         isGhost && "bg-transparent",
         isOutline && "p-0 items-center justify-center",
-        isErrorOutline && "p-0 items-center justify-center bg-red-500 border border-red-500"
+        isErrorOutline && "p-0 items-center justify-center bg-red-500 border border-red-500",
+        isDisabled && "pointer-events-none cursor-not-allowed"
       )}
     >
       {buttonElement}

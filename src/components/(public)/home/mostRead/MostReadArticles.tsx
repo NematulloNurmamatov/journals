@@ -39,12 +39,15 @@ export function MostReadArticles({ journalId }: MostReadArticlesProps) {
     return null;
   }
 
+  
+
   return (
     <section className="bg-zinc-100 dark:bg-zinc-900/30">
       <SectionHeader
         title="Eng ko'p o'qilgan maqolalar"
         buttonText="Maqola yuborish"
         rightIcon={<PlusIcon size={20} />}
+        
       />
       <ul className="flex flex-col gap-5">
         {articles.map((article: Article) => (

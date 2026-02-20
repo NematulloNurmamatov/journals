@@ -70,22 +70,22 @@ const Publications = () => {
         <HeroTitle title="Nashrlar" />
       </PageBanner>
 
-      <div className="relative -top-20">
-        <div className="container mx-auto">
-          <div className="flex flex-col md:flex-row gap-4 justify-between items-center mb-8">
-            <div className="relative bg-white dark:bg-zinc-800 p-2 w-full md:w-96 h-[52px] border border-zinc-200 dark:border-zinc-700">
+      <div className="relative -top-8 md:-top-20">
+        <div className="container mx-auto px-4 lg:px-8">
+          <div className="flex flex-col md:flex-row gap-3 sm:gap-4 justify-between items-stretch md:items-center mb-6 sm:mb-8">
+            <div className="relative bg-white dark:bg-zinc-800 p-2 w-full md:w-96 md:h-[52px] border border-zinc-200 dark:border-zinc-700">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 w-5 h-5" />
               <input
                 type="text"
                 placeholder="Nomini izlash..."
-                className="w-full h-full pl-8 pr-4 text-zinc-600 dark:text-zinc-300 text-[16px] bg-transparent border-none outline-none placeholder:text-zinc-400"
+                className="w-full h-full sm:h-auto pl-8 pr-4 py-1.5 sm:py-0 text-zinc-600 dark:text-zinc-300 text-sm sm:text-base bg-transparent border-none outline-none placeholder:text-zinc-400"
               />
             </div>
 
-            <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 h-[52px] bg-white dark:bg-zinc-800 p-2 border border-zinc-200 dark:border-zinc-700">
-              <span>Saralash:</span>
+            <div className="flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 md:h-[52px] bg-white dark:bg-zinc-800 p-2 border border-zinc-200 dark:border-zinc-700">
+              <span className="shrink-0">Saralash:</span>
               <Select value={sort} onValueChange={setSort}>
-                <SelectTrigger className="h-9 min-w-[140px] border-zinc-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 font-semibold text-zinc-900 dark:text-zinc-100">
+                <SelectTrigger className="h-8 sm:h-9 min-w-[120px] sm:min-w-[140px] border-zinc-200 dark:border-zinc-600 bg-white dark:bg-zinc-800 font-semibold text-zinc-900 dark:text-zinc-100">
                   <SelectValue placeholder="Yillik" />
                 </SelectTrigger>
                 <SelectContent>

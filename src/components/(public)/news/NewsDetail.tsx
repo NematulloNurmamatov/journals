@@ -147,14 +147,14 @@ export function NewsDetail() {
                 <HeroTitle title={news.title} />
             </PageBanner>
 
-            <div className="relative -top-20">
-                <div className="container mx-auto">
+            <div className="relative -top-8 md:-top-20">
+                <div className="container mx-auto px-4 lg:px-8">
                     <div className="flex flex-col lg:flex-row gap-6">
 
                         {/* ========== LEFT SIDEBAR: Related News ========== */}
                         <aside className="w-full lg:w-[340px] shrink-0 order-2 lg:order-1">
                             {/* Main image in sidebar */}
-                            <div className="relative w-full aspect-[4/3] overflow-hidden mb-4">
+                            <div className="relative w-full aspect-video sm:aspect-[4/3] overflow-hidden mb-4 shadow-sm">
                                 <Image
                                     src={news.image}
                                     alt={news.title}
@@ -206,31 +206,31 @@ export function NewsDetail() {
 
                         {/* ========== RIGHT: Main Content ========== */}
                         <main className="flex-grow order-1 lg:order-2">
-                            <div className="bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 p-5 md:p-8 lg:p-10">
+                            <div className="bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 p-4 sm:p-6 md:p-8 lg:p-10">
                                 {/* Meta info: date & views */}
-                                <div className="flex items-center gap-8 mb-6">
+                                <div className="flex flex-wrap items-center gap-4 sm:gap-8 mb-4 sm:mb-6">
                                     <div className="flex items-center gap-1.5">
                                         <Image src={calendarIcon} alt="calendar" width={16} height={16} />
-                                        <span className="font-ibm-sans text-[14px] leading-[18px] text-gray-foreground tracking-[0.16px]">
+                                        <span className="font-ibm-sans text-[13px] sm:text-[14px] leading-tight text-gray-foreground tracking-[0.16px]">
                                             {news.date}
                                         </span>
                                     </div>
                                     <div className="flex items-center gap-1.5">
                                         <Image src={eyeIcon} alt="eye" width={16} height={16} />
-                                        <span className="font-ibm-sans text-[14px] leading-[18px] text-gray-foreground tracking-[0.16px]">
+                                        <span className="font-ibm-sans text-[13px] sm:text-[14px] leading-tight text-gray-foreground tracking-[0.16px]">
                                             {news.views}
                                         </span>
                                     </div>
                                 </div>
 
                                 {/* Article content */}
-                                <div className="flex flex-col gap-5 text-[#1A1A1A] dark:text-zinc-300">
+                                <div className="flex flex-col gap-4 sm:gap-5 text-[#1A1A1A] dark:text-zinc-300">
                                     {news.content.map((block, idx) => {
                                         if (block.type === 'paragraph') {
                                             return (
                                                 <p
                                                     key={idx}
-                                                    className="font-ibm-sans text-[15px] md:text-[16px] leading-[26px] text-zinc-700 dark:text-zinc-400"
+                                                    className="font-ibm-sans text-[14px] sm:text-[16px] leading-[22px] sm:leading-[26px] text-zinc-700 dark:text-zinc-400"
                                                 >
                                                     {block.text}
                                                 </p>
@@ -240,7 +240,7 @@ export function NewsDetail() {
                                             return (
                                                 <h2
                                                     key={idx}
-                                                    className="font-ibm-sans font-bold text-lg md:text-xl text-brand dark:text-teal-400 mt-4"
+                                                    className="font-ibm-sans font-bold text-base sm:text-xl text-brand dark:text-teal-400 mt-2 sm:mt-4"
                                                 >
                                                     {block.text}
                                                 </h2>
@@ -248,17 +248,18 @@ export function NewsDetail() {
                                         }
                                         if (block.type === 'gallery') {
                                             return (
-                                                <div key={idx} className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                                                <div key={idx} className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 my-3 sm:my-4">
                                                     {block.images.map((imgSrc, imgIdx) => (
                                                         <div
                                                             key={imgIdx}
-                                                            className="relative aspect-video overflow-hidden"
+                                                            className="relative aspect-video sm:aspect-square md:aspect-video overflow-hidden shadow-sm"
                                                         >
                                                             <Image
                                                                 src={imgSrc}
                                                                 alt=""
                                                                 fill
                                                                 className="object-cover"
+                                                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
                                                             />
                                                         </div>
                                                     ))}

@@ -5,9 +5,9 @@ import { JournalDetail } from '@/types';
 import { getLocalizedContent } from '@/utils/formatters';
 
 const styles = {
-  sectionTitle: 'font-ibm-sans font-bold text-primary dark:text-primary text-lg mb-2',
-  subSectionTitle: 'font-ibm-sans font-bold text-primary dark:text-primary text-base mt-5 mb-1',
-  body: 'font-ibm-sans text-zinc-500 dark:text-zinc-400 text-base leading-relaxed',
+  sectionTitle: 'font-ibm-sans font-bold text-primary dark:text-emerald-400 text-base sm:text-lg mb-1.5 sm:mb-2',
+  subSectionTitle: 'font-ibm-sans font-bold text-primary dark:text-emerald-400 text-[15px] sm:text-base mt-4 sm:mt-5 mb-1',
+  body: 'font-ibm-sans text-zinc-500 dark:text-zinc-400 text-sm sm:text-base leading-relaxed',
 };
 
 const BOARD_SECTIONS = [
@@ -100,7 +100,7 @@ export function EditorialBoard({ journal }: EditorialBoardProps) {
   const boardContent = getLocalizedContent(journal?.article_publish_conditions, locale);
 
   return (
-    <div className="p-5 bg-brand-foreground">
+    <div className="p-4 sm:p-6 lg:p-8 bg-brand-foreground dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800">
       {boardContent && boardContent.includes('board') ? (
         <div
           className="journal-board-content font-ibm-sans"

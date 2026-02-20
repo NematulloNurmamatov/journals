@@ -1,8 +1,7 @@
 import React, { useCallback } from 'react'
 import { Table, TableProps } from 'antd';
 import type { ColumnsType } from 'antd/es/table';
-import { EmptyState, Pagination } from '../shared';
-import { PageLoading } from '@/components';
+import { EmptyState, Pagination, PageLoading } from '../shared';
 
 interface TableComponentProps<T = any> {
   data: T[];

@@ -95,8 +95,8 @@ const News = () => {
         <HeroTitle title="Yangiliklar" />
       </PageBanner>
 
-      <div className="relative -top-20">
-        <div className="container mx-auto">
+      <div className="relative -top-8 md:-top-20">
+        <div className="container mx-auto px-4 lg:px-8">
           <NewsList items={NEWS_DATA} />
         </div>
       </div>

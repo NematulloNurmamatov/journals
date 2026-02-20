@@ -18,9 +18,9 @@ export function ArticleStatusBadge({ isOpen }: ArticleStatusBadgeProps) {
       }
     >
       {isOpen ? (
-        <Image src={lockOpen} alt="" width={18} height={18} className="brightness-110" />
+        <Image src={lockOpen} alt="" width={18} height={18} className="brightness-110 dark:invert dark:brightness-200" />
       ) : (
-        <Image src={lock} alt="" width={18} height={18} className="brightness-110" />
+        <Image src={lock} alt="" width={18} height={18} className="brightness-110 dark:invert dark:brightness-200" />
       )}
       {isOpen ? 'Ochiq maqola' : 'Yopiq maqola'}
     </span>

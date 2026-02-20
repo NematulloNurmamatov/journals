@@ -4,13 +4,15 @@ import { cn } from '@/lib/utils';
 interface PageBannerProps {
     children: ReactNode;
     height?: number | string;
-    className?: string; // Allow passing className to wrapper
+    mobileHeight?: number;
+    className?: string;
 }
 
 const DEFAULT_HEIGHT = 274;
+const DEFAULT_MOBILE_HEIGHT = 140;
 const SVG_STYLE = "width: 100%; height: 100%; position: absolute; top: 0; left: 0;";
 
-export function PageBanner({ children, height, className }: PageBannerProps) {
+export function PageBanner({ children, height, mobileHeight, className }: PageBannerProps) {
     const defaultH = DEFAULT_HEIGHT;
 
     const numHeight = useMemo(() => {
@@ -19,8 +21,9 @@ export function PageBanner({ children, height, className }: PageBannerProps) {
         return defaultH;
     }, [height, defaultH]);
 
+    const numMobileHeight = mobileHeight ?? DEFAULT_MOBILE_HEIGHT;
+
     const svgContent = useMemo(() => {
-        // Default shape: Slanted bottom edge
         const rightHeight = Math.round(numHeight * 0.65);
         return `
             <svg 
@@ -43,13 +46,15 @@ export function PageBanner({ children, height, className }: PageBannerProps) {
     return (
         <section
             className={cn("relative flex justify-center items-center overflow-hidden", className)}
-            style={{ minBlockSize: numHeight }}
+            style={{
+                minHeight: `clamp(${numMobileHeight}px, 20vw, ${numHeight}px)`,
+            }}
         >
             <div
                 className="absolute inset-0 z-0 pointer-events-none"
                 dangerouslySetInnerHTML={{ __html: svgContent }}
             />
-            <div className="relative z-10 flex flex-col items-center text-center w-full">
+            <div className="relative z-10 flex flex-col items-center text-center w-full px-4 sm:px-8">
                 {children}
             </div>
         </section>

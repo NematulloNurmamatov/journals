@@ -25,12 +25,12 @@ export async function HeroBanner({ children, className }: HeroBannerProps) {
     }
 
     return (
-        <section className={`relative flex min-h-125 text-center ${className || ''}`}>
+        <section className={`relative flex min-h-60 sm:min-h-80 md:min-h-125 text-center ${className || ''}`}>
             <div
                 className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none"
                 dangerouslySetInnerHTML={{ __html: svgContent }}
             />
-            <div className="relative z-10 mx-auto space-y-4 mt-25 w-full">
+            <div className="relative z-10 mx-auto space-y-3 sm:space-y-4 mt-12 sm:mt-16 md:mt-25 w-full px-4 sm:px-8">
                 {children}
             </div>
         </section>

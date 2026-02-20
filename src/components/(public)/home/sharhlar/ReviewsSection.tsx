@@ -42,7 +42,7 @@ const MOCK_REVIEWS = [
 
 export function ReviewsSection() {
   return (
-    <section className="bg-zinc-100 dark:bg-zinc-900/30 ">
+    <section>
       <SectionHeader
         title="Sharhlar"
         buttonText="Sharh qoldirish"

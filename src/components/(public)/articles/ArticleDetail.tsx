@@ -86,11 +86,11 @@ const ArticleDetail = () => {
                 />
             </PageBanner>
 
-            <div className="container mx-auto relative z-20 -top-30">
-                <div className="flex flex-col lg:flex-row gap-8">
+            <div className="container mx-auto px-4 lg:px-8 relative z-20 -top-8 md:-top-16 lg:-top-30">
+                <div className="flex flex-col lg:flex-row gap-6 lg:gap-8">
                     <DetailSidebar article={article} />
 
-                    <main className="grow space-y-12.5 text-zinc-800 dark:text-zinc-200">
+                    <main className="grow space-y-6 lg:space-y-10 text-zinc-800 dark:text-zinc-200">
                         <DetailContent annotation={annotation} quoteIcon={quoteIcon} />
                         <DetailFiles articleId={article.id} roi={article.roi} />
                         <DetailAuthors authors={article.co_authors} />

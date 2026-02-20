@@ -14,13 +14,13 @@ export const Pagination: React.FC<PaginationProps> = ({ page, setPage, totalPage
     if (totalPages <= 1) return null;
 
     return (
-        <div className="mt-8 bg-white dark:bg-zinc-900 p-4 rounded-lg shadow-sm border border-zinc-200 dark:border-zinc-800 flex items-center justify-center gap-1">
+        <div className="mt-8 bg-white dark:bg-zinc-900 p-3 sm:p-4 rounded-lg shadow-sm border border-zinc-200 dark:border-zinc-800 flex items-center justify-center gap-0.5 sm:gap-1">
             <button
                 disabled={page === 1}
                 onClick={() => setPage(Math.max(1, page - 1))}
-                className="p-2 text-zinc-400 hover:text-zinc-600 disabled:opacity-30 disabled:hover:bg-transparent hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-md transition-colors"
+                className="p-1.5 sm:p-2 text-zinc-400 hover:text-zinc-600 disabled:opacity-30 disabled:hover:bg-transparent hover:bg-zinc-50 dark:hover:bg-zinc-800 rounded-md transition-colors"
             >
-                <ChevronLeft className="w-5 h-5" />
+                <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
 
             {[...Array(totalPages)].map((_, i) => {
@@ -32,7 +32,7 @@ export const Pagination: React.FC<PaginationProps> = ({ page, setPage, totalPage
                             key={p}
                             onClick={() => setPage(p)}
                             className={cn(
-                                "min-w-[40px] h-10 rounded-md text-sm font-bold transition-all border",
+                                "min-w-[32px] sm:min-w-[40px] h-8 sm:h-10 rounded-md text-xs sm:text-sm font-bold transition-all border",
                                 page === p
                                     ? "bg-[#054C54] border-[#054C54] text-white shadow-md shadow-[#054C54]/20"
                                     : "border-zinc-100 dark:border-zinc-800 text-zinc-500 hover:bg-zinc-50 dark:hover:bg-zinc-800"

@@ -49,21 +49,21 @@ export const NewsList = ({ items }: NewsListProps) => {
           </div>
           <div className="p-4 md:p-5 flex flex-col flex-grow">
             <Link href={`/news/${news.id}`}>
-              <h2 className="font-ibm-sans font-normal text-[28px] leading-[36px] tracking-normal text-brand mb-1 hover:text-brand transition-colors cursor-pointer">
+              <h2 className="font-ibm-sans font-normal text-[20px] sm:text-[24px] md:text-[28px] leading-[26px] sm:leading-[32px] md:leading-[36px] tracking-normal text-brand mb-2 hover:text-brand transition-colors cursor-pointer">
                 {news.title}
               </h2>
             </Link>
-            <p className="font-ibm-sans font-normal text-[20px] leading-[28px] tracking-normal text-gray-foreground mb-5 line-clamp-4">
+            <p className="font-ibm-sans font-normal text-[15px] sm:text-[18px] md:text-[20px] leading-[22px] sm:leading-[26px] md:leading-[28px] tracking-normal text-gray-foreground mb-4 md:mb-5 line-clamp-3 sm:line-clamp-4">
               {news.description}
             </p>
-            <div className="mt-auto flex items-center gap-12">
+            <div className="mt-auto flex items-center gap-6 sm:gap-12">
               <div className="flex items-center gap-1.5 text-zinc-400 dark:text-zinc-500">
-                <Image src={calendarIcon} alt="calendar" />
-                <span className="font-ibm-sans font-normal text-[14px] leading-[18px] text-gray-foreground tracking-[0.16px]">{news.date}</span>
+                <Image src={calendarIcon} alt="calendar" width={16} height={16} />
+                <span className="font-ibm-sans font-normal text-[13px] sm:text-[14px] leading-[18px] text-gray-foreground tracking-[0.16px]">{news.date}</span>
               </div>
               <div className="flex items-center gap-1.5 text-zinc-400 dark:text-zinc-500">
-                <Image src={eyeIcon} alt="eye" />
-                <span className="font-ibm-sans font-normal text-[14px] leading-[18px] text-gray-foreground tracking-[0.16px]">{news.views}</span>
+                <Image src={eyeIcon} alt="eye" width={16} height={16} />
+                <span className="font-ibm-sans font-normal text-[13px] sm:text-[14px] leading-[18px] text-gray-foreground tracking-[0.16px]">{news.views}</span>
               </div>
             </div>
           </div>
@@ -79,23 +79,23 @@ export const NewsList = ({ items }: NewsListProps) => {
           <div className="relative w-full sm:w-[223px] h-[168px] sm:shrink-0 overflow-hidden">
             <Image src={news.image} alt="" fill className="object-cover" sizes="(max-width: 640px) 100vw, 223px" />
           </div>
-          <div className="p-2.5 flex flex-col flex-grow">
+          <div className="p-3 sm:p-2.5 flex flex-col flex-grow">
             <Link href={`/news/${news.id}`}>
-              <h2 className="font-ibm-sans font-normal text-[20px] leading-[28px] tracking-normal text-brand mb-1 hover:text-brand transition-colors cursor-pointer">
+              <h2 className="font-ibm-sans font-normal text-[18px] sm:text-[20px] leading-[24px] sm:leading-[28px] tracking-normal text-brand mb-1.5 hover:text-brand transition-colors cursor-pointer line-clamp-2 sm:line-clamp-none">
                 {news.title}
               </h2>
             </Link>
-            <p className="font-ibm-sans font-normal text-[16px] leading-[22px] tracking-normal text-gray-foreground mb-3 line-clamp-3">
+            <p className="font-ibm-sans font-normal text-[14px] sm:text-[16px] leading-[20px] sm:leading-[22px] tracking-normal text-gray-foreground mb-3 line-clamp-2 sm:line-clamp-3">
               {news.description}
             </p>
-            <div className="mt-auto flex items-center gap-12">
+            <div className="mt-auto flex items-center gap-6 sm:gap-12">
               <div className="flex items-center gap-1.5 text-zinc-400 dark:text-zinc-500">
-                <Image src={calendarIcon} alt="calendar" />
-                <span className="font-ibm-sans font-normal text-[14px] leading-[18px] text-gray-foreground tracking-[0.16px]">{news.date}</span>
+                <Image src={calendarIcon} alt="calendar" width={16} height={16} />
+                <span className="font-ibm-sans font-normal text-[13px] sm:text-[14px] leading-[18px] text-gray-foreground tracking-[0.16px]">{news.date}</span>
               </div>
               <div className="flex items-center gap-1.5 text-zinc-400 dark:text-zinc-500">
-                <Image src={eyeIcon} alt="eye" />
-                <span className="font-ibm-sans font-normal text-[14px] leading-[18px] text-gray-foreground tracking-[0.16px]">{news.views}</span>
+                <Image src={eyeIcon} alt="eye" width={16} height={16} />
+                <span className="font-ibm-sans font-normal text-[13px] sm:text-[14px] leading-[18px] text-gray-foreground tracking-[0.16px]">{news.views}</span>
               </div>
             </div>
           </div>
@@ -145,23 +145,23 @@ export const NewsList = ({ items }: NewsListProps) => {
           <div className="relative w-full sm:w-[223px] h-[168px] sm:shrink-0 overflow-hidden">
             <Image src={news.image} alt="" fill className="object-cover" sizes="(max-width: 640px) 100vw, 223px" />
           </div>
-          <div className="p-2.5 flex flex-col flex-grow">
+          <div className="p-3 sm:p-2.5 flex flex-col flex-grow">
             <Link href={`/news/${news.id}`}>
-              <h2 className="font-ibm-sans font-normal text-[20px] leading-[28px] tracking-normal text-brand mb-1 hover:text-brand transition-colors cursor-pointer">
+              <h2 className="font-ibm-sans font-normal text-[18px] sm:text-[20px] leading-[24px] sm:leading-[28px] tracking-normal text-brand mb-1.5 hover:text-brand transition-colors cursor-pointer line-clamp-2 sm:line-clamp-none">
                 {news.title}
               </h2>
             </Link>
-            <p className="font-ibm-sans font-normal text-[16px] leading-[22px] tracking-normal text-gray-foreground mb-3 line-clamp-3">
+            <p className="font-ibm-sans font-normal text-[14px] sm:text-[16px] leading-[20px] sm:leading-[22px] tracking-normal text-gray-foreground mb-3 line-clamp-2 sm:line-clamp-3">
               {news.description}
             </p>
-            <div className="mt-auto flex items-center gap-12">
+            <div className="mt-auto flex items-center gap-6 sm:gap-12">
               <div className="flex items-center gap-1.5 text-zinc-400 dark:text-zinc-500">
-                <Image src={calendarIcon} alt="calendar" />
-                <span className="font-ibm-sans font-normal text-[14px] leading-[18px] text-gray-foreground tracking-[0.16px]">{news.date}</span>
+                <Image src={calendarIcon} alt="calendar" width={16} height={16} />
+                <span className="font-ibm-sans font-normal text-[13px] sm:text-[14px] leading-[18px] text-gray-foreground tracking-[0.16px]">{news.date}</span>
               </div>
               <div className="flex items-center gap-1.5 text-zinc-400 dark:text-zinc-500">
-                <Image src={eyeIcon} alt="eye" />
-                <span className="font-ibm-sans font-normal text-[14px] leading-[18px] text-gray-foreground tracking-[0.16px]">{news.views}</span>
+                <Image src={eyeIcon} alt="eye" width={16} height={16} />
+                <span className="font-ibm-sans font-normal text-[13px] sm:text-[14px] leading-[18px] text-gray-foreground tracking-[0.16px]">{news.views}</span>
               </div>
             </div>
           </div>

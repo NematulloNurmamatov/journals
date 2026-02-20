@@ -17,12 +17,12 @@ export function SectionHeader({
     href,
 }: SectionHeaderProps) {
     return (
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 py-4">
-            <h2 className="font-ibm-sans font-normal text-[28px] leading-[36px] tracking-normal align-middle text-brand dark:text-zinc-100">
+        <div className="flex flex-wrap items-center justify-between gap-3 py-2 sm:py-4">
+            <h2 className="font-ibm-sans font-normal text-lg sm:text-xl md:text-2xl lg:text-[28px] leading-tight sm:leading-9 tracking-normal text-brand">
                 {title}
             </h2>
             {buttonText && (
-                <GradientButton onClick={onButtonClick} href={href} rightIcon={rightIcon} >
+                <GradientButton onClick={onButtonClick} href={href} rightIcon={rightIcon}>
                     {buttonText}
                 </GradientButton>
             )}

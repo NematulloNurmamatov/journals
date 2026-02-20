@@ -33,23 +33,24 @@ const Authors = () => {
         <HeroTitle title="Mualliflar" />
       </PageBanner>
 
-      <div className="relative -top-20">
-        <div className="container mx-auto">
+      <div className="relative -top-8 md:-top-20">
+        <div className="container mx-auto px-4 lg:px-8">
           {/* Search Header */}
-          <div className="bg-white dark:bg-zinc-900 p-4 mb-6 flex flex-col md:flex-row gap-4 justify-between items-center">
+          <div className="bg-white dark:bg-zinc-900 px-3.5 py-4 sm:px-5 mb-5 flex flex-col md:flex-row gap-4 justify-between items-center shadow-sm border border-zinc-100 dark:border-zinc-800">
             <div className="relative w-full md:w-96">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400 w-4 h-4" />
               <input
                 type="text"
-                placeholder="Muallif nomini bilan izlash..."
+                placeholder="Muallif nomi bilan izlash..."
                 value={inputValue}
                 onChange={handleSearch}
-                className="w-full pl-10 pr-4 py-2.5 bg-[#F8F8F8] dark:bg-zinc-800 border-none rounded-md text-sm outline-none focus:ring-1 focus:ring-primary dark:text-zinc-100"
+                className="w-full pl-10 pr-4 py-2.5 bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 rounded text-sm outline-none focus:ring-1 focus:ring-primary dark:text-zinc-100 transition-all"
               />
             </div>
 
-            <div className="flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400 self-end md:self-auto">
-              <span>Jami: {pagination.total} ta</span>
+            <div className="flex items-center gap-2 text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 w-full md:w-auto justify-between md:justify-end">
+              <span className="md:hidden font-medium text-zinc-400 uppercase tracking-wider">Ma'lumotlar:</span>
+              <span className="bg-zinc-100 dark:bg-zinc-800 px-3 py-1 rounded">Jami: <b className="text-brand dark:text-emerald-400">{pagination.total}</b> ta</span>
             </div>
           </div>
 
@@ -63,7 +64,7 @@ const Authors = () => {
               setPage={setPage}
               setPageSize={setPageSize}
               rowKey="id"
-              scroll={{ x: 960 }}
+              scroll={{ x: 820 }}
               emptyStateTitle="Mualliflar topilmadi"
               emptyStateDescription="Hozircha mualliflar ro'yxati bo'sh"
             />

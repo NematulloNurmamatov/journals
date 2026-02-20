@@ -5,11 +5,11 @@ import { JournalDetail } from '@/types';
 import { getLocalizedContent } from '@/utils/formatters';
 
 const styles = {
-  sectionTitle: 'font-ibm-sans font-semibold text-primary dark:text-primary text-lg mb-3',
-  subTitle: 'font-ibm-sans font-semibold text-primary dark:text-primary text-base mt-4 mb-2',
-  body: 'font-ibm-sans text-zinc-500 dark:text-zinc-400 text-base leading-relaxed mb-3',
-  list: 'font-ibm-sans text-zinc-500 dark:text-zinc-400 text-base leading-relaxed list-disc pl-6 space-y-1 mb-3',
-  numberedList: 'font-ibm-sans text-zinc-500 dark:text-zinc-400 text-base leading-relaxed list-decimal pl-6 space-y-1 mb-3',
+  sectionTitle: 'font-ibm-sans font-semibold text-primary dark:text-primary text-base sm:text-lg mb-2 sm:mb-3',
+  subTitle: 'font-ibm-sans font-semibold text-primary dark:text-primary text-sm sm:text-base mt-3 sm:mt-4 mb-1.5 sm:mb-2',
+  body: 'font-ibm-sans text-zinc-500 dark:text-zinc-400 text-sm sm:text-base leading-relaxed mb-2.5 sm:mb-3',
+  list: 'font-ibm-sans text-zinc-500 dark:text-zinc-400 text-sm sm:text-base leading-relaxed list-disc pl-5 sm:pl-6 space-y-1 mb-2.5 sm:mb-3',
+  numberedList: 'font-ibm-sans text-zinc-500 dark:text-zinc-400 text-sm sm:text-base leading-relaxed list-decimal pl-5 sm:pl-6 space-y-1 mb-2.5 sm:mb-3',
 };
 
 const DefaultManuscriptRules = () => (
@@ -126,14 +126,14 @@ export function ManuscriptRules({ journal }: ManuscriptRulesProps) {
   const rules = getLocalizedContent(journal?.rule, locale);
 
   return (
-    <div className="p-5 bg-brand-foreground">
-      <h1 className="font-ibm-sans font-normal text-brand text-xl mb-8">
+    <div className="p-4 sm:p-6 lg:p-8 bg-brand-foreground dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800">
+      <h1 className="font-ibm-sans font-normal text-brand dark:text-emerald-400 text-lg sm:text-xl lg:text-2xl mb-6 sm:mb-8">
         Maqola qo&apos;lyozmasini taqdim etish qoidalari
       </h1>
 
       {rules ? (
         <div
-          className="journal-rules-content font-ibm-sans"
+          className="journal-rules-content font-ibm-sans break-words"
           dangerouslySetInnerHTML={{ __html: rules }}
         />
       ) : (

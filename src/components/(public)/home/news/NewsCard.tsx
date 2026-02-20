@@ -25,24 +25,24 @@ export function NewsCard({ item }: NewsCardProps) {
       <Image
         src={item.image}
         alt={item.title}
-        className="!object-cover !w-[200px] !h-[168px]"
+        className="!object-cover !w-[120px] !h-[130px] sm:!w-[160px] sm:!h-[150px] md:!w-[200px] md:!h-[168px] shrink-0"
       />
-      <div className="flex flex-col justify-between gap-2 p-2.5">
+      <div className="flex flex-col justify-between gap-1.5 sm:gap-2 p-2 sm:p-2.5 min-w-0">
         <div>
-          <h3 className="font-ibm-sans font-normal mb-0.5 text-[20px] leading-[28px] tracking-normal text-brand  dark:text-primary line-clamp-2">
+          <h3 className="font-ibm-sans font-normal mb-0.5 text-[15px] sm:text-[17px] md:text-[20px] leading-[22px] sm:leading-[25px] md:leading-[28px] tracking-normal text-brand dark:text-primary line-clamp-2">
             {item.title}
           </h3>
-          <p className="font-ibm-sans font-normal text-[16px] leading-[22px] tracking-normal text-zinc-500 dark:text-zinc-400 line-clamp-2">
+          <p className="font-ibm-sans font-normal text-[13px] sm:text-[15px] md:text-[16px] leading-[18px] sm:leading-[20px] md:leading-[22px] tracking-normal text-zinc-500 dark:text-zinc-400 line-clamp-2">
             {item.description}
           </p>
         </div>
-        <div className="flex items-center gap-4 pt-1 text-[14px] text-zinc-500 dark:text-zinc-400">
-          <span className="inline-flex items-center gap-1.5">
-            <Image src={calendarIcon} alt="" width={18} height={18} />
+        <div className="flex items-center gap-2 sm:gap-4 pt-1 text-[12px] sm:text-[14px] text-zinc-500 dark:text-zinc-400">
+          <span className="inline-flex items-center gap-1 sm:gap-1.5">
+            <Image src={calendarIcon} alt="" width={15} height={15} className="sm:w-[18px] sm:h-[18px]" />
             {item.date}
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Image src={eyeIcon} alt="" width={18} height={18} />
+          <span className="inline-flex items-center gap-1 sm:gap-1.5">
+            <Image src={eyeIcon} alt="" width={15} height={15} className="sm:w-[18px] sm:h-[18px]" />
             {item.views}
           </span>
         </div>

@@ -1,6 +1,7 @@
 services:
   web:
-    build: .
+    image: registry.ilmiy.uz/slib.uz/journals/app-dev # http://registry.ilmiy.uz/slib.uz/journals/app-dev registry.ilmiy.uz/slib.uz/journals/app-dev
+
     ports:
       - "3000:3000"
     environment:

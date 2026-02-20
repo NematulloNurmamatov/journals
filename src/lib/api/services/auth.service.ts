@@ -1,12 +1,15 @@
 import apiClient from '@/lib/api/client';
 import { AuthLoginBody, AuthLoginResponse, AuthorizeUrlResponse } from '@/types';
+import { REDIRECT_URL_JOURNAL } from '@/constants';
 
 const urls = {
     authorizeUrl: '/auth/oauth/authorize/url',
     authLogin: '/auth/oauth/login',
 };
 
-const REDIRECT_URL = process.env.NEXT_PUBLIC_REDIRECT_URL || (typeof window !== 'undefined' ? `${window.location.origin}/auth/callback` : '');
+const MAIN_URL = typeof window !== 'undefined' ? window.location.origin.replace(/^https?:\/\//, '') : '';
+
+const REDIRECT_URL = `${REDIRECT_URL_JOURNAL}/oauth/${MAIN_URL}`;
 
 export const authService = {
     authorizeUrl: async (): Promise<AuthorizeUrlResponse> => {

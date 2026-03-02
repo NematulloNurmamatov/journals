@@ -3,11 +3,9 @@
 import { ArticleCreate } from "@/components";
 
 const ArticleCreatePage = () => {
-    const id = 7;
+  const id = 7;
 
-    return (
-        <ArticleCreate id={id} />
-    );
+  return <ArticleCreate id={id} />;
 };
 
 export default ArticleCreatePage;

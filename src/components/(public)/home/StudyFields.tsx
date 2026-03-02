@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { SectionHeader } from '@/components/shared';
-import { Tag } from '@/components/ui/Tag';
-import { StudyField } from '@/types';
+import { SectionHeader } from "@/components/shared";
+import { Tag } from "@/components/ui/Tag";
+import { StudyField } from "@/types";
 
 interface StudyFieldsProps {
   studyFields: StudyField[];

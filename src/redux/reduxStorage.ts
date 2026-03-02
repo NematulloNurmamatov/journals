@@ -1,13 +1,13 @@
-import { configureStore } from '@reduxjs/toolkit';
-import { useDispatch, useSelector } from 'react-redux';
-import type { TypedUseSelectorHook } from 'react-redux';
-import assignAuthorReducer from './reducers/assignAuthor';
+import { configureStore } from "@reduxjs/toolkit";
+import { useDispatch, useSelector } from "react-redux";
+import type { TypedUseSelectorHook } from "react-redux";
+import assignAuthorReducer from "./reducers/assignAuthor";
 
 export const store = configureStore({
-    reducer: {
-        assignAuthor: assignAuthorReducer,
-    },
-    middleware: (getDefaultMiddleware) => getDefaultMiddleware(),
+  reducer: {
+    assignAuthor: assignAuthorReducer,
+  },
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware(),
 });
 
 export type RootState = ReturnType<typeof store.getState>;

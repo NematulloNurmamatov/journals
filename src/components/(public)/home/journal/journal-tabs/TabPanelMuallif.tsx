@@ -1,5 +1,5 @@
-import { ManuscriptRules } from './ManuscriptRules';
-import { JournalDetail } from '@/types';
+import { ManuscriptRules } from "./ManuscriptRules";
+import { JournalDetail } from "@/types";
 
 interface TabPanelMuallifProps {
   journal?: JournalDetail;

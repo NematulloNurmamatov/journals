@@ -1,1 +1,1 @@
-export * from './authorType';
+export * from "./authorType";

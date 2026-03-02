@@ -1,2 +1,2 @@
-export * from './articleType';
-export * from './articleCreateType';
+export * from "./articleType";
+export * from "./articleCreateType";

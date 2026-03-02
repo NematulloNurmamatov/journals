@@ -1,5 +1,5 @@
-import { Published } from '@/components';
+import { Published } from "@/components";
 
 export default function PublishedPage() {
-    return <Published />;
+  return <Published />;
 }

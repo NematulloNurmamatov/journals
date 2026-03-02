@@ -1,1 +1,1 @@
-export * from './organizationType';
+export * from "./organizationType";

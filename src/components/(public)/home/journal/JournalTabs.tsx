@@ -1,14 +1,14 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { JournalDetail } from '@/types';
+import { useState } from "react";
+import { JournalDetail } from "@/types";
 import {
   JournalTabNav,
   type JournalTabId,
   TabPanelAsosiy,
   TabPanelMuallif,
   TabPanelRedaksiya,
-} from './journal-tabs';
+} from "./journal-tabs";
 
 interface JournalTabsProps {
   journal?: JournalDetail;
@@ -21,7 +21,7 @@ const TAB_PANELS: Record<JournalTabId, React.ComponentType<{ journal?: JournalDe
 };
 
 export function JournalTabs({ journal }: JournalTabsProps) {
-  const [activeTab, setActiveTab] = useState<JournalTabId>('asosiy');
+  const [activeTab, setActiveTab] = useState<JournalTabId>("asosiy");
   const ActivePanel = TAB_PANELS[activeTab];
 
   return (

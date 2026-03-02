@@ -1,1 +1,1 @@
-export * from './journalType';
+export * from "./journalType";

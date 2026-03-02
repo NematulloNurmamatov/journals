@@ -2,54 +2,51 @@
  * Convert full name to initials format (e.g., "Aliyev Vali Shavkatovich" -> "V.Aliyev")
  */
 export const convertName = (fullName: string): string => {
-    if (!fullName || typeof fullName !== 'string') {
-        return '';
-    }
+  if (!fullName || typeof fullName !== "string") {
+    return "";
+  }
 
-    const nameParts = fullName.trim().split(/\s+/);
+  const nameParts = fullName.trim().split(/\s+/);
 
-    if (nameParts.length < 2) {
-        return fullName;
-    }
+  if (nameParts.length < 2) {
+    return fullName;
+  }
 
-    const surname = nameParts[0].toLowerCase();
-    const firstName = nameParts[1];
+  const surname = nameParts[0].toLowerCase();
+  const firstName = nameParts[1];
 
-    const firstTwoChars = firstName.slice(0, 2).toUpperCase();
-    const isDigraph = ['SH', 'CH'].includes(firstTwoChars);
-    const firstLetter = isDigraph
-        ? firstTwoChars
-        : firstName.charAt(0).toUpperCase();
-    const formattedFirstName =
-        surname.charAt(0).toUpperCase() + surname.slice(1).toLowerCase();
+  const firstTwoChars = firstName.slice(0, 2).toUpperCase();
+  const isDigraph = ["SH", "CH"].includes(firstTwoChars);
+  const firstLetter = isDigraph ? firstTwoChars : firstName.charAt(0).toUpperCase();
+  const formattedFirstName = surname.charAt(0).toUpperCase() + surname.slice(1).toLowerCase();
 
-    return `${firstLetter}.${formattedFirstName}`;
+  return `${firstLetter}.${formattedFirstName}`;
 };
 
 /**
  * Get first two parts of the name (Surname + FirstName)
  */
 export const convertFirstTwoParts = (fullName: string): string => {
-    if (!fullName || typeof fullName !== 'string') {
-        return '';
-    }
+  if (!fullName || typeof fullName !== "string") {
+    return "";
+  }
 
-    const nameParts = fullName.trim().split(/\s+/);
+  const nameParts = fullName.trim().split(/\s+/);
 
-    if (nameParts.length < 2) {
-        return fullName;
-    }
+  if (nameParts.length < 2) {
+    return fullName;
+  }
 
-    const surname = nameParts[0];
-    const firstName = nameParts[1];
+  const surname = nameParts[0];
+  const firstName = nameParts[1];
 
-    return `${surname} ${firstName}`;
+  return `${surname} ${firstName}`;
 };
 
 export type NameType = {
-    en?: string | null;
-    ru?: string | null;
-    uz?: string | null;
+  en?: string | null;
+  ru?: string | null;
+  uz?: string | null;
 };
 
 /**
@@ -58,55 +55,55 @@ export type NameType = {
  * 2. Otherwise, fallback priority: uz -> ru -> en
  */
 export const getNameByLanguage = (
-    name: NameType | null | undefined,
-    currentLanguage: 'en' | 'ru' | 'uz'
+  name: NameType | null | undefined,
+  currentLanguage: "en" | "ru" | "uz",
 ): string => {
-    if (!name) {
-        return '';
-    }
+  if (!name) {
+    return "";
+  }
 
-    // Helper function to check if a string is not empty
-    const isNotEmpty = (str: string | null | undefined): boolean => {
-        return str !== null && str !== undefined && str.trim() !== '';
-    };
+  // Helper function to check if a string is not empty
+  const isNotEmpty = (str: string | null | undefined): boolean => {
+    return str !== null && str !== undefined && str.trim() !== "";
+  };
 
-    // Check if all languages are available
-    const hasUz = isNotEmpty(name.uz);
-    const hasRu = isNotEmpty(name.ru);
-    const hasEn = isNotEmpty(name.en);
+  // Check if all languages are available
+  const hasUz = isNotEmpty(name.uz);
+  const hasRu = isNotEmpty(name.ru);
+  const hasEn = isNotEmpty(name.en);
 
-    // If all languages are available, use currentLanguage
-    if (hasUz && hasRu && hasEn) {
-        const currentLangValue = name[currentLanguage];
-        return isNotEmpty(currentLangValue) ? currentLangValue! : '';
-    }
+  // If all languages are available, use currentLanguage
+  if (hasUz && hasRu && hasEn) {
+    const currentLangValue = name[currentLanguage];
+    return isNotEmpty(currentLangValue) ? currentLangValue! : "";
+  }
 
-    // Fallback priority: uz -> ru -> en
-    if (hasUz) {
-        return name.uz!;
-    }
-    if (hasRu) {
-        return name.ru!;
-    }
-    if (hasEn) {
-        return name.en!;
-    }
+  // Fallback priority: uz -> ru -> en
+  if (hasUz) {
+    return name.uz!;
+  }
+  if (hasRu) {
+    return name.ru!;
+  }
+  if (hasEn) {
+    return name.en!;
+  }
 
-    return '';
+  return "";
 };
 
 /**
  * Capitalize first letter of each word
  */
 export const capitalizeWords = (str: string): string => {
-    if (!str) return '';
-    return str.replace(/\b\w/g, (char) => char.toUpperCase());
+  if (!str) return "";
+  return str.replace(/\b\w/g, (char) => char.toUpperCase());
 };
 
 /**
  * Truncate text with ellipsis
  */
 export const truncateText = (text: string, maxLength: number): string => {
-    if (!text || text.length <= maxLength) return text;
-    return text.slice(0, maxLength) + '...';
+  if (!text || text.length <= maxLength) return text;
+  return text.slice(0, maxLength) + "...";
 };

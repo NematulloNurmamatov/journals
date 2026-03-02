@@ -1,111 +1,111 @@
 {
-    "common": {
-        "login": "Login",
-        "logout": "Logout",
-        "profile": "Profile",
-        "save": "Save",
-        "cancel": "Cancel",
-        "edit": "Edit",
-        "delete": "Delete",
-        "search": "Search",
-        "loading": "Loading...",
-        "or": "or"
+  "common": {
+    "login": "Login",
+    "logout": "Logout",
+    "profile": "Profile",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "search": "Search",
+    "loading": "Loading...",
+    "or": "or"
+  },
+  "auth": {
+    "logout": "Logout",
+    "logoutConfirmationTitle": "Confirm Logout",
+    "logoutConfirmationDescription": "Are you sure you want to log out?"
+  },
+  "home": {
+    "badge": "Scientific Publishing Platform",
+    "title": "Present your scientific articles",
+    "titleHighlight": "to the world",
+    "subtitle": "Journal SLIB - a modern platform for publishing scientific articles and research. Quality peer review, fast publication, and global distribution.",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "stats": {
+      "articles": "Articles",
+      "journals": "Journals",
+      "authors": "Authors"
     },
-    "auth": {
-        "logout": "Logout",
-        "logoutConfirmationTitle": "Confirm Logout",
-        "logoutConfirmationDescription": "Are you sure you want to log out?"
+    "features": {
+      "title": "Platform Features",
+      "subtitle": "All the tools you need to manage and publish your scientific articles",
+      "upload": {
+        "title": "Article Upload",
+        "description": "Easily upload and manage your scientific articles"
+      },
+      "review": {
+        "title": "Review Process",
+        "description": "Reviewed by professional peer reviewers"
+      },
+      "publish": {
+        "title": "Publication",
+        "description": "Publish your article in quality journals"
+      },
+      "global": {
+        "title": "Global Distribution",
+        "description": "Reach the scientific community worldwide"
+      }
     },
-    "home": {
-        "badge": "Scientific Publishing Platform",
-        "title": "Present your scientific articles",
-        "titleHighlight": "to the world",
-        "subtitle": "Journal SLIB - a modern platform for publishing scientific articles and research. Quality peer review, fast publication, and global distribution.",
-        "getStarted": "Get Started",
-        "learnMore": "Learn More",
-        "stats": {
-            "articles": "Articles",
-            "journals": "Journals",
-            "authors": "Authors"
-        },
-        "features": {
-            "title": "Platform Features",
-            "subtitle": "All the tools you need to manage and publish your scientific articles",
-            "upload": {
-                "title": "Article Upload",
-                "description": "Easily upload and manage your scientific articles"
-            },
-            "review": {
-                "title": "Review Process",
-                "description": "Reviewed by professional peer reviewers"
-            },
-            "publish": {
-                "title": "Publication",
-                "description": "Publish your article in quality journals"
-            },
-            "global": {
-                "title": "Global Distribution",
-                "description": "Reach the scientific community worldwide"
-            }
-        },
-        "cta": {
-            "title": "Start Today!",
-            "subtitle": "Login to the platform to start using it",
-            "button": "Login"
-        },
-        "footer": "All rights reserved."
+    "cta": {
+      "title": "Start Today!",
+      "subtitle": "Login to the platform to start using it",
+      "button": "Login"
     },
-    "profile": {
-        "title": "Profile",
-        "id": "ID",
-        "fullName": "Full Name",
-        "phoneNumber": "Phone Number",
-        "email": "Email",
-        "scienceId": "Science ID",
-        "pin": "PIN (JSHSHIR)"
+    "footer": "All rights reserved."
+  },
+  "profile": {
+    "title": "Profile",
+    "id": "ID",
+    "fullName": "Full Name",
+    "phoneNumber": "Phone Number",
+    "email": "Email",
+    "scienceId": "Science ID",
+    "pin": "PIN (JSHSHIR)"
+  },
+  "validation": {
+    "required": "This field is required"
+  },
+  "journal": {
+    "description": {
+      "title": "Journal Description",
+      "p1": "The scientific-technical journal \"JOURNAL OF INNOVATIVE RESEARCH IN TEXTILE AND LIGHT INDUSTRY\" was founded in 2021 by \"Research and Innovation Center\" LLC and specializes in publishing the results of scientific research in the textile field. Its main purpose is to highlight scientific and practical achievements in the field of textile, light industry, cotton industry, ecology and labor protection, and industrial economy.",
+      "p2": "The publication is included in the list of peer-reviewed scientific publications in which the main scientific results of dissertations for the degree of Doctor of Philosophy (PhD) and Doctor of Science (DSc) in the field should be published."
     },
-    "validation": {
-        "required": "This field is required"
+    "info": {
+      "typeLabel": "Journal type:",
+      "typeValue": "Open",
+      "dateLabel": "Created date:",
+      "dateValue": "Dec 21, 2021"
     },
-    "journal": {
-        "description": {
-            "title": "Journal Description",
-            "p1": "The scientific-technical journal \"JOURNAL OF INNOVATIVE RESEARCH IN TEXTILE AND LIGHT INDUSTRY\" was founded in 2021 by \"Research and Innovation Center\" LLC and specializes in publishing the results of scientific research in the textile field. Its main purpose is to highlight scientific and practical achievements in the field of textile, light industry, cotton industry, ecology and labor protection, and industrial economy.",
-            "p2": "The publication is included in the list of peer-reviewed scientific publications in which the main scientific results of dissertations for the degree of Doctor of Philosophy (PhD) and Doctor of Science (DSc) in the field should be published."
-        },
-        "info": {
-            "typeLabel": "Journal type:",
-            "typeValue": "Open",
-            "dateLabel": "Created date:",
-            "dateValue": "Dec 21, 2021"
-        },
-        "tabs": {
-            "main": "Main",
-            "author_rules": "Author Rules",
-            "editorial": "Editorial"
-        }
-    },
-    "articles": {
-        "searchPlaceholder": "Search by article title...",
-        "sort": "Sort",
-        "sortOptions": {
-            "date": "Publication Date",
-            "views": "View Count",
-            "rating": "Top Rated"
-        },
-        "filter": "Filter",
-        "accessType": "Publication Model",
-        "languages": "Languages",
-        "studyFields": "Category",
-        "dateFrom": "From",
-        "dateTo": "To",
-        "tags": "Popular Tags",
-        "filterButton": "View Results",
-        "clearButton": "Clear",
-        "accessOptions": {
-            "open": "Open Access",
-            "closed": "Closed Access"
-        },
-        "allLanguages": "All"
+    "tabs": {
+      "main": "Main",
+      "author_rules": "Author Rules",
+      "editorial": "Editorial"
     }
+  },
+  "articles": {
+    "searchPlaceholder": "Search by article title...",
+    "sort": "Sort",
+    "sortOptions": {
+      "date": "Publication Date",
+      "views": "View Count",
+      "rating": "Top Rated"
+    },
+    "filter": "Filter",
+    "accessType": "Publication Model",
+    "languages": "Languages",
+    "studyFields": "Category",
+    "dateFrom": "From",
+    "dateTo": "To",
+    "tags": "Popular Tags",
+    "filterButton": "View Results",
+    "clearButton": "Clear",
+    "accessOptions": {
+      "open": "Open Access",
+      "closed": "Closed Access"
+    },
+    "allLanguages": "All"
+  }
 }

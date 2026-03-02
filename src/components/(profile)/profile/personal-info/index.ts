@@ -1,1 +1,1 @@
-export * from './PersonalInfo';
+export * from "./PersonalInfo";

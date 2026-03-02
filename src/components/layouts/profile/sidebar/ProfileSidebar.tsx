@@ -1,17 +1,17 @@
-'use client';
+"use client";
 
-import { ProfileSidebarDesktop } from './desktop/ProfileSidebarDesktop';
-import { ProfileSidebarMobile } from './mobile/ProfileSidebarMobile';
+import { ProfileSidebarDesktop } from "./desktop/ProfileSidebarDesktop";
+import { ProfileSidebarMobile } from "./mobile/ProfileSidebarMobile";
 
 interface ProfileSidebarProps {
-    onClose?: () => void;
+  onClose?: () => void;
 }
 
 export function ProfileSidebar({ onClose }: ProfileSidebarProps) {
-    return (
-        <>
-            <ProfileSidebarDesktop onClose={onClose} />
-            <ProfileSidebarMobile onClose={onClose} />
-        </>
-    );
+  return (
+    <>
+      <ProfileSidebarDesktop onClose={onClose} />
+      <ProfileSidebarMobile onClose={onClose} />
+    </>
+  );
 }

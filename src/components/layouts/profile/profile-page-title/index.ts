@@ -1,1 +1,1 @@
-export * from './ProfilePageTitle';
+export * from "./ProfilePageTitle";

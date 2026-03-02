@@ -1,1 +1,1 @@
-export * from './commonType';
+export * from "./commonType";

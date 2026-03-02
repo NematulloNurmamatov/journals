@@ -1,129 +1,129 @@
 import { LocalizedString } from "../common-type";
 
 export interface JournalIndexing {
-    id: number;
-    indexing: string;
-    url: string;
-    journal_id: number;
+  id: number;
+  indexing: string;
+  url: string;
+  journal_id: number;
 }
 
 export interface JournalPublisher {
-    id: number;
-    tin: string;
-    name: string;
-    short_name: string;
-    logo: string;
-    phone_number: string;
-    fax_number: string;
-    email: string;
-    website: string;
-    address: string;
-    description: string;
-    is_active: boolean;
+  id: number;
+  tin: string;
+  name: string;
+  short_name: string;
+  logo: string;
+  phone_number: string;
+  fax_number: string;
+  email: string;
+  website: string;
+  address: string;
+  description: string;
+  is_active: boolean;
 }
 
 export interface StudyField {
-    id: number;
-    name: LocalizedString;
-    parent_id: number | null;
-    code: number | null;
-    parent: StudyField | null;
-    children: StudyField[] | null;
+  id: number;
+  name: LocalizedString;
+  parent_id: number | null;
+  code: number | null;
+  parent: StudyField | null;
+  children: StudyField[] | null;
 }
 
 export interface JournalRequirement {
-    id: number;
-    requirement: string;
-    journal_id: number;
-    journal: any;
+  id: number;
+  requirement: string;
+  journal_id: number;
+  journal: any;
 }
 
 export interface JournalAddress {
-    address: string;
-    latitude: string;
-    longitude: string;
+  address: string;
+  latitude: string;
+  longitude: string;
 }
 
 export interface JournalDetail {
+  id: number;
+  name: LocalizedString;
+  short_name: LocalizedString;
+  issn: string;
+  issn_online: string;
+  description: LocalizedString;
+  rule: LocalizedString;
+  article_publish_conditions: LocalizedString;
+  date_of_established: string;
+  website: string;
+  indexing: JournalIndexing[];
+  certificate_url: string;
+  email: string;
+  address: JournalAddress;
+  phone_number: string;
+  cover_image_url: string;
+  publisher_id: number;
+  publisher: JournalPublisher;
+  study_fields: StudyField[];
+  requirements: JournalRequirement[];
+  publishing_price: number;
+  selling_price: number | null;
+  access_type: number;
+  oak_certificate_url: string;
+  peer_review_method: number;
+  is_active: boolean;
+  is_accepted: boolean;
+  rating_count: number;
+  rating_sum: number;
+  rating_avg: number;
+  views_count: number;
+  language_id: number;
+  language: {
     id: number;
     name: LocalizedString;
-    short_name: LocalizedString;
-    issn: string;
-    issn_online: string;
-    description: LocalizedString;
-    rule: LocalizedString;
-    article_publish_conditions: LocalizedString;
-    date_of_established: string;
-    website: string;
-    indexing: JournalIndexing[];
-    certificate_url: string;
-    email: string;
-    address: JournalAddress;
-    phone_number: string;
-    cover_image_url: string;
-    publisher_id: number;
-    publisher: JournalPublisher;
-    study_fields: StudyField[];
-    requirements: JournalRequirement[];
-    publishing_price: number;
-    selling_price: number | null;
-    access_type: number;
-    oak_certificate_url: string;
-    peer_review_method: number;
-    is_active: boolean;
-    is_accepted: boolean;
-    rating_count: number;
-    rating_sum: number;
-    rating_avg: number;
-    views_count: number;
-    language_id: number;
-    language: {
-        id: number;
-        name: LocalizedString;
-        code: string;
-    };
-    application_id: number;
+    code: string;
+  };
+  application_id: number;
 }
 
 export interface JournalDetailResponse {
-    status: number;
-    code: string | null;
-    message: string | null;
-    data: JournalDetail;
+  status: number;
+  code: string | null;
+  message: string | null;
+  data: JournalDetail;
 }
 
 export interface StudyFieldListResponse {
-    status: number;
-    code: string | null;
-    message: string | null;
-    data: StudyField[];
+  status: number;
+  code: string | null;
+  message: string | null;
+  data: StudyField[];
 }
 
 export interface ChiefEditor {
-    id: number;
-    full_name: string;
-    science_id: string;
-    photo?: string;
+  id: number;
+  full_name: string;
+  science_id: string;
+  photo?: string;
 }
 
 export interface ChiefEditorResponse {
-    status: number;
-    code: string | null;
-    message: string | null;
-    data: ChiefEditor[];
+  status: number;
+  code: string | null;
+  message: string | null;
+  data: ChiefEditor[];
 }
 
 export interface JournalRequirementResponse {
-    status: number;
-    code: any;
-    _code: any;
-    message: any;
-    data: RequirementsType[];
+  status: number;
+  code: any;
+  _code: any;
+  message: any;
+  data: RequirementsType[];
 }
 
 export interface RequirementsType {
-    id: number;
-    requirement: string;
-    journal_id: number;
-    journal: any;
+  id: number;
+  requirement: string;
+  journal_id: number;
+  journal: any;
 }

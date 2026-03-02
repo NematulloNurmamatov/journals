@@ -1,4 +1,4 @@
-stages: [ build ]
+stages: [build]
 
 variables:
   BRANCH_PROD: "main"
@@ -11,7 +11,7 @@ variables:
 .build_app_base:
   stage: build
   image: docker:27
-  services: [ docker:27-dind ]
+  services: [docker:27-dind]
 
   before_script:
     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
@@ -36,9 +36,9 @@ build_app_dev:
     NEXT_PUBLIC_FILE_URL: "$DEV_NEXT_PUBLIC_FILE_URL_DEV"
     NEXT_PUBLIC_REDIRECT_URL: "$DEV_NEXT_PUBLIC_REDIRECT_URL_DEV"
   rules:
-    - if: '$CI_COMMIT_BRANCH == $BRANCH_DEV'
+    - if: "$CI_COMMIT_BRANCH == $BRANCH_DEV"
       when: on_success
-    - if: '$CI_COMMIT_BRANCH == $BRANCH_DEV'
+    - if: "$CI_COMMIT_BRANCH == $BRANCH_DEV"
       when: manual
       allow_failure: true
     - when: never
@@ -52,9 +52,9 @@ build_app_prod:
     NEXT_PUBLIC_FILE_URL: "$MAIN_NEXT_PUBLIC_FILE_URL_DEV"
     NEXT_PUBLIC_REDIRECT_URL: "$MAIN_NEXT_PUBLIC_REDIRECT_URL_DEV"
   rules:
-    - if: '$CI_COMMIT_BRANCH == $BRANCH_PROD'
+    - if: "$CI_COMMIT_BRANCH == $BRANCH_PROD"
       when: on_success
-    - if: '$CI_COMMIT_BRANCH == $BRANCH_PROD'
+    - if: "$CI_COMMIT_BRANCH == $BRANCH_PROD"
       when: manual
       allow_failure: true
     - when: never

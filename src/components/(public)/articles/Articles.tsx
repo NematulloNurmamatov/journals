@@ -1,16 +1,16 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import { ArticleAccess, Language, PopularTag } from '@/constants/enums';
-import { useArticles } from '@/lib/api/hooks';
-import { ArticleListParams, ArticleSortField } from '@/types';
-import { ArticleSkeleton, PageBanner, HeroTitle, EmptyState } from '@/components/shared';
-import { SlidersHorizontal, X } from 'lucide-react';
+import { useState, useEffect } from "react";
+import { ArticleAccess, Language, PopularTag } from "@/constants/enums";
+import { useArticles } from "@/lib/api/hooks";
+import { ArticleListParams, ArticleSortField } from "@/types";
+import { ArticleSkeleton, PageBanner, HeroTitle, EmptyState } from "@/components/shared";
+import { SlidersHorizontal, X } from "lucide-react";
 
-import { MostReadArticleCard } from '../home/mostRead/MostReadArticleCard';
-import { ArticleFilters } from './components/ArticleFilters';
-import { ArticleSearchSort } from './components/ArticleSearchSort';
-import { Pagination } from './components/Pagination';
+import { MostReadArticleCard } from "../home/mostRead/MostReadArticleCard";
+import { ArticleFilters } from "./components/ArticleFilters";
+import { ArticleSearchSort } from "./components/ArticleSearchSort";
+import { Pagination } from "./components/Pagination";
 
 const POPULAR_TAGS = Object.values(PopularTag);
 
@@ -18,12 +18,12 @@ const PAGE_SIZE = 10;
 
 const Articles = () => {
   // Filters State
-  const [searchQuery, setSearchQuery] = useState('');
-  const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [accessTypes, setAccessTypes] = useState<ArticleAccess[]>([]);
   const [selectedLangs, setSelectedLangs] = useState<(string | number)[]>([Language.ALL]);
-  const [dateFrom, setDateFrom] = useState('');
-  const [dateTo, setDateTo] = useState('');
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [selectedStudyFields, setSelectedStudyFields] = useState<number[]>([]);
   const [sort, setSort] = useState<ArticleSortField>();
@@ -48,10 +48,10 @@ const Articles = () => {
     journal: 6,
     from_year: dateFrom ? parseInt(dateFrom) : undefined,
     to_year: dateTo ? parseInt(dateTo) : undefined,
-    tags: selectedTags.length > 0 ? selectedTags.join(',') : undefined,
-    language: selectedLangs.includes(Language.ALL) ? undefined : selectedLangs.join(','),
+    tags: selectedTags.length > 0 ? selectedTags.join(",") : undefined,
+    language: selectedLangs.includes(Language.ALL) ? undefined : selectedLangs.join(","),
     access_type: accessTypes.length === 1 ? accessTypes[0] : undefined,
-    studyfields: selectedStudyFields.length > 0 ? selectedStudyFields.join(',') : undefined,
+    studyfields: selectedStudyFields.length > 0 ? selectedStudyFields.join(",") : undefined,
   };
 
   const { data: response, isLoading, isError } = useArticles(params);
@@ -61,22 +61,24 @@ const Articles = () => {
 
   const hasActiveFilters =
     accessTypes.length > 0 ||
-    (selectedLangs.length > 0 && !(selectedLangs.length === 1 && selectedLangs[0] === Language.ALL)) ||
+    (selectedLangs.length > 0 &&
+      !(selectedLangs.length === 1 && selectedLangs[0] === Language.ALL)) ||
     selectedStudyFields.length > 0 ||
-    !!dateFrom || !!dateTo ||
+    !!dateFrom ||
+    !!dateTo ||
     selectedTags.length > 0;
 
   // Filter Handlers
   const toggleTag = (tag: string) => {
-    setSelectedTags(prev =>
-      prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]
+    setSelectedTags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
     );
     setPage(1);
   };
 
   const handleAccessTypeToggle = (type: ArticleAccess) => {
-    setAccessTypes(prev =>
-      prev.includes(type) ? prev.filter(t => t !== type) : [...prev, type]
+    setAccessTypes((prev) =>
+      prev.includes(type) ? prev.filter((t) => t !== type) : [...prev, type],
     );
     setPage(1);
   };
@@ -85,10 +87,10 @@ const Articles = () => {
     if (lang === Language.ALL) {
       setSelectedLangs([Language.ALL]);
     } else {
-      setSelectedLangs(prev => {
-        const withoutAll = prev.filter(l => l !== Language.ALL);
+      setSelectedLangs((prev) => {
+        const withoutAll = prev.filter((l) => l !== Language.ALL);
         if (prev.includes(lang)) {
-          const next = withoutAll.filter(l => l !== lang);
+          const next = withoutAll.filter((l) => l !== lang);
           return next.length === 0 ? [Language.ALL] : next;
         } else {
           return [...withoutAll, lang];
@@ -99,18 +101,18 @@ const Articles = () => {
   };
 
   const toggleStudyField = (id: number) => {
-    setSelectedStudyFields(prev =>
-      prev.includes(id) ? prev.filter(s => s !== id) : [...prev, id]
+    setSelectedStudyFields((prev) =>
+      prev.includes(id) ? prev.filter((s) => s !== id) : [...prev, id],
     );
     setPage(1);
   };
 
   const clearFilters = () => {
-    setSearchQuery('');
+    setSearchQuery("");
     setAccessTypes([]);
     setSelectedLangs([Language.ALL]);
-    setDateFrom('');
-    setDateTo('');
+    setDateFrom("");
+    setDateTo("");
     setSelectedTags([]);
     setSelectedStudyFields([]);
     setPage(1);
@@ -137,25 +139,32 @@ const Articles = () => {
     <>
       <PageBanner>
         <HeroTitle title="Maqolalar" />
-        <p className="font-ibm-sans text-white/80 text-sm md:text-base">
+        <p className="font-ibm-sans text-sm text-white/80 md:text-base">
           {`Jami: ${totalItems} ta`}
         </p>
       </PageBanner>
 
       <div className="relative -top-8 md:-top-20">
-        <div className="container mx-auto px-4 lg:px-8 relative z-20">
-
+        <div className="relative z-20 container mx-auto px-4 lg:px-8">
           {/* Mobile filter toggle button */}
-          <div className="md:hidden mb-3 flex items-center gap-2">
+          <div className="mb-3 flex items-center gap-2 md:hidden">
             <button
               onClick={() => setIsFilterOpen(true)}
-              className="flex items-center gap-2 px-4 py-2 bg-white text-brand text-sm font-medium shadow-sm"
+              className="text-brand flex items-center gap-2 bg-white px-4 py-2 text-sm font-medium shadow-sm"
             >
-              <SlidersHorizontal className="w-4 h-4" />
+              <SlidersHorizontal className="h-4 w-4" />
               Filtrlar
               {hasActiveFilters && (
-                <span className="ml-1 bg-brand text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                  {[accessTypes.length > 0, selectedStudyFields.length > 0, !!dateFrom, !!dateTo, selectedTags.length > 0].filter(Boolean).length}
+                <span className="bg-brand ml-1 flex h-5 w-5 items-center justify-center rounded-full text-xs text-white">
+                  {
+                    [
+                      accessTypes.length > 0,
+                      selectedStudyFields.length > 0,
+                      !!dateFrom,
+                      !!dateTo,
+                      selectedTags.length > 0,
+                    ].filter(Boolean).length
+                  }
                 </span>
               )}
             </button>
@@ -163,18 +172,18 @@ const Articles = () => {
 
           {/* Mobile filter overlay */}
           {isFilterOpen && (
-            <div className="md:hidden fixed inset-0 z-50 flex">
+            <div className="fixed inset-0 z-50 flex md:hidden">
               {/* Backdrop */}
               <div
                 className="absolute inset-0 bg-black/40"
                 onClick={() => setIsFilterOpen(false)}
               />
               {/* Drawer */}
-              <div className="relative ml-auto w-[85vw] max-w-sm h-full bg-white overflow-y-auto shadow-xl">
-                <div className="flex items-center justify-between px-4 py-3 border-b sticky top-0 bg-white z-10">
-                  <span className="font-semibold text-brand">Filtrlar</span>
+              <div className="relative ml-auto h-full w-[85vw] max-w-sm overflow-y-auto bg-white shadow-xl">
+                <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-white px-4 py-3">
+                  <span className="text-brand font-semibold">Filtrlar</span>
                   <button onClick={() => setIsFilterOpen(false)}>
-                    <X className="w-5 h-5 text-zinc-500" />
+                    <X className="h-5 w-5 text-zinc-500" />
                   </button>
                 </div>
                 <ArticleFilters {...filterProps} />
@@ -182,9 +191,9 @@ const Articles = () => {
             </div>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-7 gap-5">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-7">
             {/* Desktop sidebar filters */}
-            <div className="hidden md:block md:col-span-2">
+            <div className="hidden md:col-span-2 md:block">
               <ArticleFilters {...filterProps} />
             </div>
 
@@ -206,11 +215,11 @@ const Articles = () => {
                 <EmptyState
                   title="Xatolik yuz berdi"
                   description="Ma'lumotlarni yuklashda muammo yuzaga keldi. Iltimos, internet aloqasini tekshiring yoki qayta urinib ko'ring."
-                  className="bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800"
+                  className="border border-zinc-100 bg-white dark:border-zinc-800 dark:bg-zinc-900"
                   action={
                     <button
                       onClick={() => window.location.reload()}
-                      className="px-6 py-2 bg-brand text-white font-medium rounded hover:bg-brand/90 transition-colors"
+                      className="bg-brand hover:bg-brand/90 rounded px-6 py-2 font-medium text-white transition-colors"
                     >
                       Qayta urinish
                     </button>
@@ -225,27 +234,26 @@ const Articles = () => {
               ) : (
                 <EmptyState
                   title="Maqolalar topilmadi"
-                  description={hasActiveFilters || searchQuery
-                    ? "Tanlangan filtrlar yoki qidiruv bo'yicha hech qanday maqola topilmadi."
-                    : "Hozircha ushbu bo'limda maqolalar mavjud emas."
+                  description={
+                    hasActiveFilters || searchQuery
+                      ? "Tanlangan filtrlar yoki qidiruv bo'yicha hech qanday maqola topilmadi."
+                      : "Hozircha ushbu bo'limda maqolalar mavjud emas."
                   }
-                  className="bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800"
-                  action={(hasActiveFilters || searchQuery) && (
-                    <button
-                      onClick={clearFilters}
-                      className="px-6 py-2 border-2 border-brand text-brand font-medium hover:bg-brand hover:text-white transition-all"
-                    >
-                      Filtrlarni tozalash
-                    </button>
-                  )}
+                  className="border border-zinc-100 bg-white dark:border-zinc-800 dark:bg-zinc-900"
+                  action={
+                    (hasActiveFilters || searchQuery) && (
+                      <button
+                        onClick={clearFilters}
+                        className="border-brand text-brand hover:bg-brand border-2 px-6 py-2 font-medium transition-all hover:text-white"
+                      >
+                        Filtrlarni tozalash
+                      </button>
+                    )
+                  }
                 />
               )}
 
-              <Pagination
-                page={page}
-                setPage={setPage}
-                totalPages={totalPages}
-              />
+              <Pagination page={page} setPage={setPage} totalPages={totalPages} />
             </section>
           </div>
         </div>

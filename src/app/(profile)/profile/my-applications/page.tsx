@@ -1,5 +1,5 @@
-import { MyApplications } from '@/components';
+import { MyApplications } from "@/components";
 
 export default function MyApplicationsPage() {
-    return <MyApplications />;
+  return <MyApplications />;
 }

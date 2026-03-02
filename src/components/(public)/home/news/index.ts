@@ -1,2 +1,2 @@
-export * from './NewsCard';
-export * from './NewsSection';
+export * from "./NewsCard";
+export * from "./NewsSection";

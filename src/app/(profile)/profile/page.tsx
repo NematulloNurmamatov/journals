@@ -1,5 +1,5 @@
-import { ProfilePage } from '@/components';
+import { ProfilePage } from "@/components";
 
 export default function Page() {
-    return <ProfilePage />;
+  return <ProfilePage />;
 }

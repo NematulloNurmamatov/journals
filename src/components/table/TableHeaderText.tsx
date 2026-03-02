@@ -1,15 +1,11 @@
-import React from 'react'
+import React from "react";
 
 interface TableHeaderTextProps {
-    text: string
+  text: string;
 }
 
 const TableHeaderText: React.FC<TableHeaderTextProps> = ({ text }) => {
-    return (
-        <span className="text-base font-normal text-primary-blue">
-            {text}
-        </span>
-    )
-}
+  return <span className="text-primary-blue text-base font-normal">{text}</span>;
+};
 
-export default TableHeaderText
+export default TableHeaderText;

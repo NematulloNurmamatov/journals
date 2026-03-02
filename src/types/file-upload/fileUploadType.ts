@@ -1,10 +1,10 @@
 export interface UploadRequest {
-    bucket: string
-    filename: string
+  bucket: string;
+  filename: string;
 }
 
 export interface UploadResponse {
-    url: string
-    filename: string
-    bucket: string
+  url: string;
+  filename: string;
+  bucket: string;
 }

@@ -1,1 +1,1 @@
-export * from './userProfileType';
+export * from "./userProfileType";

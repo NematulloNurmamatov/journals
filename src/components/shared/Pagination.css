@@ -1,134 +1,134 @@
 .custom-pagination-wrapper {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
 }
 
 .custom-pagination-wrapper .ant-pagination {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .custom-pagination-wrapper .ant-pagination-prev,
 .custom-pagination-wrapper .ant-pagination-next {
-    min-width: auto;
-    height: auto;
+  min-width: auto;
+  height: auto;
 }
 
 .custom-pagination-wrapper .ant-pagination-prev button,
 .custom-pagination-wrapper .ant-pagination-next button {
-    border: none;
-    background: transparent;
-    color: #4b5563;
-    font-size: 14px;
-    font-weight: 500;
-    padding: 8px 16px;
-    border-radius: 8px;
-    transition: all 0.3s ease;
+  border: none;
+  background: transparent;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
 }
 
 .custom-pagination-wrapper .ant-pagination-prev:hover button,
 .custom-pagination-wrapper .ant-pagination-next:hover button {
-    background-color: #f3f4f6;
-    color: #1f2937;
+  background-color: #f3f4f6;
+  color: #1f2937;
 }
 
 .custom-pagination-wrapper .ant-pagination-disabled button {
-    color: #d1d5db !important;
-    cursor: not-allowed;
+  color: #d1d5db !important;
+  cursor: not-allowed;
 }
 
 .custom-pagination-wrapper .ant-pagination-disabled:hover button {
-    background-color: transparent !important;
+  background-color: transparent !important;
 }
 
 .pagination-nav-btn {
-    display: flex;
-    align-items: center;
-    gap: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .custom-pagination-wrapper .ant-pagination-item {
-    min-width: 40px;
-    height: 40px;
-    border: none;
-    border-radius: 8px;
-    background-color: transparent;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
+  min-width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
 }
 
 .custom-pagination-wrapper .ant-pagination-item a {
-    color: #4b5563;
-    font-size: 14px;
-    font-weight: 500;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    transition: all 0.3s ease;
+  color: #4b5563;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  transition: all 0.3s ease;
 }
 
 .custom-pagination-wrapper .ant-pagination-item:hover {
-    background-color: #f3f4f6;
+  background-color: #f3f4f6;
 }
 
 .custom-pagination-wrapper .ant-pagination-item:hover a {
-    color: #1f2937;
+  color: #1f2937;
 }
 
 .custom-pagination-wrapper .ant-pagination-item-active {
-    background-color: #dbeafe;
-    border: none;
+  background-color: #dbeafe;
+  border: none;
 }
 
 .custom-pagination-wrapper .ant-pagination-item-active a {
-    color: #1e40af;
-    font-weight: 600;
+  color: #1e40af;
+  font-weight: 600;
 }
 
 .custom-pagination-wrapper .ant-pagination-item-active:hover {
-    background-color: #bfdbfe;
+  background-color: #bfdbfe;
 }
 
 .custom-pagination-wrapper .ant-pagination-item-active:hover a {
-    color: #1e40af;
+  color: #1e40af;
 }
 
 .custom-pagination-wrapper .ant-pagination-jump-prev,
 .custom-pagination-wrapper .ant-pagination-jump-next {
-    min-width: 40px;
-    height: 40px;
-    border: none;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  min-width: 40px;
+  height: 40px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .custom-pagination-wrapper .ant-pagination-jump-prev button,
 .custom-pagination-wrapper .ant-pagination-jump-next button {
-    border: none;
-    background: transparent;
+  border: none;
+  background: transparent;
 }
 
 .custom-pagination-wrapper .ant-pagination-jump-prev .ant-pagination-item-container,
 .custom-pagination-wrapper .ant-pagination-jump-next .ant-pagination-item-container {
-    color: #9ca3af;
+  color: #9ca3af;
 }
 
 .custom-pagination-wrapper .ant-pagination-jump-prev:hover .ant-pagination-item-ellipsis,
 .custom-pagination-wrapper .ant-pagination-jump-next:hover .ant-pagination-item-ellipsis {
-    color: #4b5563;
+  color: #4b5563;
 }
 
 .custom-pagination-wrapper .ant-pagination-item:focus-visible,
 .custom-pagination-wrapper .ant-pagination-prev:focus-visible button,
 .custom-pagination-wrapper .ant-pagination-next:focus-visible button {
-    outline: 2px solid #3b82f6;
-    outline-offset: 2px;
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
 }

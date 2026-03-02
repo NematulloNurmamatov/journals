@@ -1,1 +1,1 @@
-export * from './fileUploadType';
+export * from "./fileUploadType";

@@ -1,5 +1,5 @@
-import { EditorialBoard } from './EditorialBoard';
-import { JournalDetail } from '@/types';
+import { EditorialBoard } from "./EditorialBoard";
+import { JournalDetail } from "@/types";
 
 interface TabPanelRedaksiyaProps {
   journal?: JournalDetail;

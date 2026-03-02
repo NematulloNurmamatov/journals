@@ -1,2 +1,2 @@
-export * from './MostReadArticleCard';
-export * from './MostReadArticles';
+export * from "./MostReadArticleCard";
+export * from "./MostReadArticles";

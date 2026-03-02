@@ -6,4 +6,12 @@ import CrossrefLogo from "./connected-systems/crossref.png";
 import CyberleninkaLogo from "./connected-systems/cyberleninka.png";
 import OrcidLogo from "./connected-systems/orcid.png";
 
-export { SlibLogo, ScopusLogo, ClarivateLogo, ElibraryLogo, CrossrefLogo, CyberleninkaLogo, OrcidLogo };
+export {
+  SlibLogo,
+  ScopusLogo,
+  ClarivateLogo,
+  ElibraryLogo,
+  CrossrefLogo,
+  CyberleninkaLogo,
+  OrcidLogo,
+};

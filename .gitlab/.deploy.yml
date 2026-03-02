@@ -1,4 +1,4 @@
-stages: [ deploy ]
+stages: [deploy]
 
 variables:
   BRANCH_DEV: "develop"
@@ -6,7 +6,6 @@ variables:
 
   DEV_TARGET_PORT: "22"
   PROD_TARGET_PORT: "22"
-
 
 # ---------- Common ----------
 .deploy_base:
@@ -34,7 +33,6 @@ variables:
         StrictHostKeyChecking yes
       EOF
     - chmod 600 ~/.ssh/config
-
     # target host fingerprintini known_hosts ga qo‘shamiz
     - ssh-keyscan -p "$TARGET_PORT" -H "$TARGET_HOST" >> ~/.ssh/known_hosts
 
@@ -52,12 +50,11 @@ variables:
 
         docker compose pull
         docker compose up -d
-      
+
         docker image prune -af
 
         rm -rf \"\$DOCKER_CONFIG\"
       "
-
 
 # ---------- DEV ----------
 deploy_dev:
@@ -69,14 +66,13 @@ deploy_dev:
     TARGET_PATH: "$DEV_TARGET_PATH"
 
   rules:
-    - if: '$CI_COMMIT_BRANCH == $BRANCH_DEV'
+    - if: "$CI_COMMIT_BRANCH == $BRANCH_DEV"
       when: on_success
 
-    - if: '$CI_COMMIT_BRANCH == $BRANCH_DEV'
+    - if: "$CI_COMMIT_BRANCH == $BRANCH_DEV"
       when: manual
       allow_failure: true
     - when: never
-
 
 # ---------- PROD ----------
 deploy_prod:
@@ -88,7 +84,7 @@ deploy_prod:
     TARGET_PATH: "$PROD_TARGET_PATH"
 
   rules:
-    - if: '$CI_COMMIT_BRANCH == $BRANCH_PROD'
+    - if: "$CI_COMMIT_BRANCH == $BRANCH_PROD"
       when: manual
       allow_failure: true
     - when: never

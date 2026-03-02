@@ -1,97 +1,94 @@
-'use client';
+"use client";
 
-import { User } from 'lucide-react';
-import Image from 'next/image';
-import logo from '@/assets/image/img/bg.png';
-import { JournalDetail, ChiefEditor } from '@/types';
-import { ConnectedSystems } from '@/components/shared';
-import { PRICE_DIVISOR } from '@/constants';
-import { useChiefEditor } from '@/lib/api/hooks';
+import { User } from "lucide-react";
+import Image from "next/image";
+import logo from "@/assets/image/img/bg.png";
+import { JournalDetail, ChiefEditor } from "@/types";
+import { ConnectedSystems } from "@/components/shared";
+import { PRICE_DIVISOR } from "@/constants";
+import { useChiefEditor } from "@/lib/api/hooks";
 
 interface JournalSidebarProps {
   journal?: JournalDetail;
 }
 
 const ISSNItem = ({ label, value }: { label: string; value: string | number }) => (
-  <div className="relative group">
+  <div className="group relative">
     {/* Gray indicator on the left */}
-    <div className="absolute left-0 top-1 bottom-1 w-2 bg-zinc-100 rounded-s-sm z-0" />
+    <div className="absolute top-1 bottom-1 left-0 z-0 w-2 rounded-s-sm bg-zinc-100" />
 
     {/* Main slanted container */}
-    <div className="relative ml-2 bg-brand-foreground shadow-[4px_4px_10px_rgba(0,0,0,0.05)] py-2.5 sm:py-4 px-4 sm:px-6 -skew-x-10 border-r border-y border-zinc-100 transition-transform hover:translate-x-1">
+    <div className="bg-brand-foreground relative ml-2 -skew-x-10 border-y border-r border-zinc-100 px-4 py-2.5 shadow-[4px_4px_10px_rgba(0,0,0,0.05)] transition-transform hover:translate-x-1 sm:px-6 sm:py-4">
       {/* Content (counter-skewed to be straight) */}
-      <div className="skew-x-10 flex items-center justify-between gap-2">
-        <span className="text-sm sm:text-lg text-zinc-600">
-          {label}:
-        </span>
-        <span className="text-sm sm:text-base font-semibold text-brand">
-          {value}
-        </span>
+      <div className="flex skew-x-10 items-center justify-between gap-2">
+        <span className="text-sm text-zinc-600 sm:text-lg">{label}:</span>
+        <span className="text-brand text-sm font-semibold sm:text-base">{value}</span>
       </div>
     </div>
   </div>
 );
 
-const EditorSection = ({ editor, isLoading, isError }: { editor?: ChiefEditor; isLoading?: boolean; isError?: boolean }) => {
+const EditorSection = ({
+  editor,
+  isLoading,
+  isError,
+}: {
+  editor?: ChiefEditor;
+  isLoading?: boolean;
+  isError?: boolean;
+}) => {
   const photoUrl = editor?.photo
-    ? `${process.env.NEXT_PUBLIC_FILE_URL?.replace(/\/$/, '')}/${editor.photo}`
+    ? `${process.env.NEXT_PUBLIC_FILE_URL?.replace(/\/$/, "")}/${editor.photo}`
     : null;
 
   return (
     <div className="space-y-3">
-      <h3 className="text-lg sm:text-xl font-semibold text-brand px-1">
-        Bosh muharrir
-      </h3>
+      <h3 className="text-brand px-1 text-lg font-semibold sm:text-xl">Bosh muharrir</h3>
       <div className="bg-brand-foreground p-4 sm:p-8">
         {isLoading ? (
-          <div className="animate-pulse flex flex-row lg:flex-col items-center gap-4 lg:gap-0">
-            <div className="w-20 h-28 sm:w-28 sm:h-40 bg-gray-200 rounded shrink-0 lg:mb-4" />
-            <div className="h-4 w-32 bg-gray-200 rounded" />
+          <div className="flex animate-pulse flex-row items-center gap-4 lg:flex-col lg:gap-0">
+            <div className="h-28 w-20 shrink-0 rounded bg-gray-200 sm:h-40 sm:w-28 lg:mb-4" />
+            <div className="h-4 w-32 rounded bg-gray-200" />
           </div>
         ) : isError ? (
           <div className="flex flex-col items-center justify-center p-4 text-center">
-            <p className="text-red-500 font-medium bg-red-50 p-3 rounded text-sm">
+            <p className="rounded bg-red-50 p-3 text-sm font-medium text-red-500">
               Ma&apos;lumot yuklashda xatolik
             </p>
           </div>
         ) : editor ? (
-          <div className="flex flex-row lg:flex-col items-center gap-4 lg:gap-0">
-            <div className="relative shrink-0 w-24 h-32 sm:w-28 sm:h-36 lg:w-32 lg:h-40 lg:mb-6 bg-brand-foreground p-1 transition-transform border border-gray-200">
+          <div className="flex flex-row items-center gap-4 lg:flex-col lg:gap-0">
+            <div className="bg-brand-foreground relative h-32 w-24 shrink-0 border border-gray-200 p-1 transition-transform sm:h-36 sm:w-28 lg:mb-6 lg:h-40 lg:w-32">
               {photoUrl ? (
-                <div className="relative w-full h-full overflow-hidden">
-                  <Image
-                    src={photoUrl}
-                    alt={editor.full_name}
-                    fill
-                    className="object-cover"
-                  />
+                <div className="relative h-full w-full overflow-hidden">
+                  <Image src={photoUrl} alt={editor.full_name} fill className="object-cover" />
                 </div>
               ) : (
-                <div className="w-full h-full bg-gray-100 flex items-center justify-center">
-                  <User className="w-10 h-10 sm:w-12 sm:h-12 text-gray-400" />
+                <div className="flex h-full w-full items-center justify-center bg-gray-100">
+                  <User className="h-10 w-10 text-gray-400 sm:h-12 sm:w-12" />
                 </div>
               )}
             </div>
 
             <div className="flex flex-col lg:items-center">
-              <h4 className="text-base sm:text-lg lg:text-xl font-medium text-brand lg:text-center mb-1 lg:mb-2 leading-tight">
+              <h4 className="text-brand mb-1 text-base leading-tight font-medium sm:text-lg lg:mb-2 lg:text-center lg:text-xl">
                 {editor.full_name}
               </h4>
 
               {editor.science_id && (
-                <p className="text-sm sm:text-base font-ibm-sans text-brand/60 font-medium tracking-wide">
+                <p className="font-ibm-sans text-brand/60 text-sm font-medium tracking-wide sm:text-base">
                   {editor.science_id}
                 </p>
               )}
             </div>
           </div>
         ) : (
-          <div className="flex flex-row lg:flex-col items-center gap-4 lg:gap-0 lg:justify-center">
-            <div className="relative shrink-0 w-20 h-28 sm:w-24 sm:h-32 bg-[#E0F7FA]/50 border border-cyan-100 rounded-lg flex items-center justify-center lg:mb-6 overflow-hidden">
-              <div className="absolute inset-x-0 top-0 h-full bg-[#E0F7FA] -skew-y-3 origin-top-left border-b border-cyan-100" />
-              <User className="relative w-10 h-10 sm:w-12 sm:h-12 text-brand z-10 fill-brand opacity-80" />
+          <div className="flex flex-row items-center gap-4 lg:flex-col lg:justify-center lg:gap-0">
+            <div className="relative flex h-28 w-20 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-cyan-100 bg-[#E0F7FA]/50 sm:h-32 sm:w-24 lg:mb-6">
+              <div className="absolute inset-x-0 top-0 h-full origin-top-left -skew-y-3 border-b border-cyan-100 bg-[#E0F7FA]" />
+              <User className="text-brand fill-brand relative z-10 h-10 w-10 opacity-80 sm:h-12 sm:w-12" />
             </div>
-            <p className="text-base sm:text-lg font-semibold text-brand lg:text-center uppercase">
+            <p className="text-brand text-base font-semibold uppercase sm:text-lg lg:text-center">
               Muharrir biriktirilmagan
             </p>
           </div>
@@ -106,13 +103,18 @@ export function JournalSidebar({ journal }: JournalSidebarProps) {
   const chiefEditor = response?.data?.[0];
 
   const coverImage = journal?.cover_image_url
-    ? `${process.env.NEXT_PUBLIC_FILE_URL?.replace(/\/$/, '')}/${journal.cover_image_url}`
+    ? `${process.env.NEXT_PUBLIC_FILE_URL?.replace(/\/$/, "")}/${journal.cover_image_url}`
     : logo;
 
   const issnData = [
-    { label: 'Online ISSN', value: journal?.issn_online || '-' },
-    { label: 'Print ISSN', value: journal?.issn || '-' },
-    { label: 'Chop etish narxi', value: journal?.publishing_price ? `${(journal.publishing_price / PRICE_DIVISOR).toLocaleString()} so‘m` : '-' },
+    { label: "Online ISSN", value: journal?.issn_online || "-" },
+    { label: "Print ISSN", value: journal?.issn || "-" },
+    {
+      label: "Chop etish narxi",
+      value: journal?.publishing_price
+        ? `${(journal.publishing_price / PRICE_DIVISOR).toLocaleString()} so‘m`
+        : "-",
+    },
   ];
 
   return (
@@ -123,7 +125,7 @@ export function JournalSidebar({ journal }: JournalSidebarProps) {
           alt="journal cover"
           width={400}
           height={600}
-          className="object-contain w-full shadow-lg"
+          className="w-full object-contain shadow-lg"
         />
       </div>
 

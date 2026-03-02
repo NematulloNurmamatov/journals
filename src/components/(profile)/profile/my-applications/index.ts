@@ -1,2 +1,2 @@
-export * from './MyApplications';
-export * from './MyApplicationDetail';
+export * from "./MyApplications";
+export * from "./MyApplicationDetail";

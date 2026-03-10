@@ -9,7 +9,7 @@ interface DetailSidebarProps {
 
 export const DetailSidebar: React.FC<DetailSidebarProps> = ({ article }) => {
   return (
-    <aside className="w-full shrink-0 space-y-6 lg:w-80">
+    <aside className="mt-20 w-full shrink-0 space-y-6 lg:w-80">
       <DetailSidebarIssn article={article} />
       <ConnectedSystems />
     </aside>

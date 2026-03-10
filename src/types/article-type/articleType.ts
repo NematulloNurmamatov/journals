@@ -1,5 +1,5 @@
 import { LocalizedString } from "../common-type";
-import { JournalDetail, StudyField } from "../journal-type";
+import { StudyField } from "../journal-type";
 
 export interface Author {
   id: number;
@@ -12,6 +12,44 @@ export interface Author {
 export interface Reference {
   id: number;
   name: string;
+}
+
+export interface ArticleJournal {
+  id: number;
+  name: LocalizedString;
+  short_name?: LocalizedString;
+  issn?: string;
+  issn_online?: string;
+  description?: LocalizedString;
+  rule?: LocalizedString;
+  article_publish_conditions?: LocalizedString;
+  date_of_established?: string;
+  website?: string;
+  email?: string;
+  phone_number?: string;
+  cover_image_url?: string;
+  publisher_id?: number;
+  publisher?: {
+    id: number;
+    name: string;
+    short_name: string;
+    logo?: string;
+    phone_number?: string;
+    email?: string;
+    website?: string;
+    address?: string;
+    description?: string;
+    is_active?: boolean;
+  };
+  access_type?: number;
+  is_active?: boolean;
+  is_accepted?: boolean;
+  rating_count?: number;
+  rating_sum?: number;
+  rating_avg?: number;
+  views_count?: number;
+  language_id?: number;
+  application_id?: number;
 }
 
 export interface Article {
@@ -28,13 +66,13 @@ export interface Article {
     name: LocalizedString;
     code: string;
   } | null;
-  annotation: LocalizedString;
-  content_file: string;
+  annotation: LocalizedString | null;
+  content_file: string | null;
   tags: string[] | null;
   doi: string | null;
   roi: string | null;
   journal_id: number;
-  journal: JournalDetail;
+  journal: ArticleJournal;
   expert_conclusion_file: string | null;
   views_count: number;
   rating_count: number;

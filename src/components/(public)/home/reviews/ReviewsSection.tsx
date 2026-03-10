@@ -5,7 +5,7 @@ import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { getLocalizedContent, fullDateTimeFormat } from "@/utils";
-import { JournalDetail } from "@/types";
+import { ArticleJournal } from "@/types";
 import { ReviewCard } from "./ReviewCard";
 import { ReviewAddModal } from "./ReviewAddModal";
 import {
@@ -18,7 +18,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useUserProfile } from "@/lib/api/hooks/useUser";
 import { message } from "antd";
 
-export function ReviewsSection({ journal }: { journal?: JournalDetail }) {
+export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { t, locale } = useTranslation();
 

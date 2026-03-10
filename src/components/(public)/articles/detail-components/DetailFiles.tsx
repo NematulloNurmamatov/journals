@@ -1,18 +1,33 @@
 "use client";
 
 import React from "react";
-import { ExternalLink, Download } from "lucide-react";
+import { EyeIcon, LockKeyhole } from "lucide-react";
 import { SectionHeader } from "@/components/shared";
 import Image from "next/image";
 import pdfIcon from "@/assets/image/icon/pdf.svg";
 import { GradientButton } from "@/components/ui";
+import { ArticleAccess } from "@/constants/enums";
 
 interface DetailFilesProps {
   articleId: number;
   roi: string | null;
+  contentFile: string | null;
+  accessType: number;
 }
 
-export const DetailFiles: React.FC<DetailFilesProps> = ({ articleId, roi }) => {
+const MEDIA_URL =
+  process.env.NEXT_PUBLIC_MEDIA_URL || process.env.NEXT_PUBLIC_API_URL?.replace("/api", "") || "";
+
+function getFileName(path: string | null): string {
+  if (!path) return "fayl";
+  return path.split("/").pop() || "fayl";
+}
+
+export const DetailFiles: React.FC<DetailFilesProps> = ({ contentFile, accessType }) => {
+  const isOpen = accessType === ArticleAccess.OPEN;
+  const fileUrl = contentFile && isOpen ? `${MEDIA_URL}/media/${contentFile}` : null;
+  const fileName = getFileName(contentFile);
+
   return (
     <section>
       <SectionHeader title="Maqola faylini ko'rish" />
@@ -23,22 +38,35 @@ export const DetailFiles: React.FC<DetailFilesProps> = ({ articleId, roi }) => {
           </div>
           <div>
             <h3 className="font-ibm-sans text-brand text-[16px] leading-6 font-normal tracking-normal sm:text-[20px] sm:leading-7">
-              fayl_{articleId}
+              {fileName}
             </h3>
             <p className="font-ibm-mono text-[12px] leading-5 font-normal tracking-[0.32px] break-all text-zinc-400 sm:text-[14px] dark:text-zinc-500">
-              {roi || `ABC-${articleId}-0001`}
+              PDF
             </p>
           </div>
         </div>
         <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
-          <button className="font-ibm-sans group flex items-center justify-center gap-2 border-2 border-[#054C54] px-4 py-[9px] text-[13px] leading-4.5 font-normal tracking-[0.16px] text-[#054C54] transition-all hover:bg-[#054C54] hover:text-white sm:px-6 sm:text-[14px] dark:border-emerald-500 dark:text-emerald-500 dark:hover:bg-emerald-500 dark:hover:text-zinc-950">
-            Faylni online ko'rish
-            <ExternalLink className="h-4 w-4" />
-          </button>
-          <GradientButton>
-            Faylni yuklab olish
-            <Download className="h-4 w-4" />
-          </GradientButton>
+          {fileUrl ? (
+            <a
+              href={fileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto"
+            >
+              <GradientButton rightIcon={<EyeIcon className="h-5 w-5" />} className="w-full">
+                Faylni ko&apos;rish
+              </GradientButton>
+            </a>
+          ) : (
+            <GradientButton
+              rightIcon={<LockKeyhole className="h-5 w-5" />}
+              disabled
+              // variant="outline"
+              className="cursor-not-allowed"
+            >
+              {isOpen ? "Fayl mavjud emas" : "Yopiq kirish"}
+            </GradientButton>
+          )}
         </div>
       </div>
     </section>

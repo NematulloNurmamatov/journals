@@ -6,7 +6,6 @@ import { useParams } from "next/navigation";
 import eyeIcon from "@/assets/image/icon/eye.svg";
 import lockIcon from "@/assets/image/icon/lock.svg";
 import calendarIcon from "@/assets/image/icon/calendar.svg";
-import quoteIcon from "@/assets/image/icon/quoto.png";
 
 // Hook and Util Imports
 import { Skeleton, PageBanner, HeroTitle } from "@/components/shared";
@@ -89,9 +88,14 @@ const ArticleDetail = () => {
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
           <DetailSidebar article={article} />
 
-          <main className="grow space-y-6 text-zinc-800 lg:space-y-10 dark:text-zinc-200">
-            <DetailContent annotation={annotation} quoteIcon={quoteIcon} />
-            <DetailFiles articleId={article.id} roi={article.roi} />
+          <main className="grow space-y-3 text-zinc-800 lg:space-y-5 dark:text-zinc-200">
+            <DetailContent annotation={annotation} />
+            <DetailFiles
+              articleId={article.id}
+              roi={article.roi}
+              contentFile={article.content_file}
+              accessType={article.access_type}
+            />
             <DetailAuthors authors={article.co_authors} />
             <DetailReferences references={article.references} />
             <DetailTags studyFields={article.study_fields} locale={locale} />

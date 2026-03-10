@@ -91,17 +91,14 @@ const TagField: React.FC<TagFieldProps> = ({ value = [], onChange }) => {
   };
 
   return (
-    <div className="border-gray-input flex w-full items-center gap-2 overflow-x-auto rounded-[1px] border bg-white px-[14px] py-[11px]">
+    <div className="border-gray-input flex w-full items-center gap-2 overflow-x-auto rounded-[1px] border bg-white px-3.5 py-2.75">
       {tags.map((tag, index) => (
-        <div
-          key={index}
-          className="bg-input flex flex-shrink-0 items-center gap-2 rounded px-3 py-[1px]"
-        >
+        <div key={index} className="bg-input flex shrink-0 items-center gap-2 rounded px-3 py-px">
           <span className="text-sm font-semibold whitespace-nowrap text-black">{tag}</span>
           <button
             type="button"
             onClick={() => removeTag(index)}
-            className="flex-shrink-0 transition-opacity hover:opacity-70"
+            className="shrink-0 transition-opacity hover:opacity-70"
           >
             <X size={16} className="text-gray-light-6" />
           </button>
@@ -116,7 +113,7 @@ const TagField: React.FC<TagFieldProps> = ({ value = [], onChange }) => {
         onBlur={handleBlur}
         onPaste={handlePaste}
         placeholder={tags.length === 0 ? "Kalit so'zlarni kiriting (space yoki enter bosing)" : ""}
-        className="mr-2 min-w-[200px] flex-1 border-none text-base outline-none focus:ring-0"
+        className="mr-2 min-w-50 flex-1 border-none text-base outline-none focus:ring-0"
       />
     </div>
   );

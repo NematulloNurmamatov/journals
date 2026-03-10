@@ -171,7 +171,7 @@ export function ManuscriptRules({ journal }: ManuscriptRulesProps) {
 
       {rules ? (
         <div
-          className="journal-rules-content font-ibm-sans break-words"
+          className="journal-rules-content font-ibm-sans wrap-break-words"
           dangerouslySetInnerHTML={{ __html: rules }}
         />
       ) : (

@@ -4,56 +4,80 @@ import { SectionHeader } from "@/components/shared";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "@/contexts/TranslationContext";
-import { getLocalizedContent } from "@/utils/formatters";
+import { getLocalizedContent, fullDateTimeFormat } from "@/utils";
 import { JournalDetail } from "@/types";
 import { ReviewCard } from "./ReviewCard";
 import { ReviewAddModal } from "./ReviewAddModal";
-import avatar from "@/assets/image/img/image.png";
-
-const MOCK_REVIEWS = [
-  {
-    id: "1",
-    userName: "Alisher Abdullaev",
-    rating: 5,
-    date: "21-dek, 2025",
-    text: "Bu jurnal, zamonaviy ijtimoiy fanlar va iqtisodiyotning o‘zgaruvchan aspektlarini yoritadi. Shuningdek, u analitik fikrlashni rivojlantirish va tadqiqotchilarni yangi muammolarni hal qilishga undaydi. Jurnalning maqsadi, turli sohalarda o‘zaro bog‘liqlikni o‘rganish va innovatsion yondashuvlarni qo‘llashdir.",
-    avatarUrl: avatar,
-  },
-  {
-    id: "2",
-    userName: "Sohibjon Qodirov",
-    rating: 3.7,
-    date: "10-yan, 2023",
-    text: "Bu jurnal, shuningdek, yangi tadqiqotlar orqali tahlil va baholashlarni taqdim etadi, bu esa nazariy va amaliy jihatlarni birlashtirishda muhim ahamiyatga ega. U yurtimizda bo‘layotgan ijtimoiy-iqtisodiy jarayonlar va ekotizim muammolari to‘g‘risida chuqur fikr yuritish imkonini beradi.",
-    avatarUrl: null,
-  },
-  {
-    id: "3",
-    userName: "Dilshodbek Murodov",
-    rating: 5.3,
-    date: "15-noy, 2022",
-    text: "Jurnal ilmiy tadqiqotlar uchun innovatsion g‘oyalar va yangi metodologiyalarni taqdim etadi. Mutaxassislar uchun zamonaviy texnologiyalarni o‘rganishda va amaliy tadqiqotlar otkazishda ziyorat qilish zarur. Jurnalning xalqaro darajadagi obro‘si u orqali chop etilgan maqolalar sifatiga ta’sir qiladi.",
-    avatarUrl: null,
-  },
-  {
-    id: "4",
-    userName: "Farruh Nazarov",
-    rating: 4,
-    date: "08-mart, 2024",
-    text: 'To‘qimachilik va yengil sanoat sohasida tadqiqot olib borayotganlar uchun juda kerakli jurnal. Ayniqsa, dissertatsiya himoyasi oldidan maqola chiqarishda OAK ro‘yxatida borligi katta ahamiyatga ega. Jurnalda nafaqat texnologiya, balki soha iqtisodiyoti va ekologiya masalalari ham qamrab olingani tadqiqotchilar uchun qulay. Tahririyatning ilmiy yondashuvi va talablari yuqori darajada."',
-    avatarUrl: null,
-  },
-];
+import {
+  useJournalRatings,
+  useCreateJournalRating,
+  useDeleteJournalRating,
+  journalKeys,
+} from "@/lib/api/hooks/useJournal";
+import { useQueryClient } from "@tanstack/react-query";
+import { useUserProfile } from "@/lib/api/hooks/useUser";
+import { message } from "antd";
 
 export function ReviewsSection({ journal }: { journal?: JournalDetail }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { t, locale } = useTranslation();
+
+  const journalId = journal?.id || 7;
+  const {
+    data: ratingsResponse,
+    isLoading,
+    refetch,
+  } = useJournalRatings(journalId, { page_size: 10 });
+
+  const { mutate: createRating, isPending } = useCreateJournalRating();
+  const { mutate: deleteRating, isPending: isDeleting } = useDeleteJournalRating();
+  const queryClient = useQueryClient();
+  const { data: userProfile } = useUserProfile();
+  const currentUserId = userProfile?.data?.user_id;
+
+  const reviews = ratingsResponse?.data?.items || [];
 
   const journalName = getLocalizedContent(
     journal?.name,
     locale,
     t("journal.description.title") || "",
   );
+
+  const handleSubmitReview = (rating: number, text: string) => {
+    createRating(
+      { journal_id: journalId, stars: rating, review: text },
+      {
+        onSuccess: () => {
+          message.success("Sharhingiz qabul qilindi!");
+          queryClient.invalidateQueries({ queryKey: journalKeys.ratings(journalId) });
+          refetch();
+          setIsModalOpen(false);
+        },
+        onError: (error: any) => {
+          const msg = error?.response?.data?.message || "";
+          if (msg.toLowerCase().includes("already exists")) {
+            message.warning("Siz allaqachon jurnalni baholagansiz!");
+          } else {
+            message.error("Sharh qoldirishda xatolik yuz berdi");
+          }
+        },
+      },
+    );
+  };
+
+  const handleDeleteReview = (id: number) => {
+    deleteRating(id, {
+      onSuccess: () => {
+        message.success("Sharh o'chirildi!");
+        queryClient.invalidateQueries({ queryKey: journalKeys.ratings(journalId) });
+        refetch();
+      },
+      onError: () => {
+        message.error("O'chirishda xatolik yuz berdi");
+      },
+    });
+  };
+
   return (
     <section>
       <SectionHeader
@@ -64,12 +88,42 @@ export function ReviewsSection({ journal }: { journal?: JournalDetail }) {
       />
 
       <div>
-        {MOCK_REVIEWS.map((review) => (
-          <ReviewCard key={review.id} {...review} />
-        ))}
+        {isLoading ? (
+          <p className="font-ibm-sans py-4 text-center text-sm text-zinc-500">
+            Sharhlar yuklanmoqda...
+          </p>
+        ) : reviews.length > 0 ? (
+          reviews.map((review) => {
+            const formattedDate = fullDateTimeFormat(review.created_at);
+
+            return (
+              <ReviewCard
+                key={review.id}
+                userName={review.user?.full_name || "Noma'lum"}
+                rating={review.stars}
+                date={formattedDate}
+                text={review.review}
+                avatarUrl={null}
+                isOwner={!!currentUserId && review.user_id === currentUserId}
+                onDelete={() => handleDeleteReview(review.id)}
+                isDeleting={isDeleting}
+              />
+            );
+          })
+        ) : (
+          <p className="font-ibm-sans py-4 text-center text-sm text-zinc-500">
+            Hozircha sharhlar yo&apos;q
+          </p>
+        )}
       </div>
 
-      <ReviewAddModal open={isModalOpen} onOpenChange={setIsModalOpen} journalName={journalName} />
+      <ReviewAddModal
+        open={isModalOpen}
+        onOpenChange={setIsModalOpen}
+        journalName={journalName}
+        onSubmit={handleSubmitReview}
+        isSubmitting={isPending}
+      />
     </section>
   );
 }

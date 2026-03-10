@@ -167,7 +167,7 @@ const AuthorOrganizationModal: React.FC<AuthorOrganizationModalProps> = ({
         <div
           ref={listContainerRef}
           onScroll={handleScroll}
-          className="mt-3 max-h-[280px] overflow-y-auto rounded-lg border border-gray-200"
+          className="mt-3 max-h-70 overflow-y-auto rounded-lg border border-gray-200"
         >
           {isLoadingOrganizations ? (
             <div className="flex items-center justify-center py-8">

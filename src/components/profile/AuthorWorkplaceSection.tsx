@@ -51,7 +51,7 @@ export const AuthorWorkplaceSection: React.FC<AuthorWorkplaceSectionProps> = ({ 
   return (
     <>
       {hasWorkplace ? (
-        <div className="max-w-[820px]">
+        <div className="max-w-205">
           <div className="border-blue bg-blue/10 flex flex-col items-center justify-between gap-2 rounded border p-4 sm:flex-row">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">

@@ -8,6 +8,9 @@ import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { LanguageSwitcher, ThemeColorPicker, UserProfileDropdown } from '@/components/shared';
 import { LoginButton } from '@/components/auth/LoginButton';
+import { useJournalDetail } from '@/lib/api/hooks/useJournal';
+import { useTranslation } from '@/contexts/TranslationContext';
+import { getLocalizedContent } from '@/utils/formatters';
 
 const NAV_LINKS = [
   { href: '/', label: 'Bosh sahifa' },
@@ -20,15 +23,23 @@ const NAV_LINKS = [
 export function HeaderMainNav() {
   const pathname = usePathname();
   const { isAuthenticated } = useAuth();
+  const { data: journalResponse, isLoading } = useJournalDetail(7);
+  const { locale } = useTranslation();
+
+  const journalData = journalResponse?.data;
+
+  const journalName = journalData?.name
+    ? getLocalizedContent(journalData.name, locale).toUpperCase()
+    : "-";
 
   return (
     <div className="container mx-auto px-4 md:px-0">
       <div className="flex items-center justify-between py-2 md:py-4">
         <Link
           href="/"
-          className="font-ibm-sans-condensed font-semibold text-zinc-900 dark:text-zinc-100 shrink-0 max-w-[200px] md:max-w-[345px] text-xs md:text-base leading-tight md:leading-[22px]"
+          className="font-ibm-sans-condensed font-semibold text-zinc-900 dark:text-zinc-100 shrink-0 max-w-50 md:max-w-86.25 text-xs md:text-base leading-tight md:leading-5.5"
         >
-          TO'QIMACHILIK VA YENGIL SANOAT SOHASIDA INNOVATSION TADQIQOTLAR JURNALI
+          {isLoading ? "..." : journalName}
         </Link>
 
         {/* Desktop Navigation */}
@@ -41,7 +52,7 @@ export function HeaderMainNav() {
                 key={href}
                 href={href}
                 className={cn(
-                  'relative px-3 xl:px-4 py-3 font-ibm-sans text-sm xl:text-[16px] leading-[22px] tracking-normal transition-colors',
+                  'relative px-3 xl:px-4 py-3 font-ibm-sans text-sm xl:text-[16px] leading-5.5 tracking-normal transition-colors',
                   isActive
                     ? 'font-semibold text-zinc-900 dark:text-zinc-100 bg-zinc-100 dark:bg-zinc-800'
                     : 'font-normal text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'

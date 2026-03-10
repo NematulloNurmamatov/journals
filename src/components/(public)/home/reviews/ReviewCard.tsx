@@ -11,9 +11,21 @@ export interface ReviewCardProps {
   date: string;
   text: string;
   avatarUrl: string | StaticImageData | null;
+  isOwner?: boolean;
+  onDelete?: () => void;
+  isDeleting?: boolean;
 }
 
-export function ReviewCard({ userName, rating, date, text, avatarUrl }: ReviewCardProps) {
+export function ReviewCard({
+  userName,
+  rating,
+  date,
+  text,
+  avatarUrl,
+  isOwner,
+  onDelete,
+  isDeleting,
+}: ReviewCardProps) {
   return (
     <article className="mb-3 sm:mb-4">
       <div className="border border-zinc-200/50 bg-white p-3 sm:p-5 dark:border-zinc-700/50 dark:bg-zinc-800">
@@ -62,6 +74,19 @@ export function ReviewCard({ userName, rating, date, text, avatarUrl }: ReviewCa
           <p className="font-ibm-sans mt-2 text-[14px] leading-[22px] font-normal tracking-normal text-zinc-500 sm:text-[16px] sm:leading-[25px] md:text-[18px] md:leading-[28px] dark:text-zinc-400">
             {text}
           </p>
+
+          {isOwner && onDelete && (
+            <div className="mt-3 flex justify-end">
+              <button
+                type="button"
+                onClick={onDelete}
+                disabled={isDeleting}
+                className="font-ibm-sans text-base font-normal text-red-400 underline transition-colors hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isDeleting ? "O'chirilmoqda..." : "O'chirish"}
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </article>

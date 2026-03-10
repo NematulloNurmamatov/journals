@@ -128,7 +128,7 @@ const WorkplaceModal: React.FC<WorkplaceModalProps> = ({ isOpen, onClose, onSucc
         <div
           ref={listContainerRef}
           onScroll={handleScroll}
-          className="mt-3 h-[300px] overflow-y-auto md:h-[500px]"
+          className="mt-3 h-75 overflow-y-auto md:h-125"
         >
           {isLoadingOrganizations ? (
             <div className="flex items-center justify-center py-8">

@@ -3,6 +3,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { BookOpen } from 'lucide-react';
+import { useJournalDetail } from '@/lib/api/hooks/useJournal';
+import { useTranslation } from '@/contexts/TranslationContext';
+import { getLocalizedContent } from '@/utils/formatters';
 import telegramIcon from '@/assets/image/icon/telegram-2-fill.svg';
 import instagramIcon from '@/assets/image/icon/instagram-fill.svg';
 import youtubeIcon from '@/assets/image/icon/youtube-fill.svg';
@@ -36,13 +39,21 @@ const PHONE = "+998 90 123 45 67";
 const EMAIL = "journal@info.uz";
 
 export function FooterContent() {
+    const { data: journalResponse, isLoading } = useJournalDetail(7);
+    const { locale } = useTranslation();
+
+    const journalData = journalResponse?.data;
+
+    const journalName = journalData?.name
+        ? getLocalizedContent(journalData.name, locale).toUpperCase()
+        : "-";
 
     return (
         <div className="relative container mx-auto px-4 sm:px-6 lg:px-8 py-10">
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-12 items-start  text-white">
-                <div className="md:col-span-1 flex flex-col justify-between h-full min-h-40">
-                    <p className="font-ibm-sans text-xs sm:text-sm font-semibold uppercase tracking-wide text-white/95 max-w-[240px] leading-tight">
-                        TO&apos;QIMACHILIK VA YENGIL SANOAT SOHASIDA INNOVATSION TADQIQOTLAR JURNALI
+                <div className="md:col-span-1 flex flex-col justify-between h-full min-h-40 text-start">
+                    <p className="font-ibm-sans text-xs sm:text-sm font-semibold uppercase tracking-wide text-white/95 max-w-60 leading-tight">
+                        {isLoading ? "..." : journalName}
                     </p>
 
                     <div className="flex flex-col gap-1 mt-auto">
@@ -56,7 +67,7 @@ export function FooterContent() {
                     </div>
                 </div>
 
-                <div className="md:col-span-1">
+                <div className="md:col-span-1 text-start">
                     <h3 className="font-ibm-sans font-semibold text-white text-sm mb-5">Sahifalar</h3>
                     <ul className="flex flex-col gap-3">
                         {SAHIFALAR.map((item) => (
@@ -72,7 +83,7 @@ export function FooterContent() {
                     </ul>
                 </div>
 
-                <div className="md:col-span-1">
+                <div className="md:col-span-1 text-start">
                     <h3 className="font-ibm-sans font-semibold text-white text-sm mb-5">Foydali havolalar</h3>
                     <ul className="flex flex-col gap-3">
                         {FOYDALI_HAVOLALAR.map((item) => (
@@ -90,8 +101,8 @@ export function FooterContent() {
                     </ul>
                 </div>
 
-                <div className="md:col-span-1 flex flex-col gap-6">
-                    <p className="font-ibm-sans text-xs text-white/80 leading-relaxed max-w-[200px]">{ADDRESS}</p>
+                <div className="md:col-span-1 text-start flex flex-col gap-6">
+                    <p className="font-ibm-sans text-xs text-white/80 leading-relaxed max-w-50">{ADDRESS}</p>
 
                     <div className="flex items-center gap-4">
                         {FOOTER_SOCIAL.map(({ href, label, icon }) => (

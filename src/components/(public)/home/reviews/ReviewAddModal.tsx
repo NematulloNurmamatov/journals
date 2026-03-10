@@ -10,6 +10,7 @@ interface ReviewAddModalProps {
   onOpenChange: (open: boolean) => void;
   journalName?: string;
   onSubmit?: (rating: number, text: string) => void;
+  isSubmitting?: boolean;
 }
 
 export function ReviewAddModal({
@@ -17,6 +18,7 @@ export function ReviewAddModal({
   onOpenChange,
   journalName = "O‘zbekiston terapiya axborotnomasi",
   onSubmit,
+  isSubmitting = false,
 }: ReviewAddModalProps) {
   const [rating, setRating] = useState(0);
   const [hoveredRating, setHoveredRating] = useState(0);
@@ -102,10 +104,10 @@ export function ReviewAddModal({
           <GradientButton
             type="button"
             onClick={handleSubmit}
-            disabled={rating === 0}
+            disabled={rating === 0 || isSubmitting}
             className="w-full"
           >
-            Yuborish
+            {isSubmitting ? "Yuborilmoqda..." : "Yuborish"}
           </GradientButton>
         </div>
       </DialogContent>

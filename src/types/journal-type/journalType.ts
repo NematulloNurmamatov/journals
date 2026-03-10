@@ -127,3 +127,38 @@ export interface RequirementsType {
   journal_id: number;
   journal: any;
 }
+
+export interface JournalRatingUser {
+  id: number;
+  full_name: string;
+  science_id: string;
+}
+
+export interface JournalRating {
+  id: number;
+  user_id: number;
+  user: JournalRatingUser;
+  journal_id: number;
+  stars: number;
+  review: string;
+  created_at: string;
+}
+
+export interface JournalRatingCreatePayload {
+  journal_id: number;
+  review: string;
+  stars: number;
+}
+
+export interface JournalRatingListResponse {
+  status: number;
+  code: string | null;
+  _code: string | null;
+  message: string | null;
+  data: {
+    page: number;
+    size: number;
+    total: number;
+    items: JournalRating[];
+  };
+}

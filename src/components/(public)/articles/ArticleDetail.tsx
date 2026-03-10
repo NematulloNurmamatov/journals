@@ -22,7 +22,7 @@ import { DetailFiles } from "./detail-components/DetailFiles";
 import { DetailAuthors } from "./detail-components/DetailAuthors";
 import { DetailReferences } from "./detail-components/DetailReferences";
 import { DetailTags } from "./detail-components/DetailTags";
-import { DetailReviews } from "./detail-components/DetailReviews";
+import { ReviewsSection } from "@/components/(public)/home/reviews";
 
 const ArticleDetail = () => {
   const { id } = useParams();
@@ -95,7 +95,7 @@ const ArticleDetail = () => {
             <DetailAuthors authors={article.co_authors} />
             <DetailReferences references={article.references} />
             <DetailTags studyFields={article.study_fields} locale={locale} />
-            <DetailReviews />
+            <ReviewsSection journal={article.journal} />
           </main>
         </div>
       </div>

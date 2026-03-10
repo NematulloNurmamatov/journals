@@ -5,7 +5,7 @@ export * from "./journal/JournalInfo";
 export * from "./mostRead/MostReadArticleCard";
 export * from "./mostRead/MostReadArticles";
 export * from "./news/NewsSection";
-export * from "./sharhlar/ReviewsSection";
+export * from "./reviews/ReviewsSection";
 export * from "./ArticleStatusBadge";
 export * from "./StudyFields";
 export * from "./UsefulLinks";

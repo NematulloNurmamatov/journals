@@ -45,7 +45,7 @@ export function MostReadArticleCard({
       <div className="flex flex-col gap-2.5 sm:gap-3">
         {/* Title */}
         <Link href={`/articles/${article.id}`}>
-          <h3 className="font-ibm-sans line-clamp-2 cursor-pointer text-[15px] leading-tight font-bold text-[#054C54] decoration-[1.5px] underline-offset-4 hover:underline sm:text-[18px] sm:leading-[26px] md:line-clamp-none md:text-[20px] dark:text-emerald-400">
+          <h3 className="font-ibm-sans line-clamp-2 cursor-pointer text-[15px] leading-tight font-bold text-[#054C54] decoration-[1.5px] underline-offset-4 hover:underline sm:text-[18px] sm:leading-6.5 md:line-clamp-none md:text-[20px] dark:text-emerald-400">
             {title}
           </h3>
         </Link>
@@ -77,13 +77,13 @@ export function MostReadArticleCard({
             <span className="shrink-0 font-bold text-zinc-800 dark:text-zinc-200">
               Hammualliflar:
             </span>
-            <span className="min-w-0 break-words text-zinc-500 dark:text-zinc-400">
+            <span className="wrap-break-words min-w-0 text-zinc-500 dark:text-zinc-400">
               {authors || "Ma'lumot mavjud emas"}
             </span>
           </div>
 
           {/* Bottom Meta Row */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5 sm:gap-x-6 md:gap-x-10">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5 sm:gap-x-6 md:gap-x-8">
             {/* Date */}
             <div className="flex items-center gap-1 text-[12px] text-zinc-600 sm:gap-2 sm:text-[14px] dark:text-zinc-400">
               <Image
@@ -91,7 +91,7 @@ export function MostReadArticleCard({
                 alt=""
                 width={14}
                 height={14}
-                className="shrink-0 sm:h-[18px] sm:w-[18px] dark:opacity-70 dark:invert"
+                className="shrink-0 sm:h-4.5 sm:w-4.5 dark:opacity-70 dark:invert"
               />
               <span className="whitespace-nowrap">{date}</span>
             </div>
@@ -103,7 +103,7 @@ export function MostReadArticleCard({
                 alt=""
                 width={14}
                 height={14}
-                className="shrink-0 sm:h-[18px] sm:w-[18px] dark:opacity-70 dark:invert"
+                className="shrink-0 sm:h-4.5 sm:w-4.5 dark:opacity-70 dark:invert"
               />
               <span className="whitespace-nowrap">{languageName}</span>
             </div>
@@ -115,7 +115,7 @@ export function MostReadArticleCard({
                 alt=""
                 width={14}
                 height={14}
-                className="shrink-0 sm:h-[18px] sm:w-[18px] dark:opacity-70 dark:invert"
+                className="shrink-0 sm:h-4.5 sm:w-4.5 dark:opacity-70 dark:invert"
               />
               <span className="whitespace-nowrap">{article.views_count}</span>
             </div>
@@ -142,7 +142,7 @@ export function MostReadArticleCard({
 
             {/* File Button */}
             {article.content_file && article.access_type === ArticleAccess.OPEN && (
-              <div className="xs:w-auto xs:ml-auto flex w-full items-center">
+              <div className="xs:w-auto xs:ml-auto flex items-center">
                 <button
                   type="button"
                   onClick={onFaylniKorishClick}
@@ -160,7 +160,7 @@ export function MostReadArticleCard({
         <div
           className={cn(
             "overflow-hidden transition-all duration-300 ease-in-out",
-            isAnnotatsiyaOpen ? "mt-1 max-h-[1000px] opacity-100 sm:mt-2" : "max-h-0 opacity-0",
+            isAnnotatsiyaOpen ? "mt-1 max-h-250 opacity-100 sm:mt-2" : "max-h-0 opacity-0",
           )}
         >
           <div className="rounded-lg border border-[#E9EFF2] bg-[#F9FBFC] p-2 text-[12px] leading-relaxed text-zinc-600 shadow-inner sm:p-4 sm:text-[14px] dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-zinc-400">

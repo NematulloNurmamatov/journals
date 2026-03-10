@@ -6,7 +6,7 @@ import { JournalSidebar } from "./journal/JournalSidebar";
 import { JournalTabs } from "./journal/JournalTabs";
 import { JournalInfo } from "./journal/JournalInfo";
 import { StudyFields } from "./StudyFields";
-import { ReviewsSection } from "./sharhlar";
+import { ReviewsSection } from "./reviews";
 import { UsefulLinks } from "./UsefulLinks";
 import { NewsSection } from "./news";
 import { Skeleton } from "@/components/shared";
@@ -72,7 +72,7 @@ const Home = ({ hero }: HomeProps) => {
 
         <div className="mt-10 space-y-0 md:space-y-4">
           <StudyFields studyFields={journal?.study_fields || []} />
-          <ReviewsSection />
+          <ReviewsSection journal={journal} />
           <UsefulLinks />
           <NewsSection />
         </div>

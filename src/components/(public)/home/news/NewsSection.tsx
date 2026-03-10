@@ -55,6 +55,7 @@ export function NewsSection() {
         title="Yangiliklar"
         buttonText="Barcha yangiliklar"
         rightIcon={<ArrowRightIcon size={20} />}
+        href="/news"
       />
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         {MOCK_NEWS.map((item) => (

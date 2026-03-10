@@ -2,7 +2,12 @@
 
 import { SectionHeader } from "@/components/shared";
 import { PlusIcon } from "lucide-react";
+import { useState } from "react";
+import { useTranslation } from "@/contexts/TranslationContext";
+import { getLocalizedContent } from "@/utils/formatters";
+import { JournalDetail } from "@/types";
 import { ReviewCard } from "./ReviewCard";
+import { ReviewAddModal } from "./ReviewAddModal";
 import avatar from "@/assets/image/img/image.png";
 
 const MOCK_REVIEWS = [
@@ -40,12 +45,21 @@ const MOCK_REVIEWS = [
   },
 ];
 
-export function ReviewsSection() {
+export function ReviewsSection({ journal }: { journal?: JournalDetail }) {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const { t, locale } = useTranslation();
+
+  const journalName = getLocalizedContent(
+    journal?.name,
+    locale,
+    t("journal.description.title") || "",
+  );
   return (
     <section>
       <SectionHeader
         title="Sharhlar"
         buttonText="Sharh qoldirish"
+        onButtonClick={() => setIsModalOpen(true)}
         rightIcon={<PlusIcon size={20} />}
       />
 
@@ -54,6 +68,8 @@ export function ReviewsSection() {
           <ReviewCard key={review.id} {...review} />
         ))}
       </div>
+
+      <ReviewAddModal open={isModalOpen} onOpenChange={setIsModalOpen} journalName={journalName} />
     </section>
   );
 }

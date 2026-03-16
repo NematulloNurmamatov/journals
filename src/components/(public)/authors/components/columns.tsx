@@ -18,7 +18,7 @@ export const useColumns = ({ pagination }: UseColumnsProps): ColumnsType<AuthorD
         title: <TableHeaderText text="№" />,
         width: 50,
         align: "center",
-        render: (_: any, __: any, index: number) => {
+        render: (_: unknown, __: unknown, index: number) => {
           const pageIndex = (pagination.page - 1) * pagination.pageSize;
           return (
             <span className="font-ibm-mono text-xs text-zinc-500">{pageIndex + index + 1}</span>

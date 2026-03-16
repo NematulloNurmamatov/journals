@@ -12,8 +12,8 @@ export function ArticleFiles() {
           fileSize="200 KB"
           date="26-oktabr, 2025 16:45"
           type="word"
-          onView={() => console.log("View clicked")}
-          onDownload={() => console.log("Download clicked")}
+          onView={() => {}}
+          onDownload={() => {}}
         />
       </div>
       <div className="w-full">
@@ -23,8 +23,8 @@ export function ArticleFiles() {
           fileSize="200 KB"
           date="26-oktabr, 2025 16:45"
           type="pdf"
-          onView={() => console.log("View clicked")}
-          onDownload={() => console.log("Download clicked")}
+          onView={() => {}}
+          onDownload={() => {}}
         />
       </div>
     </div>

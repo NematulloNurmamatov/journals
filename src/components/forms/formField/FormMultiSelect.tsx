@@ -25,7 +25,7 @@ interface FormMultiSelectProps {
   showSearch?: boolean;
   treeDefaultExpandAll?: boolean;
   maxTagCount?: number | "responsive";
-  maxTagPlaceholder?: (omittedValues: any[]) => React.ReactNode;
+  maxTagPlaceholder?: (omittedValues: unknown[]) => React.ReactNode;
   suffixIcon?: React.ReactNode;
   size?: "small" | "middle" | "large";
   className?: string;

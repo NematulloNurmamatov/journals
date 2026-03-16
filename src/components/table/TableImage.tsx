@@ -39,7 +39,7 @@ const TableImage: React.FC<TableImageProps> = ({ image, alt = "Image" }) => {
           borderRadius: "50%",
         }}
         preview={{
-          mask: (
+          cover: (
             <div
               style={{
                 position: "absolute",

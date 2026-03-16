@@ -55,7 +55,7 @@ export function CoAuthorsTable() {
       dataIndex: "id",
       key: "id",
       width: 50,
-      render: (_: any, __: any, index: number) => index + 1,
+      render: (_: unknown, __: unknown, index: number) => index + 1,
     },
     {
       title: "F.I.O",

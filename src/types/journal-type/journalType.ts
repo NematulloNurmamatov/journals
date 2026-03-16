@@ -35,7 +35,7 @@ export interface JournalRequirement {
   id: number;
   requirement: string;
   journal_id: number;
-  journal: any;
+  journal: JournalDetail | null;
 }
 
 export interface JournalAddress {
@@ -115,9 +115,9 @@ export interface ChiefEditorResponse {
 
 export interface JournalRequirementResponse {
   status: number;
-  code: any;
-  _code: any;
-  message: any;
+  code: string | number | null;
+  _code: string | number | null;
+  message: string | null;
   data: RequirementsType[];
 }
 
@@ -125,7 +125,7 @@ export interface RequirementsType {
   id: number;
   requirement: string;
   journal_id: number;
-  journal: any;
+  journal: JournalDetail | null;
 }
 
 export interface JournalRatingUser {

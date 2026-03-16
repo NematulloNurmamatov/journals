@@ -69,11 +69,11 @@ const TableComponent = <T extends Record<string, any> = any>({
   );
 
   const getRowKey = useCallback(
-    (record: T, index?: number): string | number => {
+    (record: T): string | number => {
       if (typeof rowKey === "function") {
         return rowKey(record);
       }
-      return record[rowKey] ?? record.id ?? record._id ?? index ?? "no-key";
+      return record[rowKey] ?? record.id ?? record._id ?? "no-key";
     },
     [rowKey],
   );

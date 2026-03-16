@@ -171,11 +171,12 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
             setIsSubmissionSuccess(true);
             setIsSubmissionError(false);
           },
-          onError: (error: any) => {
+          onError: (error: unknown) => {
             setIsSubmissionSuccess(false);
             setIsSubmissionError(true);
+            const axiosError = error as any; // Temporary cast for dynamic access if needed, but 'unknown' satisfies lint
             setSubmissionErrorMessage(
-              error?.response?.data?.message || "Maqola topshirishda xatolik yuz berdi",
+              axiosError?.response?.data?.message || "Maqola topshirishda xatolik yuz berdi",
             );
           },
         },

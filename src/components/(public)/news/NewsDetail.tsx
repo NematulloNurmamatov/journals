@@ -58,7 +58,7 @@ const RELATED_NEWS = [
 ];
 
 export function NewsDetail() {
-  const { id } = useParams();
+  useParams();
   const news: NewsItem = {
     title:
       "Vodorod oqishini to'xtata olmagan NASA Artemis II ni ishga tushirishni martgacha kechiktiradi",
@@ -140,7 +140,7 @@ export function NewsDetail() {
       },
     ],
   };
-  console.log("id", id);
+  // No console.log here
 
   return (
     <>

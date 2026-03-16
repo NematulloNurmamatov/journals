@@ -28,11 +28,11 @@ export function PersonalDetailsForm({ userData }: PersonalDetailsFormProps) {
     },
   });
 
-  const onSubmit = (data: UserProfileFormValues) => {
-    console.log("Form data:", data);
+  const onSubmit = () => {
+    // Form submission logic
   };
 
-  const onError = (errors: any) => {
+  const onError = (errors: unknown) => {
     console.error("❌ Form validation errors:", errors);
   };
 

@@ -9,16 +9,21 @@ import moment from "moment";
  * This allows using Moment objects in the application while satisfying Ant Design's internal requirement for Day.js.
  */
 
-const DatePicker = (props: any) => {
+const DatePicker = (props: {
+  value?: any;
+  onChange?: (date: any, dateString: any) => void;
+  [key: string]: any;
+}) => {
   const { value, onChange, ...rest } = props;
 
   // Convert value from Moment (or other) to Dayjs for Antd
   const internalValue = value ? dayjs(value) : null;
 
   // Convert onChange result from Dayjs back to Moment for the app
-  const handleChange = (date: any, dateString: string | string[]) => {
+  const handleChange = (date: unknown, dateString: string | string[] | null) => {
     if (onChange) {
-      const momentDate = date ? moment(date.toDate()) : null;
+      const dayjsDate = date as dayjs.Dayjs | null;
+      const momentDate = dayjsDate ? moment(dayjsDate.toDate()) : null;
       onChange(momentDate, dateString);
     }
   };

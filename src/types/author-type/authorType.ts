@@ -32,9 +32,9 @@ export interface AuthorListResponse {
 
 export interface CreateAuthorAffiliationResponseType {
   status: number;
-  code: any;
-  _code: any;
-  message: any;
+  code: string | number | null;
+  _code: string | number | null;
+  message: string | null;
   data: AuthorAffiliationType;
 }
 
@@ -50,9 +50,9 @@ export interface AuthorAffiliationType {
 
 export interface SearchAuthorResponseType {
   status: number;
-  code: any;
-  _code: any;
-  message: any;
+  code: string | number | null;
+  _code: string | number | null;
+  message: string | null;
   data: SearchAuthorType;
 }
 

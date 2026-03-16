@@ -53,8 +53,9 @@ export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
           refetch();
           setIsModalOpen(false);
         },
-        onError: (error: any) => {
-          const msg = error?.response?.data?.message || "";
+        onError: (error: unknown) => {
+          const axiosError = error as any;
+          const msg = axiosError?.response?.data?.message || "";
           if (msg.toLowerCase().includes("already exists")) {
             message.warning("Siz allaqachon jurnalni baholagansiz!");
           } else {

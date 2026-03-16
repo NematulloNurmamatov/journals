@@ -30,7 +30,7 @@ export const useColumns = ({ pagination }: UseColumnsProps = {}): ColumnsType<Ap
         dataIndex: "id",
         key: "id",
         width: 30,
-        render: (_: any, __: any, index: number) => {
+        render: (_: unknown, __: unknown, index: number) => {
           if (pagination) {
             const pageIndex = (pagination.page - 1) * pagination.pageSize;
             return pageIndex + index + 1;

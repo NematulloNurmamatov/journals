@@ -28,11 +28,7 @@ export function PersonalInfo() {
     <div className="space-y-4 md:space-y-6">
       <ProfilePageTitle title="Shaxsiy ma'lumotlar" />
 
-      <ProfilePictureUpload
-        photoUrl={userData.photo}
-        onUpload={() => console.log("Upload clicked")}
-        onDelete={() => console.log("Delete clicked")}
-      />
+      <ProfilePictureUpload photoUrl={userData.photo} onUpload={() => {}} onDelete={() => {}} />
 
       <PersonalDetailsForm userData={userData} />
 

@@ -16,7 +16,7 @@ interface HomeProps {
 }
 
 const Home = ({ hero }: HomeProps) => {
-  const { data: response, isLoading, isError } = useJournalDetail(7);
+  const { data: response, isLoading, isError } = useJournalDetail(185);
   const journal = response?.data;
 
   if (isLoading) {

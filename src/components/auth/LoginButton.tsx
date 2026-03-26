@@ -19,12 +19,12 @@ export function LoginButton({
   leftIcon,
   rightIcon,
 }: LoginButtonProps) {
-  const { login } = useAuth();
+  const { openLoginModal } = useAuth();
   const { t } = useTranslation();
 
   return (
     <GradientButton
-      onClick={() => login()}
+      onClick={() => openLoginModal()}
       className={className}
       showArrow={showArrow}
       leftIcon={leftIcon}

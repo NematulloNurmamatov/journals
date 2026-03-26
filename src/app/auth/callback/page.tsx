@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { authService } from "@/lib/api/services/auth.service";
-import { TokenService } from "@/utils";
+// import { authService } from "@/lib/api/services/auth.service";
+// import { TokenService } from "@/utils";
 
 function CallbackContent() {
   const router = useRouter();
@@ -23,18 +23,23 @@ function CallbackContent() {
     calledRef.current = true;
 
     const handleLogin = async () => {
-      try {
-        const response = await authService.authLogin({ code });
-        if (response.access) {
-          TokenService.setTokens(response.access, response.refresh);
-          window.location.href = "/";
-        } else {
-          router.push("/?error=auth_failed");
-        }
-      } catch (error) {
-        console.error("Callback login error:", error);
-        router.push("/?error=server_error");
-      }
+      // ── OAuth callback (eski tizim — comment qilindi) ────────────────────────
+      // try {
+      //   const response = await authService.authLogin({ code });
+      //   if (response.access) {
+      //     TokenService.setTokens(response.access, response.refresh);
+      //     window.location.href = "/";
+      //   } else {
+      //     router.push("/?error=auth_failed");
+      //   }
+      // } catch (error) {
+      //   console.error("Callback login error:", error);
+      //   router.push("/?error=server_error");
+      // }
+      // ────────────────────────────────────────────────────────────────────────
+
+      // Yangi Phone+OTP tizimida OAuth callback ishlatilmaydi
+      router.push("/");
     };
 
     handleLogin();

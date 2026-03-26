@@ -167,7 +167,10 @@ export function MostReadArticleCard({
             <h4 className="mb-1.5 text-[10px] font-bold tracking-wider text-[#054C54] uppercase sm:text-[12px] dark:text-emerald-400">
               Anotatsiya:
             </h4>
-            <div className="whitespace-pre-wrap">{annotation || "Annotatsiya mavjud emas."}</div>
+            <div
+              className="journal-description-content prose prose-sm dark:prose-invert max-w-none text-[12px] leading-relaxed text-zinc-600 sm:text-[14px] dark:text-zinc-400"
+              dangerouslySetInnerHTML={{ __html: annotation || "Annotatsiya mavjud emas." }}
+            />
           </div>
         </div>
       </div>

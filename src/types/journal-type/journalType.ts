@@ -85,11 +85,25 @@ export interface JournalDetail {
   application_id: number;
 }
 
+export interface JournalConfig {
+  id: number;
+  journal_id: number;
+  journal: JournalDetail;
+  website_url: string;
+  conf: {
+    type: string;
+    [key: string]: any;
+  };
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+}
+
 export interface JournalDetailResponse {
   status: number;
   code: string | null;
   message: string | null;
-  data: JournalDetail;
+  data: JournalConfig;
 }
 
 export interface StudyFieldListResponse {

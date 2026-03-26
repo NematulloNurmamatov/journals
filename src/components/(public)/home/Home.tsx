@@ -1,7 +1,6 @@
 "use client";
 
 import { useJournalDetail } from "@/lib/api/hooks";
-import { GLOBAL_JOURNAL_ID } from "@/constants";
 import { JournalDescription } from "./journal/JournalDescription";
 import { JournalSidebar } from "./journal/JournalSidebar";
 import { JournalTabs } from "./journal/JournalTabs";
@@ -17,8 +16,8 @@ interface HomeProps {
 }
 
 const Home = ({ hero }: HomeProps) => {
-  const { data: response, isLoading, isError } = useJournalDetail(GLOBAL_JOURNAL_ID);
-  const journal = response?.data;
+  const { data: response, isLoading, isError } = useJournalDetail();
+  const journal = response?.data?.journal;
 
   if (isLoading) {
     return (

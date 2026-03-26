@@ -12,6 +12,9 @@ interface DetailTagsProps {
 }
 
 export const DetailTags: React.FC<DetailTagsProps> = ({ studyFields, locale }) => {
+  if (studyFields?.length === 0) {
+    return null;
+  }
   return (
     <section>
       <SectionHeader title="Teglar" />

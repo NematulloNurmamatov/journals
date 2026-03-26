@@ -1,4 +1,5 @@
 import apiClient from "@/lib/api/client";
+import { GLOBAL_JOURNAL_ID } from "@/constants";
 import {
   JournalDetailResponse,
   ChiefEditorResponse,
@@ -8,7 +9,7 @@ import {
 } from "@/types";
 
 const urls = {
-  journalDetail: (id: number | string) => `/journal/detail/${id}`,
+  journalConfig: "/journal-config",
   chiefEditor: (id: number | string) => `/chief-editor/${id}`,
   journalRequirements: (journalId: number) => `/journal/${journalId}/requirements`,
   journalRatings: (journalId: number) => `/journal-rating/list/${journalId}`,
@@ -17,8 +18,16 @@ const urls = {
 };
 
 export const journalService = {
-  getJournalDetail: async (id: number | string): Promise<JournalDetailResponse> => {
-    const response = await apiClient.get<JournalDetailResponse>(urls.journalDetail(id));
+  getJournalDetail: async (): Promise<JournalDetailResponse> => {
+    const isLocalhost =
+      typeof window !== "undefined" &&
+      (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+
+    const params = isLocalhost
+      ? { journal_id: GLOBAL_JOURNAL_ID }
+      : { website_url: typeof window !== "undefined" ? window.location.origin : "" };
+
+    const response = await apiClient.get<JournalDetailResponse>(urls.journalConfig, { params });
     return response.data;
   },
   getChiefEditor: async (id: number | string): Promise<ChiefEditorResponse> => {

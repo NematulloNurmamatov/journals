@@ -12,11 +12,10 @@ export const journalKeys = {
     [...journalKeys.all, "ratings", journalId, params] as const,
 };
 
-export function useJournalDetail(id: number | string) {
+export function useJournalDetail() {
   return useQuery({
-    queryKey: journalKeys.detail(id),
-    queryFn: () => journalService.getJournalDetail(id),
-    enabled: !!id,
+    queryKey: journalKeys.details(),
+    queryFn: () => journalService.getJournalDetail(),
   });
 }
 

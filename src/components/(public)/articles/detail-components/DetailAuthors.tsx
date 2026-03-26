@@ -9,10 +9,13 @@ interface DetailAuthorsProps {
 }
 
 export const DetailAuthors: React.FC<DetailAuthorsProps> = ({ authors }) => {
+  if (authors?.length === 0) {
+    return null;
+  }
   return (
     <section>
       <SectionHeader title="Hammualliflar" />
-      <div className=" ">
+      <div>
         {(authors || []).map((author: Author) => (
           <div
             key={author.id}

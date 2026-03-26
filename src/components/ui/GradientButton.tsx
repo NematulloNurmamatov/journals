@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Loader2 } from "lucide-react";
 import { Button } from "@/components/ui";
 import arrowRightIcon from "@/assets/image/icon/arrow-right-up-line.svg";
 import { cn } from "@/lib/utils";
@@ -46,7 +45,6 @@ export function GradientButton({
 
   const content = (
     <>
-      {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
       {!isLoading && leftIcon && <span className="mr-1 flex items-center">{leftIcon}</span>}
       {children}
       {!isLoading && rightIcon && <span className="ml-1 flex items-center">{rightIcon}</span>}

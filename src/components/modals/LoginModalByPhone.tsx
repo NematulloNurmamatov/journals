@@ -8,6 +8,7 @@ import {
   useAuthPhoneLoginMutation,
   getLoginErrorMessage,
 } from "@/lib/api/hooks";
+import { GradientButton } from "@/components/ui";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -269,7 +270,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
                 <label className="mb-1 block text-sm font-medium text-gray-700">
                   Telefon raqami <span className="text-red-500">*</span>
                 </label>
-                <div className="flex items-center overflow-hidden rounded-lg border border-gray-300 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500">
+                <div className="flex items-center overflow-hidden border border-gray-300 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500">
                   <span className="border-r border-gray-300 bg-gray-50 px-3 py-2.5 text-sm text-gray-600 select-none">
                     +998
                   </span>
@@ -319,7 +320,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
                   }}
                   placeholder="BTN-0124-5678"
                   maxLength={14}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
                 />
               </div>
               <div>
@@ -334,7 +335,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
                     if (apiError) setApiError("");
                   }}
                   placeholder="FAMILIYA ISM OTASINING ISMI"
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-sm uppercase outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-gray-300 px-3 py-2.5 text-sm uppercase outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
                 />
                 <p className="mt-1 text-xs text-gray-400">
                   Kamida 3 ta so&apos;z (familiya, ism, sharif)
@@ -365,7 +366,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
                   }}
                   placeholder="123456"
                   maxLength={6}
-                  className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-center font-mono text-sm tracking-[0.4em] outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                  className="w-full border border-gray-300 px-3 py-2.5 text-center font-mono text-sm tracking-[0.4em] outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
                   onKeyDown={(e) => e.key === "Enter" && isCodeValid && handleOtpSubmit()}
                 />
               </div>
@@ -392,68 +393,61 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
           )}
 
           {/* ── Error ──────────────────────────────────────────────── */}
-          {apiError && (
-            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-500">{apiError}</p>
-          )}
+          {apiError && <p className="bg-red-50 px-3 py-2 text-sm text-red-500">{apiError}</p>}
         </div>
 
-        {/* Footer */}
         <div className="flex justify-end gap-3 px-6 pb-5">
-          <button
+          <GradientButton
+            variant="ghost"
             onClick={handleClose}
             className="px-4 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:text-gray-800"
           >
             Bekor qilish
-          </button>
+          </GradientButton>
 
           {step === "phone" && (
-            <button
+            <GradientButton
               onClick={handlePhoneSubmit}
-              disabled={!isPhoneValid || isPhoneStepLoading}
-              className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+              disabled={!isPhoneValid}
+              isLoading={isPhoneStepLoading}
+              className="px-5 py-2.5"
             >
-              {isPhoneStepLoading && (
-                <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-              )}
               Davom etish
-            </button>
+            </GradientButton>
           )}
 
           {step === "register" && (
             <>
-              <button
+              <GradientButton
+                variant="outline"
                 onClick={() => {
                   setStep("phone");
                   setApiError("");
                 }}
-                className="rounded-lg border border-gray-300 px-4 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:bg-gray-50"
+                className="px-4 py-2.5"
               >
                 Orqaga
-              </button>
-              <button
+              </GradientButton>
+              <GradientButton
                 onClick={handleRegisterSubmit}
-                disabled={!isRegisterValid || isSendOtpPending}
-                className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+                disabled={!isRegisterValid}
+                isLoading={isSendOtpPending}
+                className="px-5 py-2.5"
               >
-                {isSendOtpPending && (
-                  <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                )}
                 SMS yuborish
-              </button>
+              </GradientButton>
             </>
           )}
 
           {step === "otp" && (
-            <button
+            <GradientButton
               onClick={handleOtpSubmit}
-              disabled={!isCodeValid || isLoginPending}
-              className="flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
+              disabled={!isCodeValid}
+              isLoading={isLoginPending}
+              className="px-5 py-2.5"
             >
-              {isLoginPending && (
-                <span className="inline-block h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-              )}
               {isRegistered ? "Kirish" : "Ro'yxatdan o'tish"}
-            </button>
+            </GradientButton>
           )}
         </div>
       </div>

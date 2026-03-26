@@ -14,6 +14,7 @@ import {
   useDeleteJournalRating,
   journalKeys,
 } from "@/lib/api/hooks/useJournal";
+import { GLOBAL_JOURNAL_ID } from "@/constants";
 import { useQueryClient } from "@tanstack/react-query";
 import { useUserProfile } from "@/lib/api/hooks/useUser";
 import { message } from "antd";
@@ -22,7 +23,7 @@ export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { t, locale } = useTranslation();
 
-  const journalId = journal?.id || 7;
+  const journalId = journal?.id || GLOBAL_JOURNAL_ID;
   const {
     data: ratingsResponse,
     isLoading,

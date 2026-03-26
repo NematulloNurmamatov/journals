@@ -9,6 +9,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { LanguageSwitcher, ThemeColorPicker, UserProfileDropdown } from '@/components/shared';
 import { LoginButton } from '@/components/auth/LoginButton';
 import { useJournalDetail } from '@/lib/api/hooks/useJournal';
+import { GLOBAL_JOURNAL_ID } from '@/constants';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getLocalizedContent } from '@/utils/formatters';
 
@@ -23,7 +24,7 @@ const NAV_LINKS = [
 export function HeaderMainNav() {
   const pathname = usePathname();
   const { isAuthenticated } = useAuth();
-  const { data: journalResponse, isLoading } = useJournalDetail(7);
+  const { data: journalResponse, isLoading } = useJournalDetail(GLOBAL_JOURNAL_ID);
   const { locale } = useTranslation();
 
   const journalData = journalResponse?.data;

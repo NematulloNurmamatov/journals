@@ -11,6 +11,7 @@ import { MostReadArticleCard } from "../home/mostRead/MostReadArticleCard";
 import { ArticleFilters } from "./components/ArticleFilters";
 import { ArticleSearchSort } from "./components/ArticleSearchSort";
 import { Pagination } from "./components/Pagination";
+import { GLOBAL_JOURNAL_ID } from "@/constants";
 
 const POPULAR_TAGS = Object.values(PopularTag);
 
@@ -45,7 +46,7 @@ const Articles = () => {
     page_size: PAGE_SIZE,
     article_title: debouncedSearch || undefined,
     sort,
-    journal: 6,
+    journal: GLOBAL_JOURNAL_ID,
     from_year: dateFrom ? parseInt(dateFrom) : undefined,
     to_year: dateTo ? parseInt(dateTo) : undefined,
     tags: selectedTags.length > 0 ? selectedTags.join(",") : undefined,

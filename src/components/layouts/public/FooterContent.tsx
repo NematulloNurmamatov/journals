@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { BookOpen } from 'lucide-react';
 import { useJournalDetail } from '@/lib/api/hooks/useJournal';
+import { GLOBAL_JOURNAL_ID } from '@/constants';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getLocalizedContent } from '@/utils/formatters';
 import telegramIcon from '@/assets/image/icon/telegram-2-fill.svg';
@@ -39,7 +40,7 @@ const PHONE = "+998 90 123 45 67";
 const EMAIL = "journal@info.uz";
 
 export function FooterContent() {
-    const { data: journalResponse, isLoading } = useJournalDetail(7);
+    const { data: journalResponse, isLoading } = useJournalDetail(GLOBAL_JOURNAL_ID);
     const { locale } = useTranslation();
 
     const journalData = journalResponse?.data;

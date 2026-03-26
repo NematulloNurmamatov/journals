@@ -1,11 +1,12 @@
 "use client";
 
 import { useJournalDetail } from "@/lib/api/hooks/useJournal";
+import { GLOBAL_JOURNAL_ID } from "@/constants";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { getLocalizedContent } from "@/utils/formatters";
 
 export function HeroContent() {
-  const { data: journalResponse, isLoading } = useJournalDetail(7);
+  const { data: journalResponse, isLoading } = useJournalDetail(GLOBAL_JOURNAL_ID);
   const { locale } = useTranslation();
 
   const journalData = journalResponse?.data;

@@ -14,16 +14,18 @@ import {
   useDeleteJournalRating,
   journalKeys,
 } from "@/lib/api/hooks/useJournal";
-import { GLOBAL_JOURNAL_ID } from "@/constants";
 import { useQueryClient } from "@tanstack/react-query";
 import { useUserProfile } from "@/lib/api/hooks/useUser";
+import { useAppSelector } from "@/redux";
+import { getJournalId } from "@/redux/selectors/useJournalSelector";
 import { message } from "antd";
 
 export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { t, locale } = useTranslation();
+  const reduxJournalId = useAppSelector(getJournalId);
 
-  const journalId = journal?.id || GLOBAL_JOURNAL_ID;
+  const journalId = journal?.id || reduxJournalId || undefined;
   const {
     data: ratingsResponse,
     isLoading,
@@ -45,12 +47,13 @@ export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
   );
 
   const handleSubmitReview = (rating: number, text: string) => {
+    if (!journalId) return;
     createRating(
-      { journal_id: journalId, stars: rating, review: text },
+      { journal_id: journalId as number, stars: rating, review: text },
       {
         onSuccess: () => {
           message.success("Sharhingiz qabul qilindi!");
-          queryClient.invalidateQueries({ queryKey: journalKeys.ratings(journalId) });
+          queryClient.invalidateQueries({ queryKey: journalKeys.ratings(journalId as number) });
           refetch();
           setIsModalOpen(false);
         },
@@ -68,10 +71,11 @@ export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
   };
 
   const handleDeleteReview = (id: number) => {
+    if (!journalId) return;
     deleteRating(id, {
       onSuccess: () => {
         message.success("Sharh o'chirildi!");
-        queryClient.invalidateQueries({ queryKey: journalKeys.ratings(journalId) });
+        queryClient.invalidateQueries({ queryKey: journalKeys.ratings(journalId as number) });
         refetch();
       },
       onError: () => {

@@ -32,13 +32,20 @@ const UserProfileTrigger = ({
   showChevron = false,
   isOpen = false,
 }: UserProfileTriggerProps) => {
+  const [imgError, setImgError] = useState(false);
   const avatarUrl = photo ? (photo.startsWith("http") ? photo : FILE_URL + photo) : null;
 
   return (
     <div className="group flex cursor-pointer items-center gap-3 py-1 pr-2 pl-3 text-left transition-colors">
       <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden border">
-        {avatarUrl ? (
-          <Image src={avatarUrl} alt={fullName} fill className="object-contain" />
+        {avatarUrl && !imgError ? (
+          <Image
+            src={avatarUrl}
+            alt={fullName}
+            fill
+            className="object-contain"
+            onError={() => setImgError(true)}
+          />
         ) : (
           <UserIcon className="text-primary h-5 w-5" />
         )}
@@ -66,6 +73,7 @@ export const UserProfileDropdown = () => {
   const { data: user } = useUserProfile();
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [imgError, setImgError] = useState(false);
 
   // Cast to any to access properties
   const userData = user?.data as any;
@@ -103,8 +111,14 @@ export const UserProfileDropdown = () => {
           {/* User Profile Header */}
           <div className="mb-4 flex items-center gap-3">
             <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden border">
-              {avatarUrl ? (
-                <Image src={avatarUrl} alt={fullName} fill className="object-contain" />
+              {avatarUrl && !imgError ? (
+                <Image
+                  src={avatarUrl}
+                  alt={fullName}
+                  fill
+                  className="object-contain"
+                  onError={() => setImgError(true)}
+                />
               ) : (
                 <UserIcon className="text-primary h-5 w-5" />
               )}

@@ -59,9 +59,6 @@ const ArticleSubmissionModal: React.FC<ArticleSubmissionModalProps> = ({
               <p className="text-base font-medium text-black">
                 Maqola topshirish muvaffaqiyatli yakunlandi
               </p>
-              <p className="text-base font-medium text-black">
-                Maqola topshirish muvaffaqiyatli yakunlandi
-              </p>
             </div>
           </div>
           <div className="mt-6 flex justify-end gap-3">

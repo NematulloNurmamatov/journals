@@ -5,18 +5,23 @@ import { SectionHeader } from "@/components/shared";
 import { PlusIcon } from "lucide-react";
 import { useArticles } from "@/lib/api/hooks";
 import { Article } from "@/types";
+import { useAppSelector } from "@/redux";
+import { getJournalId } from "@/redux/selectors/useJournalSelector";
 
 interface MostReadArticlesProps {
   journalId?: number;
 }
 
-export function MostReadArticles({ journalId }: MostReadArticlesProps) {
+export function MostReadArticles({ journalId: propJournalId }: MostReadArticlesProps) {
+  const reduxJournalId = useAppSelector(getJournalId);
+  const journalId = propJournalId || reduxJournalId;
+
   const {
     data: response,
     isLoading,
     isError,
   } = useArticles({
-    journal: journalId,
+    journal: journalId || undefined,
     sort: "-rating_sum",
     page_size: 5,
   });

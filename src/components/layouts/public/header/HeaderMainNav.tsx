@@ -2,15 +2,16 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Bell, Search, Menu, X } from 'lucide-react';
+import { Search, Menu, X } from 'lucide-react';
 import { cn } from '@/utils';
 import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { LanguageSwitcher, ThemeColorPicker, UserProfileDropdown } from '@/components/shared';
+import { LanguageSwitcher, ThemeColorPicker, UserProfileDropdown, NotificationDropdown } from '@/components/shared';
 import { LoginButton } from '@/components/auth/LoginButton';
 import { useJournalDetail } from '@/lib/api/hooks/useJournal';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getLocalizedContent } from '@/utils/formatters';
+import { SearchOverlay } from './SearchOverlay';
 
 const NAV_LINKS = [
   { href: '/', label: 'Bosh sahifa' },
@@ -25,6 +26,18 @@ export function HeaderMainNav() {
   const { isAuthenticated } = useAuth();
   const { data: journalResponse, isLoading } = useJournalDetail();
   const { locale } = useTranslation();
+  const [isSearchOpen, setIsSearchOpen] = React.useState(false);
+
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        setIsSearchOpen(true);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const journalData = journalResponse?.data?.journal;
 
@@ -72,33 +85,53 @@ export function HeaderMainNav() {
             aria-hidden
           />
           <div className="flex items-center gap-1">
+            {isAuthenticated && <NotificationDropdown />}
             <button
               type="button"
-              className="p-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full"
-              aria-label="Bildirishnomalar"
-            >
-              <Bell size={20} className="text-primary" />
-            </button>
-            <button
-              type="button"
-              className="p-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full"
+              onClick={() => setIsSearchOpen(true)}
+              className="group relative flex items-center gap-2 rounded-full border border-zinc-200 p-1.5 pr-2.5 transition-all hover:bg-zinc-100 active:scale-95 dark:border-zinc-800 dark:hover:bg-zinc-800"
               aria-label="Qidiruv"
             >
-              <Search size={20} className="text-primary" />
+              <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary transition-transform group-hover:scale-110">
+                <Search size={18} />
+              </div>
+              <div className="hidden items-center gap-1 xl:flex">
+                <span className="text-zinc-400 text-xs font-medium">Qidirish</span>
+                <kbd className="flex items-center gap-1 rounded border border-zinc-200 bg-white px-1.5 py-0.5 font-sans text-[10px] font-bold text-zinc-400 shadow-xs dark:border-zinc-700 dark:bg-zinc-900">
+                  <span className="text-[12px]">⌘</span>K
+                </kbd>
+              </div>
             </button>
           </div>
         </nav>
 
         {/* Mobile Menu Toggle */}
         <div className="lg:hidden flex items-center gap-2">
-          <MobileNav pathname={pathname} isAuthenticated={isAuthenticated} />
+          <button 
+            onClick={() => setIsSearchOpen(true)}
+            className="p-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg"
+          >
+            <Search className="w-5 h-5 text-primary" />
+          </button>
+          <MobileNav pathname={pathname} isAuthenticated={isAuthenticated} onSearchOpen={() => setIsSearchOpen(true)}  />
         </div>
       </div>
+
+      {/* Global Search Overlay */}
+      <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </div>
   );
 }
 
-function MobileNav({ pathname, isAuthenticated }: { pathname: string, isAuthenticated: boolean }) {
+function MobileNav({ 
+  pathname, 
+  isAuthenticated,
+  onSearchOpen 
+}: { 
+  pathname: string, 
+  isAuthenticated: boolean,
+  onSearchOpen: () => void
+}) {
   const [isOpen, setIsOpen] = React.useState(false);
 
   return (
@@ -145,16 +178,14 @@ function MobileNav({ pathname, isAuthenticated }: { pathname: string, isAuthenti
                 />
                 <div className="flex items-center gap-1">
                   <ThemeColorPicker />
+                  {isAuthenticated && <NotificationDropdown />}
                   <button
                     type="button"
-                    className="p-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full"
-                    aria-label="Bildirishnomalar"
-                  >
-                    <Bell size={20} className="text-primary" />
-                  </button>
-                  <button
-                    type="button"
-                    className="p-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full"
+                    onClick={() => {
+                      setIsOpen(false);
+                      onSearchOpen();
+                    }}
+                    className="p-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full transition-all active:scale-90"
                     aria-label="Qidiruv"
                   >
                     <Search size={20} className="text-primary" />

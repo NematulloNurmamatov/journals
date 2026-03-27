@@ -7,17 +7,20 @@ import { ArticleListParams, ArticleSortField } from "@/types";
 import { ArticleSkeleton, PageBanner, HeroTitle, EmptyState } from "@/components/shared";
 import { SlidersHorizontal, X } from "lucide-react";
 
+import { useAppSelector } from "@/redux";
+import { getJournalId } from "@/redux/selectors/useJournalSelector";
 import { MostReadArticleCard } from "../home/mostRead/MostReadArticleCard";
 import { ArticleFilters } from "./components/ArticleFilters";
 import { ArticleSearchSort } from "./components/ArticleSearchSort";
 import { Pagination } from "./components/Pagination";
-import { GLOBAL_JOURNAL_ID } from "@/constants";
 
 const POPULAR_TAGS = Object.values(PopularTag);
 
 const PAGE_SIZE = 10;
 
 const Articles = () => {
+  const journalId = useAppSelector(getJournalId);
+
   // Filters State
   const [searchQuery, setSearchQuery] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -46,7 +49,7 @@ const Articles = () => {
     page_size: PAGE_SIZE,
     article_title: debouncedSearch || undefined,
     sort,
-    journal: GLOBAL_JOURNAL_ID,
+    journal: journalId || undefined,
     from_year: dateFrom ? parseInt(dateFrom) : undefined,
     to_year: dateTo ? parseInt(dateTo) : undefined,
     tags: selectedTags.length > 0 ? selectedTags.join(",") : undefined,

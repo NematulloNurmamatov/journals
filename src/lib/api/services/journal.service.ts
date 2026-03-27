@@ -19,13 +19,17 @@ const urls = {
 
 export const journalService = {
   getJournalDetail: async (): Promise<JournalDetailResponse> => {
-    const isLocalhost =
-      typeof window !== "undefined" &&
-      (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+    const isNotProduction =
+      process.env.NODE_ENV !== "production" ||
+      (typeof window !== "undefined" &&
+        (window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1" ||
+          window.location.hostname.includes("ngrok-free.app")));
 
-    const params = isLocalhost
-      ? { journal_id: GLOBAL_JOURNAL_ID }
-      : { website_url: typeof window !== "undefined" ? window.location.origin : "" };
+    const origin = typeof window !== "undefined" ? window.location.origin : "";
+    const cleanUrl = origin.replace(/^(?:https?:\/\/)?(?:www\.)?/i, "").split(/[?#]/)[0];
+
+    const params = isNotProduction ? { journal_id: GLOBAL_JOURNAL_ID } : { website_url: cleanUrl };
 
     const response = await apiClient.get<JournalDetailResponse>(urls.journalConfig, { params });
     return response.data;

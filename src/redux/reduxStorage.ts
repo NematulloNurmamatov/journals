@@ -2,10 +2,12 @@ import { configureStore } from "@reduxjs/toolkit";
 import { useDispatch, useSelector } from "react-redux";
 import type { TypedUseSelectorHook } from "react-redux";
 import assignAuthorReducer from "./reducers/assignAuthor";
+import journalReducer from "./reducers/journal";
 
 export const store = configureStore({
   reducer: {
     assignAuthor: assignAuthorReducer,
+    journal: journalReducer,
   },
   middleware: (getDefaultMiddleware) => getDefaultMiddleware(),
 });

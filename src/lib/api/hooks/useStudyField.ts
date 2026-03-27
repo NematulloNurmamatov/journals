@@ -12,5 +12,6 @@ export function useStudyFields(journalId?: number, search?: string) {
   return useQuery({
     queryKey: studyFieldKeys.list(journalId, search),
     queryFn: () => studyFieldService.getStudyFields(journalId, search),
+    enabled: !!journalId,
   });
 }

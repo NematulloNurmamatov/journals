@@ -9,6 +9,8 @@ import { ArticleAccess, Language } from "@/constants/enums";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { useLanguages, useStudyFields } from "@/lib/api/hooks";
 import { StudyField } from "@/types";
+import { useAppSelector } from "@/redux";
+import { getJournalId } from "@/redux/selectors/useJournalSelector";
 import { cn } from "@/utils";
 import { getLocalizedContent } from "@/utils/formatters";
 
@@ -50,7 +52,8 @@ export const ArticleFilters: React.FC<ArticleFiltersProps> = ({
   clearFilters,
 }) => {
   const { t, locale } = useTranslation();
-  const { data: studyFieldsRes } = useStudyFields(6);
+  const journalId = useAppSelector(getJournalId);
+  const { data: studyFieldsRes } = useStudyFields(journalId || undefined);
   const studyFields = studyFieldsRes?.data || [];
   const { data: languagesRes } = useLanguages();
   const languages = languagesRes?.data || [];

@@ -33,7 +33,13 @@ import {
 import { AuthorWorkplaceSection } from "@/components/profile/AuthorWorkplaceSection";
 import AddedAuthorField from "@/components/(profile)/article-create/AddedAuthorField";
 import { FileUpload } from "@/components/shared";
-import { useAppSelector, getSelectedAuthors, useAppDispatch, clearAuthors } from "@/redux";
+import {
+  useAppSelector,
+  getSelectedAuthors,
+  useAppDispatch,
+  clearAuthors,
+  getJournalId,
+} from "@/redux";
 import { useRouter } from "next/navigation";
 import { GradientButton } from "@/components/ui";
 import { ArticleSubmissionModal } from "@/components/modals";
@@ -44,9 +50,12 @@ interface ArticleCreateProps {
 
 const ArticleCreate = ({ id }: ArticleCreateProps) => {
   const router = useRouter();
-  const { data: requirementsData } = useJournalRequirements(id);
+  const reduxJournalId = useAppSelector(getJournalId);
+  const journalId = id || reduxJournalId || undefined;
+
+  const { data: requirementsData } = useJournalRequirements(journalId);
   const { data: languagesData, isLoading: isLanguagesLoading } = useLanguages();
-  const { data: studyFieldsData, isLoading: isStudyFieldsLoading } = useStudyFields(id);
+  const { data: studyFieldsData, isLoading: isStudyFieldsLoading } = useStudyFields(journalId);
   const { data: mainAuthor } = useUserProfile();
   const { data: mainAuthorData } = useMainAuthor(mainAuthor?.data?.science_id || "");
   const addedAuthors = useAppSelector(getSelectedAuthors());
@@ -55,7 +64,7 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
 
   useEffect(() => {
     dispatch(clearAuthors());
-  }, [id]);
+  }, [journalId]);
 
   const [isSubmissionModalOpen, setIsSubmissionModalOpen] = useState(false);
   const [isSubmissionSuccess, setIsSubmissionSuccess] = useState(false);
@@ -64,8 +73,7 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
     undefined,
   );
 
-  const journalId = id ? Number(id) : 0;
-  const isValidJournalId = journalId > 0 && !isNaN(journalId);
+  const isValidJournalId = !!journalId && !isNaN(Number(journalId));
 
   const isExpertConclusionRequired = requirementsData?.data?.some(
     (req) => req.requirement === "EXPERT_CONCLUSION",

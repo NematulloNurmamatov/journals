@@ -1,4 +1,7 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
+import { useEffect } from "react";
+import { useAppDispatch } from "@/redux";
+import { setJournalConfig } from "@/redux/reducers/journal";
 import { journalService } from "../services/journal.service";
 
 export const journalKeys = {
@@ -13,24 +16,35 @@ export const journalKeys = {
 };
 
 export function useJournalDetail() {
-  return useQuery({
+  const dispatch = useAppDispatch();
+
+  const query = useQuery({
     queryKey: journalKeys.details(),
     queryFn: () => journalService.getJournalDetail(),
   });
+
+  useEffect(() => {
+    if (query.data) {
+      dispatch(setJournalConfig(query.data.data));
+    }
+  }, [query.data, dispatch]);
+
+  return query;
 }
 
-export function useChiefEditor(id: number | string) {
+export function useChiefEditor(id?: number | string) {
   return useQuery({
-    queryKey: journalKeys.chiefEditor(id),
-    queryFn: () => journalService.getChiefEditor(id),
+    queryKey: journalKeys.chiefEditor(id as number | string),
+    queryFn: () => journalService.getChiefEditor(id as number | string),
     enabled: !!id,
   });
 }
 
-export const useJournalRequirements = (journalId: number) => {
+export const useJournalRequirements = (journalId?: number) => {
   return useQuery({
     queryKey: journalKeys.requirements(),
     queryFn: () => {
+      // @ts-ignore
       return journalService.getJournalRequirements(journalId);
     },
     enabled: !!journalId,
@@ -38,12 +52,12 @@ export const useJournalRequirements = (journalId: number) => {
 };
 
 export const useJournalRatings = (
-  journalId: number,
+  journalId?: number,
   params?: { page?: number; page_size?: number; ordering?: string },
 ) => {
   return useQuery({
-    queryKey: journalKeys.ratings(journalId, params),
-    queryFn: () => journalService.getJournalRatings(journalId, params),
+    queryKey: journalKeys.ratings(journalId as number, params),
+    queryFn: () => journalService.getJournalRatings(journalId as number, params),
     enabled: !!journalId,
   });
 };

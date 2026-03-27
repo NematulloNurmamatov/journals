@@ -1,11 +1,13 @@
 "use client";
 
 import { ArticleCreate } from "@/components";
+import { useAppSelector } from "@/redux";
+import { getJournalId } from "@/redux/selectors/useJournalSelector";
 
 const ArticleCreatePage = () => {
-  const id = 7;
+  const journalId = useAppSelector(getJournalId);
 
-  return <ArticleCreate id={id} />;
+  return <ArticleCreate id={journalId || 0} />;
 };
 
 export default ArticleCreatePage;

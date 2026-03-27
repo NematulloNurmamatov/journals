@@ -14,6 +14,7 @@ export const useArticles = (params?: ArticleListParams) => {
   return useQuery({
     queryKey: articleKeys.list(params),
     queryFn: () => articleService.getArticles(params),
+    enabled: !!params?.journal,
   });
 };
 

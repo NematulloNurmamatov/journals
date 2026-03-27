@@ -1,12 +1,15 @@
 "use client";
 
 import { User } from "lucide-react";
+import { useState } from "react";
 import Image from "next/image";
 import logo from "@/assets/image/img/bg.png";
 import { JournalDetail, ChiefEditor } from "@/types";
 import { ConnectedSystems } from "@/components/shared";
 import { PRICE_DIVISOR } from "@/constants";
 import { useChiefEditor } from "@/lib/api/hooks";
+import { useAppSelector } from "@/redux";
+import { getJournalId } from "@/redux/selectors/useJournalSelector";
 
 interface JournalSidebarProps {
   journal?: JournalDetail;
@@ -37,9 +40,11 @@ const EditorSection = ({
   isLoading?: boolean;
   isError?: boolean;
 }) => {
-  const photoUrl = editor?.photo
-    ? `${process.env.NEXT_PUBLIC_FILE_URL?.replace(/\/$/, "")}/${editor.photo}`
-    : null;
+  const [imgError, setImgError] = useState(false);
+  const photoUrl =
+    editor?.photo && !imgError
+      ? `${process.env.NEXT_PUBLIC_FILE_URL?.replace(/\/$/, "")}/${editor.photo}`
+      : null;
 
   return (
     <div className="space-y-3">
@@ -61,7 +66,13 @@ const EditorSection = ({
             <div className="bg-brand-foreground relative h-32 w-24 shrink-0 border border-gray-200 p-1 transition-transform sm:h-36 sm:w-28 lg:mb-6 lg:h-40 lg:w-32">
               {photoUrl ? (
                 <div className="relative h-full w-full overflow-hidden">
-                  <Image src={photoUrl} alt={editor.full_name} fill className="object-cover" />
+                  <Image
+                    src={photoUrl}
+                    alt={editor.full_name}
+                    fill
+                    className="object-cover"
+                    onError={() => setImgError(true)}
+                  />
                 </div>
               ) : (
                 <div className="flex h-full w-full items-center justify-center bg-gray-100">
@@ -99,12 +110,19 @@ const EditorSection = ({
 };
 
 export function JournalSidebar({ journal }: JournalSidebarProps) {
-  const { data: response, isLoading, isError } = useChiefEditor(journal?.id || 0);
+  const [coverError, setCoverError] = useState(false);
+  const reduxJournalId = useAppSelector(getJournalId);
+  const {
+    data: response,
+    isLoading,
+    isError,
+  } = useChiefEditor(journal?.id || reduxJournalId || undefined);
   const chiefEditor = response?.data?.[0];
 
-  const coverImage = journal?.cover_image_url
-    ? `${process.env.NEXT_PUBLIC_FILE_URL?.replace(/\/$/, "")}/${journal.cover_image_url}`
-    : logo;
+  const coverImage =
+    journal?.cover_image_url && !coverError
+      ? `${process.env.NEXT_PUBLIC_FILE_URL?.replace(/\/$/, "")}/${journal.cover_image_url}`
+      : logo;
 
   const issnData = [
     { label: "Online ISSN", value: journal?.issn_online || "-" },
@@ -126,6 +144,7 @@ export function JournalSidebar({ journal }: JournalSidebarProps) {
           width={400}
           height={600}
           className="w-full object-contain shadow-lg"
+          onError={() => setCoverError(true)}
         />
       </div>
 

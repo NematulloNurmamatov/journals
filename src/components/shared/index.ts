@@ -17,3 +17,4 @@ export * from "./LogoutConfirmationModal";
 export * from "./UserProfileDropdown";
 export * from "./FileUpload";
 export * from "./FilePreviewModal";
+export * from "./NotificationDropdown";

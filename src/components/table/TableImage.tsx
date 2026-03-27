@@ -5,6 +5,8 @@ import React, { useState, useEffect } from "react";
 import { FILE_URL } from "@/constants";
 import { ExpandOutlined } from "@ant-design/icons";
 
+import { User } from "lucide-react";
+
 interface TableImageProps {
   image: string;
   alt?: string;
@@ -20,7 +22,7 @@ const TableImage: React.FC<TableImageProps> = ({ image, alt = "Image" }) => {
   if (!image || imageError) {
     return (
       <div className="border-ice-blue flex h-[50px] w-[50px] items-center justify-center rounded-full border bg-gray-100">
-        <span className="text-xl font-semibold text-gray-500 uppercase">{alt.charAt(0)}</span>
+        <User className="h-6 w-6 text-zinc-400" />
       </div>
     );
   }

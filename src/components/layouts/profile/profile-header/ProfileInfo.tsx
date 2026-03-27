@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { formatPhoneNumber } from "@/utils/formatters";
 import { UserProfileData } from "@/types/user-type/userProfileType";
 import { User } from "lucide-react";
@@ -9,11 +10,13 @@ interface ProfileInfoProps {
 }
 
 export function ProfileInfo({ userData }: ProfileInfoProps) {
+  const [imgError, setImgError] = useState(false);
   const fullName = userData.full_name || "Foydalanuvchi";
   const phone = userData.phone || "";
   const email = userData.email || "";
   const photo = userData.photo;
-  const avatarUrl = photo ? (photo.startsWith("http") ? photo : FILE_URL + photo) : null;
+  const avatarUrl =
+    photo && !imgError ? (photo.startsWith("http") ? photo : FILE_URL + photo) : null;
 
   return (
     <div className="flex w-full items-start gap-3 md:w-auto md:items-center md:gap-5">
@@ -21,7 +24,13 @@ export function ProfileInfo({ userData }: ProfileInfoProps) {
         {/* Profil rasmi */}
         <div className="border-primary/20 relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden border md:h-20 md:w-20 lg:h-25 lg:w-25">
           {avatarUrl ? (
-            <Image src={avatarUrl} alt={fullName} fill className="object-contain" />
+            <Image
+              src={avatarUrl}
+              alt={fullName}
+              fill
+              className="object-contain"
+              onError={() => setImgError(true)}
+            />
           ) : (
             <User className="text-primary h-8 w-8 md:h-10 md:w-10 lg:h-12 lg:w-12" />
           )}

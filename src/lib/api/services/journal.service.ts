@@ -27,9 +27,9 @@ export const journalService = {
           window.location.hostname.includes("ngrok-free.app")));
 
     const origin = typeof window !== "undefined" ? window.location.origin : "";
-    const cleanUrl = origin.replace(/^(?:https?:\/\/)?(?:www\.)?/i, "").split(/[?#]/)[0];
+    // const cleanUrl = origin.replace(/^(?:https?:\/\/)?(?:www\.)?/i, "").split(/[?#]/)[0];
 
-    const params = isNotProduction ? { journal_id: GLOBAL_JOURNAL_ID } : { website_url: cleanUrl };
+    const params = isNotProduction ? { journal_id: GLOBAL_JOURNAL_ID } : { website_url: origin };
 
     const response = await apiClient.get<JournalDetailResponse>(urls.journalConfig, { params });
     return response.data;

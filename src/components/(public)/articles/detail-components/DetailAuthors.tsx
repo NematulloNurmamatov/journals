@@ -3,18 +3,21 @@
 import React from "react";
 import { Author } from "@/types";
 import { SectionHeader } from "@/components/shared";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface DetailAuthorsProps {
   authors: Author[];
 }
 
 export const DetailAuthors: React.FC<DetailAuthorsProps> = ({ authors }) => {
+  const { t } = useTranslation();
+
   if (authors?.length === 0) {
     return null;
   }
   return (
     <section>
-      <SectionHeader title="Hammualliflar" />
+      <SectionHeader title={t("articles.detail.authors")} />
       <div>
         {(authors || []).map((author: Author) => (
           <div

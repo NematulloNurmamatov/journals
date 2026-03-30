@@ -9,7 +9,9 @@
     "delete": "O'chirish",
     "search": "Qidirish",
     "loading": "Yuklanmoqda...",
-    "or": "yoki"
+    "or": "yoki",
+    "noData": "Ma'lumot mavjud emas",
+    "note": "Eslatma"
   },
   "auth": {
     "logout": "Chiqish",
@@ -62,7 +64,40 @@
     "phoneNumber": "Telefon raqam",
     "email": "Email",
     "scienceId": "Science ID",
-    "pin": "PIN (JSHSHIR)"
+    "pin": "PIN (JSHSHIR)",
+    "personalInfo": {
+      "title": "Shaxsiy ma'lumotlar",
+      "notFound": "Foydalanuvchi ma'lumotlari topilmadi",
+      "fileSizeError": "Fayl hajmi 2MB dan oshmasligi kerak",
+      "photoUpdateSuccess": "Profil rasmi muvaffaqiyatli yangilandi",
+      "photoUpdateError": "Rasmni yuklashda xatolik yuz berdi",
+      "updateSuccess": "Shaxsiy ma'lumotlar muvaffaqiyatli yangilandi",
+      "updateError": "Ma'lumotlarni saqlashda xatolik yuz berdi",
+      "lastName": "Familyasi",
+      "firstName": "Ismi",
+      "patronymic": "Otasini ismi",
+      "academicTitle": "Ilmiy unvon",
+      "academicDegree": "Ta'lim darajangiz",
+      "selectAcademicDegree": "Ta'lim darajasini tanlang",
+      "orcidId": "ORCID ID",
+      "city": "Viloyat",
+      "notEntered": "Kiritilmagan",
+      "urlNotFound": "URL kiritilmagan"
+    },
+    "workplace": {
+      "title": "Ish joyi va lavozim",
+      "noticeDescription": "Iltimos, profilingizdagi tashkilot va lavozim ma'lumotlarini kiriting. Ushbu ma'lumotlar maqola topshirishda muallif haqida rasmiy ma'lumot sifatida ko'rsatiladi. Masalan: Toshkent davlat transport universiteti (Katta ilmiy xodim, Dotsent, Tadqiqotchi, Talaba...)",
+      "addOrganization": "Tashkilot kiritish",
+      "saveSuccess": "Ish joyi muvaffaqiyatli saqlandi",
+      "saveError": "Saqlashda xatolik yuz berdi",
+      "deleteSuccess": "Ish joyi o'chirildi",
+      "deleteError": "O'chirishda xatolik yuz berdi",
+      "modalTitle": "Ish joyi va lavozimni kiriting",
+      "searchPlaceholder": "Tashkilotni izlang...",
+      "noOrganizations": "Tashkilotlar topilmadi",
+      "positionLabel": "Lavozim",
+      "positionPlaceholder": "Lavozimni kiriting"
+    }
   },
   "validation": {
     "required": "Bu maydon to'ldirilishi shart"
@@ -106,6 +141,43 @@
       "open": "Ochiq kirish",
       "closed": "Yopiq kirish"
     },
-    "allLanguages": "Barchasi"
+    "allLanguages": "Barchasi",
+    "detail": {
+      "authors": "Hammualliflar",
+      "annotation": "Maqola annotatsiyasi",
+      "fileTitle": "Maqola faylini ko'rish",
+      "viewFile": "Faylni ko'rish",
+      "noFile": "Fayl mavjud emas",
+      "closedAccess": "Yopiq kirish",
+      "references": "Foydalanilgan adabiyotlar",
+      "studyFields": "Fan yo'nalishlari",
+      "tags": "Teglar",
+      "articleType": "Maqola turi",
+      "createdDate": "Yaratilgan sana",
+      "viewsCount": "Ko'rishlar soni",
+      "rating": "Reyting",
+      "notAvailable": "Mavjud emas"
+    },
+    "notFoundTitle": "Maqola topilmadi",
+    "notFoundDescription": "Kechirasiz, so'ralgan maqola tizimda mavjud emas.",
+    "reviews": {
+      "title": "Sharhlar",
+      "writeReview": "Sharh qoldirish",
+      "loading": "Sharhlar yuklanmoqda...",
+      "noReviews": "Hozircha sharhlar yo'q",
+      "unknownUser": "Noma'lum",
+      "ratingLabel": "Fikr bildiring",
+      "textareaPlaceholder": "Sharh yozing (ixtiyoriy)",
+      "submit": "Yuborish",
+      "submitting": "Yuborilmoqda...",
+      "deleting": "O'chirilmoqda...",
+      "messages": {
+        "success": "Sharhingiz qabul qilindi!",
+        "alreadyExists": "Siz allaqachon jurnalni baholagansiz!",
+        "errorAdd": "Sharh qoldirishda xatolik yuz berdi",
+        "successDelete": "Sharh o'chirildi!",
+        "errorDelete": "O'chirishda xatolik yuz berdi"
+      }
+    }
   }
 }

@@ -52,7 +52,7 @@ export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
       { journal_id: journalId as number, stars: rating, review: text },
       {
         onSuccess: () => {
-          message.success("Sharhingiz qabul qilindi!");
+          message.success(t("articles.reviews.messages.success"));
           queryClient.invalidateQueries({ queryKey: journalKeys.ratings(journalId as number) });
           refetch();
           setIsModalOpen(false);
@@ -61,9 +61,9 @@ export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
           const axiosError = error as any;
           const msg = axiosError?.response?.data?.message || "";
           if (msg.toLowerCase().includes("already exists")) {
-            message.warning("Siz allaqachon jurnalni baholagansiz!");
+            message.warning(t("articles.reviews.messages.alreadyExists"));
           } else {
-            message.error("Sharh qoldirishda xatolik yuz berdi");
+            message.error(t("articles.reviews.messages.errorAdd"));
           }
         },
       },
@@ -74,12 +74,12 @@ export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
     if (!journalId) return;
     deleteRating(id, {
       onSuccess: () => {
-        message.success("Sharh o'chirildi!");
+        message.success(t("articles.reviews.messages.successDelete"));
         queryClient.invalidateQueries({ queryKey: journalKeys.ratings(journalId as number) });
         refetch();
       },
       onError: () => {
-        message.error("O'chirishda xatolik yuz berdi");
+        message.error(t("articles.reviews.messages.errorDelete"));
       },
     });
   };
@@ -87,8 +87,8 @@ export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
   return (
     <section>
       <SectionHeader
-        title="Sharhlar"
-        buttonText="Sharh qoldirish"
+        title={t("articles.reviews.title")}
+        buttonText={t("articles.reviews.writeReview")}
         onButtonClick={() => setIsModalOpen(true)}
         rightIcon={<PlusIcon size={20} />}
       />
@@ -96,7 +96,7 @@ export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
       <div>
         {isLoading ? (
           <p className="font-ibm-sans py-4 text-center text-sm text-zinc-500">
-            Sharhlar yuklanmoqda...
+            {t("articles.reviews.loading")}
           </p>
         ) : reviews.length > 0 ? (
           reviews.map((review) => {
@@ -105,7 +105,7 @@ export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
             return (
               <ReviewCard
                 key={review.id}
-                userName={review.user?.full_name || "Noma'lum"}
+                userName={review.user?.full_name || t("articles.reviews.unknownUser")}
                 rating={review.stars}
                 date={formattedDate}
                 text={review.review}
@@ -118,7 +118,7 @@ export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
           })
         ) : (
           <p className="font-ibm-sans py-4 text-center text-sm text-zinc-500">
-            Hozircha sharhlar yo&apos;q
+            {t("articles.reviews.noReviews")}
           </p>
         )}
       </div>

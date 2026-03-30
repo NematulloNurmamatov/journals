@@ -1,4 +1,5 @@
 import { UserProfileData } from "@/types/user-type/userProfileType";
+import { formatOrcidId } from "@/lib/utils";
 
 interface ProfileIdentifiersProps {
   userData: UserProfileData;
@@ -6,7 +7,7 @@ interface ProfileIdentifiersProps {
 
 export function ProfileIdentifiers({ userData }: ProfileIdentifiersProps) {
   const scienceId = userData.science_id || "N/A";
-  const orcidId = userData.orcid_id || "N/A";
+  const orcidId = userData.orcid_id ? formatOrcidId(userData.orcid_id) : "N/A";
 
   return (
     <div className="flex w-full flex-col justify-between gap-2 md:h-20 md:w-auto md:gap-0 md:pl-0 lg:h-25">

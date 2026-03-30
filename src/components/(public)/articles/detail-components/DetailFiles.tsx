@@ -7,6 +7,7 @@ import Image from "next/image";
 import pdfIcon from "@/assets/image/icon/pdf.svg";
 import { GradientButton } from "@/components/ui";
 import { ArticleAccess } from "@/constants/enums";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface DetailFilesProps {
   articleId: number;
@@ -24,13 +25,14 @@ function getFileName(path: string | null): string {
 }
 
 export const DetailFiles: React.FC<DetailFilesProps> = ({ contentFile, accessType }) => {
+  const { t } = useTranslation();
   const isOpen = accessType === ArticleAccess.OPEN;
   const fileUrl = contentFile && isOpen ? `${MEDIA_URL}/media/${contentFile}` : null;
   const fileName = getFileName(contentFile);
 
   return (
     <section>
-      <SectionHeader title="Maqola faylini ko'rish" />
+      <SectionHeader title={t("articles.detail.fileTitle")} />
       <div className="flex flex-col items-start justify-between gap-4 bg-white p-2.5 sm:flex-row sm:items-center sm:gap-6 dark:bg-zinc-900">
         <div className="flex items-center gap-3 sm:gap-4">
           <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-[#F4F4F4] sm:h-20 sm:w-20">
@@ -54,7 +56,7 @@ export const DetailFiles: React.FC<DetailFilesProps> = ({ contentFile, accessTyp
               className="w-full sm:w-auto"
             >
               <GradientButton rightIcon={<EyeIcon className="h-5 w-5" />} className="w-full">
-                Faylni ko&apos;rish
+                {t("articles.detail.viewFile")}
               </GradientButton>
             </a>
           ) : (
@@ -64,7 +66,7 @@ export const DetailFiles: React.FC<DetailFilesProps> = ({ contentFile, accessTyp
               // variant="outline"
               className="cursor-not-allowed"
             >
-              {isOpen ? "Fayl mavjud emas" : "Yopiq kirish"}
+              {isOpen ? t("articles.detail.noFile") : t("articles.detail.closedAccess")}
             </GradientButton>
           )}
         </div>

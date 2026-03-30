@@ -9,7 +9,9 @@
     "delete": "Delete",
     "search": "Search",
     "loading": "Loading...",
-    "or": "or"
+    "or": "or",
+    "noData": "Information not available",
+    "note": "Note"
   },
   "auth": {
     "logout": "Logout",
@@ -62,7 +64,40 @@
     "phoneNumber": "Phone Number",
     "email": "Email",
     "scienceId": "Science ID",
-    "pin": "PIN (JSHSHIR)"
+    "pin": "PIN (JSHSHIR)",
+    "personalInfo": {
+      "title": "Personal Information",
+      "notFound": "User data not found",
+      "fileSizeError": "File size must not exceed 2MB",
+      "photoUpdateSuccess": "Profile picture updated successfully",
+      "photoUpdateError": "Error uploading image",
+      "updateSuccess": "Personal details updated successfully",
+      "updateError": "Error saving data",
+      "lastName": "Last Name",
+      "firstName": "First Name",
+      "patronymic": "Patronymic",
+      "academicTitle": "Academic Title",
+      "academicDegree": "Academic Degree",
+      "selectAcademicDegree": "Select academic degree",
+      "orcidId": "ORCID ID",
+      "city": "Region/City",
+      "notEntered": "Not entered",
+      "urlNotFound": "URL not provided"
+    },
+    "workplace": {
+      "title": "Workplace and Position",
+      "noticeDescription": "Please enter your organization and position information in your profile. This information will be displayed as official author data when submitting an article. For example: Tashkent State Transport University (Senior Researcher, Associate Professor, Researcher, Student...)",
+      "addOrganization": "Add Organization",
+      "saveSuccess": "Workplace saved successfully",
+      "saveError": "Error saving data",
+      "deleteSuccess": "Workplace deleted",
+      "deleteError": "Error deleting workplace",
+      "modalTitle": "Enter Workplace and Position",
+      "searchPlaceholder": "Search organization...",
+      "noOrganizations": "Organizations not found",
+      "positionLabel": "Position",
+      "positionPlaceholder": "Enter position"
+    }
   },
   "validation": {
     "required": "This field is required"
@@ -106,6 +141,43 @@
       "open": "Open Access",
       "closed": "Closed Access"
     },
-    "allLanguages": "All"
+    "allLanguages": "All",
+    "detail": {
+      "authors": "Co-authors",
+      "annotation": "Article Annotation",
+      "fileTitle": "View Article File",
+      "viewFile": "View File",
+      "noFile": "File not available",
+      "closedAccess": "Closed Access",
+      "references": "References",
+      "studyFields": "Study Fields",
+      "tags": "Tags",
+      "articleType": "Article Type",
+      "createdDate": "Created Date",
+      "viewsCount": "Views Count",
+      "rating": "Rating",
+      "notAvailable": "Not Available"
+    },
+    "notFoundTitle": "Article Not Found",
+    "notFoundDescription": "Sorry, the requested article does not exist in the system.",
+    "reviews": {
+      "title": "Reviews",
+      "writeReview": "Leave a review",
+      "loading": "Loading reviews...",
+      "noReviews": "No reviews yet",
+      "unknownUser": "Unknown",
+      "ratingLabel": "Share your opinion",
+      "textareaPlaceholder": "Write a review (optional)",
+      "submit": "Submit",
+      "submitting": "Submitting...",
+      "deleting": "Deleting...",
+      "messages": {
+        "success": "Your review has been accepted!",
+        "alreadyExists": "You have already rated this journal!",
+        "errorAdd": "Error adding review",
+        "successDelete": "Review deleted!",
+        "errorDelete": "Error deleting review"
+      }
+    }
   }
 }

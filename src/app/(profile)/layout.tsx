@@ -2,7 +2,7 @@
 
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { TokenService } from "@/utils";
 import { Footer, Header } from "@/components/layouts";
 
@@ -10,14 +10,20 @@ export default function RootProfileLayout({ children }: { children: React.ReactN
   const { isLoading } = useAuth();
   const router = useRouter();
   const isAuthenticated = TokenService.isAuthenticated();
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (mounted && !isLoading && !isAuthenticated) {
       router.push("/");
     }
-  }, [isLoading, isAuthenticated, router]);
+  }, [mounted, isLoading, isAuthenticated, router]);
 
-  if (isLoading || !isAuthenticated) {
+  // Handle server-side rendering or initial hydration match
+  if (!mounted || isLoading || !isAuthenticated) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-zinc-50 dark:bg-zinc-950">
         <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#004953] border-t-transparent" />

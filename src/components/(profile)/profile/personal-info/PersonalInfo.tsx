@@ -1,18 +1,20 @@
 "use client";
-import { useState } from "react";
 
 import { ProfilePictureUpload } from "./components/ProfilePictureUpload";
 import { PersonalDetailsForm } from "@/components/forms";
 import { ResearchMetrics } from "./components/ResearchMetrics";
 import { WorkplaceInfo } from "./components/WorkplaceInfo";
-import { useUserProfile } from "@/lib/api/hooks/useUser";
+import { useUserProfile, useUpdateProfile } from "@/lib/api/hooks/useUser";
+import { useUploadFile } from "@/lib/api/hooks/useUpload";
 import { ProfilePageTitle } from "@/components/layouts/profile/profile-page-title";
 import { message } from "antd";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 export function PersonalInfo() {
   const { data: userProfile, isLoading: isProfileLoading } = useUserProfile();
-  const [fakePhoto, setFakePhoto] = useState<string | null>(null);
-  const [isFakeLoading, setIsFakeLoading] = useState(false);
+  const uploadFile = useUploadFile();
+  const updateProfile = useUpdateProfile();
+  const { t } = useTranslation();
 
   if (isProfileLoading) {
     return (
@@ -25,48 +27,48 @@ export function PersonalInfo() {
   const userData = userProfile?.data;
 
   if (!userData) {
-    return <div>Foydalanuvchi ma'lumotlari topilmadi</div>;
+    return <div>{t("profile.personalInfo.notFound")}</div>;
   }
 
-  const handleFileSelect = (file: File) => {
-    if (file.size > 1024 * 1024) {
-      message.error("Fayl hajmi 1MB dan oshmasligi kerak");
+  const handleFileSelect = async (file: File) => {
+    if (file.size > 2 * 1024 * 1024) {
+      message.error(t("profile.personalInfo.fileSizeError"));
       return;
     }
 
-    // Set immediate preview
-    const previewUrl = URL.createObjectURL(file);
-    setFakePhoto(previewUrl);
-    setIsFakeLoading(true);
+    try {
+      const uploadRes = await uploadFile.mutateAsync({
+        file,
+        filename: `image/${file.name}`,
+        bucket: "PUBLIC",
+      });
 
-    // Simulate network delay for "uploading"
-    setTimeout(() => {
-      setIsFakeLoading(false);
-      message.success("Profil rasmi muvaffaqiyatli yangilandi (Fake)");
-    }, 1500);
-  };
-
-  const handleDeletePhoto = () => {
-    setFakePhoto(null);
-    message.success("Profil rasmi o'chirildi (Fake)");
+      if (uploadRes?.url) {
+        // From the screenshot, it seems the backend returns the full filename key
+        await updateProfile.mutateAsync({ photo: uploadRes.filename });
+        message.success(t("profile.personalInfo.photoUpdateSuccess"));
+      }
+    } catch (error) {
+      console.error("Upload error:", error);
+      message.error(t("profile.personalInfo.photoUpdateError"));
+    }
   };
 
   return (
     <div className="space-y-4 md:space-y-6">
-      <ProfilePageTitle title="Shaxsiy ma'lumotlar" />
+      <ProfilePageTitle title={t("profile.personalInfo.title")} />
 
       <ProfilePictureUpload
-        photoUrl={fakePhoto || userData.photo}
+        photoUrl={userData.photo}
         onFileSelect={handleFileSelect}
-        onDelete={handleDeletePhoto}
-        isLoading={isFakeLoading}
+        isLoading={uploadFile.isPending || updateProfile.isPending}
       />
 
       <PersonalDetailsForm userData={userData} />
 
-      <ResearchMetrics />
+      <ResearchMetrics userData={userData} />
 
-      <WorkplaceInfo />
+      <WorkplaceInfo userData={userData} />
     </div>
   );
 }

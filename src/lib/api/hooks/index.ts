@@ -7,3 +7,4 @@ export * from "./useLanguage";
 export * from "./useUser";
 export * from "./useOrganization";
 export * from "./useUpload";
+export * from "./useResearchMetric";

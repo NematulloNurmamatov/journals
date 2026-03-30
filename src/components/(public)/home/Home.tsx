@@ -1,6 +1,6 @@
 "use client";
 
-import { useJournalDetail } from "@/lib/api/hooks";
+import { useJournalDetail, useStudyFields } from "@/lib/api/hooks";
 import { JournalDescription } from "./journal/JournalDescription";
 import { JournalSidebar } from "./journal/JournalSidebar";
 import { JournalTabs } from "./journal/JournalTabs";
@@ -10,14 +10,19 @@ import { ReviewsSection } from "./reviews";
 import { UsefulLinks } from "./UsefulLinks";
 import { NewsSection } from "./news";
 import { Skeleton } from "@/components/shared";
+import { useAppSelector } from "@/redux";
+import { getJournalId } from "@/redux/selectors/useJournalSelector";
 
 interface HomeProps {
   hero?: React.ReactNode;
 }
 
 const Home = ({ hero }: HomeProps) => {
+  const journalId = useAppSelector(getJournalId);
   const { data: response, isLoading, isError } = useJournalDetail();
+  const { data: studyFieldsRes } = useStudyFields(journalId || undefined);
   const journal = response?.data?.journal;
+  const studyFields = studyFieldsRes?.data || [];
 
   if (isLoading) {
     return (
@@ -71,7 +76,7 @@ const Home = ({ hero }: HomeProps) => {
         </div>
 
         <div className="mt-10 space-y-0 md:space-y-4">
-          <StudyFields studyFields={journal?.study_fields || []} />
+          <StudyFields studyFields={studyFields} />
           <ReviewsSection journal={journal} />
           <UsefulLinks />
           <NewsSection />

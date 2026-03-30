@@ -61,3 +61,78 @@ export enum PopularTag {
   INNOVATION = "innovation",
   STARTUP = "startup",
 }
+
+export const EducationLevels = {
+  O: {
+    code: "O",
+    label: {
+      uz: "O’rta yoki o’rta maxsus",
+      ru: "Среднее или среднее специальное",
+      en: "Secondary or secondary specialized",
+    },
+  },
+  P: {
+    code: "P",
+    label: {
+      uz: "Professional ta’lim",
+      ru: "Профессиональное образование",
+      en: "Vocational education",
+    },
+  },
+  B: {
+    code: "B",
+    label: {
+      uz: "Bakalavr",
+      ru: "Бакалавриат",
+      en: "Bachelor's degree",
+    },
+  },
+  M: {
+    code: "M",
+    label: {
+      uz: "Magistr",
+      ru: "Магистратура",
+      en: "Master's degree",
+    },
+  },
+  F: {
+    code: "F",
+    label: {
+      uz: "Falsafa doktori",
+      ru: "Доктор философии (PhD)",
+      en: "Doctor of Philosophy (PhD)",
+    },
+  },
+  D: {
+    code: "D",
+    label: {
+      uz: "Fan Doktori",
+      ru: "Доктор наук",
+      en: "Doctor of Science",
+    },
+  },
+};
+
+export const educationLevelsArray = Object.values(EducationLevels).map((level) => ({
+  code: level.code,
+  label: level.label,
+}));
+
+const normalizeApostrophe = (str: string) => str.replace(/[''’‘`ʼʻ]/g, "'");
+
+export const getAcademicDegreeCode = (value: string): string => {
+  if (!value || typeof value !== "string") return "";
+
+  const rawTrimmed = value.trim();
+  const codes = Object.keys(EducationLevels) as (keyof typeof EducationLevels)[];
+  if (codes.includes(rawTrimmed as keyof typeof EducationLevels)) return rawTrimmed;
+
+  const trimmed = normalizeApostrophe(rawTrimmed);
+  const level = Object.values(EducationLevels).find(
+    (l) =>
+      normalizeApostrophe(l.label.uz) === trimmed ||
+      normalizeApostrophe(l.label.ru) === trimmed ||
+      normalizeApostrophe(l.label.en) === trimmed,
+  );
+  return level ? level.code : rawTrimmed;
+};

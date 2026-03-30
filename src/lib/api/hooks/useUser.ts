@@ -1,4 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
+"use client";
+
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { userService } from "../services";
 import type { UserProfileResponse } from "@/types";
 
@@ -16,5 +18,19 @@ export function useUserProfile() {
     queryKey: userKeys.profile(),
     queryFn: () => userService.getProfile(),
     retry: false,
+  });
+}
+
+/**
+ * Hook to update user profile
+ */
+export function useUpdateProfile() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (body: any) => userService.updateProfile(body),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: userKeys.profile() });
+    },
   });
 }

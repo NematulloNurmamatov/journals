@@ -6,3 +6,4 @@ export { studyFieldService } from "./studyfield.service";
 export { languageService } from "./language.service";
 export { userService } from "./user.service";
 export { fileUploadService } from "./fileupload.service";
+export { researchMetricService } from "./research-metric.service";

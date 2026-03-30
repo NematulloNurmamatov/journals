@@ -3,15 +3,18 @@
 import React from "react";
 import { Reference } from "@/types";
 import { SectionHeader } from "@/components/shared";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface DetailReferencesProps {
   references: Reference[] | null;
 }
 
 export const DetailReferences: React.FC<DetailReferencesProps> = ({ references }) => {
+  const { t } = useTranslation();
+
   return (
     <section>
-      <SectionHeader title="Foydalanilgan adabiyotlar" />
+      <SectionHeader title={t("articles.detail.references")} />
       <div className="bg-white p-2.5 dark:bg-zinc-900">
         <ol className="list-none space-y-1 pl-0">
           {(references || []).map((ref: Reference, index: number) => (
@@ -26,7 +29,7 @@ export const DetailReferences: React.FC<DetailReferencesProps> = ({ references }
           ))}
           {!references?.length && (
             <p className="font-ibm-sans text-zinc-400 italic dark:text-zinc-500">
-              Ma'lumot mavjud emas.
+              {t("common.noData")}
             </p>
           )}
         </ol>

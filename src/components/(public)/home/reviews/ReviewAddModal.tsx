@@ -5,6 +5,8 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Textarea } from "@/components/ui/textarea";
 import { GradientButton } from "@/components/ui/GradientButton";
 
+import { useTranslation } from "@/contexts/TranslationContext";
+
 interface ReviewAddModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -16,10 +18,11 @@ interface ReviewAddModalProps {
 export function ReviewAddModal({
   open,
   onOpenChange,
-  journalName = "O‘zbekiston terapiya axborotnomasi",
+  journalName,
   onSubmit,
   isSubmitting = false,
 }: ReviewAddModalProps) {
+  const { t } = useTranslation();
   const [rating, setRating] = useState(0);
   const [hoveredRating, setHoveredRating] = useState(0);
   const [text, setText] = useState("");
@@ -82,13 +85,13 @@ export function ReviewAddModal({
 
         <div className="mb-8 space-y-3">
           <label className="block text-[15px] font-medium text-[#1E293B] dark:text-gray-100">
-            Fikr bildiring
+            {t("articles.reviews.ratingLabel")}
           </label>
           <div className="relative">
             <Textarea
               value={text}
               onChange={(e) => setText(e.target.value.slice(0, maxChars))}
-              placeholder="Sharh yozing (ixtiyoriy)"
+              placeholder={t("articles.reviews.textareaPlaceholder")}
               className="min-h-35 resize-none rounded-none border-gray-200 text-[15px] placeholder:text-gray-400 focus-visible:ring-1 focus-visible:ring-blue-400 dark:border-zinc-700"
             />
             <div className="absolute right-0 -bottom-6 text-sm font-medium text-gray-500">
@@ -99,7 +102,7 @@ export function ReviewAddModal({
 
         <div className="grid grid-cols-2 gap-4">
           <GradientButton type="button" variant="outline" onClick={handleClose}>
-            Bekor qilish
+            {t("common.cancel")}
           </GradientButton>
           <GradientButton
             type="button"
@@ -107,7 +110,7 @@ export function ReviewAddModal({
             disabled={rating === 0 || isSubmitting}
             className="w-full"
           >
-            {isSubmitting ? "Yuborilmoqda..." : "Yuborish"}
+            {isSubmitting ? t("articles.reviews.submitting") : t("articles.reviews.submit")}
           </GradientButton>
         </div>
       </DialogContent>

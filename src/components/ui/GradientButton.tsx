@@ -101,13 +101,13 @@ export function GradientButton({
   return (
     <span
       className={cn(
-        "inline-flex cursor-pointer overflow-hidden",
+        "inline-flex overflow-hidden",
+        !isDisabled ? "cursor-pointer" : "cursor-not-allowed opacity-80 *:pointer-events-none",
         // Only apply gradient background if it is NOT ghost variant
         !isGhost && !isErrorOutline && containerClassName,
         isGhost && "bg-transparent",
         isOutline && "items-center justify-center p-0",
         isErrorOutline && "items-center justify-center border border-red-500 bg-red-500 p-0",
-        isDisabled && "pointer-events-none cursor-not-allowed",
       )}
     >
       {buttonElement}

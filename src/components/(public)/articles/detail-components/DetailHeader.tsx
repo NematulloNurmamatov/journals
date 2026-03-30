@@ -4,7 +4,8 @@ import React from "react";
 import Image from "next/image";
 import { Star } from "lucide-react";
 import { Article } from "@/types";
-import { getArticleAccessLabel } from "@/constants/enums";
+import { ArticleAccess } from "@/constants/enums";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface DetailHeaderProps {
   article: Article;
@@ -21,6 +22,8 @@ export const DetailHeader: React.FC<DetailHeaderProps> = ({
   calendarIcon,
   eyeIcon,
 }) => {
+  const { t } = useTranslation();
+
   return (
     <div className="relative z-30 pt-4 pb-12 text-white">
       <div className="container mx-auto px-4 lg:px-8">
@@ -36,11 +39,13 @@ export const DetailHeader: React.FC<DetailHeaderProps> = ({
                   className="brightness-200 sm:h-[20px] sm:w-[20px]"
                 />
                 <span className="text-xs font-bold sm:text-sm">
-                  {getArticleAccessLabel(article.access_type)}
+                  {article.access_type === ArticleAccess.OPEN
+                    ? t("articles.accessOptions.open")
+                    : t("articles.accessOptions.closed")}
                 </span>
               </div>
               <span className="text-[10px] tracking-widest text-zinc-300 uppercase sm:text-[11px]">
-                Maqola turi:
+                {t("articles.detail.articleType")}:
               </span>
             </div>
 
@@ -56,7 +61,7 @@ export const DetailHeader: React.FC<DetailHeaderProps> = ({
                 <span>{date}</span>
               </div>
               <span className="text-[10px] tracking-widest text-zinc-300 uppercase sm:text-[11px]">
-                Yaratilgan sana:
+                {t("articles.detail.createdDate")}:
               </span>
             </div>
 
@@ -72,7 +77,7 @@ export const DetailHeader: React.FC<DetailHeaderProps> = ({
                 <span>{article.views_count}</span>
               </div>
               <span className="text-[10px] tracking-widest text-zinc-300 uppercase sm:text-[11px]">
-                Ko'rishlar soni:
+                {t("articles.detail.viewsCount")}:
               </span>
             </div>
 
@@ -82,7 +87,7 @@ export const DetailHeader: React.FC<DetailHeaderProps> = ({
                 <span>{article.rating_avg.toFixed(1)}</span>
               </div>
               <span className="text-[10px] tracking-widest text-zinc-300 uppercase sm:text-[11px]">
-                Reyting:
+                {t("articles.detail.rating")}:
               </span>
             </div>
           </div>

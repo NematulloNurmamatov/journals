@@ -1,54 +1,89 @@
-import { Plus, ArrowUpRight } from "lucide-react";
-import Image from "next/image";
+"use client";
+import { useState } from "react";
 import scopusLogo from "@/assets/image/scopus.png";
 import wosLogo from "@/assets/image/web.png";
 import { ProfilePageTitle } from "@/components/layouts/profile/profile-page-title";
-import { GradientButton } from "@/components/ui";
+import { message } from "antd";
+import { useTranslation } from "@/contexts/TranslationContext";
+import { useUpdateResearchMetric } from "@/lib/api/hooks";
+import { UserProfileData } from "@/types/user-type/userProfileType";
 
-export function ResearchMetrics() {
+// Imported sub-components
+import { MetricCard } from "./MetricCard";
+import { MetricEditDialog } from "./MetricEditDialog";
+
+interface ResearchMetricsProps {
+  userData: UserProfileData;
+}
+
+export function ResearchMetrics({ userData }: ResearchMetricsProps) {
+  const { t } = useTranslation();
+  const updateMetric = useUpdateResearchMetric();
+  const [editingMetric, setEditingMetric] = useState<{
+    source: string;
+    label: string;
+    hIndex: number;
+    url: string;
+  } | null>(null);
+
+  const scopus = userData.research_metrics?.find((m) => m.source === "SCOPUS");
+  const wos = userData.research_metrics?.find((m) => m.source === "WOS");
+
+  const handleOpenModal = (source: string, label: string, currentMetric?: any) => {
+    setEditingMetric({
+      source,
+      label,
+      hIndex: currentMetric?.h_index || 0,
+      url: currentMetric?.profile_url || "",
+    });
+  };
+
+  const handleSave = async () => {
+    if (!editingMetric) return;
+
+    try {
+      await updateMetric.mutateAsync({
+        h_index: editingMetric.hIndex,
+        profile_url: editingMetric.url,
+        source: editingMetric.source,
+      });
+      message.success(t("profile.personalInfo.updateSuccess"));
+      setEditingMetric(null);
+    } catch (error) {
+      message.error(t("profile.personalInfo.updateError"));
+    }
+  };
+
   return (
     <div className="space-y-6">
       <ProfilePageTitle title="H-Index Scopus va WoS" />
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {/* Scopus Card */}
-        <div className="bg-brand-foreground relative">
-          <div className="flex">
-            <div className="relative h-40 w-40">
-              <Image src={scopusLogo} alt="Scopus" fill className="h-full w-full object-cover" />
-            </div>
-            <div className="space-y-4 p-4">
-              <p className="text-brand text-xl font-semibold">0</p>
-              <p className="text-primary/70 text-lg font-medium">Scopus</p>
-
-              <div className="absolute right-4 bottom-4">
-                <GradientButton variant="ghost" className="text-end">
-                  <Plus className="h-6 w-6 text-blue-500" />
-                </GradientButton>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Web of Science Card */}
-        <div className="bg-brand-foreground relative">
-          <div className="flex">
-            <div className="relative h-40 w-40">
-              <Image src={wosLogo} alt="Scopus" fill className="h-full w-full object-cover" />
-            </div>
-            <div className="space-y-4 p-4">
-              <p className="text-brand text-xl font-semibold">0</p>
-              <p className="text-primary/70 text-lg font-medium">Web of Science</p>
-
-              <div className="absolute right-4 bottom-4">
-                <GradientButton variant="ghost" className="text-end">
-                  <ArrowUpRight className="h-6 w-6 text-blue-500" />
-                </GradientButton>
-              </div>
-            </div>
-          </div>
-        </div>
+        <MetricCard
+          logo={scopusLogo}
+          sourceName="Scopus"
+          hIndex={scopus?.h_index || 0}
+          url={scopus?.profile_url}
+          onEdit={() => handleOpenModal("SCOPUS", "SCOPUS", scopus)}
+        />
+        <MetricCard
+          logo={wosLogo}
+          sourceName="Web of Science"
+          hIndex={wos?.h_index || 0}
+          url={wos?.profile_url}
+          onEdit={() => handleOpenModal("WOS", "WoS", wos)}
+        />
       </div>
+
+      <MetricEditDialog
+        isOpen={!!editingMetric}
+        onOpenChange={(open) => !open && setEditingMetric(null)}
+        metric={editingMetric}
+        onMetricChange={setEditingMetric}
+        onSave={handleSave}
+        isLoading={updateMetric.isPending}
+        t={t}
+      />
     </div>
   );
 }

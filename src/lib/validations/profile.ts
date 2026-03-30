@@ -8,7 +8,10 @@ export const userProfileSchema = z.object({
   orcid_id: z.string().optional(),
   academic_degree: z.string().optional(),
   academic_title: z.string().optional(),
-  birth_date: z.string().optional(), // Adding as optional since it's in UI but not in types yet
+  city: z.string().optional(),
+  first_name: z.string().optional(),
+  last_name: z.string().optional(),
+  patronymic: z.string().optional(),
 });
 
 export type UserProfileFormValues = z.infer<typeof userProfileSchema>;

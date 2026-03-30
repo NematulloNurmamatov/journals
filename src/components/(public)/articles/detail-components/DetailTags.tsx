@@ -1,26 +1,27 @@
 "use client";
 
 import React from "react";
-import { StudyField } from "@/types";
-import { getLocalizedContent } from "@/utils/formatters";
 import { Tag } from "@/components/ui/Tag";
 import { SectionHeader } from "@/components/shared";
 
+import { useTranslation } from "@/contexts/TranslationContext";
+
 interface DetailTagsProps {
-  studyFields: StudyField[] | null;
-  locale: string;
+  tags: string[] | null;
 }
 
-export const DetailTags: React.FC<DetailTagsProps> = ({ studyFields, locale }) => {
-  if (studyFields?.length === 0) {
+export const DetailTags: React.FC<DetailTagsProps> = ({ tags }) => {
+  const { t } = useTranslation();
+
+  if (tags?.length === 0) {
     return null;
   }
   return (
     <section>
-      <SectionHeader title="Teglar" />
+      <SectionHeader title={t("articles.detail.tags")} />
       <div className="flex flex-wrap gap-2">
-        {(studyFields || []).map((field: StudyField) => (
-          <Tag key={field.id}>{getLocalizedContent(field.name, locale)}</Tag>
+        {(tags || []).map((tag: string) => (
+          <Tag key={tag}>#{tag}</Tag>
         ))}
       </div>
     </section>

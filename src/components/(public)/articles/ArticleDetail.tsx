@@ -22,10 +22,11 @@ import { DetailAuthors } from "./detail-components/DetailAuthors";
 import { DetailReferences } from "./detail-components/DetailReferences";
 import { DetailTags } from "./detail-components/DetailTags";
 import { ReviewsSection } from "@/components/(public)/home/reviews";
+import { DetailStudyFields } from "./detail-components/DetailStudyFields";
 
 const ArticleDetail = () => {
   const { id } = useParams();
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
   const { data: response, isLoading, error } = useArticleDetail(id as string);
   const article = response?.data;
 
@@ -60,8 +61,8 @@ const ArticleDetail = () => {
   if (error || !article) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center p-4">
-        <h1 className="mb-4 text-2xl font-bold text-zinc-800">Maqola topilmadi</h1>
-        <p className="text-zinc-500">Kechirasiz, so'ralgan maqola tizimda mavjud emas.</p>
+        <h1 className="mb-4 text-2xl font-bold text-zinc-800">{t("articles.notFoundTitle")}</h1>
+        <p className="text-zinc-500">{t("articles.notFoundDescription")}</p>
       </div>
     );
   }
@@ -98,7 +99,9 @@ const ArticleDetail = () => {
             />
             <DetailAuthors authors={article.co_authors} />
             <DetailReferences references={article.references} />
-            <DetailTags studyFields={article.study_fields} locale={locale} />
+            <DetailTags tags={article.tags} />
+            <DetailStudyFields studyFields={article.study_fields} locale={locale} />
+
             <ReviewsSection journal={article.journal} />
           </main>
         </div>

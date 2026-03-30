@@ -1,24 +1,24 @@
+"use client";
 import { useState, useRef } from "react";
-import { User, Trash2, Camera, Loader2 } from "lucide-react";
-import Image from "next/image";
+import { User, Camera, Loader2 } from "lucide-react";
 import { FILE_URL } from "@/constants";
 import { GradientButton } from "@/components/ui";
+import ImgCrop from "antd-img-crop";
+import { Upload } from "antd";
+import Image from "next/image";
 
 interface ProfilePictureUploadProps {
   photoUrl?: string;
   onFileSelect?: (file: File) => void;
-  onDelete?: () => void;
   isLoading?: boolean;
 }
 
 export function ProfilePictureUpload({
   photoUrl,
   onFileSelect,
-  onDelete,
   isLoading = false,
 }: ProfilePictureUploadProps) {
   const [imgError, setImgError] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const lastPhotoUrl = useRef(photoUrl);
 
   if (lastPhotoUrl.current !== photoUrl) {
@@ -33,22 +33,23 @@ export function ProfilePictureUpload({
         : FILE_URL + photoUrl
       : null;
 
-  const handleUploadClick = () => {
-    fileInputRef.current?.click();
+  const handleBeforeUpload = (file: any) => {
+    if (onFileSelect) {
+      onFileSelect(file as File);
+    }
+    return false; // Prevent default upload behavior
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file && onFileSelect) {
-      onFileSelect(file);
-      // Clear the input so the same file can be selected again
-      if (fileInputRef.current) fileInputRef.current.value = "";
-    }
+  const uploadProps = {
+    accept: "image/png, image/jpeg, image/jpg",
+    showUploadList: false,
+    beforeUpload: handleBeforeUpload,
+    disabled: isLoading,
   };
 
   return (
     <div className="flex flex-col items-center gap-4 md:flex-row md:items-start md:gap-6">
-      <div className="group relative flex h-32 w-32 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-gray-100 bg-gray-50 md:h-32 md:w-32">
+      <div className="group relative flex h-32 w-32 shrink-0 items-center justify-center overflow-hidden border border-gray-100 bg-gray-50 md:h-32 md:w-32">
         {avatarUrl ? (
           <Image
             src={avatarUrl}
@@ -59,15 +60,34 @@ export function ProfilePictureUpload({
             onError={() => setImgError(true)}
           />
         ) : (
-          <User className="text-primary/40 h-16 w-16" />
+          <div className="flex h-32 w-32 items-center justify-center">
+            <User className="text-primary/40 h-16 w-16" />
+          </div>
         )}
 
         {/* Hover Overlay */}
-        <div
-          onClick={handleUploadClick}
-          className="absolute inset-0 flex cursor-pointer items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100"
-        >
-          <Camera className="h-8 w-8 text-white" />
+        <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity group-hover:opacity-100">
+          <ImgCrop
+            rotationSlider
+            showGrid
+            showReset
+            modalTitle="Rasmni kesish"
+            modalOk="Saqlash"
+            modalCancel="Bekor qilish"
+            cropShape="rect"
+            quality={1}
+            cropperProps={{ objectFit: "contain" } as any}
+            modalProps={
+              { styles: { body: { height: "auto", minHeight: 300, maxHeight: "70vh" } } } as any
+            }
+          >
+            <Upload
+              {...uploadProps}
+              className="flex h-full w-full cursor-pointer items-center justify-center"
+            >
+              <Camera className="h-8 w-8 cursor-pointer text-white" />
+            </Upload>
+          </ImgCrop>
         </div>
 
         {/* Loading Overlay */}
@@ -82,32 +102,32 @@ export function ProfilePictureUpload({
         <div className="space-y-2">
           <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">Profil uchun rasm</h3>
           <p className="max-w-xs text-sm font-normal text-zinc-500 dark:text-zinc-400">
-            Fayl hajmi 1mb dan oshmasligi kerak.
+            Fayl hajmi 2MB dan oshmasligi kerak.
             <br className="hidden md:block" /> Qabul qilinadigan format: .png, .jpeg, .jpg
           </p>
         </div>
 
         <div className="flex w-full items-center justify-center gap-3 md:justify-start">
-          <input
-            type="file"
-            ref={fileInputRef}
-            onChange={handleFileChange}
-            accept="image/png, image/jpeg"
-            className="hidden"
-          />
-          <GradientButton onClick={handleUploadClick} disabled={isLoading} className="px-8">
-            {isLoading ? "Yuklanmoqda..." : "Yuklash"}
-          </GradientButton>
-          {photoUrl && (
-            <GradientButton
-              variant="error-outline"
-              onClick={onDelete}
-              disabled={isLoading}
-              className="px-4"
-            >
-              <Trash2 className="h-5 w-5" />
-            </GradientButton>
-          )}
+          <ImgCrop
+            rotationSlider
+            showGrid
+            showReset
+            modalTitle="Rasmni kesish"
+            modalOk="Saqlash"
+            modalCancel="Bekor qilish"
+            cropShape="rect"
+            quality={1}
+            cropperProps={{ objectFit: "contain" } as any}
+            modalProps={
+              { styles: { body: { height: "auto", minHeight: 300, maxHeight: "70vh" } } } as any
+            }
+          >
+            <Upload {...uploadProps}>
+              <GradientButton disabled={isLoading} className="cursor-pointer px-8">
+                {isLoading ? "Yuklanmoqda..." : "Rasm yuklash"}
+              </GradientButton>
+            </Upload>
+          </ImgCrop>
         </div>
       </div>
     </div>

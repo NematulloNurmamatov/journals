@@ -5,6 +5,8 @@ import star from "@/assets/image/icon/star-fill.svg";
 import avatarnul from "@/assets/image/img/user-3-fill.svg";
 import calendar from "@/assets/image/icon/calendar.svg";
 
+import { useTranslation } from "@/contexts/TranslationContext";
+
 export interface ReviewCardProps {
   userName: string;
   rating: number;
@@ -26,6 +28,8 @@ export function ReviewCard({
   onDelete,
   isDeleting,
 }: ReviewCardProps) {
+  const { t } = useTranslation();
+
   return (
     <article className="mb-3 sm:mb-4">
       <div className="border border-zinc-200/50 bg-white p-3 sm:p-5 dark:border-zinc-700/50 dark:bg-zinc-800">
@@ -83,7 +87,7 @@ export function ReviewCard({
                 disabled={isDeleting}
                 className="font-ibm-sans text-base font-normal text-red-400 underline transition-colors hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {isDeleting ? "O'chirilmoqda..." : "O'chirish"}
+                {isDeleting ? t("articles.reviews.deleting") : t("common.delete")}
               </button>
             </div>
           )}

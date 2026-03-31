@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { AlertCircle } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { GradientButton } from "@/components/ui/GradientButton";
 import Link from "next/link";
 
 import { useTranslation } from "@/contexts/TranslationContext";
@@ -38,9 +38,9 @@ export function SubmissionGuidelineModal({
         </DialogHeader>
 
         <div className="space-y-8">
-          <div className="rounded-2xl border border-[#FFE7A5] bg-[#FFFBEB] p-6 md:p-8">
+          <div className="border border-[#FFE7A5] bg-[#FFFBEB] p-2 md:p-4">
             <div className="flex gap-4 md:gap-6">
-              <AlertCircle className="mt-1 h-8 w-8 shrink-0 text-[#F59E0B] md:h-10 md:w-10" />
+              <AlertCircle className="mt-1 h-6 w-6 shrink-0 text-[#F59E0B] md:h-8 md:w-8" />
               <div className="space-y-3">
                 <h3 className="text-xl font-bold text-zinc-900 md:text-2xl">
                   {t("submissionModal.infoTitle")}
@@ -57,7 +57,7 @@ export function SubmissionGuidelineModal({
               <input
                 type="checkbox"
                 id="agreed"
-                className="peer h-6 w-6 cursor-pointer appearance-none rounded border-2 border-zinc-300 transition-all checked:border-blue-500 checked:bg-blue-500"
+                className="peer h-6 w-6 cursor-pointer appearance-none border-2 border-zinc-300 transition-all checked:border-blue-500 checked:bg-blue-500"
                 checked={agreed}
                 onChange={(e) => setAgreed(e.target.checked)}
               />
@@ -92,18 +92,13 @@ export function SubmissionGuidelineModal({
             </label>
           </div>
 
-          <Button
+          <GradientButton
             onClick={handleConfirm}
             disabled={!agreed}
-            className="h-14 w-full rounded-lg text-lg font-bold transition-all md:w-auto md:px-12 md:text-xl"
-            style={{
-              backgroundColor: agreed ? "#93C5FD" : "#BFDBFE",
-              color: "white",
-              boxShadow: agreed ? "0 4px 14px 0 rgba(147, 197, 253, 0.39)" : "none",
-            }}
+            className="h-14 w-full rounded-none text-lg font-bold transition-all md:w-auto md:px-12 md:text-xl"
           >
             {t("submissionModal.button")}
-          </Button>
+          </GradientButton>
         </div>
       </DialogContent>
     </Dialog>

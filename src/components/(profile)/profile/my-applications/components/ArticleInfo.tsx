@@ -1,58 +1,66 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { ProfilePageTitle } from "@/components/layouts/profile/profile-page-title";
+import { ArticleData } from "@/types";
 
-interface ArticleDetailItem {
-  label: string;
-  value: string;
+interface ArticleInfoProps {
+  article: ArticleData;
 }
 
-const articleDetails: ArticleDetailItem[] = [
-  {
-    label: "Maqola nomi (Uzbek)",
-    value:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500",
-  },
-  {
-    label: "Maqola nomi (Russian)",
-    value:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500",
-  },
-  {
-    label: "Maqola nomi (English)",
-    value:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500",
-  },
-  {
-    label: "Fan yunalishi",
-    value: "Amaliy matematika",
-  },
-  {
-    label: "Tili",
-    value: "Uzbek",
-  },
-  {
-    label: "Kalit so'zlar",
-    value: "#Technology, #Suniy #intelekt, #matematika",
-  },
-  {
-    label: "Maqola annotatsiyasi (Uzbek)",
-    value:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
-  },
-  {
-    label: "Maqola annotatsiyasi (Russian)",
-    value:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
-  },
-  {
-    label: "Maqola annotatsiyasi (English)",
-    value:
-      "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.",
-  },
-];
-
-export function ArticleInfo() {
+export function ArticleInfo({ article }: ArticleInfoProps) {
+  const articleDetails: { label: string; value: ReactNode }[] = [
+    {
+      label: "Maqola nomi (Uzbek)",
+      value: article?.name?.uz || "-",
+    },
+    {
+      label: "Maqola nomi (Russian)",
+      value: article?.name?.ru || "-",
+    },
+    {
+      label: "Maqola nomi (English)",
+      value: article?.name?.en || "-",
+    },
+    {
+      label: "Fan yunalishi",
+      value: article?.study_fields?.map((field) => field?.name?.uz).join(", ") || "-",
+    },
+    {
+      label: "Tili",
+      value: article?.language?.name?.uz || "-",
+    },
+    {
+      label: "Kalit so'zlar",
+      value: article?.tags?.join(", ") || "-",
+    },
+    {
+      label: "Maqola annotatsiyasi (Uzbek)",
+      value: article?.annotation?.uz || "-",
+    },
+    {
+      label: "Maqola annotatsiyasi (Russian)",
+      value: article?.annotation?.ru || "-",
+    },
+    {
+      label: "Maqola annotatsiyasi (English)",
+      value: article?.annotation?.en || "-",
+    },
+    {
+      label: "Foydalanilgan adabiyotlar",
+      value: article?.references?.length ? (
+        <div className="space-y-2">
+          {article.references.map((reference, index) => (
+            <div key={reference.id ?? index} className="leading-relaxed">
+              {reference.name?.trim() || "—"}
+            </div>
+          ))}
+        </div>
+      ) : (
+        "-"
+      ),
+    },
+  ];
   return (
     <div className="space-y-2 md:space-y-4">
       <ProfilePageTitle title="Maqola ma'lumotlari" />

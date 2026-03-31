@@ -10,12 +10,22 @@ export const articleKeys = {
   detail: (id: string | number) => [...articleKeys.details(), id] as const,
   myApplications: (params?: { page?: number; page_size?: number }) =>
     [...articleKeys.all, "myApplications", params] as const,
+  myApplicationDetail: (applicationId: number) =>
+    [...articleKeys.all, "myApplicationDetail", applicationId] as const,
 };
 
 export const useMyApplications = (params?: { page?: number; page_size?: number }) => {
   return useQuery({
     queryKey: articleKeys.myApplications(params),
     queryFn: () => articleService.getMyApplications(params),
+  });
+};
+
+export const useMyApplicationDetail = (applicationId: number) => {
+  return useQuery({
+    queryKey: articleKeys.myApplicationDetail(applicationId),
+    queryFn: () => articleService.getMyApplicationDetail(applicationId),
+    enabled: !!applicationId,
   });
 };
 

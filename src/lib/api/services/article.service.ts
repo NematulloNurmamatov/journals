@@ -5,6 +5,7 @@ import {
   ArticleDetailResponse,
   ArticleCreateRequest,
   MyApplicationsResponse,
+  MyApplicationDetailResponse,
 } from "@/types";
 
 const url = {
@@ -12,6 +13,7 @@ const url = {
   detail: (id: string | number) => `/articles/detail/${id}`,
   create: (journalId: number) => `/article-application/submit/${journalId}`,
   myApplications: "/my-application/list",
+  getMyApplicationDetail: (applicationId: number) => `/my-application/detail/${applicationId}`,
 };
 
 export const articleService = {
@@ -29,6 +31,13 @@ export const articleService = {
     const response = await apiClient.get<MyApplicationsResponse>(url.myApplications, {
       params,
     });
+    return response.data;
+  },
+
+  getMyApplicationDetail: async (applicationId: number): Promise<MyApplicationDetailResponse> => {
+    const response = await apiClient.get<MyApplicationDetailResponse>(
+      url.getMyApplicationDetail(applicationId),
+    );
     return response.data;
   },
 

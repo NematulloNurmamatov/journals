@@ -35,18 +35,10 @@ export function MyApplications() {
         "Nomsiz maqola";
 
       const stageMap: Record<number, { title: string; color: string }> = {
-        [StageType.Submission]: { title: t(StageLabel.Submission), color: "text-zinc-500" },
-        [StageType.TechnicalReview]: {
-          title: t(StageLabel.TechnicalReview),
-          color: "text-blue-500",
-        },
-        [StageType.PlagiarismCheck]: {
-          title: t(StageLabel.PlagiarismCheck),
-          color: "text-orange-500",
-        },
-        [StageType.Review]: { title: t(StageLabel.Review), color: "text-purple-500" },
-        [StageType.Payment]: { title: t(StageLabel.Payment), color: "text-blue-600" },
-        [StageType.Final]: { title: t(StageLabel.Final), color: "text-green-600" },
+        [StageType.TechnicalReview]: { title: t(StageLabel.Submission), color: "text-zinc-500" },
+        [StageType.Review]: { title: t(StageLabel.TechnicalReview), color: "text-blue-500" },
+        [StageType.Payment]: { title: t(StageLabel.PlagiarismCheck), color: "text-orange-500" },
+        [StageType.Publish]: { title: t(StageLabel.Review), color: "text-purple-500" },
       };
 
       const currentStageInfo = stageMap[item.current_stage?.stage] || {

@@ -108,11 +108,15 @@ const ArticleSubmissionModal: React.FC<ArticleSubmissionModalProps> = ({
             </div>
             <div className="flex-1">
               <p className="mb-2 text-base font-medium text-red-600">
-                {isEdit ? "Maqolani yangilashda xatolik yuz berdi" : "Maqola topshirishda xatolik yuz berdi"}
+                {isEdit
+                  ? "Maqolani yangilashda xatolik yuz berdi"
+                  : "Maqola topshirishda xatolik yuz berdi"}
               </p>
               <p className="text-sm text-gray-600">
                 {errorMessage ||
-                  (isEdit ? "Maqolani yangilashda xatolik yuz berdi" : "Maqola topshirishda xatolik yuz berdi")}
+                  (isEdit
+                    ? "Maqolani yangilashda xatolik yuz berdi"
+                    : "Maqola topshirishda xatolik yuz berdi")}
               </p>
             </div>
           </div>

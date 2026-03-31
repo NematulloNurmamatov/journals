@@ -46,8 +46,7 @@ export const FileUpload = ({
   articleIdForPresignedPreview,
 }: FileUploadProps) => {
   const { mutate: uploadFile, isPending: isUploading } = useUploadFile();
-  const { mutate: articleViewUrlMutate, isPending: isArticleViewUrlPending } =
-    useArticleViewUrl();
+  const { mutate: articleViewUrlMutate, isPending: isArticleViewUrlPending } = useArticleViewUrl();
   const [presignedPreviewUrl, setPresignedPreviewUrl] = useState<string | null>(null);
   const [file, setFile] = useState<File | string | null | undefined>(value);
   const [localFile, setLocalFile] = useState<File | null>(null);
@@ -187,7 +186,7 @@ export const FileUpload = ({
   };
 
   const previewFileSource =
-    preferLocalPreview && localFile ? localFile : presignedPreviewUrl ?? file;
+    preferLocalPreview && localFile ? localFile : (presignedPreviewUrl ?? file);
 
   return (
     <>
@@ -207,10 +206,11 @@ export const FileUpload = ({
           }}
           onDrop={handleDrop}
           onClick={() => !isUploading && fileInputRef.current?.click()}
-          className={`border-gray-foreground relative flex min-h-[120px] flex-1 cursor-pointer flex-col items-center justify-center overflow-hidden border-2 border-dashed bg-white p-6 transition-all duration-300 ${isDragging
+          className={`border-gray-foreground relative flex min-h-[120px] flex-1 cursor-pointer flex-col items-center justify-center overflow-hidden border-2 border-dashed bg-white p-6 transition-all duration-300 ${
+            isDragging
               ? "border-primary bg-primary/10 scale-[1.01] border-2"
               : "border-border bg-transparent"
-            }`}
+          }`}
         >
           {!isUploading ? (
             <div className="animate-in fade-in z-10 flex w-full flex-col items-center text-center duration-300">

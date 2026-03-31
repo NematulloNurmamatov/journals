@@ -92,11 +92,7 @@ export function ArticleSubmissionForm<T extends FieldValues>({
         <h2 className="text-primary text-3xl font-normal">{title}</h2>
       </div>
       <Form {...form}>
-        <form
-          onSubmit={form.handleSubmit(onSubmit, onInvalid)}
-          className="mt-6 w-full"
-          noValidate
-        >
+        <form onSubmit={form.handleSubmit(onSubmit, onInvalid)} className="mt-6 w-full" noValidate>
           <div className="w-full space-y-4">
             <div className="grid w-full grid-cols-1 items-start gap-6 sm:grid-cols-3">
               <FormField
@@ -334,8 +330,8 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                         key={`content_file_${journalId ?? "na"}_${mode}`}
                         value={
                           ((value as string | null | undefined) ?? existingContentFile ?? null) as
-                          | string
-                          | null
+                            | string
+                            | null
                         }
                         onChange={onChange}
                         bucket="PRIVATE"
@@ -372,8 +368,8 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                           key={`expert_conclusion_${journalId ?? "na"}_${mode}`}
                           value={
                             ((value as string | null | undefined) ?? existingExpertFile ?? null) as
-                            | string
-                            | null
+                              | string
+                              | null
                           }
                           onChange={onChange}
                           bucket="PUBLIC"

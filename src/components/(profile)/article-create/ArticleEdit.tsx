@@ -60,8 +60,11 @@ interface ArticleEditProps {
 
 const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
   const router = useRouter();
-  const { data: detailResponse, isLoading: isDetailLoading, isError: isDetailError } =
-    useMyApplicationDetail(applicationId);
+  const {
+    data: detailResponse,
+    isLoading: isDetailLoading,
+    isError: isDetailError,
+  } = useMyApplicationDetail(applicationId);
   const application = detailResponse?.data;
 
   const journalId = application?.journal_id;
@@ -127,9 +130,7 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
 
     const rawStudyIds = (article.study_fields || []).map((f) => f.id);
     const study_fields_ids =
-      childrenIds.size > 0
-        ? rawStudyIds.filter((id) => childrenIds.has(id))
-        : rawStudyIds;
+      childrenIds.size > 0 ? rawStudyIds.filter((id) => childrenIds.has(id)) : rawStudyIds;
 
     const refs =
       article.references?.map((r) => (typeof r === "object" && r && "name" in r ? r.name : "")) ||
@@ -206,7 +207,7 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
 
       const coAuthorIds = addedAuthors.map((author) => author.id);
 
-      const hadExpertBefore = !!(application?.article?.expert_conclusion_file?.trim());
+      const hadExpertBefore = !!application?.article?.expert_conclusion_file?.trim();
       const expert_conclusion_file =
         resolvedExpert && resolvedExpert.trim() !== "" ? resolvedExpert : null;
       const expert_conclusion_file_clear = hadExpertBefore && !expert_conclusion_file;

@@ -10,7 +10,9 @@ export default function ArticleEditPage() {
 
   if (!params?.id || Number.isNaN(applicationId)) {
     return (
-      <div className="py-10 text-center text-zinc-600">Ariza identifikatori noto&apos;g&apos;ri.</div>
+      <div className="py-10 text-center text-zinc-600">
+        Ariza identifikatori noto&apos;g&apos;ri.
+      </div>
     );
   }
 

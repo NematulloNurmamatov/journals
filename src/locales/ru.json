@@ -179,5 +179,29 @@
         "errorDelete": "Ошибка при удалении"
       }
     }
+  },
+  "myApplications": {
+    "title": "Мои заявки",
+    "searchPlaceholder": "Поиск...",
+    "table": {
+      "number": "№",
+      "articleName": "Название статьи",
+      "submittedDate": "Дата подачи",
+      "status": "Статус"
+    },
+    "stages": {
+      "submission": "Информация о заявке",
+      "technicalReview": "Техническая экспертиза",
+      "plagiarismCheck": "Проверка на плагиат",
+      "review": "Этап проверки (рецензии)",
+      "payment": "Этап оплаты",
+      "final": "Финальный этап",
+      "unknown": "Неизвестно"
+    },
+    "statuses": {
+      "pending": "В процессе",
+      "completed": "Подтверждено",
+      "rejected": "Отклонено"
+    }
   }
 }

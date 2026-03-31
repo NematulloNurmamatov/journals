@@ -179,5 +179,29 @@
         "errorDelete": "O'chirishda xatolik yuz berdi"
       }
     }
+  },
+  "myApplications": {
+    "title": "Mening arizalarim",
+    "searchPlaceholder": "Izlash...",
+    "table": {
+      "number": "№",
+      "articleName": "Maqola nomi",
+      "submittedDate": "Yuborilgan sana",
+      "status": "Holati"
+    },
+    "stages": {
+      "submission": "Ariza ma'lumoti",
+      "technicalReview": "Texnik ekspertiza",
+      "plagiarismCheck": "Plagiatga tekshirish",
+      "review": "Taqriz bosqichi",
+      "payment": "To'lov bosqichi",
+      "final": "Yakuniy bosqich",
+      "unknown": "Noma'lum"
+    },
+    "statuses": {
+      "pending": "Jarayonda",
+      "completed": "Tasdiqlandi",
+      "rejected": "Rad etildi"
+    }
   }
 }

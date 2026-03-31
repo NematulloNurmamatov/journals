@@ -32,7 +32,7 @@ export function SubmissionGuidelineModal({
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-4xl rounded-none border-none p-8 outline-none md:min-w-2xl">
         <DialogHeader className="mb-6">
-          <DialogTitle className="font-ibm-sans text-brand text-2xl font-bold tracking-tight uppercase">
+          <DialogTitle className="font-ibm-sans text-brand text-xl font-bold tracking-tight uppercase">
             {t("submissionModal.title")}
           </DialogTitle>
         </DialogHeader>
@@ -42,7 +42,7 @@ export function SubmissionGuidelineModal({
             <div className="flex gap-4 md:gap-6">
               <AlertCircle className="mt-1 h-6 w-6 shrink-0 text-[#F59E0B] md:h-8 md:w-8" />
               <div className="space-y-3">
-                <h3 className="text-xl font-bold text-zinc-900 md:text-2xl">
+                <h3 className="text-lg font-bold text-zinc-900 md:text-xl">
                   {t("submissionModal.infoTitle")}
                 </h3>
                 <p className="text-base leading-relaxed text-zinc-700 md:text-lg">
@@ -53,11 +53,11 @@ export function SubmissionGuidelineModal({
           </div>
 
           <div className="flex items-center gap-4 py-2">
-            <div className="relative flex h-6 w-6 items-center justify-center">
+            <div className="relative flex h-5 w-5 items-center justify-center">
               <input
                 type="checkbox"
                 id="agreed"
-                className="peer h-6 w-6 cursor-pointer appearance-none border-2 border-zinc-300 transition-all checked:border-blue-500 checked:bg-blue-500"
+                className="peer h-5 w-5 cursor-pointer appearance-none border-2 border-zinc-300 transition-all checked:border-blue-500 checked:bg-blue-500"
                 checked={agreed}
                 onChange={(e) => setAgreed(e.target.checked)}
               />
@@ -76,7 +76,7 @@ export function SubmissionGuidelineModal({
             </div>
             <label
               htmlFor="agreed"
-              className="cursor-pointer text-lg font-medium text-zinc-900 md:text-xl"
+              className="cursor-pointer text-base font-medium text-zinc-900 md:text-lg"
             >
               {t("submissionModal.checkboxText")}
               <Link

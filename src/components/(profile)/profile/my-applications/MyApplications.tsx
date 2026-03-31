@@ -1,96 +1,87 @@
 "use client";
-
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Search } from "lucide-react";
+import { fullDateTimeFormat } from "@/utils/dateFormats";
 import { ProfilePageTitle } from "@/components/layouts/profile/profile-page-title";
 import { Input } from "@/components/ui/input";
-import { Search } from "lucide-react";
 import TableComponent from "@/components/table/TableComponent";
-import { useColumns, Application } from "./components";
-import { useRouter } from "next/navigation";
-
-// Mock Data
-const applications: Application[] = [
-  {
-    id: 1,
-    title:
-      "O'zbekiston Yengil sanoatining tiklangan va rivojlangan ishlab chiqarish korxonalarining roli",
-    date: "12.05.2025",
-    status: {
-      stage: "Texnik ekspertiza",
-      detail: "Jarayonda",
-      color: "text-orange-500",
-    },
-  },
-  {
-    id: 2,
-    title: "O'zbek adabiyotida o'rin olgan qiziqarli hikoyalar",
-    date: "21.04.2025",
-    status: {
-      stage: "Taqrizlash bosqichi",
-      detail: "Rad etilgan",
-      color: "text-red-500",
-    },
-  },
-  {
-    id: 3,
-    title: "An'anaviy muzika asarlarining tushuntirishlari",
-    date: "30.06.2025",
-    status: {
-      stage: "O'rganish jarayoni",
-      detail: "Davom etmoqda",
-      color: "text-orange-500",
-    },
-  },
-  {
-    id: 4,
-    title: "Zamonaviy san'at va uning tarixi",
-    date: "15.05.2025",
-    status: {
-      stage: "Tahlil qilingan",
-      detail: "Tugallandi",
-      color: "text-green-500",
-    },
-  },
-  {
-    id: 5,
-    title: "O'zbekistonning tarixiy joylari",
-    date: "10.07.2025",
-    status: {
-      stage: "Natijalar taqdimoti",
-      detail: "Rejalashtirilmoqda",
-      color: "text-orange-500",
-    },
-  },
-  {
-    id: 6,
-    title: "Toshkentning arxitekturasi va madaniyati",
-    date: "22.08.2025",
-    status: {
-      stage: "O'zgarishlar kiritish",
-      detail: "Tugallandi",
-      color: "text-green-500",
-    },
-  },
-];
+import { useColumns } from "./components";
+import { useMyApplications } from "@/lib/api/hooks";
+import { useTranslation } from "@/contexts/TranslationContext";
+import { StageLabel, StageStatus, StageType, StatusLabel } from "@/types";
 
 export function MyApplications() {
   const router = useRouter();
+  const { locale, t } = useTranslation();
+  const [params, setParams] = useState({ page: 1, page_size: 10 });
+
+  const { data, isLoading } = useMyApplications(params);
 
   const pagination = {
-    page: 1,
-    pageSize: 10,
-    total: applications.length,
+    page: params.page,
+    pageSize: params.page_size,
+    total: data?.data?.total || 0,
   };
 
-  const columns = useColumns({ pagination });
+  const columns = useColumns({ t, pagination });
+
+  // Map API items to Application interface
+  const applications =
+    data?.data?.items?.map((item) => {
+      const title =
+        item.article?.name?.[locale as "uz" | "ru" | "en"] ||
+        item.article?.name?.uz ||
+        "Nomsiz maqola";
+
+      const stageMap: Record<number, { title: string; color: string }> = {
+        [StageType.Submission]: { title: t(StageLabel.Submission), color: "text-zinc-500" },
+        [StageType.TechnicalReview]: {
+          title: t(StageLabel.TechnicalReview),
+          color: "text-blue-500",
+        },
+        [StageType.PlagiarismCheck]: {
+          title: t(StageLabel.PlagiarismCheck),
+          color: "text-orange-500",
+        },
+        [StageType.Review]: { title: t(StageLabel.Review), color: "text-purple-500" },
+        [StageType.Payment]: { title: t(StageLabel.Payment), color: "text-blue-600" },
+        [StageType.Final]: { title: t(StageLabel.Final), color: "text-green-600" },
+      };
+
+      const currentStageInfo = stageMap[item.current_stage?.stage] || {
+        title: t(StageLabel.Unknown),
+        color: "text-zinc-500",
+      };
+
+      const statusLabels: Record<number, string> = {
+        [StageStatus.Pending]: t(StatusLabel.Pending),
+        [StageStatus.Completed]: t(StatusLabel.Completed),
+        [StageStatus.Rejected]: t(StatusLabel.Rejected),
+      };
+
+      return {
+        id: item.id,
+        title,
+        date: item.article?.publication_date
+          ? fullDateTimeFormat(item.article.publication_date)
+          : "-",
+        status: {
+          stage: currentStageInfo.title,
+          detail: statusLabels[item.current_stage?.status] || "",
+          color: currentStageInfo.color,
+        },
+      };
+    }) || [];
 
   return (
     <div className="space-y-5">
       <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-        <ProfilePageTitle title="Mening arizalarim" />
+        <ProfilePageTitle title={t("myApplications.title")} />
         <div className="relative w-full md:w-80">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <Input
-            placeholder="Muallif nomini bilan izlash..."
+            placeholder={t("myApplications.searchPlaceholder")}
             className="border-zinc-200 bg-white pl-9"
           />
         </div>
@@ -100,9 +91,11 @@ export function MyApplications() {
         <TableComponent
           columns={columns}
           data={applications}
-          isLoading={false}
+          isLoading={isLoading}
           pagination={pagination}
-          showPagination={false}
+          showPagination={true}
+          setPage={(page) => setParams((prev) => ({ ...prev, page }))}
+          setPageSize={(page_size) => setParams((prev) => ({ ...prev, page_size }))}
           scroll={{ x: 960 }}
           onRow={(record) => ({
             className: "cursor-pointer hover:bg-zinc-50",

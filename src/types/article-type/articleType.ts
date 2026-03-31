@@ -78,6 +78,7 @@ export interface Article {
   rating_count: number;
   rating_sum: number;
   rating_avg: number;
+  article_author_affiliation: any | null;
   references: Reference[] | null;
 }
 

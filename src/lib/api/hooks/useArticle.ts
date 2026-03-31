@@ -8,6 +8,15 @@ export const articleKeys = {
   list: (params?: ArticleListParams) => [...articleKeys.lists(), params] as const,
   details: () => [...articleKeys.all, "detail"] as const,
   detail: (id: string | number) => [...articleKeys.details(), id] as const,
+  myApplications: (params?: { page?: number; page_size?: number }) =>
+    [...articleKeys.all, "myApplications", params] as const,
+};
+
+export const useMyApplications = (params?: { page?: number; page_size?: number }) => {
+  return useQuery({
+    queryKey: articleKeys.myApplications(params),
+    queryFn: () => articleService.getMyApplications(params),
+  });
 };
 
 export const useArticles = (params?: ArticleListParams) => {

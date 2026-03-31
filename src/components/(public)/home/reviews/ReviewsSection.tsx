@@ -4,6 +4,7 @@ import { SectionHeader } from "@/components/shared";
 import { PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "@/contexts/TranslationContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { getLocalizedContent, fullDateTimeFormat } from "@/utils";
 import { ArticleJournal } from "@/types";
 import { ReviewCard } from "./ReviewCard";
@@ -23,6 +24,7 @@ import { message } from "antd";
 export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { t, locale } = useTranslation();
+  const { isAuthenticated, openLoginModal } = useAuth();
   const reduxJournalId = useAppSelector(getJournalId);
 
   const journalId = journal?.id || reduxJournalId || undefined;
@@ -89,7 +91,7 @@ export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
       <SectionHeader
         title={t("articles.reviews.title")}
         buttonText={t("articles.reviews.writeReview")}
-        onButtonClick={() => setIsModalOpen(true)}
+        onButtonClick={isAuthenticated ? () => setIsModalOpen(true) : () => openLoginModal()}
         rightIcon={<PlusIcon size={20} />}
       />
 

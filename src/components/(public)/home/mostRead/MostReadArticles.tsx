@@ -4,6 +4,7 @@ import { MostReadArticleCard } from "./MostReadArticleCard";
 import { SectionHeader } from "@/components/shared";
 import { PlusIcon } from "lucide-react";
 import { useArticles } from "@/lib/api/hooks";
+import { useAuth } from "@/contexts/AuthContext";
 import { Article } from "@/types";
 import { useAppSelector } from "@/redux";
 import { getJournalId } from "@/redux/selectors/useJournalSelector";
@@ -15,6 +16,7 @@ interface MostReadArticlesProps {
 export function MostReadArticles({ journalId: propJournalId }: MostReadArticlesProps) {
   const reduxJournalId = useAppSelector(getJournalId);
   const journalId = propJournalId || reduxJournalId;
+  const { isAuthenticated, openLoginModal } = useAuth();
 
   const {
     data: response,
@@ -53,6 +55,8 @@ export function MostReadArticles({ journalId: propJournalId }: MostReadArticlesP
       <SectionHeader
         title="Eng ko'p o'qilgan maqolalar"
         buttonText="Maqola yuborish"
+        href={isAuthenticated ? "/article-create" : undefined}
+        onButtonClick={!isAuthenticated ? () => openLoginModal() : undefined}
         rightIcon={<PlusIcon size={20} />}
       />
       <ul className="flex flex-col gap-5">

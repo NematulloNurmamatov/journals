@@ -121,6 +121,9 @@
     }
   },
   "articles": {
+    "mostReadTitle": "Most Read Articles",
+    "submitButton": "Submit Article",
+    "errorLoading": "An error occurred while loading data",
     "searchPlaceholder": "Search by article title...",
     "sort": "Sort",
     "sortOptions": {
@@ -203,5 +206,14 @@
       "completed": "Approved",
       "rejected": "Rejected"
     }
+  },
+  "submissionModal": {
+    "title": "SUBMIT ARTICLE TO JOURNAL",
+    "infoTitle": "Read before submitting article",
+    "infoText": "Before submitting an article to the journal, please read this journal's article submission guidelines in detail. The guidelines provide full information about article requirements, formatting rules, and submission procedures.",
+    "checkboxText": "I have read the ",
+    "checkboxLink": "Guidelines",
+    "checkboxSuffix": " for authors",
+    "button": "Submit Article"
   }
 }

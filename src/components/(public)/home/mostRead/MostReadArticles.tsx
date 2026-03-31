@@ -8,6 +8,10 @@ import { useAuth } from "@/contexts/AuthContext";
 import { Article } from "@/types";
 import { useAppSelector } from "@/redux";
 import { getJournalId } from "@/redux/selectors/useJournalSelector";
+import { SubmissionGuidelineModal } from "@/components/shared";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface MostReadArticlesProps {
   journalId?: number;
@@ -17,6 +21,22 @@ export function MostReadArticles({ journalId: propJournalId }: MostReadArticlesP
   const reduxJournalId = useAppSelector(getJournalId);
   const journalId = propJournalId || reduxJournalId;
   const { isAuthenticated, openLoginModal } = useAuth();
+  const [isGuidelineModalOpen, setIsGuidelineModalOpen] = useState(false);
+  const router = useRouter();
+  const { t } = useTranslation();
+
+  const handleSubmissionClick = () => {
+    if (!isAuthenticated) {
+      setIsGuidelineModalOpen(true);
+    } else {
+      router.push("/article-create");
+    }
+  };
+
+  const handleConfirm = () => {
+    setIsGuidelineModalOpen(false);
+    openLoginModal();
+  };
 
   const {
     data: response,
@@ -41,7 +61,7 @@ export function MostReadArticles({ journalId: propJournalId }: MostReadArticlesP
   if (isError) {
     return (
       <div className="flex items-center justify-center py-10">
-        <p className="font-medium text-red-500">Ma&apos;lumot yuklashda xatolik yuz berdi</p>
+        <p className="font-medium text-red-500">{t("articles.errorLoading")}</p>
       </div>
     );
   }
@@ -53,11 +73,15 @@ export function MostReadArticles({ journalId: propJournalId }: MostReadArticlesP
   return (
     <section className="bg-zinc-100 dark:bg-zinc-900/30">
       <SectionHeader
-        title="Eng ko'p o'qilgan maqolalar"
-        buttonText="Maqola yuborish"
-        href={isAuthenticated ? "/article-create" : undefined}
-        onButtonClick={!isAuthenticated ? () => openLoginModal() : undefined}
+        title={t("articles.mostReadTitle")}
+        buttonText={t("articles.submitButton")}
+        onButtonClick={handleSubmissionClick}
         rightIcon={<PlusIcon size={20} />}
+      />
+      <SubmissionGuidelineModal
+        isOpen={isGuidelineModalOpen}
+        onClose={() => setIsGuidelineModalOpen(false)}
+        onConfirm={handleConfirm}
       />
       <ul className="flex flex-col gap-5">
         {articles.map((article: Article) => (

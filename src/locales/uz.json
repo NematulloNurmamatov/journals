@@ -121,6 +121,9 @@
     }
   },
   "articles": {
+    "mostReadTitle": "Eng ko'p o'qilgan maqolalar",
+    "submitButton": "Maqola yuborish",
+    "errorLoading": "Ma'lumot yuklashda xatolik yuz berdi",
     "searchPlaceholder": "Maqola nomini izlash...",
     "sort": "Saralash",
     "sortOptions": {
@@ -203,5 +206,14 @@
       "completed": "Tasdiqlandi",
       "rejected": "Rad etildi"
     }
+  },
+  "submissionModal": {
+    "title": "JURNALGA MAQOLA TOPSHIRISH",
+    "infoTitle": "Maqola topshirishdan oldin tanishing",
+    "infoText": "Jurnalga maqola topshirishdan oldin iltimos, ushbu jurnalning maqola topshirish qo'llanmasi bilan batafsil tanishib chiqing. Qo'llanmada maqola talablari, formatlash qoidalari va yuborish tartibi haqida to'liq ma'lumot berilgan.",
+    "checkboxText": "Mualif uchun ",
+    "checkboxLink": "Qo'llanma",
+    "checkboxSuffix": " bilan tanishib chiqdim",
+    "button": "Maqola yuborish"
   }
 }

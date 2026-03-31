@@ -10,7 +10,6 @@ import {
   ReviewStage,
   PaymentStage,
   FinalStage,
-  PlagiarismCheckStage,
 } from "./components";
 import { useMyApplicationDetail } from "@/lib/api";
 import { ApplicationDetailType } from "@/types";
@@ -29,8 +28,6 @@ export function MyApplicationDetail() {
         );
       case "technical-review":
         return <TechnicalExpertStage />;
-      case "plagiarism-check":
-        return <PlagiarismCheckStage />;
       case "review-stage":
         return <ReviewStage />;
       case "payment-stage":

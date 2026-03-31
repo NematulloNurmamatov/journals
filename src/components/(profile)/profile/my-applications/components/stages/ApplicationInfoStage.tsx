@@ -12,7 +12,9 @@ interface ApplicationInfoStageProps {
 export function ApplicationInfoStage({ applicationDetail }: ApplicationInfoStageProps) {
   return (
     <div className="space-y-2 md:space-y-4">
-      <ApplicationStatusAlert />
+      {applicationDetail?.id != null ? (
+        <ApplicationStatusAlert applicationId={applicationDetail.id} />
+      ) : null}
       <ApplicantInfo />
       <CoAuthorsTable coAuthors={applicationDetail?.article?.co_authors as CoAuthor[]} />
       <ArticleInfo article={applicationDetail?.article as unknown as ArticleData} />

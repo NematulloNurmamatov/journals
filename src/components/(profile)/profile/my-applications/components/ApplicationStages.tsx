@@ -44,30 +44,23 @@ export function ApplicationStages({ currentStage, onStageChange }: ApplicationSt
         status: "approved",
       },
       {
-        id: "plagiarism-check",
-        title: "Plagiatga tekshirish",
-        description: "3-bosqich",
-        icon: Clock,
-        status: "in_progress",
-      },
-      {
         id: "review-stage",
         title: "Taqriz bosqichi",
-        description: "4-bosqich",
+        description: "3-bosqich",
         icon: MessageSquareQuote,
         status: "rejected",
       },
       {
         id: "payment-stage",
         title: "To'lov bosqichi",
-        description: "5-bosqich",
+        description: "4-bosqich",
         icon: CreditCard,
         status: "approved",
       },
       {
         id: "final-stage",
         title: "Yakuniy bosqich",
-        description: "2nd label",
+        description: "5-bosqich",
         icon: FileCheck,
         status: "pending",
       },
@@ -124,15 +117,14 @@ export function ApplicationStages({ currentStage, onStageChange }: ApplicationSt
                 {/* Status textcha */}
                 {stage.id !== "application-info" && (
                   <span
-                    className={`rounded-full border px-1.5 py-0.5 text-[10px] ${
-                      stage.status === "in_progress"
+                    className={`rounded-full border px-1.5 py-0.5 text-[10px] ${stage.status === "in_progress"
                         ? "border-blue-100 bg-blue-50 text-blue-600"
                         : stage.status === "approved"
                           ? "border-green-100 bg-green-50 text-green-600"
                           : stage.status === "rejected"
                             ? "border-red-100 bg-red-50 text-red-600"
                             : "border-zinc-200 bg-zinc-100 text-zinc-500"
-                    }`}
+                      }`}
                   >
                     {stage.status === "in_progress"
                       ? "Jarayonda"

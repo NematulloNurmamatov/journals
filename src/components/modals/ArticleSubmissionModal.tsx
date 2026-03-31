@@ -13,6 +13,8 @@ interface ArticleSubmissionModalProps {
   errorMessage?: string;
   onOk: () => void;
   onErrorOk: () => void;
+  /** Tahrirlash rejimida matnlar */
+  variant?: "create" | "edit";
 }
 
 const ArticleSubmissionModal: React.FC<ArticleSubmissionModalProps> = ({
@@ -23,7 +25,10 @@ const ArticleSubmissionModal: React.FC<ArticleSubmissionModalProps> = ({
   errorMessage,
   onOk,
   onErrorOk,
+  variant = "create",
 }) => {
+  const isEdit = variant === "edit";
+
   const renderContent = () => {
     if (isLoading) {
       return (
@@ -33,8 +38,14 @@ const ArticleSubmissionModal: React.FC<ArticleSubmissionModalProps> = ({
             size="large"
           />
           <div className="mt-2 text-center">
-            <p className="mb-2 text-base font-medium text-black">Maqola topshirish...</p>
-            <p className="text-sm text-gray-600">Maqola topshirish jarayoni yakunlanmoqda...</p>
+            <p className="mb-2 text-base font-medium text-black">
+              {isEdit ? "Maqola yangilanmoqda..." : "Maqola topshirish..."}
+            </p>
+            <p className="text-sm text-gray-600">
+              {isEdit
+                ? "O'zgarishlarni saqlash jarayoni yakunlanmoqda..."
+                : "Maqola topshirish jarayoni yakunlanmoqda..."}
+            </p>
           </div>
         </div>
       );
@@ -57,7 +68,9 @@ const ArticleSubmissionModal: React.FC<ArticleSubmissionModalProps> = ({
             </div>
             <div className="flex-1">
               <p className="text-base font-medium text-black">
-                Maqola topshirish muvaffaqiyatli yakunlandi
+                {isEdit
+                  ? "O'zgarishlar muvaffaqiyatli saqlandi"
+                  : "Maqola topshirish muvaffaqiyatli yakunlandi"}
               </p>
             </div>
           </div>
@@ -95,10 +108,11 @@ const ArticleSubmissionModal: React.FC<ArticleSubmissionModalProps> = ({
             </div>
             <div className="flex-1">
               <p className="mb-2 text-base font-medium text-red-600">
-                Maqola topshirishda xatolik yuz berdi
+                {isEdit ? "Maqolani yangilashda xatolik yuz berdi" : "Maqola topshirishda xatolik yuz berdi"}
               </p>
               <p className="text-sm text-gray-600">
-                {errorMessage || "Maqola topshirishda xatolik yuz berdi"}
+                {errorMessage ||
+                  (isEdit ? "Maqolani yangilashda xatolik yuz berdi" : "Maqola topshirishda xatolik yuz berdi")}
               </p>
             </div>
           </div>
@@ -116,13 +130,13 @@ const ArticleSubmissionModal: React.FC<ArticleSubmissionModalProps> = ({
 
   const getTitle = () => {
     if (isLoading) {
-      return "Maqola topshirish...";
+      return isEdit ? "Maqola yangilanmoqda..." : "Maqola topshirish...";
     }
     if (isSuccess) {
-      return "Maqola topshirish muvaffaqiyatli yakunlandi";
+      return isEdit ? "O'zgarishlar saqlandi" : "Maqola topshirish muvaffaqiyatli yakunlandi";
     }
     if (isError) {
-      return "Maqola topshirishda xatolik yuz berdi";
+      return isEdit ? "Yangilashda xatolik" : "Maqola topshirishda xatolik yuz berdi";
     }
     return "";
   };

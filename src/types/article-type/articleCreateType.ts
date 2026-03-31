@@ -14,3 +14,17 @@ export interface ArticleCreateRequest {
   tags: string[];
   references: string[];
 }
+
+export interface ResubmitApplicationType {
+  annotation: LocalizedString;
+  co_authors_count: number;
+  co_authors_ids: number[];
+  doi: string | null;
+  doi_clear: boolean;
+  expert_conclusion_file: string | null;
+  expert_conclusion_file_clear: boolean;
+  file: string;
+  language_id: number;
+  name: LocalizedString;
+  study_fields_ids: number[];
+}

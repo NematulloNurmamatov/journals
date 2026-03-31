@@ -6,6 +6,7 @@ import {
   ArticleCreateRequest,
   MyApplicationsResponse,
   MyApplicationDetailResponse,
+  ResubmitApplicationType,
 } from "@/types";
 
 const url = {
@@ -15,6 +16,8 @@ const url = {
   myApplications: "/my-application/list",
   getMyApplicationDetail: (applicationId: number) => `/my-application/detail/${applicationId}`,
   articleViewUrl: (articleId: number) => `/upload/presigned-url/article/${articleId}`,
+  resubmitApplication: (applicationId: number) =>
+    `/my-application/resubmit-for-technical-review/${applicationId}`,
 };
 
 export const articleService = {
@@ -49,6 +52,11 @@ export const articleService = {
 
   articleCreate: async (body: ArticleCreateRequest, journalId: number) => {
     const response = await apiClient.post<any>(url.create(journalId), body);
+    return response.data;
+  },
+
+  articleUpdate: async (applicationId: number, body: ResubmitApplicationType) => {
+    const response = await apiClient.post<any>(url.resubmitApplication(applicationId), body);
     return response.data;
   },
 

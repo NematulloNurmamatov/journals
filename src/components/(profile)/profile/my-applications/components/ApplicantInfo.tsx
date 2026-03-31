@@ -2,44 +2,53 @@
 
 import { User, Building2, Briefcase } from "lucide-react";
 import { ProfilePageTitle } from "@/components/layouts/profile/profile-page-title";
+import { useUserProfile } from "@/lib/api";
 
 export function ApplicantInfo() {
+  const { data: userProfile } = useUserProfile();
   return (
     <div className="space-y-2 md:space-y-4">
       <ProfilePageTitle title="Maqola yuboruvchi" />
 
       <div className="bg-brand-foreground border-t-2 p-4">
         <div className="flex flex-col items-start gap-6 md:flex-row">
-          {/* Photo */}
           <div className="flex w-full shrink-0 items-center justify-center md:w-auto">
             <div className="border-primary relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-full border bg-white">
-              {/* Placeholder if no image */}
               <User className="text-primary h-10 w-10" />
             </div>
           </div>
 
-          {/* Details */}
           <div className="w-full flex-1">
             <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-2">
               <div className="space-y-2 text-center md:text-left">
                 <h4 className="text-brand text-lg leading-tight font-semibold uppercase">
-                  ISMOILOV DUSTMUROD G'AYBULLA O'G'LI
+                  {userProfile?.data?.full_name}
                 </h4>
                 <div className="text-brand/70 flex flex-col items-center justify-center gap-1 text-sm md:flex-row md:items-start md:justify-start md:gap-4">
                   <div className="flex items-center gap-1">
                     <span>Science ID:</span>
-                    <span className="text-primary font-semibold">BNV-0125-0002</span>
+                    <span className="text-primary font-semibold">
+                      {userProfile?.data?.science_id}
+                    </span>
                   </div>
                 </div>
                 <div className="text-brand/70 flex flex-wrap items-center justify-center gap-3 text-sm md:justify-start">
-                  <div className="flex items-center gap-1">
-                    <span>Ta'lim daraja:</span>
-                    <span className="text-primary font-semibold">PhD</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <span>Ilmiy unvoni:</span>
-                    <span className="text-primary font-semibold">Professor</span>
-                  </div>
+                  {userProfile?.data?.academic_degree && (
+                    <div className="flex items-center gap-1">
+                      <span>Ta'lim daraja:</span>
+                      <span className="text-primary font-semibold">
+                        {userProfile?.data?.academic_degree}
+                      </span>
+                    </div>
+                  )}
+                  {userProfile?.data?.academic_title && (
+                    <div className="flex items-center gap-1">
+                      <span>Ilmiy unvoni:</span>
+                      <span className="text-primary font-semibold">
+                        {userProfile?.data?.academic_title}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -47,12 +56,14 @@ export function ApplicantInfo() {
                 <div className="flex items-start gap-3">
                   <Building2 className="text-primary mt-0.5 h-5 w-5 shrink-0" />
                   <span className="text-brand text-sm font-medium">
-                    Innovation rivojlanish agentligi huzuridagi Ilmiy-texnik axborot markazi
+                    {userProfile?.data?.job?.organization_name}
                   </span>
                 </div>
                 <div className="flex items-center gap-3">
                   <Briefcase className="text-primary h-5 w-5 shrink-0" />
-                  <span className="text-brand text-sm font-medium">Bo'lim boshlig'i</span>
+                  <span className="text-brand text-sm font-medium">
+                    {userProfile?.data?.job?.position_name}
+                  </span>
                 </div>
               </div>
             </div>

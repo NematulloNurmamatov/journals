@@ -7,7 +7,7 @@ import { GradientButton } from "@/components/ui";
 import pdfIcon from "@/assets/image/icon/pdfIcon.svg";
 import docxIcon from "@/assets/image/icon/wordFile.svg";
 import Image from "next/image";
-import { useUploadFile } from "@/lib/api";
+import { useArticleViewUrl, useUploadFile } from "@/lib/api";
 
 const formatFileSize = (bytes: number) => {
   if (bytes === 0) return "0 Bytes";
@@ -28,6 +28,8 @@ interface FileUploadProps {
   onUpload?: (file: File | string) => void;
   onDelete?: () => void;
   preferLocalPreview?: boolean;
+  /** Maqola fayli (`filename="article"`) uchun serverdagi joriy faylni presigned URL orqali ko‘rish */
+  articleIdForPresignedPreview?: number;
 }
 
 export const FileUpload = ({
@@ -41,8 +43,11 @@ export const FileUpload = ({
   onUpload,
   onDelete,
   preferLocalPreview = true,
+  articleIdForPresignedPreview,
 }: FileUploadProps) => {
   const { mutate: uploadFile, isPending: isUploading } = useUploadFile();
+  const { mutate: articleViewUrlMutate, isPending: isArticleViewUrlPending } = useArticleViewUrl();
+  const [presignedPreviewUrl, setPresignedPreviewUrl] = useState<string | null>(null);
   const [file, setFile] = useState<File | string | null | undefined>(value);
   const [localFile, setLocalFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -147,6 +152,41 @@ export const FileUpload = ({
     const uploadedBytes = (uploadingFile.size * uploadProgress) / 100;
     return `${formatFileSize(uploadedBytes)} / ${formatFileSize(uploadingFile.size)}`;
   };
+
+  const handleOpenPreview = () => {
+    if (preferLocalPreview && localFile) {
+      setPresignedPreviewUrl(null);
+      setIsPreviewOpen(true);
+      return;
+    }
+    if (
+      filename === "article" &&
+      articleIdForPresignedPreview &&
+      typeof file === "string" &&
+      file.trim() !== ""
+    ) {
+      articleViewUrlMutate(articleIdForPresignedPreview, {
+        onSuccess: (response) => {
+          const url = response?.data?.url ?? "";
+          if (url) {
+            setPresignedPreviewUrl(url);
+            setIsPreviewOpen(true);
+          }
+        },
+      });
+      return;
+    }
+    setPresignedPreviewUrl(null);
+    setIsPreviewOpen(true);
+  };
+
+  const handleClosePreview = () => {
+    setIsPreviewOpen(false);
+    setPresignedPreviewUrl(null);
+  };
+
+  const previewFileSource =
+    preferLocalPreview && localFile ? localFile : (presignedPreviewUrl ?? file);
 
   return (
     <>
@@ -254,9 +294,10 @@ export const FileUpload = ({
 
           <div className="flex items-center gap-2">
             <button
-              onClick={() => setIsPreviewOpen(true)}
+              onClick={handleOpenPreview}
+              disabled={isArticleViewUrlPending}
               type="button"
-              className="bg-card hover:bg-muted text-primary flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl shadow-sm transition-all active:scale-95"
+              className="bg-card hover:bg-muted text-primary flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl shadow-sm transition-all active:scale-95 disabled:opacity-50"
               title="Ko'rish"
             >
               <Eye className="h-5 w-5" />
@@ -290,8 +331,8 @@ export const FileUpload = ({
 
       <FilePreviewModal
         isOpen={isPreviewOpen}
-        onClose={() => setIsPreviewOpen(false)}
-        file={preferLocalPreview && localFile ? localFile : file}
+        onClose={handleClosePreview}
+        file={previewFileSource}
       />
     </>
   );

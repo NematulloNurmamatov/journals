@@ -2,91 +2,53 @@
 
 import { ProfilePageTitle } from "@/components/layouts/profile/profile-page-title";
 import TableComponent from "@/components/table/TableComponent";
+import { CoAuthor } from "@/types";
 import { ColumnsType } from "antd/es/table";
 
-interface CoAuthor {
-  id: number;
-  fullName: string;
-  scienceId: string;
-  organization: string;
-  position: string;
-  degree: string;
+export interface CoAuthorsTableProps {
+  coAuthors: CoAuthor[];
 }
 
-const coAuthors: CoAuthor[] = [
-  {
-    id: 1,
-    fullName: "ISMOILOV DUSTMUROD G'AYBULLA O'G'LI",
-    scienceId: "BNV-0125-0002",
-    organization: "DIGITAL BUSINESS TECHNOLOGIES MAS'ULIYATI CHEKLANGAN JAMIYAT",
-    position: "Loyiha menejeri",
-    degree: "PhD",
-  },
-  {
-    id: 2,
-    fullName: "ISMOILOV DUSTMUROD G'AYBULLA O'G'LI",
-    scienceId: "BNV-0125-0002",
-    organization: "DIGITAL BUSINESS TECHNOLOGIES MAS'ULIYATI CHEKLANGAN JAMIYAT",
-    position: "Loyiha menejeri",
-    degree: "PhD",
-  },
-  {
-    id: 3,
-    fullName: "ISMOILOV DUSTMUROD G'AYBULLA O'G'LI",
-    scienceId: "BNV-0125-0002",
-    organization: "DIGITAL BUSINESS TECHNOLOGIES MAS'ULIYATI CHEKLANGAN JAMIYAT",
-    position: "Loyiha menejeri",
-    degree: "PhD",
-  },
-  {
-    id: 4,
-    fullName: "ISMOILOV DUSTMUROD G'AYBULLA O'G'LI",
-    scienceId: "BNV-0125-0002",
-    organization: "DIGITAL BUSINESS TECHNOLOGIES MAS'ULIYATI CHEKLANGAN JAMIYAT",
-    position: "Loyiha menejeri",
-    degree: "PhD",
-  },
-];
-
-export function CoAuthorsTable() {
+export function CoAuthorsTable({ coAuthors }: CoAuthorsTableProps) {
   const columns: ColumnsType<CoAuthor> = [
     {
       title: "№",
       dataIndex: "id",
       key: "id",
       width: 50,
-      render: (_: unknown, __: unknown, index: number) => index + 1,
+      render: (_: unknown, __: CoAuthor, index: number) => index + 1,
     },
     {
       title: "F.I.O",
-      dataIndex: "fullName",
-      key: "fullName",
+      dataIndex: "full_name",
+      key: "full_name",
       width: 350,
       render: (text) => <span className="font-medium text-zinc-700 uppercase">{text}</span>,
     },
     {
       title: "Science ID",
-      dataIndex: "scienceId",
-      key: "scienceId",
+      dataIndex: "science_id",
+      key: "science_id",
       width: 150,
     },
     {
       title: "Tashkilot",
-      dataIndex: "organization",
       key: "organization",
-      render: (text) => <span className="uppercase">{text}</span>,
+      render: (_, record) => (
+        <span className="uppercase">{record.job?.organization_name ?? "—"}</span>
+      ),
     },
     {
       title: "Lavozim",
-      dataIndex: "position",
       key: "position",
       width: 150,
+      render: (_, record) => record.job?.position_name ?? "—",
     },
     {
       title: "Ta'lim darajasi",
-      dataIndex: "degree",
       key: "degree",
       width: 150,
+      render: (_, record) => record.user?.academic_degree ?? "—",
     },
   ];
 
@@ -94,7 +56,6 @@ export function CoAuthorsTable() {
     <div className="space-y-2 md:space-y-4">
       <ProfilePageTitle title="Hammualiflar" />
 
-      {/* Desktop Table View */}
       <div className="hidden overflow-hidden border md:block">
         <TableComponent
           columns={columns}
@@ -105,36 +66,42 @@ export function CoAuthorsTable() {
         />
       </div>
 
-      {/* Mobile Card View */}
       <div className="space-y-4 md:hidden">
-        {coAuthors.map((author) => (
-          <div key={author.id} className="space-y-3 border border-zinc-200 bg-white p-4">
-            <div className="flex items-start justify-between">
-              <span className="rounded bg-zinc-100 px-2 py-1 text-xs text-zinc-500">
-                #{author.id}
-              </span>
-              <span className="text-brand text-sm font-semibold">{author.degree}</span>
-            </div>
-
-            <div>
-              <h4 className="text-brand mb-1 text-sm font-medium uppercase">{author.fullName}</h4>
-              <p className="text-xs text-zinc-500">
-                Science ID: <span className="text-primary font-medium">{author.scienceId}</span>
-              </p>
-            </div>
-
-            <div className="space-y-2 border-t border-zinc-100 pt-3">
-              <div>
-                <p className="text-xs text-zinc-400">Tashkilot</p>
-                <p className="text-sm text-zinc-700 uppercase">{author.organization}</p>
+        {coAuthors?.length > 0 &&
+          coAuthors?.map((author) => (
+            <div key={author.id} className="space-y-3 border border-zinc-200 bg-white p-4">
+              <div className="flex items-start justify-between">
+                <span className="rounded bg-zinc-100 px-2 py-1 text-xs text-zinc-500">
+                  #{author.id}
+                </span>
+                <span className="text-brand text-sm font-semibold">
+                  {author.user?.academic_degree ?? "—"}
+                </span>
               </div>
+
               <div>
-                <p className="text-xs text-zinc-400">Lavozim</p>
-                <p className="text-sm text-zinc-700">{author.position}</p>
+                <h4 className="text-brand mb-1 text-sm font-medium uppercase">
+                  {author.full_name}
+                </h4>
+                <p className="text-xs text-zinc-500">
+                  Science ID: <span className="text-primary font-medium">{author.science_id}</span>
+                </p>
+              </div>
+
+              <div className="space-y-2 border-t border-zinc-100 pt-3">
+                <div>
+                  <p className="text-xs text-zinc-400">Tashkilot</p>
+                  <p className="text-sm text-zinc-700 uppercase">
+                    {author.job?.organization_name ?? "—"}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-xs text-zinc-400">Lavozim</p>
+                  <p className="text-sm text-zinc-700">{author.job?.position_name ?? "—"}</p>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))}
       </div>
     </div>
   );

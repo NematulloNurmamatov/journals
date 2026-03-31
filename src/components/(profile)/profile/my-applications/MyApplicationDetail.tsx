@@ -10,23 +10,24 @@ import {
   ReviewStage,
   PaymentStage,
   FinalStage,
-  PlagiarismCheckStage,
 } from "./components";
+import { useMyApplicationDetail } from "@/lib/api";
+import { ApplicationDetailType } from "@/types";
 
 export function MyApplicationDetail() {
-  const { id } = useParams();
+  const { id } = useParams<{ id: string }>();
+  const { data: applicationDetailData } = useMyApplicationDetail(Number(id));
   const [currentStage, setCurrentStage] = useState("application-info");
-
-  console.log(id);
-
   const renderStageComponent = () => {
     switch (currentStage) {
       case "application-info":
-        return <ApplicationInfoStage />;
+        return (
+          <ApplicationInfoStage
+            applicationDetail={applicationDetailData?.data as ApplicationDetailType}
+          />
+        );
       case "technical-review":
         return <TechnicalExpertStage />;
-      case "plagiarism-check":
-        return <PlagiarismCheckStage />;
       case "review-stage":
         return <ReviewStage />;
       case "payment-stage":
@@ -34,7 +35,11 @@ export function MyApplicationDetail() {
       case "final-stage":
         return <FinalStage />;
       default:
-        return <ApplicationInfoStage />;
+        return (
+          <ApplicationInfoStage
+            applicationDetail={applicationDetailData?.data as ApplicationDetailType}
+          />
+        );
     }
   };
 

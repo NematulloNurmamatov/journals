@@ -65,7 +65,7 @@ const TableComponent = <T extends Record<string, any> = any>({
         setPageSize?.(pageSize);
       }
     },
-    [setPage, setPageSize, pagination?.pageSize],
+    [setPage, setPageSize, pagination],
   );
 
   const getRowKey = useCallback(

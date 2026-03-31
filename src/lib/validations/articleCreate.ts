@@ -81,3 +81,25 @@ export const articleCreateFormSchema = z.object({
         }),
     ),
 });
+
+/** Edit: maqola fayli avvaldan bo'lsa, yangi yuklash ixtiyoriy */
+export const articleEditFormSchema = articleCreateFormSchema
+  .omit({ file: true, expert_conclusion_file: true })
+  .extend({
+    file: z.string().optional(),
+    expert_conclusion_file: z.string().optional(),
+    existingContentFile: z.string().optional(),
+    existingExpertConclusionFile: z.string().optional(),
+  })
+  .superRefine((data, ctx) => {
+    const hasArticleFile =
+      (data.file && data.file.trim().length > 0) ||
+      (data.existingContentFile && data.existingContentFile.trim().length > 0);
+    if (!hasArticleFile) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "components.forms.article-validation.file-required",
+        path: ["file"],
+      });
+    }
+  });

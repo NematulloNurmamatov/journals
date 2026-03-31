@@ -19,3 +19,4 @@ export * from "./FileUpload";
 export * from "./FilePreviewModal";
 export * from "./NotificationDropdown";
 export * from "./SubmissionGuidelineModal";
+export * from "./StatusBadge";

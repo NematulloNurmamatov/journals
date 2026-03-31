@@ -179,5 +179,29 @@
         "errorDelete": "Error deleting review"
       }
     }
+  },
+  "myApplications": {
+    "title": "My Applications",
+    "searchPlaceholder": "Search...",
+    "table": {
+      "number": "№",
+      "articleName": "Article Name",
+      "submittedDate": "Submitted Date",
+      "status": "Status"
+    },
+    "stages": {
+      "submission": "Application Info",
+      "technicalReview": "Technical Review",
+      "plagiarismCheck": "Plagiarism Check",
+      "review": "Review Stage",
+      "payment": "Payment Stage",
+      "final": "Final Stage",
+      "unknown": "Unknown"
+    },
+    "statuses": {
+      "pending": "In Progress",
+      "completed": "Approved",
+      "rejected": "Rejected"
+    }
   }
 }

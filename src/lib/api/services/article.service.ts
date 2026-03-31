@@ -4,17 +4,29 @@ import {
   ArticleListResponse,
   ArticleDetailResponse,
   ArticleCreateRequest,
+  MyApplicationsResponse,
 } from "@/types";
 
 const url = {
   list: "/articles/list",
   detail: (id: string | number) => `/articles/detail/${id}`,
   create: (journalId: number) => `/article-application/submit/${journalId}`,
+  myApplications: "/my-application/list",
 };
 
 export const articleService = {
   getArticles: async (params?: ArticleListParams): Promise<ArticleListResponse> => {
     const response = await apiClient.get<ArticleListResponse>(url.list, {
+      params,
+    });
+    return response.data;
+  },
+
+  getMyApplications: async (params?: {
+    page?: number;
+    page_size?: number;
+  }): Promise<MyApplicationsResponse> => {
+    const response = await apiClient.get<MyApplicationsResponse>(url.myApplications, {
       params,
     });
     return response.data;

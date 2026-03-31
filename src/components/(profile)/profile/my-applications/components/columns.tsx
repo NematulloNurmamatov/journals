@@ -15,6 +15,7 @@ export interface Application {
 }
 
 interface UseColumnsProps {
+  t: (key: string) => string;
   pagination?: {
     page: number;
     pageSize: number;
@@ -22,11 +23,11 @@ interface UseColumnsProps {
   };
 }
 
-export const useColumns = ({ pagination }: UseColumnsProps = {}): ColumnsType<Application> => {
+export const useColumns = ({ t, pagination }: UseColumnsProps): ColumnsType<Application> => {
   return useMemo(
     () => [
       {
-        title: <TableHeaderText text="№" />,
+        title: <TableHeaderText text={t("myApplications.table.number")} />,
         dataIndex: "id",
         key: "id",
         width: 30,
@@ -39,21 +40,21 @@ export const useColumns = ({ pagination }: UseColumnsProps = {}): ColumnsType<Ap
         },
       },
       {
-        title: <TableHeaderText text="Maqola nomi" />,
+        title: <TableHeaderText text={t("myApplications.table.articleName")} />,
         dataIndex: "title",
         key: "title",
         width: 400,
         render: (text: string) => <span className="font-medium text-zinc-700">{text}</span>,
       },
       {
-        title: <TableHeaderText text="Yuborilgan sana" />,
+        title: <TableHeaderText text={t("myApplications.table.submittedDate")} />,
         dataIndex: "date",
         key: "date",
         width: 200,
         render: (text: string) => <span className="text-zinc-500">{text}</span>,
       },
       {
-        title: <TableHeaderText text="Holati" />,
+        title: <TableHeaderText text={t("myApplications.table.status")} />,
         key: "status",
         width: 200,
         render: (_, record: Application) => (
@@ -66,6 +67,6 @@ export const useColumns = ({ pagination }: UseColumnsProps = {}): ColumnsType<Ap
         ),
       },
     ],
-    [pagination],
+    [pagination, t],
   );
 };

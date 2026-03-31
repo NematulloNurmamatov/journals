@@ -27,15 +27,15 @@ export function MostReadArticles({ journalId: propJournalId }: MostReadArticlesP
 
   const handleSubmissionClick = () => {
     if (!isAuthenticated) {
-      setIsGuidelineModalOpen(true);
+      openLoginModal();
     } else {
-      router.push("/article-create");
+      setIsGuidelineModalOpen(true);
     }
   };
 
   const handleConfirm = () => {
     setIsGuidelineModalOpen(false);
-    openLoginModal();
+    router.push("/article-create");
   };
 
   const {

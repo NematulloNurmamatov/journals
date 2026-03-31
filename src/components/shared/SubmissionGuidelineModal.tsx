@@ -30,7 +30,7 @@ export function SubmissionGuidelineModal({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl border-none p-8 outline-none md:min-w-2xl">
+      <DialogContent className="max-w-4xl rounded-none border-none p-8 outline-none md:min-w-2xl">
         <DialogHeader className="mb-6">
           <DialogTitle className="font-ibm-sans text-brand text-2xl font-bold tracking-tight uppercase">
             {t("submissionModal.title")}
@@ -92,11 +92,7 @@ export function SubmissionGuidelineModal({
             </label>
           </div>
 
-          <GradientButton
-            onClick={handleConfirm}
-            disabled={!agreed}
-            className="h-14 w-full rounded-none text-lg font-bold transition-all md:w-auto md:px-12 md:text-xl"
-          >
+          <GradientButton onClick={handleConfirm} disabled={!agreed}>
             {t("submissionModal.button")}
           </GradientButton>
         </div>

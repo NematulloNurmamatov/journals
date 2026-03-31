@@ -14,6 +14,7 @@ const url = {
   create: (journalId: number) => `/article-application/submit/${journalId}`,
   myApplications: "/my-application/list",
   getMyApplicationDetail: (applicationId: number) => `/my-application/detail/${applicationId}`,
+  articleViewUrl: (articleId: number) => `/upload/presigned-url/article/${articleId}`,
 };
 
 export const articleService = {
@@ -48,6 +49,11 @@ export const articleService = {
 
   articleCreate: async (body: ArticleCreateRequest, journalId: number) => {
     const response = await apiClient.post<any>(url.create(journalId), body);
+    return response.data;
+  },
+
+  articleViewUrl: async (articleId: number) => {
+    const response = await apiClient.get<any>(url.articleViewUrl(articleId));
     return response.data;
   },
 };

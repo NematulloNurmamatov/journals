@@ -10,8 +10,7 @@ import pdf from "@/assets/image/pdf.png";
 interface FileCardProps {
   title: string;
   fileName: string;
-  fileSize: string;
-  date: string;
+  fileSize?: string;
   type: "word" | "pdf";
   onView?: () => void;
   onDownload?: () => void;
@@ -21,7 +20,6 @@ export function FileCard({
   title,
   fileName,
   fileSize,
-  date,
   type,
   onView,
   onDownload,
@@ -46,8 +44,7 @@ export function FileCard({
               {fileName}
             </p>
             <div className="text-brand/60 mt-0.5 flex flex-wrap items-center gap-2 text-xs md:mt-1 md:gap-3 md:text-sm">
-              <span className="shrink-0">{fileSize}</span>
-              <span className="truncate">{date}</span>
+              {fileSize && <span className="shrink-0">{fileSize}</span>}
             </div>
           </div>
         </div>

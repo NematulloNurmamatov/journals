@@ -9,8 +9,6 @@ import TableComponent from "@/components/table/TableComponent";
 import { useColumns } from "./components";
 import { useMyApplications } from "@/lib/api/hooks";
 import { useTranslation } from "@/contexts/TranslationContext";
-import { StageLabel, StageStatus, StageType, StatusLabel } from "@/types";
-
 export function MyApplications() {
   const router = useRouter();
   const { locale, t } = useTranslation();
@@ -26,31 +24,12 @@ export function MyApplications() {
 
   const columns = useColumns({ t, pagination });
 
-  // Map API items to Application interface
   const applications =
     data?.data?.items?.map((item) => {
       const title =
         item.article?.name?.[locale as "uz" | "ru" | "en"] ||
         item.article?.name?.uz ||
         "Nomsiz maqola";
-
-      const stageMap: Record<number, { title: string; color: string }> = {
-        [StageType.TechnicalReview]: { title: t(StageLabel.Submission), color: "text-zinc-500" },
-        [StageType.Review]: { title: t(StageLabel.TechnicalReview), color: "text-blue-500" },
-        [StageType.Payment]: { title: t(StageLabel.PlagiarismCheck), color: "text-orange-500" },
-        [StageType.Publish]: { title: t(StageLabel.Review), color: "text-purple-500" },
-      };
-
-      const currentStageInfo = stageMap[item.current_stage?.stage] || {
-        title: t(StageLabel.Unknown),
-        color: "text-zinc-500",
-      };
-
-      const statusLabels: Record<number, string> = {
-        [StageStatus.Pending]: t(StatusLabel.Pending),
-        [StageStatus.Completed]: t(StatusLabel.Completed),
-        [StageStatus.Rejected]: t(StatusLabel.Rejected),
-      };
 
       return {
         id: item.id,
@@ -59,9 +38,8 @@ export function MyApplications() {
           ? fullDateTimeFormat(item.article.publication_date)
           : "-",
         status: {
-          stage: currentStageInfo.title,
-          detail: statusLabels[item.current_stage?.status] || "",
-          color: currentStageInfo.color,
+          stage: item.current_stage?.stage ?? 0,
+          status: item.current_stage?.status ?? 0,
         },
       };
     }) || [];

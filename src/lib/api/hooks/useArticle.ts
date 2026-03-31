@@ -53,3 +53,12 @@ export const useArticleCreate = () => {
   });
   return mutate;
 };
+
+export const useArticleViewUrl = () => {
+  const mutate = useMutation({
+    mutationFn: (articleId: number) => {
+      return articleService.articleViewUrl(articleId);
+    },
+  });
+  return mutate;
+};

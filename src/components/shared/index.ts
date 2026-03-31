@@ -18,3 +18,4 @@ export * from "./UserProfileDropdown";
 export * from "./FileUpload";
 export * from "./FilePreviewModal";
 export * from "./NotificationDropdown";
+export * from "./StatusBadge";

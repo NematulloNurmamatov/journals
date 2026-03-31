@@ -1,16 +1,15 @@
 import { useMemo } from "react";
 import type { ColumnsType } from "antd/es/table";
 import { TableHeaderText } from "@/components/table";
-import { cn } from "@/lib/utils";
+import { StatusBadge } from "@/components";
 
 export interface Application {
   id: number;
   title: string;
   date: string;
   status: {
-    stage: string;
-    detail: string;
-    color: string;
+    stage: number;
+    status: number;
   };
 }
 
@@ -57,14 +56,12 @@ export const useColumns = ({ t, pagination }: UseColumnsProps): ColumnsType<Appl
         title: <TableHeaderText text={t("myApplications.table.status")} />,
         key: "status",
         width: 200,
-        render: (_, record: Application) => (
-          <div className="flex flex-col">
-            <span className="font-medium text-zinc-700">{record.status.stage}</span>
-            <span className={cn("text-xs font-medium", record.status.color)}>
-              {record.status.detail}
-            </span>
-          </div>
-        ),
+        render: (_: unknown, record: Application) => {
+          if (record.status == null) {
+            return <span className="text-base font-normal text-gray-500">-</span>;
+          }
+          return <StatusBadge stage={record.status.stage} status={record.status.status} />;
+        },
       },
     ],
     [pagination, t],

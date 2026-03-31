@@ -16,7 +16,7 @@ export function ApplicationInfoStage({ applicationDetail }: ApplicationInfoStage
       <ApplicantInfo />
       <CoAuthorsTable coAuthors={applicationDetail?.article?.co_authors as CoAuthor[]} />
       <ArticleInfo article={applicationDetail?.article as unknown as ArticleData} />
-      <ArticleFiles />
+      <ArticleFiles article={applicationDetail?.article as unknown as ArticleData} />
     </div>
   );
 }

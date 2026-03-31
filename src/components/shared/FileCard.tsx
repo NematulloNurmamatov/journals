@@ -16,14 +16,7 @@ interface FileCardProps {
   onDownload?: () => void;
 }
 
-export function FileCard({
-  title,
-  fileName,
-  fileSize,
-  type,
-  onView,
-  onDownload,
-}: FileCardProps) {
+export function FileCard({ title, fileName, fileSize, type, onView, onDownload }: FileCardProps) {
   const isWord = type === "word";
 
   return (

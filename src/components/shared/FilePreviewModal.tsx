@@ -40,7 +40,12 @@ function getExtensionLower(displayName: string): string | undefined {
 
 const MAX_REF_WAIT_MS = 4000;
 
-export const FilePreviewModal = ({ isOpen, onClose, file, title: titleOverride }: FilePreviewModalProps) => {
+export const FilePreviewModal = ({
+  isOpen,
+  onClose,
+  file,
+  title: titleOverride,
+}: FilePreviewModalProps) => {
   const [docxLoading, setDocxLoading] = useState(false);
   const [docxError, setDocxError] = useState<string | null>(null);
   const docxContainerRef = useRef<HTMLDivElement>(null);

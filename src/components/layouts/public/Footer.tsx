@@ -8,7 +8,7 @@ interface FooterProps {
 export function Footer({ flat }: FooterProps) {
   return (
     <div className="hidden lg:block">
-      <FooterBanner flat={flat}>
+      <FooterBanner flat={flat} height={400}>
         <FooterContent />
       </FooterBanner>
     </div>

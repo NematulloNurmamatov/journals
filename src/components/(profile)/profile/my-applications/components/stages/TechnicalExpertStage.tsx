@@ -1,9 +1,73 @@
 "use client";
 
-export function TechnicalExpertStage() {
+import ApplicationInfoCard from "../ApplicationInfoCard";
+import { ApplicationDetailType, StageStatus } from "@/types/article-type/userApplicationType";
+import { PlagiarismResults, SpellCheckResults } from "@/components/plagiarism-check";
+import { fullDateTimeFormat } from "@/utils";
+import { TechnicalReviewAlert } from "@/components/alert-component";
+import { useParams, useRouter } from "next/navigation";
+
+interface TechnicalExpertStageProps {
+  applicationDetail?: ApplicationDetailType | null;
+}
+
+export function TechnicalExpertStage({ applicationDetail }: TechnicalExpertStageProps) {
+  const applicationId = applicationDetail?.number;
+  const { id } = useParams<{ id: string }>();
+  const router = useRouter();
+  const handleEditApplication = () => {
+    router.push(`/my-applications/${id}/edit`);
+  };
+
+  const handleGuideClick = () => {};
+
+  const handleComplaint = () => {};
+
+  const technicalStage = applicationDetail?.review_stages?.find(
+    (stage) => stage.stage === 10 && stage.is_old === false,
+  );
+
+  const antiPlagResult = technicalStage?.anti_plag_result;
+  const spellCheckResults =
+    applicationDetail?.review_stages
+      ?.filter((stage) => stage.spell_check_result)
+      .map((stage) => stage.spell_check_result!)
+      .filter(Boolean) || [];
+
+  const hasPlagiarismData = !!antiPlagResult;
+  const hasSpellCheckData =
+    spellCheckResults.length > 0 && spellCheckResults.some((result) => result.result_file !== null);
+
   return (
-    <div className="rounded-lg border bg-white p-8 text-center text-zinc-500">
-      Texnik ekspertiza bosqichi ma'lumotlari tez orada qo'shiladi.
+    <div className="my-4 space-y-6">
+      <ApplicationInfoCard
+        applicationId={applicationId}
+        receivedDate={
+          technicalStage?.created_at ? fullDateTimeFormat(technicalStage?.created_at) : undefined
+        }
+        approvedDate={
+          technicalStage?.reviewed_at ? fullDateTimeFormat(technicalStage?.reviewed_at) : undefined
+        }
+        receivedDateLabel="Yuborilgan sana"
+        approvedDateLabel="Qabul qilingan sana"
+        guideLabel="Qo'llanma"
+        guideLinkText="Qo'llanma"
+        onGuideClick={handleGuideClick}
+      />
+      <TechnicalReviewAlert
+        status={technicalStage?.status as StageStatus}
+        reason={technicalStage?.reason}
+        onEditApplication={handleEditApplication}
+        onComplaint={handleComplaint}
+      />
+
+      {hasPlagiarismData && (
+        <div className="space-y-4">
+          <PlagiarismResults antiPlagResult={antiPlagResult} />
+        </div>
+      )}
+
+      {hasSpellCheckData && <SpellCheckResults spellCheckResults={spellCheckResults} />}
     </div>
   );
 }

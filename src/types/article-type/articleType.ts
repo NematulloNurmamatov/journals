@@ -42,6 +42,8 @@ export interface ArticleJournal {
     is_active?: boolean;
   };
   access_type?: number;
+  publishing_price?: number;
+  selling_price?: number;
   is_active?: boolean;
   is_accepted?: boolean;
   rating_count?: number;

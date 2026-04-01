@@ -6,10 +6,10 @@ import { useParams } from "next/navigation";
 import {
   ApplicationStages,
   ApplicationInfoStage,
-  TechnicalExpertStage,
   ReviewStage,
   PaymentStage,
   FinalStage,
+  TechnicalExpertStage,
 } from "./components";
 import { useMyApplicationDetail } from "@/lib/api";
 import { ApplicationDetailType } from "@/types";
@@ -27,13 +27,23 @@ export function MyApplicationDetail() {
           />
         );
       case "technical-review":
-        return <TechnicalExpertStage />;
+        return (
+          <TechnicalExpertStage
+            applicationDetail={applicationDetailData?.data as ApplicationDetailType}
+          />
+        );
       case "review-stage":
-        return <ReviewStage />;
+        return (
+          <ReviewStage applicationDetail={applicationDetailData?.data as ApplicationDetailType} />
+        );
       case "payment-stage":
-        return <PaymentStage />;
+        return (
+          <PaymentStage applicationDetail={applicationDetailData?.data as ApplicationDetailType} />
+        );
       case "final-stage":
-        return <FinalStage />;
+        return (
+          <FinalStage applicationDetail={applicationDetailData?.data as ApplicationDetailType} />
+        );
       default:
         return (
           <ApplicationInfoStage
@@ -48,7 +58,11 @@ export function MyApplicationDetail() {
       <ProfilePageTitle title={`Ariza ma'lumotlari`} showBackButton />
 
       <div className="space-y-5">
-        <ApplicationStages currentStage={currentStage} onStageChange={setCurrentStage} />
+        <ApplicationStages
+          applicationId={Number(id)}
+          currentStage={currentStage}
+          onStageChange={setCurrentStage}
+        />
 
         <div>{renderStageComponent()}</div>
       </div>

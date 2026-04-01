@@ -12,20 +12,6 @@ import {
 import { TokenService } from "@/utils";
 import { LoginModalByPhone } from "@/components/modals";
 
-// ─── OAuth (eski tizim — comment qilindi) ──────────────────────────────────
-// import { authService } from "@/lib/api/services/auth.service";
-// const login = async () => {
-//   setIsLoading(true);
-//   try {
-//     const data = await authService.authorizeUrl();
-//     if (data.status === 200 && data.data.login_url) {
-//       window.location.href = data.data.login_url;
-//     }
-//   } catch (error) { console.error("Login error:", error); throw error; }
-//   finally { setIsLoading(false); }
-// };
-// ──────────────────────────────────────────────────────────────────────────────
-
 interface AuthContextType {
   isLoading: boolean;
   isAuthenticated: boolean;
@@ -56,7 +42,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const closeLoginModal = useCallback(() => {
     setIsLoginModalOpen(false);
     setLoginModalTitle("Tizimga kirish");
-    // Token yangilandi — authenticated holatini qayta tekshiramiz
     const token = TokenService.getToken();
     setIsAuthenticated(!!token);
   }, []);

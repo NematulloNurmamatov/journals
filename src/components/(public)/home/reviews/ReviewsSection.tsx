@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { getLocalizedContent, fullDateTimeFormat } from "@/utils";
-import { ArticleJournal } from "@/types";
+import { ArticleJournal, JournalDetail } from "@/types";
 import { ReviewCard } from "./ReviewCard";
 import { ReviewAddModal } from "./ReviewAddModal";
 import {
@@ -21,7 +21,7 @@ import { useAppSelector } from "@/redux";
 import { getJournalId } from "@/redux/selectors/useJournalSelector";
 import { message } from "antd";
 
-export function ReviewsSection({ journal }: { journal?: ArticleJournal }) {
+export function ReviewsSection({ journal }: { journal?: ArticleJournal | JournalDetail }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const { t, locale } = useTranslation();
   const { isAuthenticated, openLoginModal } = useAuth();

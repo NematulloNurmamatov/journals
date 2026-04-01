@@ -7,6 +7,10 @@ import {
   MyApplicationsResponse,
   MyApplicationDetailResponse,
   ResubmitApplicationType,
+  InvoiceCreateBody,
+  InvoiceCreateResponse,
+  GetRoiResultResponseType,
+  ArticleListOnlyNameResponse,
 } from "@/types";
 
 const url = {
@@ -18,6 +22,10 @@ const url = {
   articleViewUrl: (articleId: number) => `/upload/presigned-url/article/${articleId}`,
   resubmitApplication: (applicationId: number) =>
     `/my-application/resubmit-for-technical-review/${applicationId}`,
+  resubmitArticlePeerReview: "/my-application/resubmit-for-peer-review",
+  invoiceCreate: "/invoice/create",
+  getRoiResult: (app_id: number) => `/roi/article/search/${app_id}`,
+  getArticleOnlyName: "/articles/list-only-name",
 };
 
 export const articleService = {
@@ -62,6 +70,26 @@ export const articleService = {
 
   articleViewUrl: async (articleId: number) => {
     const response = await apiClient.get<any>(url.articleViewUrl(articleId));
+    return response.data;
+  },
+
+  resubmitArticlePeerReview: async (body: { file: string; submission_id: number }) => {
+    const response = await apiClient.post<any>(url.resubmitArticlePeerReview, body);
+    return response.data;
+  },
+
+  invoiceCreate: async (body: InvoiceCreateBody): Promise<InvoiceCreateResponse> => {
+    const response = await apiClient.post<InvoiceCreateResponse>(url.invoiceCreate, body);
+    return response.data;
+  },
+
+  getRoiResult: async (app_id: number): Promise<GetRoiResultResponseType> => {
+    const response = await apiClient.get<GetRoiResultResponseType>(url.getRoiResult(app_id));
+    return response.data;
+  },
+
+  getArticleOnlyName: async (): Promise<ArticleListOnlyNameResponse> => {
+    const response = await apiClient.get<ArticleListOnlyNameResponse>(url.getArticleOnlyName);
     return response.data;
   },
 };

@@ -1,6 +1,11 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { articleService } from "../services/article.service";
-import { ArticleCreateRequest, ArticleListParams, ResubmitApplicationType } from "@/types";
+import {
+  ArticleCreateRequest,
+  ArticleListParams,
+  ResubmitApplicationType,
+  InvoiceCreateBody,
+} from "@/types";
 
 export const articleKeys = {
   all: ["articles"] as const,
@@ -12,6 +17,8 @@ export const articleKeys = {
     [...articleKeys.all, "myApplications", params] as const,
   myApplicationDetail: (applicationId: number) =>
     [...articleKeys.all, "myApplicationDetail", applicationId] as const,
+  roiResult: (applicationId: number) => [...articleKeys.all, "roiResult", applicationId] as const,
+  articleListOnlyName: () => [...articleKeys.all, "listOnlyName"] as const,
 };
 
 export const useMyApplications = (params?: { page?: number; page_size?: number }) => {
@@ -42,6 +49,21 @@ export const useArticleDetail = (id: string | number) => {
     queryKey: articleKeys.detail(id),
     queryFn: () => articleService.getArticleDetail(id),
     enabled: !!id,
+  });
+};
+
+export const useArticleRoiResultQuery = (applicationId: number) => {
+  return useQuery({
+    queryKey: articleKeys.roiResult(applicationId),
+    queryFn: () => articleService.getRoiResult(applicationId),
+    enabled: !!applicationId,
+  });
+};
+
+export const useArticleListOnlyName = () => {
+  return useQuery({
+    queryKey: articleKeys.articleListOnlyName(),
+    queryFn: () => articleService.getArticleOnlyName(),
   });
 };
 
@@ -78,4 +100,28 @@ export const useArticleViewUrl = () => {
     },
   });
   return mutate;
+};
+
+export const useArticleResubmitPeerReview = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: { file: string; submission_id: number }) => {
+      return articleService.resubmitArticlePeerReview(body);
+    },
+    onSuccess: (_, { submission_id }) => {
+      queryClient.invalidateQueries({ queryKey: articleKeys.myApplicationDetail(submission_id) });
+      queryClient.invalidateQueries({ queryKey: [...articleKeys.all, "myApplications"] });
+    },
+  });
+};
+
+export const useInvoiceCreate = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (body: InvoiceCreateBody) => articleService.invoiceCreate(body),
+    onSuccess: (_, { application_id }) => {
+      queryClient.invalidateQueries({ queryKey: articleKeys.myApplicationDetail(application_id) });
+      queryClient.invalidateQueries({ queryKey: [...articleKeys.all, "myApplications"] });
+    },
+  });
 };

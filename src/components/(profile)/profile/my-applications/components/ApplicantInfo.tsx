@@ -35,7 +35,7 @@ export function ApplicantInfo() {
                 <div className="text-brand/70 flex flex-wrap items-center justify-center gap-3 text-sm md:justify-start">
                   {userProfile?.data?.academic_degree && (
                     <div className="flex items-center gap-1">
-                      <span>Ta'lim daraja:</span>
+                      <span>Ta&apos;lim daraja:</span>
                       <span className="text-primary font-semibold">
                         {userProfile?.data?.academic_degree}
                       </span>

@@ -10,6 +10,7 @@ import {
 
 const urls = {
   journalConfig: "/journal-config",
+  journalDetail: (id: number | string) => `/journal/detail/${id}`,
   chiefEditor: (id: number | string) => `/chief-editor/${id}`,
   journalRequirements: (journalId: number) => `/journal/${journalId}/requirements`,
   journalRatings: (journalId: number) => `/journal-rating/list/${journalId}`,
@@ -32,6 +33,21 @@ export const journalService = {
     const params = isNotProduction ? { journal_id: GLOBAL_JOURNAL_ID } : { website_url: origin };
 
     const response = await apiClient.get<JournalDetailResponse>(urls.journalConfig, { params });
+
+    // After getting the config, fetch the detailed journal data using the id
+    if (response.data?.data?.journal_id) {
+      try {
+        const detailResponse = await apiClient.get(
+          urls.journalDetail(response.data.data.journal_id),
+        );
+        if (detailResponse.data?.data) {
+          response.data.data.journal = detailResponse.data.data;
+        }
+      } catch (error) {
+        console.error("Failed to fetch journal detail:", error);
+      }
+    }
+
     return response.data;
   },
   getChiefEditor: async (id: number | string): Promise<ChiefEditorResponse> => {

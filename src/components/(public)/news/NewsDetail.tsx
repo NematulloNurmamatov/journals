@@ -154,7 +154,7 @@ export function NewsDetail() {
             {/* ========== LEFT SIDEBAR: Related News ========== */}
             <aside className="order-2 w-full shrink-0 lg:order-1 lg:w-[340px]">
               {/* Main image in sidebar */}
-              <div className="relative mb-4 aspect-video w-full overflow-hidden shadow-sm sm:aspect-[4/3]">
+              <div className="relative mb-4 aspect-video w-full overflow-hidden shadow-sm sm:aspect-4/3">
                 <Image
                   src={news.image}
                   alt={news.title}
@@ -181,7 +181,7 @@ export function NewsDetail() {
                         sizes="120px"
                       />
                     </div>
-                    <div className="flex min-w-0 flex-grow flex-col p-2.5">
+                    <div className="flex min-w-0 grow flex-col p-2.5">
                       <h3 className="font-ibm-sans text-brand group-hover:text-brand/80 mb-1 line-clamp-2 cursor-pointer text-[12px] leading-[16px] font-bold transition-colors dark:text-teal-400">
                         {item.title}
                       </h3>
@@ -209,7 +209,7 @@ export function NewsDetail() {
             </aside>
 
             {/* ========== RIGHT: Main Content ========== */}
-            <main className="order-1 flex-grow lg:order-2">
+            <main className="order-1 grow lg:order-2">
               <div className="border border-zinc-100 bg-white p-4 sm:p-6 md:p-8 lg:p-10 dark:border-zinc-800 dark:bg-zinc-900">
                 {/* Meta info: date & views */}
                 <div className="mb-4 flex flex-wrap items-center gap-4 sm:mb-6 sm:gap-8">

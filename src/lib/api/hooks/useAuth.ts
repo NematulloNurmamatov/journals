@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { authService } from "../services";
 import type { LoginPhoneBody, LoginPhoneResponse, SendOtpBody, SendOtpResponse } from "@/types";
 import { TokenService } from "../client";
+import { revokeFcmOnLogout } from "@/lib/api/revokeFcmOnLogout";
 
 // ─── OAuth (eski tizim — comment qilindi) ──────────────────────────────────
 // import type { AuthLoginBody, AuthLoginResponse, AuthorizeUrlResponse } from "@/types";
@@ -63,6 +64,7 @@ export function useLogout() {
   const queryClient = useQueryClient();
   return useMutation<void, Error>({
     mutationFn: async () => {
+      await revokeFcmOnLogout();
       TokenService.clearTokens();
     },
     onSuccess: () => {

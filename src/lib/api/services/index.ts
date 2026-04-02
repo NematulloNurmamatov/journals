@@ -7,3 +7,4 @@ export { languageService } from "./language.service";
 export { userService } from "./user.service";
 export { fileUploadService } from "./fileupload.service";
 export { researchMetricService } from "./research-metric.service";
+export { notificationService } from "./notification.service";

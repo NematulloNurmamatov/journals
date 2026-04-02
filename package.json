@@ -23,6 +23,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "docx-preview": "^0.3.7",
+    "firebase": "^11.10.0",
     "fs": "^0.0.1-security",
     "lucide-react": "^0.563.0",
     "moment": "^2.30.1",

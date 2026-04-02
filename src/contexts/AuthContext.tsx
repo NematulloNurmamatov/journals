@@ -10,6 +10,7 @@ import {
   ReactNode,
 } from "react";
 import { TokenService } from "@/utils";
+import { revokeFcmOnLogout } from "@/lib/api/revokeFcmOnLogout";
 import { LoginModalByPhone } from "@/components/modals";
 
 interface AuthContextType {
@@ -47,10 +48,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const logout = useCallback(() => {
-    TokenService.clearTokens();
-    localStorage.removeItem("user");
-    setIsAuthenticated(false);
-    window.location.href = "/";
+    void (async () => {
+      await revokeFcmOnLogout();
+      TokenService.clearTokens();
+      try {
+        localStorage.removeItem("user");
+      } catch {}
+      setIsAuthenticated(false);
+      window.location.href = "/";
+    })();
   }, []);
 
   const contextValue = useMemo(

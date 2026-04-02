@@ -8,3 +8,4 @@ export * from "./useUser";
 export * from "./useOrganization";
 export * from "./useUpload";
 export * from "./useResearchMetric";
+export * from "./useNotification";

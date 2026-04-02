@@ -1,34 +1,82 @@
-import { TOKEN, REFRESH_TOKEN } from "@/constants";
+import { TOKEN, REFRESH_TOKEN, FCM_TOKEN } from "@/constants";
 
-// Token storage keys
 const ACCESS_TOKEN_KEY = TOKEN;
 const REFRESH_TOKEN_KEY = REFRESH_TOKEN;
+const FCM_TOKEN_KEY = FCM_TOKEN;
+const NOTIFICATION_PERMISSION_KEY = "notification_permission";
 
-// Token Service
+const safeGet = (key: string): string | null => {
+  try {
+    if (typeof window === "undefined") return null;
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+const safeSet = (key: string, value: string): void => {
+  try {
+    if (typeof window === "undefined") return;
+    localStorage.setItem(key, value);
+  } catch {}
+};
+
+const safeRemove = (key: string): void => {
+  try {
+    if (typeof window === "undefined") return;
+    localStorage.removeItem(key);
+  } catch {}
+};
+
 export const TokenService = {
   getToken: (): string | null => {
-    if (typeof window === "undefined") return null;
-    return localStorage.getItem(ACCESS_TOKEN_KEY);
+    return safeGet(ACCESS_TOKEN_KEY);
   },
 
   getRefreshToken: (): string | null => {
-    if (typeof window === "undefined") return null;
-    return localStorage.getItem(REFRESH_TOKEN_KEY);
+    return safeGet(REFRESH_TOKEN_KEY);
   },
 
   setTokens: (accessToken: string, refreshToken: string): void => {
-    if (typeof window === "undefined") return;
-    localStorage.setItem(ACCESS_TOKEN_KEY, accessToken);
-    localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
+    safeSet(ACCESS_TOKEN_KEY, accessToken);
+    safeSet(REFRESH_TOKEN_KEY, refreshToken);
   },
 
   clearTokens: (): void => {
-    if (typeof window === "undefined") return;
-    localStorage.removeItem(ACCESS_TOKEN_KEY);
-    localStorage.removeItem(REFRESH_TOKEN_KEY);
+    safeRemove(ACCESS_TOKEN_KEY);
+    safeRemove(REFRESH_TOKEN_KEY);
   },
 
   isAuthenticated: (): boolean => {
     return !!TokenService.getToken();
+  },
+
+  setNotificationPermission: (permission: string): void => {
+    safeSet(NOTIFICATION_PERMISSION_KEY, permission);
+  },
+
+  getNotificationPermission: (): string | null => {
+    return safeGet(NOTIFICATION_PERMISSION_KEY);
+  },
+
+  removeNotificationPermission: (): void => {
+    safeRemove(NOTIFICATION_PERMISSION_KEY);
+  },
+
+  setFcmToken: (token: string): void => {
+    safeSet(FCM_TOKEN_KEY, token);
+  },
+
+  getFcmToken: (): string | null => {
+    return safeGet(FCM_TOKEN_KEY);
+  },
+
+  removeFcmToken: (): void => {
+    safeRemove(FCM_TOKEN_KEY);
+  },
+
+  clearPushNotificationState: (): void => {
+    safeRemove(FCM_TOKEN_KEY);
+    safeRemove(NOTIFICATION_PERMISSION_KEY);
   },
 };

@@ -8,6 +8,7 @@ import { Provider } from "react-redux";
 import { store } from "@/redux";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { TopLoader } from "@/components/shared";
+import { FirebaseNotificationRoot } from "@/components/system/FirebaseNotificationRoot";
 
 interface ProvidersProps {
   children: ReactNode;
@@ -20,7 +21,10 @@ export function Providers({ children }: ProvidersProps) {
         <ThemeProvider>
           <TopLoader />
           <TranslationProvider>
-            <AuthProvider>{children}</AuthProvider>
+            <AuthProvider>
+              <FirebaseNotificationRoot />
+              {children}
+            </AuthProvider>
           </TranslationProvider>
         </ThemeProvider>
       </QueryProvider>

@@ -18,7 +18,7 @@ const apiClient: AxiosInstance = axios.create({
   timeout: 30000,
 });
 
-// Request interceptor - attach token
+// Request interceptor - attach token from memory
 apiClient.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     const token = TokenService.getToken();
@@ -51,7 +51,7 @@ const processQueue = (error: AxiosError | null, token: string | null = null) => 
   failedQueue = [];
 };
 
-// Response interceptor - handle errors & token refresh
+// Response interceptor - handle errors & token refresh via httpOnly cookie
 apiClient.interceptors.response.use(
   (response) => response,
   async (error: AxiosError) => {
@@ -62,7 +62,7 @@ apiClient.interceptors.response.use(
       return Promise.reject(error);
     }
 
-    // Handle 401 - try to refresh token
+    // Handle 401 - try to refresh token via httpOnly cookie
     if (error.response?.status === 401 && !originalRequest._retry) {
       if (isRefreshing) {
         return new Promise(function (resolve, reject) {
@@ -83,32 +83,15 @@ apiClient.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        const refreshToken = TokenService.getRefreshToken();
-        if (!refreshToken) {
-          TokenService.clearTokens();
-          isRefreshing = false;
-          if (typeof window !== "undefined" && window.location.pathname !== "/") {
-            window.location.href = "/";
-          }
-          return Promise.reject(error);
-        }
+        // Refresh via Next.js API route (reads httpOnly cookie server-side)
+        const newToken = await TokenService.refreshFromCookie();
 
-        // Call refresh endpoint
-        const response = await axios.get(
-          `${API_URL}/auth/refresh-token?refresh_token=${refreshToken}`,
-        );
-
-        const { access, refresh } = response.data?.data || response.data || {};
-
-        if (access) {
-          TokenService.setTokens(access, refresh || refreshToken);
-
-          processQueue(null, access);
+        if (newToken) {
+          processQueue(null, newToken);
           isRefreshing = false;
 
-          // Retry original request
           if (originalRequest.headers) {
-            originalRequest.headers["Authorization"] = `Bearer ${access}`;
+            originalRequest.headers["Authorization"] = `Bearer ${newToken}`;
           }
           return apiClient(originalRequest);
         } else {

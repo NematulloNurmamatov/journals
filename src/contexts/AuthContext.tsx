@@ -29,10 +29,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [loginModalTitle, setLoginModalTitle] = useState("Tizimga kirish");
 
+  // On mount: restore access token from httpOnly cookie
   useEffect(() => {
-    const token = TokenService.getToken();
-    setIsAuthenticated(!!token);
-    setIsLoading(false);
+    async function restoreSession() {
+      // First check if we already have a token in memory
+      if (TokenService.isAuthenticated()) {
+        setIsAuthenticated(true);
+        setIsLoading(false);
+        return;
+      }
+
+      // Try to get token from httpOnly cookie via server
+      const session = await TokenService.getSession();
+      if (session.authenticated && session.access_token) {
+        TokenService.setAccessToken(session.access_token);
+        setIsAuthenticated(true);
+      }
+      setIsLoading(false);
+    }
+
+    restoreSession();
   }, []);
 
   const openLoginModal = useCallback((title?: string) => {
@@ -43,8 +59,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const closeLoginModal = useCallback(() => {
     setIsLoginModalOpen(false);
     setLoginModalTitle("Tizimga kirish");
-    const token = TokenService.getToken();
-    setIsAuthenticated(!!token);
+    setIsAuthenticated(TokenService.isAuthenticated());
   }, []);
 
   const logout = useCallback(() => {

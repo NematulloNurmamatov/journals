@@ -2,21 +2,18 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { getMessaging, getToken, onMessage, type Messaging } from "firebase/messaging";
-import { getApp, getApps, initializeApp, type FirebaseApp } from "firebase/app";
+import { onMessage } from "firebase/messaging";
 import { notificationService } from "@/lib/api/services/notification.service";
 import { TokenService } from "@/utils/storage";
 import { notificationManager } from "@/utils/notificationManager";
-import {
-  getFirebaseVapidKey,
-  getFirebaseWebConfig,
-  getNotificationFcmSegment,
-  isFirebaseConfigured,
-} from "@/lib/firebase/config";
+import { getFirebaseVapidKey, getNotificationFcmSegment } from "@/lib/firebase/config";
+import { useFirebaseMessaging, registerAndWaitForServiceWorker, requestFcmToken } from "./firebase";
 import type { NotificationRegisterRequest } from "@/types/notification-type";
 import type { NotificationListParams } from "@/types/notification-api";
 
 const NOTIFICATION_UNREAD_QUERY_KEY = ["notificationUnreadCount"] as const;
+
+// ─── React Query Hooks ───────────────────────────────────────────────────────
 
 export function useNotificationRegisterMutation() {
   return useMutation({
@@ -46,10 +43,6 @@ export function useNotificationListQuery(params: NotificationListParams) {
   });
 }
 
-/**
- * Batafsil ochilganda backend odatda o‘qilgan deb belgilaydi — shuning uchun muvaffaqiyatdan keyin
- * ro‘yxat va unread soni yangilanadi (e-slib NotificationDrawer `refetch` + `reFetchCount` bilan bir xil).
- */
 export function useNotificationDetailQuery(notificationId: number | null) {
   const queryClient = useQueryClient();
   const token = TokenService.getToken();
@@ -66,6 +59,8 @@ export function useNotificationDetailQuery(notificationId: number | null) {
   });
 }
 
+// ─── Firebase Notification Hook ──────────────────────────────────────────────
+
 interface NotificationState {
   isSupported: boolean;
   hasPermission: boolean;
@@ -81,7 +76,7 @@ const getBrowserPermission = (): NotificationPermission | null => {
 export function useFirebaseNotification(isLoggedIn: boolean) {
   const queryClient = useQueryClient();
   const { mutate: notificationRegister } = useNotificationRegisterMutation();
-  const [messaging, setMessaging] = useState<Messaging | null>(null);
+  const { messaging, error: messagingError } = useFirebaseMessaging();
 
   const [notificationState, setNotificationState] = useState<NotificationState>(() => {
     const savedToken = TokenService.getFcmToken();
@@ -100,52 +95,31 @@ export function useFirebaseNotification(isLoggedIn: boolean) {
     };
   });
 
+  // Messaging init xatosini qayd qilish
   useEffect(() => {
-    if (typeof window === "undefined" || !("serviceWorker" in navigator)) return;
-    if (!isFirebaseConfigured()) return;
-
-    const vapidKey = getFirebaseVapidKey();
-    if (!vapidKey) return;
-
-    const cfg = getFirebaseWebConfig();
-    if (!cfg.apiKey || !cfg.authDomain || !cfg.projectId || !cfg.messagingSenderId || !cfg.appId) {
-      return;
+    if (messagingError) {
+      setNotificationState((prev) => ({ ...prev, error: messagingError }));
     }
+  }, [messagingError]);
 
-    let app: FirebaseApp;
-    try {
-      app = getApps().length > 0 ? getApp() : initializeApp(cfg);
-    } catch (error) {
-      console.error("Failed to initialize Firebase:", error);
-      setNotificationState((prev) => ({ ...prev, error: "Failed to initialize Firebase" }));
-      return;
-    }
-
-    try {
-      setMessaging(getMessaging(app));
-    } catch (error) {
-      console.error("Failed to get Firebase Messaging:", error);
-      setNotificationState((prev) => ({
-        ...prev,
-        error: "Failed to initialize Firebase Messaging",
-      }));
-    }
-  }, []);
+  // ─── Bildirishnoma ko'rsatish ──────────────────────────────────────────────
 
   const showNotification = useCallback((title: string, body: string, data?: unknown) => {
     try {
       notificationManager.show({ title, message: body, type: "info" });
-    } catch (error) {
-      console.error("Error showing in-app notification:", error);
+    } catch (err) {
+      console.error("Error showing in-app notification:", err);
     }
     try {
       notificationManager.showBrowser(title, body, {
         data: data && typeof data === "object" ? (data as Record<string, unknown>) : undefined,
       });
-    } catch (error) {
-      console.error("Error showing browser notification:", error);
+    } catch (err) {
+      console.error("Error showing browser notification:", err);
     }
   }, []);
+
+  // ─── Background xabarlarni tinglash ────────────────────────────────────────
 
   const handleBackgroundMessage = useCallback(
     (event: MessageEvent) => {
@@ -169,28 +143,28 @@ export function useFirebaseNotification(isLoggedIn: boolean) {
     };
   }, [handleBackgroundMessage]);
 
+  // ─── Ruxsat so'rash + FCM token olish ──────────────────────────────────────
+
   const requestNotificationPermission = useCallback(async () => {
     if (!messaging) return;
 
-    const VAPID_KEY = getFirebaseVapidKey();
     try {
       setNotificationState((prev) => ({ ...prev, error: null }));
 
-      if (!VAPID_KEY) {
-        const errorMsg =
-          "Firebase VAPID key is not configured. Add NEXT_PUBLIC_FIREBASE_VAPID_KEY to your environment.";
-        console.error(errorMsg);
-        setNotificationState((prev) => ({ ...prev, error: errorMsg }));
+      if (!getFirebaseVapidKey()) {
+        setNotificationState((prev) => ({ ...prev, error: "Firebase VAPID key not configured" }));
         return;
       }
 
       if (!("serviceWorker" in navigator)) {
-        const errorMsg = "Service Worker is not supported in this browser";
-        console.error(errorMsg);
-        setNotificationState((prev) => ({ ...prev, error: errorMsg }));
+        setNotificationState((prev) => ({
+          ...prev,
+          error: "Service Worker is not supported in this browser",
+        }));
         return;
       }
 
+      // Ruxsat so'rash
       let permission = getBrowserPermission() ?? "default";
       if (permission === "default") {
         permission = await notificationManager.requestPermission();
@@ -207,194 +181,30 @@ export function useFirebaseNotification(isLoggedIn: boolean) {
         return;
       }
 
-      let swRegistration: ServiceWorkerRegistration | null = null;
+      // Service worker ro'yxatdan o'tkazish
+      const swRegistration = await registerAndWaitForServiceWorker();
 
-      try {
-        let registration = await navigator.serviceWorker.getRegistration();
+      // FCM token olish
+      const currentToken = await requestFcmToken(messaging, swRegistration);
 
-        if (!registration) {
-          registration = await navigator.serviceWorker.register("/firebase-messaging-sw.js", {
-            scope: "/",
-          });
-          if (!registration) {
-            throw new Error("Failed to register service worker");
-          }
+      TokenService.setFcmToken(currentToken);
+      TokenService.setNotificationPermission("granted");
+      setNotificationState((prev) => ({ ...prev, token: currentToken }));
 
-          await new Promise<void>((resolve) => {
-            if (registration!.installing) {
-              registration!.installing.addEventListener("statechange", function () {
-                if (this.state === "installed" || this.state === "activated") resolve();
-              });
-            } else if (registration!.waiting || registration!.active) {
-              resolve();
-            } else {
-              resolve();
-            }
-          });
-        }
+      notificationRegister({
+        segment: getNotificationFcmSegment(),
+        token: currentToken,
+      });
 
-        const readyRegistration = await navigator.serviceWorker.ready;
-
-        if (readyRegistration.active?.state !== "activated") {
-          await new Promise<void>((resolve) => {
-            if (readyRegistration.installing) {
-              readyRegistration.installing.addEventListener("statechange", function () {
-                if (this.state === "activated") resolve();
-              });
-            } else if (readyRegistration.waiting) {
-              readyRegistration.update();
-              readyRegistration.waiting.addEventListener("statechange", function () {
-                if (this.state === "activated") resolve();
-              });
-            } else {
-              resolve();
-            }
-          });
-        }
-
-        const activeRegistration = await navigator.serviceWorker.getRegistration("/");
-        swRegistration = activeRegistration || readyRegistration || registration || null;
-
-        if (!swRegistration) {
-          throw new Error("Service Worker registration is not available");
-        }
-
-        if (swRegistration.active?.state !== "activated" && swRegistration.waiting) {
-          swRegistration.waiting.postMessage({ type: "SKIP_WAITING" });
-          await new Promise((r) => setTimeout(r, 1000));
-          swRegistration = (await navigator.serviceWorker.getRegistration("/")) || swRegistration;
-        }
-
-        let pushManagerReady = false;
-        let attempts = 0;
-        const maxAttempts = 20;
-
-        while (!pushManagerReady && attempts < maxAttempts) {
-          const currentRegistration = await navigator.serviceWorker.getRegistration("/");
-          if (currentRegistration?.active?.state === "activated") {
-            if (currentRegistration.pushManager && "subscribe" in currentRegistration.pushManager) {
-              pushManagerReady = true;
-              swRegistration = currentRegistration;
-              break;
-            }
-          }
-          attempts++;
-          await new Promise((r) => setTimeout(r, 500));
-        }
-
-        if (!pushManagerReady || !swRegistration?.pushManager) {
-          throw new Error(
-            "PushManager is not available after waiting. The service worker may not support push.",
-          );
-        }
-      } catch (swError) {
-        console.error("Service Worker registration failed:", swError);
-        setNotificationState((prev) => ({
-          ...prev,
-          error: `Service Worker registration failed: ${(swError as Error).message}`,
-        }));
-        return;
-      }
-
-      try {
-        if (!swRegistration?.pushManager) {
-          throw new Error("Service Worker registration or PushManager is not available");
-        }
-
-        await new Promise((r) => setTimeout(r, 500));
-
-        let currentToken: string | null = null;
-        let retryCount = 0;
-        const maxRetries = 5;
-
-        while (retryCount < maxRetries && !currentToken) {
-          try {
-            if (!swRegistration?.pushManager) {
-              const fresh = await navigator.serviceWorker.getRegistration("/");
-              if (!fresh?.pushManager) throw new Error("PushManager not available");
-              swRegistration = fresh;
-            }
-
-            currentToken = await getToken(messaging, {
-              vapidKey: VAPID_KEY,
-              serviceWorkerRegistration: swRegistration!,
-            }).catch((firebaseError: unknown) => {
-              const errorMessage =
-                firebaseError instanceof Error ? firebaseError.message : String(firebaseError);
-              if (
-                (errorMessage.includes("pushManager") ||
-                  errorMessage.includes("Cannot read properties")) &&
-                swRegistration?.pushManager
-              ) {
-                console.warn(
-                  "Firebase pushManager warning (retrying without explicit SW):",
-                  errorMessage,
-                );
-                return getToken(messaging, { vapidKey: VAPID_KEY });
-              }
-              throw firebaseError;
-            });
-
-            if (currentToken) break;
-          } catch (tokenError: unknown) {
-            const errorMessage =
-              tokenError instanceof Error ? tokenError.message : String(tokenError);
-            console.error(`FCM token error (attempt ${retryCount + 1}):`, errorMessage);
-
-            if (
-              errorMessage.includes("pushManager") ||
-              errorMessage.includes("Cannot read properties") ||
-              errorMessage.includes("undefined") ||
-              errorMessage.includes("reading")
-            ) {
-              retryCount++;
-              if (retryCount < maxRetries) {
-                const waitTime = 1000 * retryCount;
-                await new Promise((r) => setTimeout(r, waitTime));
-                await navigator.serviceWorker.ready;
-                const retryRegistration = await navigator.serviceWorker.getRegistration("/");
-                if (!retryRegistration?.pushManager) {
-                  throw new Error("PushManager not available after retry");
-                }
-                swRegistration = retryRegistration;
-                continue;
-              }
-            }
-            throw tokenError;
-          }
-        }
-
-        if (currentToken) {
-          TokenService.setFcmToken(currentToken);
-          TokenService.setNotificationPermission("granted");
-          setNotificationState((prev) => ({ ...prev, token: currentToken }));
-          notificationRegister({
-            segment: getNotificationFcmSegment(),
-            token: currentToken,
-          });
-          return currentToken;
-        }
-
-        setNotificationState((prev) => ({
-          ...prev,
-          error: "No registration token available after retries",
-        }));
-      } catch (tokenError: unknown) {
-        const errorMessage = tokenError instanceof Error ? tokenError.message : String(tokenError);
-        console.error("Failed to retrieve FCM token:", tokenError);
-        setNotificationState((prev) => ({
-          ...prev,
-          error: `Failed to retrieve FCM token: ${errorMessage}`,
-        }));
-      }
-    } catch (error) {
-      console.error("Error requesting notification permission:", error);
-      setNotificationState((prev) => ({
-        ...prev,
-        error: "Failed to request notification permission",
-      }));
+      return currentToken;
+    } catch (err) {
+      const errorMessage = err instanceof Error ? err.message : "Failed to setup notifications";
+      console.error("Notification setup error:", err);
+      setNotificationState((prev) => ({ ...prev, error: errorMessage }));
     }
   }, [messaging, notificationRegister]);
+
+  // ─── Login/logout ga reaktsiya ─────────────────────────────────────────────
 
   useEffect(() => {
     if (!isLoggedIn || !messaging) {
@@ -403,15 +213,7 @@ export function useFirebaseNotification(isLoggedIn: boolean) {
       return;
     }
 
-    if (!("serviceWorker" in navigator)) {
-      console.warn("Service Worker not supported");
-      return;
-    }
-
-    if (!getFirebaseVapidKey()) {
-      console.warn("Firebase VAPID key not configured");
-      return;
-    }
+    if (!("serviceWorker" in navigator) || !getFirebaseVapidKey()) return;
 
     const savedToken = TokenService.getFcmToken();
     const currentPermission = getBrowserPermission();
@@ -423,14 +225,11 @@ export function useFirebaseNotification(isLoggedIn: boolean) {
     }
 
     if (savedToken && currentPermission === "granted") {
-      setNotificationState((prev) => ({
-        ...prev,
-        token: savedToken,
-        hasPermission: true,
-      }));
-    } else if (currentPermission === "default") {
-      void requestNotificationPermission();
-    } else if (currentPermission === "granted" && !savedToken) {
+      setNotificationState((prev) => ({ ...prev, token: savedToken, hasPermission: true }));
+    } else if (
+      currentPermission === "default" ||
+      (currentPermission === "granted" && !savedToken)
+    ) {
       void requestNotificationPermission();
     } else if (currentPermission === "denied") {
       TokenService.removeFcmToken();
@@ -440,6 +239,8 @@ export function useFirebaseNotification(isLoggedIn: boolean) {
       setNotificationState((prev) => ({ ...prev, token: null, hasPermission: false }));
     }
   }, [isLoggedIn, messaging, requestNotificationPermission]);
+
+  // ─── Foreground xabarlarni tinglash ────────────────────────────────────────
 
   useEffect(() => {
     if (!messaging || !isLoggedIn) return;
@@ -452,43 +253,32 @@ export function useFirebaseNotification(isLoggedIn: boolean) {
         const title =
           payload.notification?.title ||
           (dataObj as Record<string, string>).title ||
-          (dataObj as { notification?: { title?: string } }).notification?.title ||
           "New notification";
 
         const body =
           payload.notification?.body ||
           (dataObj as Record<string, string>).body ||
           (dataObj as Record<string, string>).message ||
-          (dataObj as { notification?: { body?: string } }).notification?.body ||
           "You have a new message";
 
-        try {
-          notificationManager.show({ title, message: body, type: "info" });
-        } catch (notifError) {
-          console.error("Error showing foreground notification:", notifError);
-        }
-
-        notificationManager.showBrowser(title, body, { data: dataObj as Record<string, unknown> });
+        notificationManager.show({ title, message: body, type: "info" });
+        notificationManager.showBrowser(title, body, {
+          data: dataObj as Record<string, unknown>,
+        });
         void queryClient.refetchQueries({ queryKey: NOTIFICATION_UNREAD_QUERY_KEY });
       });
-    } catch (messagingError) {
-      console.error("Error setting up FCM foreground listener:", messagingError);
+    } catch (err) {
+      console.error("Error setting up FCM foreground listener:", err);
     }
 
     return () => {
-      if (unsubscribe) {
-        try {
-          unsubscribe();
-        } catch (e) {
-          console.error("Error unsubscribing FCM listener:", e);
-        }
+      try {
+        unsubscribe?.();
+      } catch (e) {
+        console.error("Error unsubscribing FCM listener:", e);
       }
     };
   }, [messaging, isLoggedIn, queryClient]);
 
-  return {
-    showNotification,
-    requestNotificationPermission,
-    notificationState,
-  };
+  return { showNotification, requestNotificationPermission, notificationState };
 }

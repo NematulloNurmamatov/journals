@@ -99,6 +99,13 @@
       "positionPlaceholder": "Lavozimni kiriting"
     }
   },
+  "error": {
+    "title": "Xatolik yuz berdi",
+    "description": "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
+    "retry": "Qayta urinish",
+    "goHome": "Bosh sahifa",
+    "goBack": "Orqaga qaytish"
+  },
   "validation": {
     "required": "Bu maydon to'ldirilishi shart"
   },

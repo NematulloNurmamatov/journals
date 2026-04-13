@@ -20,3 +20,4 @@ export * from "./FilePreviewModal";
 export * from "./NotificationDropdown";
 export * from "./SubmissionGuidelineModal";
 export * from "./StatusBadge";
+export * from "./ErrorBoundary";

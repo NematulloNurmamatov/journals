@@ -12,7 +12,6 @@ export * from "./PageBanner";
 export * from "./SectionHeader";
 export * from "./Skeleton";
 export * from "./HeroTitle";
-export * from "./FooterBanner";
 export * from "./LogoutConfirmationModal";
 export * from "./UserProfileDropdown";
 export * from "./FileUpload";

@@ -37,7 +37,7 @@ export const MetricEditDialog = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
-      <DialogContent className="p-8 sm:max-w-2xl">
+      <DialogContent className="rounded-none! p-8 sm:max-w-2xl">
         <DialogHeader className="mb-4">
           <DialogTitle className="text-2xl font-bold text-[#1E293B]">
             H-Index ({metric.label}) {t("common.edit")}
@@ -45,8 +45,8 @@ export const MetricEditDialog = ({
         </DialogHeader>
 
         <div className="space-y-6">
-          <div className="flex gap-4 rounded-lg border border-[#FEF3C7] bg-[#FFFBEB] p-5">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FCD34D]">
+          <div className="flex gap-4 border border-[#FEF3C7] bg-[#FFFBEB] p-5">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center bg-[#FCD34D]">
               <span className="text-xl font-bold text-white">!</span>
             </div>
             <div className="space-y-3">
@@ -72,7 +72,7 @@ export const MetricEditDialog = ({
               </label>
               <Input
                 placeholder="H-index"
-                className="h-12 rounded-lg border-zinc-200 px-4 text-lg"
+                className="h-12 rounded-none! border-zinc-200 px-4 text-lg"
                 type="number"
                 value={metric.hIndex}
                 onChange={(e) =>
@@ -86,7 +86,7 @@ export const MetricEditDialog = ({
               </label>
               <Input
                 placeholder="https://..."
-                className="h-12 rounded-lg border-zinc-200 px-4 text-lg"
+                className="h-12 rounded-none! border-zinc-200 px-4 text-lg"
                 value={metric.url}
                 onChange={(e) => onMetricChange({ ...metric, url: e.target.value })}
               />
@@ -95,11 +95,7 @@ export const MetricEditDialog = ({
         </div>
 
         <DialogFooter className="mt-8">
-          <GradientButton
-            className="h-12 w-full text-lg font-medium"
-            onClick={onSave}
-            isLoading={isLoading}
-          >
+          <GradientButton onClick={onSave} isLoading={isLoading}>
             {t("common.save")}
           </GradientButton>
         </DialogFooter>

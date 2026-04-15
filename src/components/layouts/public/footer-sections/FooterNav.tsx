@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { MapPin, Phone, Mail, ChevronRight } from 'lucide-react';
+import { MapPin, ChevronRight } from 'lucide-react';
 import { useJournalDetail } from '@/lib/api/hooks/useJournal';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getLocalizedContent } from '@/utils/formatters';
@@ -78,14 +78,6 @@ export function FooterNav() {
                     <div className="flex items-start gap-2.5">
                         <MapPin className={`${STYLES.contactIcon} mt-0.5`} />
                         <p className="font-ibm-sans text-sm text-white/70 leading-relaxed">{CONTACT.address}</p>
-                    </div>
-                    <div className={STYLES.contactRow}>
-                        <Phone className={STYLES.contactIcon} />
-                        <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className={STYLES.contactLink}>{CONTACT.phone}</a>
-                    </div>
-                    <div className={STYLES.contactRow}>
-                        <Mail className={STYLES.contactIcon} />
-                        <a href={`mailto:${CONTACT.email}`} className={STYLES.contactLink}>{CONTACT.email}</a>
                     </div>
                 </div>
             </div>

@@ -20,9 +20,9 @@ export function JournalInfo({ journal }: JournalInfoProps) {
     : t("journal.info.typeValue");
 
   return (
-    <div className="flex justify-between gap-6 p-5 sm:gap-16 sm:p-8 md:justify-start lg:gap-24 lg:p-8">
+    <div className="flex justify-between gap-6 p-5 sm:gap-16 sm:p-8 lg:justify-start lg:gap-24 lg:p-8">
       {/* Journal Type */}
-      <div className="text-brand md:text-brand-foreground flex flex-col gap-2">
+      <div className="text-brand lg:text-brand-foreground flex flex-col gap-2">
         <div className="flex items-center gap-2.5">
           <LockOpen className="h-5 w-5 shrink-0 md:h-6 md:w-6" strokeWidth={1.5} />
           <h3 className="font-ibm-sans wrap-break-words text-lg font-normal md:text-xl">
@@ -35,7 +35,7 @@ export function JournalInfo({ journal }: JournalInfoProps) {
       </div>
 
       {/* Created Date */}
-      <div className="text-brand md:text-brand-foreground flex flex-col gap-2">
+      <div className="text-brand lg:text-brand-foreground flex flex-col gap-2">
         <div className="flex items-center gap-2.5">
           <Calendar className="h-5 w-5 shrink-0 md:h-6 md:w-6" strokeWidth={1.5} />
           <h3 className="font-ibm-sans text-lg font-normal md:text-xl">{formattedDate}</h3>

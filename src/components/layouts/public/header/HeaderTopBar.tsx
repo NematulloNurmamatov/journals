@@ -11,8 +11,8 @@ export function HeaderTopBar() {
 
   return (
     <div className="hidden md:block border-b">
-      <div className="container mx-auto">
-        <div className="flex items-center h-15 justify-between text-sm px-4 md:px-0">
+      <div className="container mx-auto  ">
+        <div className="flex items-center h-15 justify-between text-sm px-4 lg:px-8">
           <div className="hidden lg:block">
             <HeaderContact />
           </div>

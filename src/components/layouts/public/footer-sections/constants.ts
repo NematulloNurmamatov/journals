@@ -20,7 +20,6 @@ export const PAGE_LINKS = [
 
 export const USEFUL_LINKS = [
     { label: 'Uzsci.uz', href: 'https://uzsci.uz' },
-    { label: 'Kun.uz', href: 'https://kun.uz' },
     { label: 'Slib.uz', href: 'https://slib.uz' },
 ];
 
@@ -28,7 +27,6 @@ export const CONTACT = {
     address: "Toshkent shahar, Olmazor tumani, Universitet ko'chasi, 7-uy",
     phone: '+998 90 123 45 67',
     email: 'journal@info.uz',
-    workHours: 'Du-Ju: 9:00 - 18:00',
 };
 
 export const STYLES = {

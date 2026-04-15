@@ -64,7 +64,7 @@ const Home = ({ hero }: HomeProps) => {
     <main className="min-h-screen bg-[#F4F4F4]">
       {hero}
       <div className="relative container mx-auto px-4 pb-10 lg:px-8">
-        <div className="-mt-12 grid grid-cols-1 gap-5 md:-mt-50 lg:-mt-62 lg:grid-cols-4">
+        <div className="-mt-16 grid grid-cols-1 gap-5 md:-mt-50 lg:-mt-62 lg:grid-cols-4">
           <div className="z-10 col-span-1">
             <JournalSidebar journal={journal} />
           </div>

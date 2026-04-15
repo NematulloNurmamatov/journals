@@ -16,7 +16,7 @@ import { SearchOverlay } from './SearchOverlay';
 const NAV_LINKS = [
   { href: '/', label: 'Bosh sahifa' },
   { href: '/articles', label: 'Maqolalar' },
-  { href: '/publications', label: 'Nashrlar' },
+  { href: '/editions', label: 'Nashrlar' },
   { href: '/authors', label: 'Mualliflar' },
   { href: '/news', label: 'Yangiliklar' },
 ] as const;
@@ -46,7 +46,7 @@ export function HeaderMainNav() {
     : "-";
 
   return (
-    <div className="container mx-auto px-4 md:px-0">
+    <div className="container mx-auto px-4 lg:px-8">
       <div className="flex items-center justify-between py-2 md:py-4">
         <Link
           href="/"

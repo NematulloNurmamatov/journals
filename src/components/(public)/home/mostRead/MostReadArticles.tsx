@@ -1,7 +1,7 @@
 "use client";
 
 import { MostReadArticleCard } from "./MostReadArticleCard";
-import { SectionHeader } from "@/components/shared";
+import { SectionHeader, FilePreviewModal } from "@/components/shared";
 import { PlusIcon } from "lucide-react";
 import { useArticles } from "@/lib/api/hooks";
 import { useAuth } from "@/contexts/AuthContext";
@@ -12,6 +12,7 @@ import { SubmissionGuidelineModal } from "@/components/shared";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslation } from "@/contexts/TranslationContext";
+import { useArticleFilePreview } from "@/components/(public)/articles/hooks/useArticleFilePreview";
 
 interface MostReadArticlesProps {
   journalId?: number;
@@ -24,6 +25,8 @@ export function MostReadArticles({ journalId: propJournalId }: MostReadArticlesP
   const [isGuidelineModalOpen, setIsGuidelineModalOpen] = useState(false);
   const router = useRouter();
   const { t } = useTranslation();
+
+  const { handleViewFile, previewModalProps } = useArticleFilePreview();
 
   const handleSubmissionClick = () => {
     if (!isAuthenticated) {
@@ -86,10 +89,15 @@ export function MostReadArticles({ journalId: propJournalId }: MostReadArticlesP
       <ul className="flex flex-col gap-5">
         {articles.map((article: Article) => (
           <li key={article.id}>
-            <MostReadArticleCard article={article} />
+            <MostReadArticleCard
+              article={article}
+              onViewFileClick={() => handleViewFile(article)}
+            />
           </li>
         ))}
       </ul>
+
+      <FilePreviewModal {...previewModalProps} />
     </section>
   );
 }

@@ -1,13 +1,14 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { EyeIcon, LockKeyhole } from "lucide-react";
-import { SectionHeader } from "@/components/shared";
+import { SectionHeader, FilePreviewModal } from "@/components/shared";
 import Image from "next/image";
 import pdfIcon from "@/assets/image/icon/pdf.svg";
 import { GradientButton } from "@/components/ui";
 import { ArticleAccess } from "@/constants/enums";
 import { useTranslation } from "@/contexts/TranslationContext";
+import { useArticleViewUrl } from "@/lib/api/hooks";
 
 interface DetailFilesProps {
   articleId: number;
@@ -16,19 +17,30 @@ interface DetailFilesProps {
   accessType: number;
 }
 
-const MEDIA_URL =
-  process.env.NEXT_PUBLIC_MEDIA_URL || process.env.NEXT_PUBLIC_API_URL?.replace("/api", "") || "";
-
 function getFileName(path: string | null): string {
   if (!path) return "fayl";
   return path.split("/").pop() || "fayl";
 }
 
-export const DetailFiles: React.FC<DetailFilesProps> = ({ contentFile, accessType }) => {
+export const DetailFiles: React.FC<DetailFilesProps> = ({ articleId, contentFile, accessType }) => {
   const { t } = useTranslation();
   const isOpen = accessType === ArticleAccess.OPEN;
-  const fileUrl = contentFile && isOpen ? `${MEDIA_URL}/media/${contentFile}` : null;
   const fileName = getFileName(contentFile);
+
+  const { mutate: articleViewUrlMutate, isPending } = useArticleViewUrl();
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+  const handleView = () => {
+    if (!articleId || !isOpen) return;
+    articleViewUrlMutate(articleId, {
+      onSuccess: (response) => {
+        const url = response?.data?.url ?? "";
+        if (url) setPreviewUrl(url);
+      },
+    });
+  };
+
+  const canView = !!contentFile && isOpen;
 
   return (
     <section>
@@ -48,22 +60,19 @@ export const DetailFiles: React.FC<DetailFilesProps> = ({ contentFile, accessTyp
           </div>
         </div>
         <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
-          {fileUrl ? (
-            <a
-              href={fileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto"
+          {canView ? (
+            <GradientButton
+              rightIcon={<EyeIcon className="h-5 w-5" />}
+              className="w-full"
+              onClick={handleView}
+              disabled={isPending}
             >
-              <GradientButton rightIcon={<EyeIcon className="h-5 w-5" />} className="w-full">
-                {t("articles.detail.viewFile")}
-              </GradientButton>
-            </a>
+              {isPending ? "..." : t("articles.detail.viewFile")}
+            </GradientButton>
           ) : (
             <GradientButton
               rightIcon={<LockKeyhole className="h-5 w-5" />}
               disabled
-              // variant="outline"
               className="cursor-not-allowed"
             >
               {isOpen ? t("articles.detail.noFile") : t("articles.detail.closedAccess")}
@@ -71,6 +80,13 @@ export const DetailFiles: React.FC<DetailFilesProps> = ({ contentFile, accessTyp
           )}
         </div>
       </div>
+
+      <FilePreviewModal
+        isOpen={!!previewUrl}
+        onClose={() => setPreviewUrl(null)}
+        file={previewUrl}
+        title={fileName}
+      />
     </section>
   );
 };

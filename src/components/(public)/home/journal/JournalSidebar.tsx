@@ -1,11 +1,10 @@
 "use client";
 
 import { User } from "lucide-react";
-import { useState } from "react";
 import Image from "next/image";
 import logo from "@/assets/image/img/bg.png";
 import { JournalDetail, ChiefEditor } from "@/types";
-import { ConnectedSystems } from "@/components/shared";
+import { ConnectedSystems, ImagePreview } from "@/components/shared";
 import { PRICE_DIVISOR } from "@/constants";
 import { useChiefEditor } from "@/lib/api/hooks";
 import { useAppSelector } from "@/redux";
@@ -40,12 +39,6 @@ const EditorSection = ({
   isLoading?: boolean;
   isError?: boolean;
 }) => {
-  const [imgError, setImgError] = useState(false);
-  const photoUrl =
-    editor?.photo && !imgError
-      ? `${process.env.NEXT_PUBLIC_FILE_URL?.replace(/\/$/, "")}/${editor.photo}`
-      : null;
-
   return (
     <div className="space-y-3">
       <h3 className="text-brand px-1 text-lg font-semibold sm:text-xl">Bosh muharrir</h3>
@@ -64,21 +57,17 @@ const EditorSection = ({
         ) : editor ? (
           <div className="flex flex-row items-center gap-4 lg:flex-col lg:gap-0">
             <div className="bg-brand-foreground relative h-32 w-24 shrink-0 border border-gray-200 p-1 transition-transform sm:h-36 sm:w-28 lg:mb-6 lg:h-40 lg:w-32">
-              {photoUrl ? (
-                <div className="relative h-full w-full overflow-hidden">
-                  <Image
-                    src={photoUrl}
-                    alt={editor.full_name}
-                    fill
-                    className="object-cover"
-                    onError={() => setImgError(true)}
-                  />
-                </div>
-              ) : (
-                <div className="flex h-full w-full items-center justify-center bg-gray-100">
-                  <User className="h-10 w-10 text-gray-400 sm:h-12 sm:w-12" />
-                </div>
-              )}
+              <div className="relative h-full w-full overflow-hidden">
+                <ImagePreview
+                  src={editor.photo}
+                  alt={editor.full_name}
+                  fallback={
+                    <div className="flex h-full w-full items-center justify-center bg-gray-100">
+                      <User className="h-10 w-10 text-gray-400 sm:h-12 sm:w-12" />
+                    </div>
+                  }
+                />
+              </div>
             </div>
 
             <div className="flex flex-col lg:items-center">
@@ -110,7 +99,6 @@ const EditorSection = ({
 };
 
 export function JournalSidebar({ journal }: JournalSidebarProps) {
-  const [coverError, setCoverError] = useState(false);
   const reduxJournalId = useAppSelector(getJournalId);
   const {
     data: response,
@@ -118,11 +106,6 @@ export function JournalSidebar({ journal }: JournalSidebarProps) {
     isError,
   } = useChiefEditor(journal?.id || reduxJournalId || undefined);
   const chiefEditor = response?.data?.[0];
-
-  const coverImage =
-    journal?.cover_image_url && !coverError
-      ? `${process.env.NEXT_PUBLIC_FILE_URL?.replace(/\/$/, "")}/${journal.cover_image_url}`
-      : logo;
 
   const issnData = [
     { label: "Online ISSN", value: journal?.issn_online || "-" },
@@ -137,14 +120,23 @@ export function JournalSidebar({ journal }: JournalSidebarProps) {
 
   return (
     <aside className="w-full shrink-0 space-y-6">
-      <div>
-        <Image
-          src={coverImage}
+      <div className="relative w-full shadow-lg">
+        <ImagePreview
+          src={journal?.cover_image_url}
           alt="journal cover"
-          width={400}
-          height={600}
-          className="w-full object-contain shadow-lg"
-          onError={() => setCoverError(true)}
+          className="!h-auto !w-full object-contain"
+          rootClassName="!w-full"
+          width="100%"
+          height="auto"
+          fallback={
+            <Image
+              src={logo}
+              alt="journal cover"
+              width={400}
+              height={600}
+              className="w-full object-contain"
+            />
+          }
         />
       </div>
 

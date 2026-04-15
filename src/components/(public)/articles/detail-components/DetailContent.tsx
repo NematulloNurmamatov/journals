@@ -12,11 +12,11 @@ export const DetailContent: React.FC<DetailContentProps> = ({ annotation }) => {
   const { t } = useTranslation();
 
   return (
-    <section className="relative md:ml-5 md:skew-x-6">
+    <section className="relative lg:ml-5 lg:skew-x-6">
       <div className="bg-brand-foreground relative">
         <Image src={quoto} alt="logo" className="absolute top-2 left-7" priority />
 
-        <div className="px-8 pt-20! pb-6 md:-skew-x-6 md:px-12.5 md:pb-10">
+        <div className="px-8 pt-20! pb-6 md:px-12.5 md:pb-10 lg:-skew-x-6">
           <div className="space-y-2.5">
             <h2 className="font-ibm-sans text-xl font-normal text-black uppercase md:text-2xl">
               {t("articles.detail.annotation")}

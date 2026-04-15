@@ -1,8 +1,7 @@
 "use client";
 
 import { useMemo, useEffect, useLayoutEffect, useState, useRef, useCallback } from "react";
-import { Modal, Button, Spin } from "antd";
-import { DownloadOutlined } from "@ant-design/icons";
+import { Modal, Spin } from "antd";
 import { renderAsync } from "docx-preview";
 import { FILE_URL } from "@/constants";
 
@@ -181,22 +180,6 @@ export const FilePreviewModal = ({
     };
   }, [file, isOpen, isPDF, fullUrl, renderDocxToContainer]);
 
-  const handleDownload = () => {
-    if (file instanceof File) {
-      const url = URL.createObjectURL(file);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = file.name;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    } else if (typeof file === "string") {
-      const downloadUrl = fullUrl || file;
-      window.open(downloadUrl, "_blank", "noopener,noreferrer");
-    }
-  };
-
   const pdfViewerUrl = useMemo(() => {
     if (!fullUrl || !isPDF) return "";
     const base = fullUrl.split("#")[0];
@@ -216,14 +199,7 @@ export const FilePreviewModal = ({
         body: { height: "calc(100vh - 110px)" },
       }}
       destroyOnHidden
-      footer={[
-        <Button key="download" type="primary" icon={<DownloadOutlined />} onClick={handleDownload}>
-          Yuklab olish
-        </Button>,
-        <Button key="close" onClick={onClose}>
-          Yopish
-        </Button>,
-      ]}
+      footer={[]}
     >
       {isPDF ? (
         <iframe

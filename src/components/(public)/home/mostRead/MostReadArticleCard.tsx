@@ -18,13 +18,13 @@ import { cn } from "@/utils";
 export interface MostReadArticleCardProps {
   article: Article;
   onAnnotatsiyaClick?: () => void;
-  onFaylniKorishClick?: () => void;
+  onViewFileClick?: () => void;
 }
 
 export function MostReadArticleCard({
   article,
   onAnnotatsiyaClick,
-  onFaylniKorishClick,
+  onViewFileClick,
 }: MostReadArticleCardProps) {
   const { locale } = useTranslation();
   const [isAnnotatsiyaOpen, setIsAnnotatsiyaOpen] = useState(false);
@@ -145,7 +145,7 @@ export function MostReadArticleCard({
               <div className="xs:w-auto xs:ml-auto flex items-center">
                 <button
                   type="button"
-                  onClick={onFaylniKorishClick}
+                  onClick={onViewFileClick}
                   className="text-brand flex items-center gap-1.5 text-[12px] font-medium transition-colors hover:opacity-80 sm:text-sm"
                 >
                   <span className="whitespace-nowrap">Faylni ko'rish</span>

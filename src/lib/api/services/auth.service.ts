@@ -5,6 +5,8 @@ import type {
   SendOtpResponse,
   LoginPhoneBody,
   LoginPhoneResponse,
+  OrcidAuthorizeUrlResponse,
+  OrcidConnectBody,
 } from "@/types";
 
 const urls = {
@@ -45,5 +47,17 @@ export const authService = {
     }
 
     return data;
+  },
+
+  getOrcidAuthorizeUrl: async (redirectUri: string): Promise<OrcidAuthorizeUrlResponse> => {
+    const response = await apiClient.get<OrcidAuthorizeUrlResponse>("/auth/orcid/authorize/url", {
+      params: { redirect_uri: redirectUri },
+    });
+    return response.data;
+  },
+
+  connectOrcid: async (body: OrcidConnectBody): Promise<unknown> => {
+    const response = await apiClient.post("/auth/orcid/connect", body);
+    return response.data;
   },
 };

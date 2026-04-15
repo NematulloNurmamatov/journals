@@ -88,6 +88,10 @@
     "phoneNumber": "Telefon raqam",
     "email": "Email",
     "scienceId": "Science ID",
+    "connectOrcid": "ORCID ni ulash",
+    "orcidConnectSuccess": "ORCID muvaffaqiyatli ulandi",
+    "orcidConnectError": "ORCID ulanmadi. Qayta urinib ko'ring.",
+    "orcidAuthorizeError": "ORCID kirishini boshlab bo'lmadi. Qayta urinib ko'ring.",
     "pin": "PIN (JSHSHIR)",
     "personalInfo": {
       "title": "Shaxsiy ma'lumotlar",

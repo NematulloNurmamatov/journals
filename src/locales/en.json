@@ -88,6 +88,10 @@
     "phoneNumber": "Phone Number",
     "email": "Email",
     "scienceId": "Science ID",
+    "connectOrcid": "Connect ORCID",
+    "orcidConnectSuccess": "ORCID linked successfully",
+    "orcidConnectError": "Could not link ORCID. Try again.",
+    "orcidAuthorizeError": "Could not start ORCID sign-in. Try again.",
     "pin": "PIN (JSHSHIR)",
     "personalInfo": {
       "title": "Personal Information",

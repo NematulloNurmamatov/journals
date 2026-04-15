@@ -1,10 +1,10 @@
 "use client";
 
+import { Suspense, useEffect } from "react";
 import { useAuth } from "@/contexts/AuthContext";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
 import { TokenService } from "@/utils";
-import { ProfileHeader, ProfileSidebar } from "@/components/layouts";
+import { OrcidConnectHandler, ProfileHeader, ProfileSidebar } from "@/components/layouts";
 
 export default function ProfileLayout({ children }: { children: React.ReactNode }) {
   const { isLoading } = useAuth();
@@ -28,6 +28,9 @@ export default function ProfileLayout({ children }: { children: React.ReactNode 
   return (
     <div className="bg-[#F4F4F4]">
       <div className="container mx-auto min-h-screen">
+        <Suspense fallback={null}>
+          <OrcidConnectHandler />
+        </Suspense>
         <ProfileHeader />
         <div className="flex flex-col lg:grid lg:grid-cols-4">
           <div className="lg:col-span-1">

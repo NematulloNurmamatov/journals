@@ -88,6 +88,10 @@
     "phoneNumber": "Номер телефона",
     "email": "Email",
     "scienceId": "Science ID",
+    "connectOrcid": "Подключить ORCID",
+    "orcidConnectSuccess": "ORCID успешно привязан",
+    "orcidConnectError": "Не удалось привязать ORCID. Попробуйте снова.",
+    "orcidAuthorizeError": "Не удалось начать вход через ORCID. Попробуйте снова.",
     "pin": "ПИН (ЖШШИР)",
     "personalInfo": {
       "title": "Личные данные",

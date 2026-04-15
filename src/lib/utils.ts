@@ -11,3 +11,8 @@ export const formatOrcidId = (value: string): string => {
   const formatted = limited.replace(/(.{4})(?=.)/g, "$1-");
   return formatted;
 };
+
+export function getOrcidProfileRedirectUri(): string {
+  if (typeof window === "undefined") return "";
+  return `${window.location.origin}/profile`;
+}

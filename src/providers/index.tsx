@@ -9,6 +9,7 @@ import { store } from "@/redux";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { TopLoader } from "@/components/shared";
 import { FirebaseNotificationRoot } from "@/components/system/FirebaseNotificationRoot";
+import { DynamicTitle } from "@/components/system/DynamicTitle";
 import { ErrorBoundary } from "@/components/shared";
 
 interface ProvidersProps {
@@ -25,6 +26,7 @@ export function Providers({ children }: ProvidersProps) {
             <AuthProvider>
               <ErrorBoundary>
                 <FirebaseNotificationRoot />
+                <DynamicTitle />
                 {children}
               </ErrorBoundary>
             </AuthProvider>

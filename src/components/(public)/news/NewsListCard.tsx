@@ -2,14 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import calendarIcon from "@/assets/image/icon/calendar.svg";
-import eyeIcon from "@/assets/image/icon/eye.svg";
-import { ImagePreview } from "@/components/shared";
+import { ArrowUpRight, Calendar, Eye } from "lucide-react";
 import type { News } from "@/types";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { getLocalizedContent } from "@/utils/formatters";
 import { fullDateFormat } from "@/utils/dateFormats";
-import { stripHtml } from "./utils";
+import { buildImageUrl, stripHtml } from "./utils";
 
 export function NewsListCard({ item }: { item: News }) {
   const { locale } = useTranslation();
@@ -17,46 +15,45 @@ export function NewsListCard({ item }: { item: News }) {
   const description = stripHtml(getLocalizedContent(item.body, locale));
   const date = fullDateFormat(item.created_at);
   const href = `/news/${item.id}`;
+  const imageUrl = buildImageUrl(item.image);
 
   return (
-    <article className="flex w-full overflow-hidden bg-white transition-colors hover:bg-zinc-50 dark:bg-zinc-800/40 dark:hover:bg-zinc-800/60">
-      <div className="relative h-[130px] w-[120px] shrink-0 overflow-hidden sm:h-[150px] sm:w-[160px] md:h-[168px] md:w-[200px]">
-        <ImagePreview src={item.image} alt={title} iconSize={12} />
-      </div>
-
-      <Link
-        href={href}
-        className="flex min-w-0 flex-1 flex-col justify-between gap-1.5 p-2 sm:gap-2 sm:p-2.5"
-      >
-        <div>
-          <h3 className="font-ibm-sans text-brand dark:text-primary mb-0.5 line-clamp-2 text-[15px] leading-[22px] font-normal tracking-normal sm:text-[17px] sm:leading-[25px] md:text-[20px] md:leading-[28px]">
-            {title}
-          </h3>
-          <p className="font-ibm-sans line-clamp-2 text-[13px] leading-[18px] font-normal tracking-normal text-zinc-500 sm:text-[15px] sm:leading-[20px] md:text-[16px] md:leading-[22px] dark:text-zinc-400">
-            {description}
-          </p>
+    <article className="group hover:border-primary/40 relative overflow-hidden border border-zinc-200 bg-white transition-colors duration-300">
+      <Link href={href} className="flex h-full w-full">
+        <div className="relative h-32.5 w-30 shrink-0 overflow-hidden border border-zinc-100 bg-zinc-100 sm:h-40 sm:w-42.5 md:h-45 md:w-52.5">
+          {imageUrl ? (
+            <Image
+              src={imageUrl}
+              alt={title}
+              fill
+              sizes="(min-width: 768px) 210px, (min-width: 640px) 170px, 120px"
+              className="object-cover"
+            />
+          ) : null}
         </div>
-        <div className="flex items-center gap-2 pt-1 text-[12px] text-zinc-500 sm:gap-4 sm:text-[14px] dark:text-zinc-400">
-          <span className="inline-flex items-center gap-1 sm:gap-1.5">
-            <Image
-              src={calendarIcon}
-              alt=""
-              width={15}
-              height={15}
-              className="sm:h-[18px] sm:w-[18px]"
-            />
-            {date}
-          </span>
-          <span className="inline-flex items-center gap-1 sm:gap-1.5">
-            <Image
-              src={eyeIcon}
-              alt=""
-              width={15}
-              height={15}
-              className="sm:h-[18px] sm:w-[18px]"
-            />
-            0
-          </span>
+
+        <div className="flex min-w-0 flex-1 flex-col justify-between gap-2 p-3 sm:p-4">
+          <div>
+            <h3 className="font-ibm-sans text-brand group-hover:text-primary mb-1 line-clamp-2 text-[15px] leading-snug font-semibold transition-colors sm:text-[17px] md:text-[19px]">
+              {title}
+            </h3>
+            <p className="font-ibm-sans line-clamp-2 text-[12px] leading-snug text-zinc-500 sm:text-[13px] md:text-[14px]">
+              {description}
+            </p>
+          </div>
+
+          <div className="flex items-center justify-between gap-2 border-t border-zinc-100 pt-2 text-[11px] text-zinc-500 sm:text-[12px]">
+            <div className="flex items-center gap-3">
+              <span className="inline-flex items-center gap-1">
+                <Calendar className="h-3.5 w-3.5" />
+                {date}
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Eye className="h-3.5 w-3.5" />0
+              </span>
+            </div>
+            <ArrowUpRight className="group-hover:text-primary h-4 w-4 text-zinc-400 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </div>
         </div>
       </Link>
     </article>

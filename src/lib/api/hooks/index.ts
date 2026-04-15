@@ -1,6 +1,7 @@
 export * from "./useAuth";
 export * from "./useJournal";
 export * from "./useEdition";
+export * from "./useNews";
 export * from "./useArticle";
 export * from "./useAuthor";
 export * from "./useStudyField";

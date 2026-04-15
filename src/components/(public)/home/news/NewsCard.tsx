@@ -25,6 +25,8 @@ export function NewsCard({ item }: NewsCardProps) {
       <Image
         src={item.image}
         alt={item.title}
+        width={200}
+        height={168}
         className="!h-[130px] !w-[120px] shrink-0 !object-cover sm:!h-[150px] sm:!w-[160px] md:!h-[168px] md:!w-[200px]"
       />
       <div className="flex min-w-0 flex-col justify-between gap-1.5 p-2 sm:gap-2 sm:p-2.5">

@@ -16,6 +16,7 @@ import {
   PageBanner,
   Skeleton,
 } from "@/components/shared";
+import { GradientButton } from "@/components/ui";
 
 function buildFullUrl(path?: string) {
   if (!path) return "";
@@ -175,14 +176,12 @@ const EditionDetail = () => {
                       PDF fayl mavjud
                     </div>
 
-                    <button
-                      type="button"
+                    <GradientButton
                       onClick={() => setPreviewUrl(fileUrl)}
-                      className="group/btn bg-brand hover:bg-brand/90 inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white transition-colors sm:text-sm dark:bg-teal-600 dark:hover:bg-teal-500"
+                      rightIcon={<ArrowUpRight className="h-3.5 w-3.5" />}
                     >
-                      Faylni ko&apos;rish
-                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                    </button>
+                      Faylni ko'rish
+                    </GradientButton>
                   </div>
                 )}
               </div>

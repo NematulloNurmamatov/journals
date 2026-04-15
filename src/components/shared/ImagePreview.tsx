@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Image as AntImage } from "antd";
 import { ExpandOutlined } from "@ant-design/icons";
-import { BookOpen } from "lucide-react";
+import { ImageIcon } from "lucide-react";
 
 import { FILE_URL } from "@/constants";
 
@@ -28,12 +28,8 @@ type ImagePreviewProps = {
 };
 
 const DefaultFallback = () => (
-  <div className="relative flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#054C54] to-[#0A7680] p-6 text-white">
-    <div className="mb-3 border border-white/30 bg-white/5 p-3 backdrop-blur-sm">
-      <BookOpen className="h-10 w-10" />
-    </div>
-    <span className="text-center text-sm font-bold tracking-wider">RIC</span>
-    <div className="absolute right-0 bottom-0 left-0 h-1 bg-gradient-to-r from-[#1A8D98] to-[#2DD4BF]" />
+  <div className="bg-primary/60 relative flex h-full w-full flex-col items-center justify-center p-6 text-white backdrop-blur-sm">
+    <ImageIcon className="h-15 w-15" strokeWidth={1.5} />
   </div>
 );
 

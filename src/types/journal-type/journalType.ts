@@ -44,6 +44,13 @@ export interface JournalAddress {
   longitude: string;
 }
 
+export interface JournalSocialNetworks {
+  facebook: string | null;
+  instagram: string | null;
+  telegram: string | null;
+  youtube: string | null;
+}
+
 export interface JournalDetail {
   id: number;
   name: LocalizedString;
@@ -59,6 +66,7 @@ export interface JournalDetail {
   certificate_url: string;
   email: string;
   address: JournalAddress;
+  social_networks: JournalSocialNetworks | null;
   phone_number: string;
   cover_image_url: string;
   publisher_id: number;

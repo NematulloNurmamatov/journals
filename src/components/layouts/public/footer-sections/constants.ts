@@ -4,10 +4,10 @@ import youtubeIcon from '@/assets/image/icon/youtube-fill.svg';
 import facebookIcon from '@/assets/image/icon/facebook-circle-fill.svg';
 
 export const SOCIAL_LINKS = [
-    { href: '#', label: 'Telegram', icon: telegramIcon, bg: 'bg-[#2AABEE]' },
-    { href: '#', label: 'Instagram', icon: instagramIcon, bg: 'bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888]' },
-    { href: '#', label: 'YouTube', icon: youtubeIcon, bg: 'bg-[#FF0000]' },
-    { href: '#', label: 'Facebook', icon: facebookIcon, bg: 'bg-[#1877F2]' },
+    { key: 'telegram', label: 'Telegram', icon: telegramIcon, bg: 'bg-[#2AABEE]' },
+    { key: 'instagram', label: 'Instagram', icon: instagramIcon, bg: 'bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888]' },
+    { key: 'youtube', label: 'YouTube', icon: youtubeIcon, bg: 'bg-[#FF0000]' },
+    { key: 'facebook', label: 'Facebook', icon: facebookIcon, bg: 'bg-[#1877F2]' },
 ] as const;
 
 export const PAGE_LINKS = [

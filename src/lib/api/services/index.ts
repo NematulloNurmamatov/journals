@@ -1,6 +1,7 @@
 export { authService } from "./auth.service";
 export { journalService } from "./journal.service";
 export { editionService } from "./edition.service";
+export { newsService } from "./news.service";
 export { articleService } from "./article.service";
 export { authorService } from "./author.service";
 export { studyFieldService } from "./studyfield.service";

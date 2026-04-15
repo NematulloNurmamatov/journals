@@ -8,10 +8,21 @@ import { useEditions } from "@/lib/api/hooks";
 import { useAppSelector } from "@/redux";
 import { getJournalId } from "@/redux/selectors/useJournalSelector";
 import { Edition } from "@/types";
+import { yearFormat } from "@/utils/dateFormats";
 import EditionCard from "./EditionCard";
 import { Pagination } from "../articles/components/Pagination";
 
-const PAGE_SIZE = 10;
+const groupByYear = (items: Edition[]) => {
+  const groups = new Map<string, Edition[]>();
+  items.forEach((edition) => {
+    const year = edition.published_at ? yearFormat(edition.published_at) : "—";
+    if (!groups.has(year)) groups.set(year, []);
+    groups.get(year)!.push(edition);
+  });
+  return Array.from(groups.entries()).sort(([a], [b]) => b.localeCompare(a));
+};
+
+const PAGE_SIZE = 8;
 
 const Editions = () => {
   const journalId = useAppSelector(getJournalId);
@@ -114,9 +125,9 @@ const Editions = () => {
           </div>
 
           {isLoading ? (
-            <div className="flex flex-col gap-3">
-              {[...Array(4)].map((_, i) => (
-                <Skeleton key={i} className="h-32 w-full sm:h-32.5" />
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:gap-4">
+              {[...Array(8)].map((_, i) => (
+                <Skeleton key={i} className="aspect-3/4 w-full" />
               ))}
             </div>
           ) : isError ? (
@@ -127,13 +138,28 @@ const Editions = () => {
             />
           ) : editions.length > 0 ? (
             <>
-              <div className="flex flex-col gap-3">
-                {editions.map((edition) => (
-                  <EditionCard
-                    key={edition.id}
-                    edition={edition}
-                    onViewFileClick={handleViewFile}
-                  />
+              <div className="flex flex-col gap-8">
+                {groupByYear(editions).map(([year, items]) => (
+                  <section key={year}>
+                    <div className="mb-4 flex items-center gap-3">
+                      <h2 className="font-ibm-sans text-brand text-lg font-bold sm:text-xl dark:text-teal-400">
+                        {year}
+                      </h2>
+                      <div className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
+                      <span className="font-ibm-sans text-xs text-zinc-500 dark:text-zinc-400">
+                        {items.length} ta
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:gap-4">
+                      {items.map((edition) => (
+                        <EditionCard
+                          key={edition.id}
+                          edition={edition}
+                          onViewFileClick={handleViewFile}
+                        />
+                      ))}
+                    </div>
+                  </section>
                 ))}
               </div>
               <Pagination page={page} setPage={setPage} totalPages={totalPages} />

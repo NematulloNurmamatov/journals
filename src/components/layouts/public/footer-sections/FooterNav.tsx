@@ -6,6 +6,7 @@ import { MapPin, ChevronRight } from 'lucide-react';
 import { useJournalDetail } from '@/lib/api/hooks/useJournal';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getLocalizedContent } from '@/utils/formatters';
+import type { JournalSocialNetworks } from '@/types';
 import { SOCIAL_LINKS, PAGE_LINKS, USEFUL_LINKS, CONTACT, STYLES } from './constants';
 
 function NavList({ items, external = false }: { items: { label: string; href: string }[]; external?: boolean }) {
@@ -45,6 +46,16 @@ export function FooterNav() {
     const journalName = journalData?.name
         ? getLocalizedContent(journalData.name, locale).toUpperCase()
         : '-';
+    const socials = journalData?.social_networks;
+    const addressData = journalData?.address;
+    const address = addressData?.address || CONTACT.address;
+    const mapHref =
+        addressData?.latitude && addressData?.longitude
+            ? `https://www.google.com/maps?q=${addressData.latitude},${addressData.longitude}`
+            : null;
+    const activeSocials = SOCIAL_LINKS.filter(
+        (s) => !!socials?.[s.key as keyof JournalSocialNetworks],
+    );
 
     return (
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -54,13 +65,22 @@ export function FooterNav() {
                     <p className="font-ibm-sans text-sm text-white/80 leading-relaxed max-w-72">
                         {isLoading ? <span className="inline-block w-full h-12 bg-white/5 rounded animate-pulse" /> : journalName}
                     </p>
-                    <div className="flex items-center gap-2.5 mt-2">
-                        {SOCIAL_LINKS.map(({ href, label, icon, bg }) => (
-                            <a key={label} href={href} aria-label={label} className={`w-9 h-9 rounded-lg ${bg} flex items-center justify-center hover:opacity-80 transition-opacity duration-200`}>
-                                <Image src={icon} alt="" width={18} height={18} className="object-contain brightness-0 invert" />
-                            </a>
-                        ))}
-                    </div>
+                    {activeSocials.length > 0 && (
+                        <div className="flex items-center gap-2.5 mt-2">
+                            {activeSocials.map(({ key, label, icon, bg }) => (
+                                <a
+                                    key={key}
+                                    href={socials?.[key as keyof JournalSocialNetworks] ?? '#'}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={label}
+                                    className={`w-9 h-9 rounded-lg ${bg} flex items-center justify-center hover:opacity-80 transition-opacity duration-200`}
+                                >
+                                    <Image src={icon} alt="" width={18} height={18} className="object-contain brightness-0 invert" />
+                                </a>
+                            ))}
+                        </div>
+                    )}
                 </div>
 
                 <div className="flex flex-col gap-4">
@@ -75,10 +95,24 @@ export function FooterNav() {
 
                 <div className="flex flex-col gap-4">
                     <h3 className={STYLES.sectionTitle}>Manzil</h3>
-                    <div className="flex items-start gap-2.5">
-                        <MapPin className={`${STYLES.contactIcon} mt-0.5`} />
-                        <p className="font-ibm-sans text-sm text-white/70 leading-relaxed">{CONTACT.address}</p>
-                    </div>
+                    {mapHref ? (
+                        <a
+                            href={mapHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-start gap-2.5 group"
+                        >
+                            <MapPin className={`${STYLES.contactIcon} mt-0.5 group-hover:text-white transition-colors`} />
+                            <p className="font-ibm-sans text-sm text-white/70 leading-relaxed group-hover:text-white transition-colors">
+                                {address}
+                            </p>
+                        </a>
+                    ) : (
+                        <div className="flex items-start gap-2.5">
+                            <MapPin className={`${STYLES.contactIcon} mt-0.5`} />
+                            <p className="font-ibm-sans text-sm text-white/70 leading-relaxed">{address}</p>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

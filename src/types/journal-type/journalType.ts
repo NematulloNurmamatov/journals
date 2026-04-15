@@ -76,6 +76,8 @@ export interface JournalDetail {
   publishing_price: number;
   selling_price: number | null;
   access_type: number;
+  submission_access: number;
+  comment_access: number;
   oak_certificate_url: string;
   peer_review_method: number;
   is_active: boolean;
@@ -100,6 +102,7 @@ export interface JournalConfig {
   website_url: string;
   conf: {
     type: string;
+    journal_language_id?: number;
     [key: string]: any;
   };
   is_active: boolean;

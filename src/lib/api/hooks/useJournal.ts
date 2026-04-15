@@ -1,7 +1,20 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { useAppDispatch } from "@/redux";
+import { useAppDispatch, useAppSelector } from "@/redux";
 import { setJournalConfig } from "@/redux/reducers/journal";
+import {
+  getJournalConfig,
+  getJournalDetail,
+  getJournalId,
+  getJournalWebsiteUrl,
+  getJournalConf,
+  getJournalConfigType,
+  getJournalLanguageId,
+  getJournalConfigId,
+  getJournalConfigIsActive,
+  getJournalConfigCreatedAt,
+  getJournalConfigUpdatedAt,
+} from "@/redux/selectors/useJournalSelector";
 import { journalService } from "../services/journal.service";
 
 export const journalKeys = {
@@ -30,6 +43,22 @@ export function useJournalDetail() {
   }, [query.data, dispatch]);
 
   return query;
+}
+
+export function useJournalConfig() {
+  return {
+    config: useAppSelector(getJournalConfig),
+    journal: useAppSelector(getJournalDetail),
+    journalId: useAppSelector(getJournalId),
+    websiteUrl: useAppSelector(getJournalWebsiteUrl),
+    conf: useAppSelector(getJournalConf),
+    type: useAppSelector(getJournalConfigType),
+    languageId: useAppSelector(getJournalLanguageId),
+    configId: useAppSelector(getJournalConfigId),
+    isActive: useAppSelector(getJournalConfigIsActive),
+    createdAt: useAppSelector(getJournalConfigCreatedAt),
+    updatedAt: useAppSelector(getJournalConfigUpdatedAt),
+  };
 }
 
 export function useChiefEditor(id?: number | string) {

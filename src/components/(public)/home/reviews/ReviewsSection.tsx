@@ -7,6 +7,7 @@ import { useTranslation } from "@/contexts/TranslationContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { getLocalizedContent, fullDateTimeFormat } from "@/utils";
 import { ArticleJournal, JournalDetail } from "@/types";
+import { ArticleAccess } from "@/constants/enums";
 import { ReviewCard } from "./ReviewCard";
 import { ReviewAddModal } from "./ReviewAddModal";
 import {
@@ -86,11 +87,13 @@ export function ReviewsSection({ journal }: { journal?: ArticleJournal | Journal
     });
   };
 
+  const canComment = journal?.comment_access === ArticleAccess.OPEN;
+
   return (
     <section>
       <SectionHeader
         title={t("articles.reviews.title")}
-        buttonText={t("articles.reviews.writeReview")}
+        buttonText={canComment ? t("articles.reviews.writeReview") : undefined}
         onButtonClick={isAuthenticated ? () => setIsModalOpen(true) : () => openLoginModal()}
         rightIcon={<PlusIcon size={20} />}
       />

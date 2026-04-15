@@ -13,6 +13,30 @@
     "noData": "Information not available",
     "note": "Note"
   },
+  "footer": {
+    "about": "About the journal",
+    "pages": "Pages",
+    "usefulLinks": "Useful links",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "copyright": "© {year} SLIB.UZ — All rights reserved",
+    "developedBy": "Website developed by {link}",
+    "pageLinks": {
+      "articles": "Articles",
+      "editions": "Editions",
+      "authors": "Authors",
+      "news": "News"
+    }
+  },
+  "searchOverlay": {
+    "placeholder": "Search articles...",
+    "title": "Search articles",
+    "description": "Enter an article title or keywords.",
+    "noResults": "No articles found for \"{query}\".",
+    "viewAll": "View all results for \"{query}\"",
+    "allResults": "All results"
+  },
   "auth": {
     "logout": "Logout",
     "logoutConfirmationTitle": "Confirm Logout",

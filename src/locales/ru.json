@@ -13,6 +13,30 @@
     "noData": "Информация отсутствует",
     "note": "Примечание"
   },
+  "footer": {
+    "about": "О журнале",
+    "pages": "Страницы",
+    "usefulLinks": "Полезные ссылки",
+    "address": "Адрес",
+    "phone": "Телефон",
+    "email": "Email",
+    "copyright": "© {year} SLIB.UZ — Все права защищены",
+    "developedBy": "Сайт разработан компанией {link}",
+    "pageLinks": {
+      "articles": "Статьи",
+      "editions": "Выпуски",
+      "authors": "Авторы",
+      "news": "Новости"
+    }
+  },
+  "searchOverlay": {
+    "placeholder": "Поиск по статьям...",
+    "title": "Поиск статей",
+    "description": "Введите название статьи или ключевые слова.",
+    "noResults": "По запросу \"{query}\" статьи не найдены.",
+    "viewAll": "Показать все результаты по \"{query}\"",
+    "allResults": "Все результаты"
+  },
   "auth": {
     "logout": "Выйти",
     "logoutConfirmationTitle": "Выход из системы",

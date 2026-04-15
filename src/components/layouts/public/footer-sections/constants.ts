@@ -10,23 +10,14 @@ export const SOCIAL_LINKS = [
     { key: 'facebook', label: 'Facebook', icon: facebookIcon, bg: 'bg-[#1877F2]' },
 ] as const;
 
-export const PAGE_LINKS = [
-    { label: 'Annotatsiyalar', href: '#' },
-    { label: 'Maqolalar', href: '#' },
-    { label: 'Nashrlar', href: '#' },
-    { label: 'Mualliflar', href: '#' },
-    { label: 'Yangiliklar', href: '#' },
-];
-
 export const USEFUL_LINKS = [
-    { label: 'Uzsci.uz', href: 'https://uzsci.uz' },
     { label: 'Slib.uz', href: 'https://slib.uz' },
 ];
 
 export const CONTACT = {
-    address: "Toshkent shahar, Olmazor tumani, Universitet ko'chasi, 7-uy",
-    phone: '+998 90 123 45 67',
-    email: 'journal@info.uz',
+    address: "",
+    phone: '',
+    email: '',
 };
 
 export const STYLES = {

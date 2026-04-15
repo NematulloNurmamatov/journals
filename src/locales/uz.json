@@ -13,6 +13,30 @@
     "noData": "Ma'lumot mavjud emas",
     "note": "Eslatma"
   },
+  "footer": {
+    "about": "Jurnal haqida",
+    "pages": "Sahifalar",
+    "usefulLinks": "Foydali havolalar",
+    "address": "Manzil",
+    "phone": "Telefon",
+    "email": "Email",
+    "copyright": "© {year} SLIB.UZ — Barcha huquqlar himoyalangan",
+    "developedBy": "Sayt {link} tomonidan ishlab chiqilgan",
+    "pageLinks": {
+      "articles": "Maqolalar",
+      "editions": "Nashrlar",
+      "authors": "Mualliflar",
+      "news": "Yangiliklar"
+    }
+  },
+  "searchOverlay": {
+    "placeholder": "Maqolalar ichidan izlash...",
+    "title": "Maqolalarni qidirish",
+    "description": "Maqola nomi yoki kalit so'zlarni kiriting.",
+    "noResults": "\"{query}\" bo'yicha maqola topilmadi.",
+    "viewAll": "\"{query}\" bo'yicha barcha natijalarni ko'rish",
+    "allResults": "Barcha natijalar"
+  },
   "auth": {
     "logout": "Chiqish",
     "logoutConfirmationTitle": "Tizimdan chiqish",

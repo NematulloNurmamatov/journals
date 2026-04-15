@@ -6,6 +6,7 @@ import { STYLES } from './constants';
 import footerLogo from '@/assets/image/footer-logo.svg';
 import { useJournalDetail } from '@/lib/api/hooks/useJournal';
 import { formatPhoneNumber } from '@/utils/formatters';
+import { useTranslation } from '@/contexts/TranslationContext';
 
 function ContactItem({
     icon: Icon,
@@ -31,6 +32,7 @@ function ContactItem({
 
 export function FooterTopBar() {
     const { data } = useJournalDetail();
+    const { t } = useTranslation();
     const journal = data?.data?.journal;
     const phone = journal?.phone_number;
     const email = journal?.email;
@@ -43,7 +45,7 @@ export function FooterTopBar() {
 
                     <div className="hidden lg:flex items-center gap-6 xl:gap-8">
                         {phone && (
-                            <ContactItem icon={Phone} label="Telefon">
+                            <ContactItem icon={Phone} label={t('footer.phone')}>
                                 <a
                                     href={`tel:${phone.replace(/\s+/g, '')}`}
                                     className={STYLES.linkText}
@@ -54,7 +56,7 @@ export function FooterTopBar() {
                         )}
                         {phone && email && <div className="w-px h-8 bg-white/10" />}
                         {email && (
-                            <ContactItem icon={Mail} label="Email">
+                            <ContactItem icon={Mail} label={t('footer.email')}>
                                 <a href={`mailto:${email}`} className={STYLES.linkText}>
                                     {email}
                                 </a>

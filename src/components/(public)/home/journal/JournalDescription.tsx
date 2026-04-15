@@ -5,6 +5,7 @@ import Image from "next/image";
 import quoto from "@/assets/image/icon/quoto.png";
 import { JournalDetail } from "@/types";
 import { getLocalizedContent } from "@/utils/formatters";
+import { SubmitArticleButton } from "@/components/shared";
 
 interface JournalDescriptionProps {
   journal?: JournalDetail;
@@ -24,6 +25,10 @@ export function JournalDescription({ journal }: JournalDescriptionProps) {
     <section className="relative lg:ml-5 lg:skew-x-6">
       <div className="bg-brand-foreground relative">
         <Image src={quoto} alt="logo" className="absolute top-2 left-7" priority />
+
+        <div className="absolute top-4 right-4 z-10 md:top-6 md:right-6 lg:-skew-x-6">
+          <SubmitArticleButton />
+        </div>
 
         <div className="px-8 py-10 pt-20! md:px-12.5 md:py-13.75 lg:-skew-x-6">
           <div className="space-y-2.5">

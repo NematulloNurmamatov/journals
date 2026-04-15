@@ -22,8 +22,13 @@ export function SectionHeader({
         {title}
       </h2>
       {buttonText && (
-        <GradientButton onClick={onButtonClick} href={href} rightIcon={rightIcon}>
-          {buttonText}
+        <GradientButton
+          onClick={onButtonClick}
+          href={href}
+          rightIcon={rightIcon}
+          className="px-3! sm:px-4!"
+        >
+          <span className="hidden sm:inline">{buttonText}</span>
         </GradientButton>
       )}
     </div>

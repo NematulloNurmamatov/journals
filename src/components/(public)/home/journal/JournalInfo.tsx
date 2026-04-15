@@ -1,3 +1,5 @@
+"use client";
+
 import { useTranslation } from "@/contexts/TranslationContext";
 import { LockOpen, Calendar } from "lucide-react";
 import { JournalDetail } from "@/types";

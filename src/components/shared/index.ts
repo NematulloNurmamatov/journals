@@ -19,5 +19,6 @@ export * from "./FileUpload";
 export * from "./FilePreviewModal";
 export * from "./NotificationDropdown";
 export * from "./SubmissionGuidelineModal";
+export * from "./SubmitArticleButton";
 export * from "./StatusBadge";
 export * from "./ErrorBoundary";

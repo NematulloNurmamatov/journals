@@ -1,16 +1,12 @@
 "use client";
 
+import { ArrowRightIcon } from "lucide-react";
 import { MostReadArticleCard } from "./MostReadArticleCard";
 import { SectionHeader, FilePreviewModal } from "@/components/shared";
-import { PlusIcon } from "lucide-react";
 import { useArticles } from "@/lib/api/hooks";
-import { useAuth } from "@/contexts/AuthContext";
 import { Article } from "@/types";
 import { useAppSelector } from "@/redux";
 import { getJournalId } from "@/redux/selectors/useJournalSelector";
-import { SubmissionGuidelineModal } from "@/components/shared";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { useArticleFilePreview } from "@/components/(public)/articles/hooks/useArticleFilePreview";
 
@@ -21,25 +17,9 @@ interface MostReadArticlesProps {
 export function MostReadArticles({ journalId: propJournalId }: MostReadArticlesProps) {
   const reduxJournalId = useAppSelector(getJournalId);
   const journalId = propJournalId || reduxJournalId;
-  const { isAuthenticated, openLoginModal } = useAuth();
-  const [isGuidelineModalOpen, setIsGuidelineModalOpen] = useState(false);
-  const router = useRouter();
   const { t } = useTranslation();
 
   const { handleViewFile, previewModalProps } = useArticleFilePreview();
-
-  const handleSubmissionClick = () => {
-    if (!isAuthenticated) {
-      openLoginModal();
-    } else {
-      setIsGuidelineModalOpen(true);
-    }
-  };
-
-  const handleConfirm = () => {
-    setIsGuidelineModalOpen(false);
-    router.push("/article-create");
-  };
 
   const {
     data: response,
@@ -77,14 +57,9 @@ export function MostReadArticles({ journalId: propJournalId }: MostReadArticlesP
     <section className="bg-zinc-100 dark:bg-zinc-900/30">
       <SectionHeader
         title={t("articles.mostReadTitle")}
-        buttonText={t("articles.submitButton")}
-        onButtonClick={handleSubmissionClick}
-        rightIcon={<PlusIcon size={20} />}
-      />
-      <SubmissionGuidelineModal
-        isOpen={isGuidelineModalOpen}
-        onClose={() => setIsGuidelineModalOpen(false)}
-        onConfirm={handleConfirm}
+        buttonText="Barcha maqolalar"
+        href="/articles"
+        rightIcon={<ArrowRightIcon size={20} />}
       />
       <ul className="flex flex-col gap-5">
         {articles.map((article: Article) => (

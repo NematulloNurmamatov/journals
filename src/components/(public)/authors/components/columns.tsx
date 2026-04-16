@@ -64,6 +64,7 @@ export const useColumns = ({ pagination }: UseColumnsProps): ColumnsType<AuthorD
         dataIndex: "science_id",
         key: "science_id",
         width: 140,
+        responsive: ["md", "lg", "xl", "xxl"],
         render: (science_id: string | null) => (
           <TableText text={science_id || "-"} disabled className="font-ibm-mono text-[13px]" />
         ),
@@ -74,6 +75,7 @@ export const useColumns = ({ pagination }: UseColumnsProps): ColumnsType<AuthorD
         key: "article_count",
         width: 100,
         align: "center",
+        responsive: ["sm", "md", "lg", "xl", "xxl"],
         render: (count: number) => (
           <span className="text-brand inline-flex min-w-[32px] items-center justify-center rounded bg-zinc-100 px-2 py-0.5 text-[12px] font-medium dark:bg-zinc-800 dark:text-emerald-400">
             {count || 0}
@@ -86,6 +88,7 @@ export const useColumns = ({ pagination }: UseColumnsProps): ColumnsType<AuthorD
         key: "rating",
         width: 100,
         align: "center",
+        responsive: ["lg", "xl", "xxl"],
         render: () => {
           return (
             <div className="flex justify-center text-center">
@@ -99,6 +102,7 @@ export const useColumns = ({ pagination }: UseColumnsProps): ColumnsType<AuthorD
         dataIndex: "academic_title",
         key: "academic_title",
         width: 180,
+        responsive: ["md", "lg", "xl", "xxl"],
         render: (title: string | null, record: AuthorDetail) => (
           <TableText
             text={title || record.academic_degree || "-"}

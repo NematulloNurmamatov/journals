@@ -5,15 +5,7 @@ import { Image as AntImage } from "antd";
 import { ExpandOutlined } from "@ant-design/icons";
 import { ImageIcon } from "lucide-react";
 
-import { FILE_URL } from "@/constants";
-
-function buildFullUrl(path?: string | null) {
-  if (!path) return "";
-  if (path.startsWith("http://") || path.startsWith("https://") || path.startsWith("blob:")) {
-    return path;
-  }
-  return FILE_URL ? `${FILE_URL}${path.startsWith("/") ? "" : "/"}${path}` : path;
-}
+import { buildFileUrl } from "@/utils";
 
 type ImagePreviewProps = {
   src?: string | null;
@@ -45,7 +37,7 @@ const ImagePreview = ({
   prependBaseUrl = true,
 }: ImagePreviewProps) => {
   const [imgError, setImgError] = useState(false);
-  const finalSrc = prependBaseUrl ? buildFullUrl(src) : src || "";
+  const finalSrc = prependBaseUrl ? buildFileUrl(src) : src || "";
   const showImage = !!finalSrc && !imgError;
 
   if (!showImage) return <>{fallback ?? <DefaultFallback />}</>;

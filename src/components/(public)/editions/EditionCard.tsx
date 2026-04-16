@@ -1,12 +1,14 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, ImageIcon } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 
 import { Edition } from "@/types";
 import { fullDateFormat } from "@/utils/dateFormats";
-import { ImagePreview } from "@/components/shared";
+import { buildFileUrl } from "@/utils";
 import { GradientButton } from "@/components/ui";
+import Link from "next/link";
 
 type EditionCardProps = {
   edition: Edition;
@@ -15,15 +17,21 @@ type EditionCardProps = {
 
 const EditionCard = ({ edition }: EditionCardProps) => {
   const searchParams = useSearchParams();
+  const [imgError, setImgError] = useState(false);
 
   const date = edition.published_at ? fullDateFormat(edition.published_at) : "";
   const currentQs = searchParams.toString();
   const detailHref = currentQs
     ? `/editions/${edition.id}?from=${encodeURIComponent(currentQs)}`
     : `/editions/${edition.id}`;
+  const coverUrl = buildFileUrl(edition.cover_image);
+  const showImage = !!coverUrl && !imgError;
 
   return (
-    <div className="group hover:border-brand/40 relative flex flex-col overflow-hidden border border-zinc-200/80 bg-white transition-colors duration-300">
+    <Link
+      href={detailHref}
+      className="group hover:border-brand/40 relative flex flex-col overflow-hidden border border-zinc-200/80 bg-white transition-colors duration-300"
+    >
       <div className="absolute top-3 right-3 z-10 translate-y-1 opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
         <GradientButton
           href={detailHref}
@@ -35,7 +43,18 @@ const EditionCard = ({ edition }: EditionCardProps) => {
       </div>
 
       <div className="relative aspect-3/4 w-full overflow-hidden bg-zinc-100">
-        <ImagePreview src={edition.cover_image} alt={edition.name} iconSize={14} />
+        {showImage ? (
+          <img
+            src={coverUrl}
+            alt={edition.name}
+            className="h-full w-full object-cover"
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <div className="bg-primary/60 flex h-full w-full items-center justify-center text-white">
+            <ImageIcon className="h-12 w-12" strokeWidth={1.5} />
+          </div>
+        )}
       </div>
 
       <div className="border-t border-zinc-200/80 px-3 py-2.5 dark:border-zinc-800">
@@ -44,7 +63,7 @@ const EditionCard = ({ edition }: EditionCardProps) => {
           {date && <span className="text-zinc-500 dark:text-zinc-400"> ({date})</span>}
         </p>
       </div>
-    </div>
+    </Link>
   );
 };
 

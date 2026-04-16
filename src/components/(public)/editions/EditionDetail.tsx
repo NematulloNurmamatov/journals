@@ -5,10 +5,11 @@ import { useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Calendar, FileText, Globe, Hash, ArrowUpRight } from "lucide-react";
 
-import { useEditionDetail } from "@/lib/api/hooks";
-import { FILE_URL } from "@/constants";
+import { useEditionArticles, useEditionDetail } from "@/lib/api/hooks";
 import { fullDateFormat } from "@/utils/dateFormats";
+import { buildFileUrl } from "@/utils";
 import {
+  ArticleSkeleton,
   EmptyState,
   FilePreviewModal,
   HeroTitle,
@@ -17,14 +18,11 @@ import {
   Skeleton,
 } from "@/components/shared";
 import { GradientButton } from "@/components/ui";
+import { MostReadArticleCard } from "../home/mostRead/MostReadArticleCard";
+import { Pagination } from "../articles/components/Pagination";
+import { useArticleFilePreview } from "../articles/hooks/useArticleFilePreview";
 
-function buildFullUrl(path?: string) {
-  if (!path) return "";
-  if (path.startsWith("http://") || path.startsWith("https://") || path.startsWith("blob:")) {
-    return path;
-  }
-  return FILE_URL ? `${FILE_URL}${path.startsWith("/") ? "" : "/"}${path}` : path;
-}
+const ARTICLES_PAGE_SIZE = 10;
 
 const EditionDetail = () => {
   const params = useParams<{ id: string }>();
@@ -36,9 +34,26 @@ const EditionDetail = () => {
   const { data, isLoading, isError } = useEditionDetail(Number.isFinite(id) ? id : undefined);
   const edition = data?.data;
 
+  const [articlesPage, setArticlesPage] = useState(1);
+  const { data: articlesData, isLoading: isArticlesLoading } = useEditionArticles(
+    edition?.journal_id
+      ? {
+          journal_id: edition.journal_id,
+          edition_id: edition.id,
+          page: articlesPage,
+          page_size: ARTICLES_PAGE_SIZE,
+        }
+      : undefined,
+  );
+  const articles = articlesData?.data?.items ?? [];
+  const articlesTotal = articlesData?.data?.total ?? 0;
+  const articlesTotalPages = Math.max(1, Math.ceil(articlesTotal / ARTICLES_PAGE_SIZE));
+
+  const { handleViewFile, previewModalProps } = useArticleFilePreview();
+
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
-  const fileUrl = buildFullUrl(edition?.file);
+  const fileUrl = buildFileUrl(edition?.file);
 
   const date = edition?.published_at ? fullDateFormat(edition.published_at) : "";
   const issueValue = edition?.issue || edition?.number || "";
@@ -187,6 +202,49 @@ const EditionDetail = () => {
               </div>
             </div>
           )}
+
+          {edition && (
+            <section className="mt-10">
+              <div className="mb-5 flex items-end justify-between gap-4">
+                <h2 className="font-ibm-sans text-lg font-semibold text-zinc-900 sm:text-xl dark:text-zinc-100">
+                  Tegishli maqolalar
+                </h2>
+                {articlesTotal > 0 && (
+                  <span className="text-sm text-zinc-500">{`Jami: ${articlesTotal} ta`}</span>
+                )}
+              </div>
+
+              {isArticlesLoading ? (
+                <div className="flex flex-col gap-3 sm:gap-4">
+                  {[...Array(3)].map((_, i) => (
+                    <ArticleSkeleton key={i} />
+                  ))}
+                </div>
+              ) : articles.length > 0 ? (
+                <div className="flex flex-col gap-3 sm:gap-4">
+                  {articles.map((article) => (
+                    <MostReadArticleCard
+                      key={article.id}
+                      article={article}
+                      onViewFileClick={() => handleViewFile(article)}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <EmptyState
+                  title="Maqolalar topilmadi"
+                  description="Bu nashrga biriktirilgan maqolalar mavjud emas."
+                  className="border border-zinc-100 bg-white dark:border-zinc-800 dark:bg-zinc-900"
+                />
+              )}
+
+              <Pagination
+                page={articlesPage}
+                setPage={setArticlesPage}
+                totalPages={articlesTotalPages}
+              />
+            </section>
+          )}
         </div>
       </div>
 
@@ -196,6 +254,7 @@ const EditionDetail = () => {
         file={previewUrl}
         title={edition?.name}
       />
+      <FilePreviewModal {...previewModalProps} />
     </>
   );
 };

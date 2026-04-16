@@ -35,6 +35,14 @@ export interface EditionListParams {
   search?: string;
 }
 
+export interface EditionArticlesParams {
+  journal_id: number;
+  edition_id?: number;
+  unassigned?: boolean;
+  page?: number;
+  page_size?: number;
+}
+
 export interface EditionListResponse {
   status: number;
   data: {

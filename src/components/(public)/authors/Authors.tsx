@@ -100,7 +100,7 @@ const Authors = () => {
           </div>
 
           {/* Table */}
-          <div className="overflow-hidden border border-zinc-100 bg-white dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="border border-zinc-100 bg-white">
             <TableComponent
               data={authors}
               columns={columns}
@@ -109,7 +109,7 @@ const Authors = () => {
               setPage={setPage}
               setPageSize={setPageSize}
               rowKey="id"
-              scroll={{ x: 820 }}
+              tableClassName="w-full"
               emptyStateTitle="Mualliflar topilmadi"
               emptyStateDescription="Hozircha mualliflar ro'yxati bo'sh"
             />

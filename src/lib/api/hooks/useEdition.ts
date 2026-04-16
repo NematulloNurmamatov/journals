@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { editionService } from "../services/edition.service";
-import { EditionListParams } from "@/types";
+import { EditionArticlesParams, EditionListParams } from "@/types";
 
 export const editionKeys = {
   all: ["edition"] as const,
@@ -9,6 +9,7 @@ export const editionKeys = {
     [...editionKeys.lists(), journalId, params] as const,
   details: () => [...editionKeys.all, "detail"] as const,
   detail: (id: number) => [...editionKeys.details(), id] as const,
+  articles: (params: EditionArticlesParams) => [...editionKeys.all, "articles", params] as const,
 };
 
 export function useEditions(journalId?: number, params?: EditionListParams) {
@@ -24,5 +25,14 @@ export function useEditionDetail(id?: number) {
     queryKey: editionKeys.detail(id as number),
     queryFn: () => editionService.getEditionDetail(id as number),
     enabled: !!id,
+  });
+}
+
+export function useEditionArticles(params?: Partial<EditionArticlesParams>) {
+  const enabled = !!params?.journal_id;
+  return useQuery({
+    queryKey: editionKeys.articles(params as EditionArticlesParams),
+    queryFn: () => editionService.getEditionArticles(params as EditionArticlesParams),
+    enabled,
   });
 }

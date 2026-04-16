@@ -48,7 +48,7 @@ const TableComponent = <T extends Record<string, any> = any>({
   emptyStateAction,
   rowKey = "id",
   tableSize = "middle",
-  scroll = { x: 1200 },
+  scroll,
   tableClassName,
   showPagination = true,
   paginationPosition = "left",
@@ -113,7 +113,7 @@ const TableComponent = <T extends Record<string, any> = any>({
         pagination={false}
         scroll={scroll}
         size={tableSize}
-        className={tableClassName || "overflow-x-auto"}
+        className={tableClassName ?? "overflow-x-auto"}
         onRow={onRow}
         rowSelection={rowSelection}
         expandable={expandable}

@@ -2,6 +2,7 @@ import { FCM_TOKEN } from "@/constants";
 
 const FCM_TOKEN_KEY = FCM_TOKEN;
 const NOTIFICATION_PERMISSION_KEY = "notification_permission";
+const ANONYMOUS_TOKEN_KEY = "x_anonymous_token";
 
 // Access token is stored in memory (not localStorage) for XSS protection
 let memoryAccessToken: string | null = null;
@@ -85,6 +86,20 @@ export const TokenService = {
     } catch {
       return { authenticated: false, access_token: null };
     }
+  },
+
+  // ─── Anonymous token (localStorage) ───────────────────────────────────────
+
+  setAnonymousToken: (token: string): void => {
+    safeSet(ANONYMOUS_TOKEN_KEY, token);
+  },
+
+  getAnonymousToken: (): string | null => {
+    return safeGet(ANONYMOUS_TOKEN_KEY);
+  },
+
+  removeAnonymousToken: (): void => {
+    safeRemove(ANONYMOUS_TOKEN_KEY);
   },
 
   // ─── FCM & Notification (localStorage da qoladi) ──────────────────────────

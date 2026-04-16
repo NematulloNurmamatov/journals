@@ -31,6 +31,14 @@ apiClient.interceptors.request.use(
     if (token && !config.headers["Authorization"]) {
       config.headers["Authorization"] = `Bearer ${token}`;
     }
+
+    if (!token) {
+      const anonymousToken = TokenService.getAnonymousToken();
+      if (anonymousToken && !config.headers["x-anonymous-token"]) {
+        config.headers["x-anonymous-token"] = anonymousToken;
+      }
+    }
+
     return config;
   },
   (error) => Promise.reject(error),
@@ -53,7 +61,13 @@ const processQueue = (error: AxiosError | null, token: string | null = null) => 
 
 // Response interceptor - handle errors & token refresh via httpOnly cookie
 apiClient.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    const anonymousToken = response.headers?.["x-anonymous-token"];
+    if (anonymousToken && typeof anonymousToken === "string") {
+      TokenService.setAnonymousToken(anonymousToken);
+    }
+    return response;
+  },
   async (error: AxiosError) => {
     const originalRequest = error.config as AxiosRequestConfig & { _retry?: boolean };
 

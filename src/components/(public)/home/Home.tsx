@@ -77,9 +77,9 @@ const Home = ({ hero }: HomeProps) => {
 
         <div className="mt-10 space-y-0 md:space-y-4">
           <StudyFields studyFields={studyFields} />
+          <NewsSection />
           <ReviewsSection journal={journal} />
           <UsefulLinks />
-          <NewsSection />
         </div>
       </div>
     </main>

@@ -1,69 +1,125 @@
 "use client";
 
+import { useMemo, useState } from "react";
+import { Drawer, message } from "antd";
+import { useQueryClient } from "@tanstack/react-query";
+import { PlusIcon, X } from "lucide-react";
+
 import { SectionHeader } from "@/components/shared";
-import { PlusIcon } from "lucide-react";
-import { useState } from "react";
+import { GradientButton } from "@/components/ui";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { useAuth } from "@/contexts/AuthContext";
-import { getLocalizedContent, fullDateTimeFormat } from "@/utils";
-import { ArticleJournal, JournalDetail } from "@/types";
-import { ArticleAccess } from "@/constants/enums";
-import { ReviewCard } from "./ReviewCard";
-import { ReviewAddModal } from "./ReviewAddModal";
+import { ArticleAccess } from "@/constants";
+import { ArticleJournal, JournalDetail, JournalRating } from "@/types";
+import { fullDateTimeFormat, getLocalizedContent } from "@/utils";
 import {
-  useJournalRatings,
   useCreateJournalRating,
   useDeleteJournalRating,
-  journalKeys,
+  useJournalRatings,
 } from "@/lib/api/hooks/useJournal";
-import { useQueryClient } from "@tanstack/react-query";
 import { useUserProfile } from "@/lib/api/hooks/useUser";
 import { useAppSelector } from "@/redux";
 import { getJournalId } from "@/redux/selectors/useJournalSelector";
-import { message } from "antd";
 
-export function ReviewsSection({ journal }: { journal?: ArticleJournal | JournalDetail }) {
+import { Pagination } from "../../articles/components/Pagination";
+import { RatingSummary } from "./RatingSummary";
+import { ReviewAddModal } from "./ReviewAddModal";
+import { ReviewCard } from "./ReviewCard";
+
+const PREVIEW_COUNT = 2;
+const DRAWER_PAGE_SIZE = 10;
+const STATS_PAGE_SIZE = 1000;
+
+interface ReviewsSectionProps {
+  journal?: ArticleJournal | JournalDetail;
+}
+
+export function ReviewsSection({ journal }: ReviewsSectionProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [drawerPage, setDrawerPage] = useState(1);
+
   const { t, locale } = useTranslation();
   const { isAuthenticated, openLoginModal } = useAuth();
-  const reduxJournalId = useAppSelector(getJournalId);
-
-  const journalId = journal?.id || reduxJournalId || undefined;
-  const {
-    data: ratingsResponse,
-    isLoading,
-    refetch,
-  } = useJournalRatings(journalId, { page_size: 10 });
-
-  const { mutate: createRating, isPending } = useCreateJournalRating();
-  const { mutate: deleteRating, isPending: isDeleting } = useDeleteJournalRating();
   const queryClient = useQueryClient();
+  const reduxJournalId = useAppSelector(getJournalId);
+  const journalId = journal?.id || reduxJournalId || undefined;
+
   const { data: userProfile } = useUserProfile();
   const currentUserId = userProfile?.data?.user_id;
 
-  const reviews = ratingsResponse?.data?.items || [];
+  const {
+    data: previewResponse,
+    isLoading: isPreviewLoading,
+    refetch: refetchPreview,
+  } = useJournalRatings(journalId, { page: 1, page_size: PREVIEW_COUNT });
+  const { data: drawerResponse, refetch: refetchDrawer } = useJournalRatings(
+    isDrawerOpen ? journalId : undefined,
+    { page: drawerPage, page_size: DRAWER_PAGE_SIZE },
+  );
+  const { data: statsResponse, refetch: refetchStats } = useJournalRatings(journalId, {
+    page: 1,
+    page_size: STATS_PAGE_SIZE,
+  });
+
+  const { mutate: createRating, isPending: isSubmitting } = useCreateJournalRating();
+  const { mutate: deleteRating, isPending: isDeleting } = useDeleteJournalRating();
+
+  const previewReviews = previewResponse?.data?.items ?? [];
+  const reviewsTotal = previewResponse?.data?.total ?? 0;
+  const drawerReviews = drawerResponse?.data?.items ?? [];
+  const drawerTotal = drawerResponse?.data?.total ?? reviewsTotal;
+  const drawerTotalPages = Math.max(1, Math.ceil(drawerTotal / DRAWER_PAGE_SIZE));
+
+  const stats = useMemo(() => {
+    const items = statsResponse?.data?.items ?? [];
+    const distribution: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+    let sum = 0;
+    items.forEach((r) => {
+      const star = Math.max(1, Math.min(5, Math.round(r.stars)));
+      distribution[star] += 1;
+      sum += r.stars;
+    });
+    const total = statsResponse?.data?.total ?? items.length;
+    return {
+      avg: items.length ? sum / items.length : 0,
+      total,
+      distribution,
+    };
+  }, [statsResponse]);
 
   const journalName = getLocalizedContent(
     journal?.name,
     locale,
     t("journal.description.title") || "",
   );
+  const canComment = journal?.comment_access === ArticleAccess.OPEN;
+
+  const refetchAll = () => {
+    if (!journalId) return;
+    queryClient.invalidateQueries({
+      queryKey: ["journal", "ratings", journalId],
+    });
+    refetchPreview();
+    refetchStats();
+    if (isDrawerOpen) refetchDrawer();
+  };
 
   const handleSubmitReview = (rating: number, text: string) => {
     if (!journalId) return;
     createRating(
-      { journal_id: journalId as number, stars: rating, review: text },
+      { journal_id: journalId, stars: rating, review: text },
       {
         onSuccess: () => {
           message.success(t("articles.reviews.messages.success"));
-          queryClient.invalidateQueries({ queryKey: journalKeys.ratings(journalId as number) });
-          refetch();
+          refetchAll();
           setIsModalOpen(false);
         },
         onError: (error: unknown) => {
-          const axiosError = error as any;
-          const msg = axiosError?.response?.data?.message || "";
-          if (msg.toLowerCase().includes("already exists")) {
+          const apiMessage =
+            (error as { response?: { data?: { message?: string } } })?.response?.data?.message ||
+            "";
+          if (apiMessage.toLowerCase().includes("already exists")) {
             message.warning(t("articles.reviews.messages.alreadyExists"));
           } else {
             message.error(t("articles.reviews.messages.errorAdd"));
@@ -78,8 +134,7 @@ export function ReviewsSection({ journal }: { journal?: ArticleJournal | Journal
     deleteRating(id, {
       onSuccess: () => {
         message.success(t("articles.reviews.messages.successDelete"));
-        queryClient.invalidateQueries({ queryKey: journalKeys.ratings(journalId as number) });
-        refetch();
+        refetchAll();
       },
       onError: () => {
         message.error(t("articles.reviews.messages.errorDelete"));
@@ -87,53 +142,102 @@ export function ReviewsSection({ journal }: { journal?: ArticleJournal | Journal
     });
   };
 
-  const canComment = journal?.comment_access === ArticleAccess.OPEN;
+  const handleOpenReviewModal = () => {
+    if (isAuthenticated) setIsModalOpen(true);
+    else openLoginModal();
+  };
+
+  const handleOpenDrawer = () => {
+    setDrawerPage(1);
+    setIsDrawerOpen(true);
+  };
+
+  const renderReview = (review: JournalRating) => (
+    <ReviewCard
+      key={review.id}
+      userName={review.user?.full_name || t("articles.reviews.unknownUser")}
+      rating={review.stars}
+      date={fullDateTimeFormat(review.created_at)}
+      text={review.review}
+      avatarUrl={null}
+      isOwner={!!currentUserId && review.user_id === currentUserId}
+      onDelete={() => handleDeleteReview(review.id)}
+      isDeleting={isDeleting}
+    />
+  );
+
+  const renderInfoMessage = (key: string) => (
+    <p className="font-ibm-sans py-4 text-center text-sm text-zinc-500">{t(key)}</p>
+  );
 
   return (
     <section>
       <SectionHeader
         title={t("articles.reviews.title")}
         buttonText={canComment ? t("articles.reviews.writeReview") : undefined}
-        onButtonClick={isAuthenticated ? () => setIsModalOpen(true) : () => openLoginModal()}
+        onButtonClick={handleOpenReviewModal}
         rightIcon={<PlusIcon size={20} />}
       />
 
-      <div>
-        {isLoading ? (
-          <p className="font-ibm-sans py-4 text-center text-sm text-zinc-500">
-            {t("articles.reviews.loading")}
-          </p>
-        ) : reviews.length > 0 ? (
-          reviews.map((review) => {
-            const formattedDate = fullDateTimeFormat(review.created_at);
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="md:col-span-2">
+          {isPreviewLoading
+            ? renderInfoMessage("articles.reviews.loading")
+            : previewReviews.length > 0
+              ? previewReviews.map(renderReview).slice(0, 1)
+              : renderInfoMessage("articles.reviews.noReviews")}
+        </div>
 
-            return (
-              <ReviewCard
-                key={review.id}
-                userName={review.user?.full_name || t("articles.reviews.unknownUser")}
-                rating={review.stars}
-                date={formattedDate}
-                text={review.review}
-                avatarUrl={null}
-                isOwner={!!currentUserId && review.user_id === currentUserId}
-                onDelete={() => handleDeleteReview(review.id)}
-                isDeleting={isDeleting}
-              />
-            );
-          })
-        ) : (
-          <p className="font-ibm-sans py-4 text-center text-sm text-zinc-500">
-            {t("articles.reviews.noReviews")}
-          </p>
-        )}
+        <aside className="md:col-span-1 md:h-full">
+          <div className="flex flex-col justify-center border border-zinc-200/80 bg-white p-4 dark:border-zinc-700/50 dark:bg-zinc-800">
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <h3 className="font-ibm-sans text-primary text-lg font-semibold dark:text-zinc-100">
+                {t("articles.reviews.rateJournal")}
+              </h3>
+              {reviewsTotal > 0 && (
+                <GradientButton onClick={handleOpenDrawer} className="h-8! px-3! text-xs!">
+                  {t("articles.reviews.viewAll")}
+                </GradientButton>
+              )}
+            </div>
+            <RatingSummary {...stats} />
+          </div>
+        </aside>
       </div>
+
+      <Drawer
+        open={isDrawerOpen}
+        onClose={() => setIsDrawerOpen(false)}
+        placement="right"
+        width={576}
+        title={
+          <span className="text-white">
+            {t("articles.reviews.allReviews")} ({drawerTotal})
+          </span>
+        }
+        closeIcon={<X className="h-5 w-5 text-white" />}
+        styles={{
+          header: { background: "var(--color-primary, #054C54)", borderBottom: "none" },
+          body: { padding: 0 },
+        }}
+      >
+        <div className="border-b border-zinc-200/80 px-5 py-6 dark:border-zinc-800">
+          <RatingSummary {...stats} />
+        </div>
+        <div className="px-5 py-4">
+          {drawerReviews.length > 0
+            ? drawerReviews.map(renderReview)
+            : renderInfoMessage("articles.reviews.noReviews")}
+          <Pagination page={drawerPage} setPage={setDrawerPage} totalPages={drawerTotalPages} />
+        </div>
+      </Drawer>
 
       <ReviewAddModal
         open={isModalOpen}
         onOpenChange={setIsModalOpen}
         journalName={journalName}
         onSubmit={handleSubmitReview}
-        isSubmitting={isPending}
+        isSubmitting={isSubmitting}
       />
     </section>
   );

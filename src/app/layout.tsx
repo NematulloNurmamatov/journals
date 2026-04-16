@@ -37,6 +37,11 @@ export const metadata: Metadata = {
   description: "Ilmiy maqolalar va jurnallarni boshqarish uchun zamonaviy platforma",
   keywords: ["journal", "ilmiy maqola", "jurnal", "tadqiqot", "nashr"],
   authors: [{ name: "SLIB Team" }],
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
 };
 
 export default function RootLayout({

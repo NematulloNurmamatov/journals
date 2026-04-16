@@ -22,6 +22,17 @@ export const articleKeys = {
   comments: (articleId: number, params?: { page?: number; page_size?: number }) =>
     [...articleKeys.all, "comments", articleId, params] as const,
   commentStats: (articleId: number) => [...articleKeys.all, "commentStats", articleId] as const,
+  authorArticles: (
+    scienceId: string,
+    params?: {
+      page?: number;
+      page_size?: number;
+      search?: string;
+      study_field?: string;
+      year?: string;
+      journal_id?: number;
+    },
+  ) => [...articleKeys.all, "authorArticles", scienceId, params] as const,
 };
 
 export const useMyApplications = (params?: { page?: number; page_size?: number }) => {
@@ -98,6 +109,24 @@ export const useCreateArticleComment = () => {
 export const useDeleteArticleComment = () => {
   return useMutation({
     mutationFn: (id: number) => articleService.deleteArticleComment(id),
+  });
+};
+
+export const useAuthorArticles = (
+  scienceId?: string,
+  params?: {
+    page?: number;
+    page_size?: number;
+    search?: string;
+    study_field?: string;
+    year?: string;
+    journal_id?: number;
+  },
+) => {
+  return useQuery({
+    queryKey: articleKeys.authorArticles(scienceId as string, params),
+    queryFn: () => articleService.getAuthorArticles(scienceId as string, params),
+    enabled: !!scienceId,
   });
 };
 

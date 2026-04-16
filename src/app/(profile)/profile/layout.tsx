@@ -36,7 +36,7 @@ export default function ProfileLayout({ children }: { children: React.ReactNode 
           <div className="lg:col-span-1">
             <ProfileSidebar />
           </div>
-          <main className="w-full p-5 pb-20 lg:col-span-3 lg:pb-5">{children}</main>
+          <main className="w-full py-5 pb-20 pl-5 lg:col-span-3 lg:pb-5">{children}</main>
         </div>
       </div>
     </div>

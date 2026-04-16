@@ -33,6 +33,7 @@ const url = {
   articleCommentStats: (articleId: number) => `/comment/article/${articleId}/stats`,
   createArticleComment: "/comment/create",
   deleteArticleComment: (id: number) => `/comment/${id}`,
+  authorArticles: (scienceId: string) => `/articles/author/${scienceId}`,
 };
 
 export const articleService = {
@@ -125,6 +126,23 @@ export const articleService = {
 
   deleteArticleComment: async (id: number) => {
     const response = await apiClient.delete(url.deleteArticleComment(id));
+    return response.data;
+  },
+
+  getAuthorArticles: async (
+    scienceId: string,
+    params?: {
+      page?: number;
+      page_size?: number;
+      search?: string;
+      study_field?: string;
+      year?: string;
+      journal_id?: number;
+    },
+  ): Promise<ArticleListResponse> => {
+    const response = await apiClient.get<ArticleListResponse>(url.authorArticles(scienceId), {
+      params,
+    });
     return response.data;
   },
 };

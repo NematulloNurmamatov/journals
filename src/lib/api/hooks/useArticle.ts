@@ -19,6 +19,9 @@ export const articleKeys = {
     [...articleKeys.all, "myApplicationDetail", applicationId] as const,
   roiResult: (applicationId: number) => [...articleKeys.all, "roiResult", applicationId] as const,
   articleListOnlyName: () => [...articleKeys.all, "listOnlyName"] as const,
+  comments: (articleId: number, params?: { page?: number; page_size?: number }) =>
+    [...articleKeys.all, "comments", articleId, params] as const,
+  commentStats: (articleId: number) => [...articleKeys.all, "commentStats", articleId] as const,
 };
 
 export const useMyApplications = (params?: { page?: number; page_size?: number }) => {
@@ -64,6 +67,37 @@ export const useArticleListOnlyName = () => {
   return useQuery({
     queryKey: articleKeys.articleListOnlyName(),
     queryFn: () => articleService.getArticleOnlyName(),
+  });
+};
+
+export const useArticleComments = (
+  articleId?: number,
+  params?: { page?: number; page_size?: number },
+) => {
+  return useQuery({
+    queryKey: articleKeys.comments(articleId as number, params),
+    queryFn: () => articleService.getArticleComments(articleId as number, params),
+    enabled: !!articleId,
+  });
+};
+
+export const useArticleCommentStats = (articleId?: number) => {
+  return useQuery({
+    queryKey: articleKeys.commentStats(articleId as number),
+    queryFn: () => articleService.getArticleCommentStats(articleId as number),
+    enabled: !!articleId,
+  });
+};
+
+export const useCreateArticleComment = () => {
+  return useMutation({
+    mutationFn: articleService.createArticleComment,
+  });
+};
+
+export const useDeleteArticleComment = () => {
+  return useMutation({
+    mutationFn: (id: number) => articleService.deleteArticleComment(id),
   });
 };
 

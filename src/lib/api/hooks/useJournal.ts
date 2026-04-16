@@ -26,6 +26,7 @@ export const journalKeys = {
   requirements: () => [...journalKeys.all, "requirements"] as const,
   ratings: (journalId: number, params?: any) =>
     [...journalKeys.all, "ratings", journalId, params] as const,
+  ratingStats: (journalId: number) => [...journalKeys.all, "ratingStats", journalId] as const,
 };
 
 export function useJournalDetail() {
@@ -87,6 +88,14 @@ export const useJournalRatings = (
   return useQuery({
     queryKey: journalKeys.ratings(journalId as number, params),
     queryFn: () => journalService.getJournalRatings(journalId as number, params),
+    enabled: !!journalId,
+  });
+};
+
+export const useJournalRatingStats = (journalId?: number) => {
+  return useQuery({
+    queryKey: journalKeys.ratingStats(journalId as number),
+    queryFn: () => journalService.getJournalRatingStats(journalId as number),
     enabled: !!journalId,
   });
 };

@@ -13,9 +13,11 @@ import { ArticleAccess } from "@/constants";
 import { ArticleJournal, JournalDetail, JournalRating } from "@/types";
 import { fullDateTimeFormat, getLocalizedContent } from "@/utils";
 import {
+  journalKeys,
   useCreateJournalRating,
   useDeleteJournalRating,
   useJournalRatings,
+  useJournalRatingStats,
 } from "@/lib/api/hooks/useJournal";
 import { useUserProfile } from "@/lib/api/hooks/useUser";
 import { useAppSelector } from "@/redux";
@@ -28,7 +30,6 @@ import { ReviewCard } from "./ReviewCard";
 
 const PREVIEW_COUNT = 2;
 const DRAWER_PAGE_SIZE = 10;
-const STATS_PAGE_SIZE = 1000;
 
 interface ReviewsSectionProps {
   journal?: ArticleJournal | JournalDetail;
@@ -57,10 +58,7 @@ export function ReviewsSection({ journal }: ReviewsSectionProps) {
     isDrawerOpen ? journalId : undefined,
     { page: drawerPage, page_size: DRAWER_PAGE_SIZE },
   );
-  const { data: statsResponse, refetch: refetchStats } = useJournalRatings(journalId, {
-    page: 1,
-    page_size: STATS_PAGE_SIZE,
-  });
+  const { data: statsResponse, refetch: refetchStats } = useJournalRatingStats(journalId);
 
   const { mutate: createRating, isPending: isSubmitting } = useCreateJournalRating();
   const { mutate: deleteRating, isPending: isDeleting } = useDeleteJournalRating();
@@ -72,17 +70,23 @@ export function ReviewsSection({ journal }: ReviewsSectionProps) {
   const drawerTotalPages = Math.max(1, Math.ceil(drawerTotal / DRAWER_PAGE_SIZE));
 
   const stats = useMemo(() => {
-    const items = statsResponse?.data?.items ?? [];
-    const distribution: Record<number, number> = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
-    let sum = 0;
-    items.forEach((r) => {
-      const star = Math.max(1, Math.min(5, Math.round(r.stars)));
-      distribution[star] += 1;
-      sum += r.stars;
-    });
-    const total = statsResponse?.data?.total ?? items.length;
+    const data = statsResponse?.data;
+    const distribution: Record<number, number> = {
+      1: data?.rating1 ?? 0,
+      2: data?.rating2 ?? 0,
+      3: data?.rating3 ?? 0,
+      4: data?.rating4 ?? 0,
+      5: data?.rating5 ?? 0,
+    };
+    const total = data?.total ?? 0;
+    const sum =
+      distribution[1] +
+      distribution[2] * 2 +
+      distribution[3] * 3 +
+      distribution[4] * 4 +
+      distribution[5] * 5;
     return {
-      avg: items.length ? sum / items.length : 0,
+      avg: total ? sum / total : 0,
       total,
       distribution,
     };
@@ -99,6 +103,9 @@ export function ReviewsSection({ journal }: ReviewsSectionProps) {
     if (!journalId) return;
     queryClient.invalidateQueries({
       queryKey: ["journal", "ratings", journalId],
+    });
+    queryClient.invalidateQueries({
+      queryKey: journalKeys.ratingStats(journalId),
     });
     refetchPreview();
     refetchStats();

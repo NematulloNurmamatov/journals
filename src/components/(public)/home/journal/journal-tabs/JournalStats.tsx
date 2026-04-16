@@ -16,7 +16,7 @@ export function JournalStats({ journal }: JournalStatsProps) {
     },
     {
       icon: star,
-      value: journal ? `${journal.rating_avg}` : "0 (0)",
+      value: journal ? journal.rating_avg.toFixed(1) : "0 (0)",
       label: "Reytinglar",
     },
   ];

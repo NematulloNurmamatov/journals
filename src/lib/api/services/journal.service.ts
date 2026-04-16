@@ -6,6 +6,7 @@ import {
   JournalRequirementResponse,
   JournalRatingListResponse,
   JournalRatingCreatePayload,
+  JournalRatingStatsResponse,
 } from "@/types";
 
 const urls = {
@@ -14,6 +15,7 @@ const urls = {
   chiefEditor: (id: number | string) => `/chief-editor/${id}`,
   journalRequirements: (journalId: number) => `/journal/${journalId}/requirements`,
   journalRatings: (journalId: number) => `/journal-rating/list/${journalId}`,
+  journalRatingStats: (journalId: number) => `/journal-rating/stats/${journalId}`,
   createJournalRating: "/journal-rating/create",
   deleteJournalRating: (id: number) => `/journal-rating/${id}`,
 };
@@ -69,6 +71,12 @@ export const journalService = {
       {
         params,
       },
+    );
+    return response.data;
+  },
+  getJournalRatingStats: async (journalId: number): Promise<JournalRatingStatsResponse> => {
+    const response = await apiClient.get<JournalRatingStatsResponse>(
+      urls.journalRatingStats(journalId),
     );
     return response.data;
   },

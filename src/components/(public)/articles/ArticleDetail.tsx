@@ -18,8 +18,8 @@ import { DetailFiles } from "./detail-components/DetailFiles";
 import { DetailAuthors } from "./detail-components/DetailAuthors";
 import { DetailReferences } from "./detail-components/DetailReferences";
 import { DetailTags } from "./detail-components/DetailTags";
-import { ReviewsSection } from "@/components/(public)/home/reviews";
 import { DetailStudyFields } from "./detail-components/DetailStudyFields";
+import { ArticleReviewsSection } from "./reviews/ArticleReviewsSection";
 
 const ArticleDetail = () => {
   const { id } = useParams();
@@ -93,7 +93,7 @@ const ArticleDetail = () => {
             <DetailTags tags={article.tags} />
             <DetailStudyFields studyFields={article.study_fields} locale={locale} />
 
-            <ReviewsSection journal={article.journal} />
+            <ArticleReviewsSection article={article} />
           </main>
         </div>
       </div>

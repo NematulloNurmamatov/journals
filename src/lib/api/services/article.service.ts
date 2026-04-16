@@ -11,6 +11,9 @@ import {
   InvoiceCreateResponse,
   GetRoiResultResponseType,
   ArticleListOnlyNameResponse,
+  ArticleCommentListResponse,
+  ArticleCommentStatsResponse,
+  ArticleCommentCreatePayload,
 } from "@/types";
 
 const url = {
@@ -26,6 +29,10 @@ const url = {
   invoiceCreate: "/invoice/create",
   getRoiResult: (app_id: number) => `/roi/article/search/${app_id}`,
   getArticleOnlyName: "/articles/list-only-name",
+  articleComments: (articleId: number) => `/comment/article/${articleId}/list`,
+  articleCommentStats: (articleId: number) => `/comment/article/${articleId}/stats`,
+  createArticleComment: "/comment/create",
+  deleteArticleComment: (id: number) => `/comment/${id}`,
 };
 
 export const articleService = {
@@ -90,6 +97,34 @@ export const articleService = {
 
   getArticleOnlyName: async (): Promise<ArticleListOnlyNameResponse> => {
     const response = await apiClient.get<ArticleListOnlyNameResponse>(url.getArticleOnlyName);
+    return response.data;
+  },
+
+  getArticleComments: async (
+    articleId: number,
+    params?: { page?: number; page_size?: number },
+  ): Promise<ArticleCommentListResponse> => {
+    const response = await apiClient.get<ArticleCommentListResponse>(
+      url.articleComments(articleId),
+      { params },
+    );
+    return response.data;
+  },
+
+  getArticleCommentStats: async (articleId: number): Promise<ArticleCommentStatsResponse> => {
+    const response = await apiClient.get<ArticleCommentStatsResponse>(
+      url.articleCommentStats(articleId),
+    );
+    return response.data;
+  },
+
+  createArticleComment: async (payload: ArticleCommentCreatePayload) => {
+    const response = await apiClient.post(url.createArticleComment, payload);
+    return response.data;
+  },
+
+  deleteArticleComment: async (id: number) => {
+    const response = await apiClient.delete(url.deleteArticleComment(id));
     return response.data;
   },
 };

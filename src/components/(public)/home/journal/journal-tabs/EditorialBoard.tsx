@@ -1,124 +1,110 @@
 "use client";
 
+import Image from "next/image";
+import { useState } from "react";
+import { User as UserIcon } from "lucide-react";
+import { JournalDetail, ChiefEditor } from "@/types";
+import { useChiefEditor, useSecretary } from "@/lib/api/hooks/useJournal";
 import { useTranslation } from "@/contexts/TranslationContext";
-import { JournalDetail } from "@/types";
-import { getLocalizedContent } from "@/utils/formatters";
+import { FILE_URL } from "@/constants";
 
-const styles = {
-  sectionTitle:
-    "font-ibm-sans font-bold text-primary dark:text-emerald-400 text-base sm:text-lg mb-1.5 sm:mb-2",
-  subSectionTitle:
-    "font-ibm-sans font-bold text-primary dark:text-emerald-400 text-[15px] sm:text-base mt-4 sm:mt-5 mb-1",
-  body: "font-ibm-sans text-zinc-500 dark:text-zinc-400 text-sm sm:text-base leading-relaxed",
-};
+interface PersonCardProps {
+  person: ChiefEditor;
+}
 
-const BOARD_SECTIONS = [
-  {
-    title: "Tabiiy tolalarni dastlabki ishlash texnologiyasi;",
-    members:
-      "t.f.d., prof. A.Z.Mamatov, t.f.d., prof. A.Parpiyev, t.f.d., prof. M.Ergashov, t.f.n., prof., A.A.Ismailov, t.f.d., dots. SH.SH.Xakimov, t.f.n., prof A.M.Salimov, t.f.n., prof A.Safaev t.f.d., dots. X.S.Usmanov, PhD., dots. M.E.Ruzmetov, t.f.n. dots. M.A.Gapparova, PhD., prof. A.P.Mavlyanov, PhD., dots. T.Tuychiyev, PhD., dots. N.A.Navruzov, PhD., dots. M.M.Ochilov, PhD. SH.SH.Shuxratov, PhD., dots. M.D.Shoraxmedova, DSC, M.X.Axmedov, PhD., dots. E.Berdanov, PhD, S.Elmonov, PhD, B.N.Kuziyev, PhD, M.Bobomurodov, t.f.d., DSc., dots Kh.Abdugaffarov, PhD., I. Shamsiyev, PhD., F. Dustova, PhD., N. Muqimov, PhD., J.Mardonov, PhD., B.Bozorov, PhD., A.Atajanov.",
-  },
-  {
-    title: "Ipak ishlab chiqarish texnologiyasi;",
-    members:
-      "t.f.d., prof. A.E.Gulamov, DSc. J.A.Axmedov, t.f.d., dots. K.R.Avazov, DSc Q.E.Sobirov, PhD., dots. X.X.Umirzakova, PhD., A.P.Eshmirzayev, PhD., M.A.Hakimova",
-  },
-  {
-    title: "Yigirish texnologiyasi;",
-    members:
-      "t.f.n., dots. T.B.Murodov, t.f.n., dots. S.L.Matismailov, t.f.n., dots. A.P.Pirmatov, t.f.n., dots. SH.R.Fayzullayev, PhD., dots. O.O.Rajapov, PhD., dots. F.F.Raxmatullinov, PhD., K.Axmedov",
-  },
-  {
-    title: "To'qimachilik matolari ishlab chiqarish texnologiyasi;",
-    members:
-      "t.f.d., prof. M.M.Muqimov, t.f.d., prof. N.R.Xanxodjayeva, DSc., D.N.Kadirova, t.f.d., dots. U.T.Abdullayev, t.f.n., dots. B.K.Xasanov, PhD., dots. B.D.Doniyorov, t.f.n., dots. M.A.Doniyorova, PhD. G.X.Gulyayeva, PhD. X.A.Xazratkulov, PhD. X.Y.Rasulov, PhD., dots. N.B.Yusupova, PhD., dots. O.A.Ortiqov, PhD., dots. U.R.Uzakova, PhD., v.b. dots. R.M.Yangiboyev",
-  },
-  {
-    title: "To'qimachilik materialshunosligi;",
-    members: "t.f.d., prof. S.A.Xamroyeva, t.f.n., prof. T.A.Ochilov, PhD. U.B.Rajabova",
-  },
-  {
-    title: "Kimyoviy texnologiya;",
-    members:
-      "t.f.d., prof. D.B.Xudoyberdiyeva, t.f.d., prof. I.A.Nabiyeva, DSc., dots. M.X.Mirzaxmedova, t.f.n., dots. M.SH.Xasanova, t.f.n., dots. N.S.Amirova, PhD., dots. S.X.Karimov, t.f.n., dots., S.X.Xasanova, k.f.n., dots. SH.I.Karimov, PhD., dots. S.SH.Alimxanova.",
-  },
-  {
-    title: "Tikuv buyumlari ishlab chiqarish texnologiyasi;",
-    members:
-      "t.f.d., prof. S.SH.Toshpulatov, t.f.d., prof. M.A.Mansurova, t.f.n., dots. M.Babadjanova, PhD., dots. A.B.Kasimova, PhD., B.A.Rasulmuxamedova",
-  },
-  {
-    title: "Charm buyumlari ishlab chiqarish texnologiyasi;",
-    members: "t.f.d., dots. A.Y.Toshev, t.f.d., dots. N.B.Mirzayev, PhD., dots. D.Z.Pazilova",
-  },
-  {
-    title: "Matbaa texnologiyalari;",
-    members:
-      "t.f.d., prof. X.A.Babaxanova, PhD. I.A.Bulanov, PhD., dots. A.A.Djalilov, PhD., D.R.Safayeva",
-  },
-  {
-    title: "Mehnat muxofazasi va texnika xavfsizligi;",
-    members:
-      "t.f.d., dots. O.M.Yo'ldosheva, t.f.n., S.T.Tuxtabayev, t.f.n., dots. I.Axmedov, PhD., J.S.Arabov, PhD., F.Sirojiddinov, PhD., N.Xusanova.",
-  },
-  {
-    title: "Yengil sanoat korxonalari iqtisodiyoti;",
-    members:
-      "PhD. N.M.Muminova, PhD. M.X.Temirov, PhD. O.A.Davronov, PhD. I.B.Jumaniyazov, PhD., M.R.Xudoykulov, PhD., B.B.Djurayev, PhD. Z.X.Bazarov",
-  },
-  {
-    title: "Soxaga tegishli fundamental fanlar, ingliz va nemis tili filologiyasi;",
-    members: "DSc. F.Ikromxonova, PhD. G.Inamova, PhD. X.Boymonov",
-  },
-];
+function PersonCard({ person }: PersonCardProps) {
+  const [imgError, setImgError] = useState(false);
 
-const DefaultEditorialBoard = () => (
-  <>
-    <h2 className={styles.sectionTitle}>Bosh muharrir:</h2>
-    <p className={`${styles.body} mb-5`}>
-      kimyo fanlari doktori, professor Adxam Salimovich Rafiqov.
-    </p>
+  // Use same URL logic as UserProfileDropdown
+  const photo = person.photo;
+  const avatarUrl = photo ? (photo.startsWith("http") ? photo : FILE_URL + photo) : null;
 
-    <h2 className={styles.sectionTitle}>Bosh muharrir o&apos;rinbosari:</h2>
-    <p className={`${styles.body} mb-5`}>
-      texnika bo&apos;yicha falsafa doktori, dotsent Asror Mahmayusupovich Daminov
-    </p>
-
-    <h2 className={styles.sectionTitle}>Ma&apos;sul kotib:</h2>
-    <p className={`${styles.body} mb-6`}>
-      texnika bo&apos;yicha falsafa doktori, dotsent Nodir Amonovich Navruzov
-    </p>
-
-    <h2 className={styles.sectionTitle}>Tahririyat hay&apos;ati:</h2>
-
-    <div className="mt-4 space-y-4">
-      {BOARD_SECTIONS.map((section, index) => (
-        <div key={index}>
-          <h3 className={styles.subSectionTitle}>{section.title}</h3>
-          <p className={styles.body}>{section.members}</p>
-        </div>
-      ))}
+  return (
+    <div className="group flex items-center gap-4 py-3">
+      <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800/50">
+        {avatarUrl && !imgError ? (
+          <Image
+            src={avatarUrl}
+            alt={person.full_name}
+            fill
+            className="object-contain"
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <UserIcon className="text-primary/50 h-6 w-6" />
+        )}
+      </div>
+      <div className="flex flex-col">
+        <h3 className="font-ibm-sans text-[17px] leading-tight font-semibold text-zinc-900 dark:text-zinc-100">
+          {person.full_name}
+        </h3>
+        <p className="font-ibm-sans mt-1 text-sm text-zinc-500 dark:text-zinc-400">
+          ScienceID:{" "}
+          <a
+            href={`https://scienceweb.uz/profile/${person.science_id}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-primary font-medium hover:underline"
+          >
+            {person.science_id}
+          </a>
+        </p>
+      </div>
     </div>
-  </>
-);
+  );
+}
 
 interface EditorialBoardProps {
   journal?: JournalDetail;
 }
 
 export function EditorialBoard({ journal }: EditorialBoardProps) {
-  const { locale } = useTranslation();
-  const boardContent = getLocalizedContent(journal?.article_publish_conditions, locale);
+  const { t } = useTranslation();
+  const journalId = journal?.id;
+
+  const { data: chiefEditorData, isLoading: isChiefLoading } = useChiefEditor(journalId);
+  const { data: secretaryData, isLoading: isSecretaryLoading } = useSecretary(journalId);
+
+  const chiefEditor = chiefEditorData?.data?.[0];
+  const secretary = secretaryData?.data?.[0];
+
+  if (isChiefLoading || isSecretaryLoading) {
+    return (
+      <div className="bg-brand-foreground animate-pulse space-y-8 border border-zinc-100 p-4 sm:p-6 lg:p-8">
+        <div className="mb-4 h-8 w-48 rounded bg-zinc-200" />
+        <div className="flex gap-4">
+          <div className="h-16 w-16 rounded-full bg-zinc-200" />
+          <div className="space-y-2">
+            <div className="h-5 w-64 rounded bg-zinc-200" />
+            <div className="h-4 w-32 rounded bg-zinc-200" />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-brand-foreground border border-zinc-100 p-4 sm:p-6 lg:p-8 dark:border-zinc-800 dark:bg-zinc-900">
-      {boardContent && boardContent.includes("board") ? (
-        <div
-          className="journal-board-content font-ibm-sans"
-          dangerouslySetInnerHTML={{ __html: boardContent }}
-        />
-      ) : (
-        <DefaultEditorialBoard />
+      {chiefEditor && (
+        <section className="mb-10">
+          <h2 className="font-ibm-sans mb-4 text-[22px] font-semibold text-zinc-900 dark:text-zinc-100">
+            {t("journal.editorial.chiefEditor")}
+          </h2>
+          <PersonCard person={chiefEditor} />
+        </section>
+      )}
+
+      {secretary && (
+        <section>
+          <h2 className="font-ibm-sans mb-4 text-[22px] font-semibold text-zinc-900 dark:text-zinc-100">
+            {t("journal.editorial.secretary")}
+          </h2>
+          <PersonCard person={secretary} />
+        </section>
+      )}
+
+      {!chiefEditor && !secretary && (
+        <p className="py-10 text-center text-zinc-500">{t("common.noData")}</p>
       )}
     </div>
   );

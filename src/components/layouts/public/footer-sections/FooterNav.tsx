@@ -7,7 +7,7 @@ import { useJournalDetail } from '@/lib/api/hooks/useJournal';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getLocalizedContent } from '@/utils/formatters';
 import type { JournalSocialNetworks } from '@/types';
-import { SOCIAL_LINKS, USEFUL_LINKS, CONTACT, STYLES } from './constants';
+import { SOCIAL_LINKS, CONTACT, STYLES } from './constants';
 
 function NavList({ items, external = false }: { items: { label: string; href: string }[]; external?: boolean }) {
     return (
@@ -50,10 +50,10 @@ export function FooterNav() {
     ];
 
     const journalData = journalResponse?.data?.journal;
-    const indexingLinks = (journalData?.indexing || [])
-        .filter((i) => i?.indexing && i?.url)
-        .map((i) => ({ label: i.indexing, href: i.url }));
-    const usefulLinks = [...USEFUL_LINKS, ...indexingLinks];
+    // const indexingLinks = (journalData?.indexing || [])
+    //     .filter((i) => i?.indexing && i?.url)
+    //     .map((i) => ({ label: i.indexing, href: i.url }));
+    // const usefulLinks = [...USEFUL_LINKS, ...indexingLinks];
     const journalName = journalData?.name
         ? getLocalizedContent(journalData.name, locale).toUpperCase()
         : '-';
@@ -70,7 +70,7 @@ export function FooterNav() {
 
     return (
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-8">
                 <div className="flex flex-col gap-4">
                     <h3 className={STYLES.sectionTitle}>{t('footer.about')}</h3>
                     <p className="font-ibm-sans text-sm text-white/80 leading-relaxed max-w-72">
@@ -99,10 +99,10 @@ export function FooterNav() {
                     <NavList items={pageLinks} />
                 </div>
 
-                <div className="flex flex-col gap-4">
+                {/* <div className="flex flex-col gap-4">
                     <h3 className={STYLES.sectionTitle}>{t('footer.usefulLinks')}</h3>
                     <NavList items={usefulLinks} external />
-                </div>
+                </div> */}
 
                 <div className="flex flex-col gap-4">
                     <h3 className={STYLES.sectionTitle}>{t('footer.address')}</h3>

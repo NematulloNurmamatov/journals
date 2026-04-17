@@ -12,6 +12,7 @@ const urls = {
   journalConfig: "/journal-config",
   journalDetail: (id: number | string) => `/journal/detail/${id}`,
   chiefEditor: (id: number | string) => `/chief-editor/${id}`,
+  secretary: (id: number | string) => `/secretary/${id}`,
   journalRatings: (journalId: number) => `/journal-rating/list/${journalId}`,
   journalRatingStats: (journalId: number) => `/journal-rating/stats/${journalId}`,
   createJournalRating: "/journal-rating/create",
@@ -52,6 +53,10 @@ export const journalService = {
   },
   getChiefEditor: async (id: number | string): Promise<ChiefEditorResponse> => {
     const response = await apiClient.get<ChiefEditorResponse>(urls.chiefEditor(id));
+    return response.data;
+  },
+  getSecretary: async (id: number | string): Promise<ChiefEditorResponse> => {
+    const response = await apiClient.get<ChiefEditorResponse>(urls.secretary(id));
     return response.data;
   },
   getJournalRatings: async (

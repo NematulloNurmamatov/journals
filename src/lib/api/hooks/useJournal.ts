@@ -23,6 +23,8 @@ export const journalKeys = {
   detail: (id: number | string) => [...journalKeys.details(), id] as const,
   chiefEditors: () => [...journalKeys.all, "chiefEditor"] as const,
   chiefEditor: (id: number | string) => [...journalKeys.chiefEditors(), id] as const,
+  secretaries: () => [...journalKeys.all, "secretary"] as const,
+  secretary: (id: number | string) => [...journalKeys.secretaries(), id] as const,
   ratings: (journalId: number, params?: any) =>
     [...journalKeys.all, "ratings", journalId, params] as const,
   ratingStats: (journalId: number) => [...journalKeys.all, "ratingStats", journalId] as const,
@@ -65,6 +67,14 @@ export function useChiefEditor(id?: number | string) {
   return useQuery({
     queryKey: journalKeys.chiefEditor(id as number | string),
     queryFn: () => journalService.getChiefEditor(id as number | string),
+    enabled: !!id,
+  });
+}
+
+export function useSecretary(id?: number | string) {
+  return useQuery({
+    queryKey: journalKeys.secretary(id as number | string),
+    queryFn: () => journalService.getSecretary(id as number | string),
     enabled: !!id,
   });
 }

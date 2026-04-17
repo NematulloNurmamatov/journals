@@ -4,3 +4,4 @@ export { JournalStats } from "./JournalStats";
 export { TabPanelAsosiy } from "./TabPanelAsosiy";
 export { TabPanelMuallif } from "./TabPanelMuallif";
 export { TabPanelRedaksiya } from "./TabPanelRedaksiya";
+export { TabPanelEtika } from "./TabPanelEtika";

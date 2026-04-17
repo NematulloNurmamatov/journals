@@ -18,6 +18,14 @@ export interface ReviewCardProps {
   isDeleting?: boolean;
 }
 
+function formatUserName(fullName: string): string {
+  const parts = fullName.trim().split(/\s+/);
+  if (parts.length < 2) return fullName;
+  const lastName = parts[0];
+  const firstInitial = parts[1][0];
+  return `${firstInitial}.${lastName}`;
+}
+
 export function ReviewCard({
   userName,
   rating,
@@ -51,7 +59,7 @@ export function ReviewCard({
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-start justify-between gap-2 sm:items-center">
                 <p className="font-ibm-sans text-primary dark:text-primary text-[16px] leading-[22px] font-normal tracking-normal sm:text-[20px] sm:leading-[28px]">
-                  {userName}
+                  {formatUserName(userName)}
                 </p>
                 <p className="font-ibm-sans flex shrink-0 items-center gap-1 text-[12px] leading-[18px] font-normal tracking-[0.16px] text-zinc-500 sm:text-[14px] dark:text-zinc-400">
                   <Image

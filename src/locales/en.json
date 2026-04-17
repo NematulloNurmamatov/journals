@@ -151,8 +151,13 @@
     },
     "tabs": {
       "main": "Main",
-      "author_rules": "Author Rules",
-      "editorial": "Editorial"
+      "author_rules": "Author Guidelines",
+      "editorial": "Editorial Board",
+      "ethics": "Ethics Policy"
+    },
+    "editorial": {
+      "chiefEditor": "Chief Editor",
+      "secretary": "Managing Secretary"
     }
   },
   "articles": {

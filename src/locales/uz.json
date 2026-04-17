@@ -151,8 +151,13 @@
     },
     "tabs": {
       "main": "Asosiy",
-      "author_rules": "Muallif uchun qoidalar",
-      "editorial": "Redaksiya"
+      "author_rules": "Muallif uchun qo'llanma",
+      "editorial": "Tahririyat",
+      "ethics": "Etika siyosati"
+    },
+    "editorial": {
+      "chiefEditor": "Bosh muharrir",
+      "secretary": "Mas'ul kotib"
     }
   },
   "articles": {

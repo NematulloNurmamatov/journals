@@ -8,6 +8,7 @@ import {
   TabPanelAsosiy,
   TabPanelMuallif,
   TabPanelRedaksiya,
+  TabPanelEtika,
 } from "./journal-tabs";
 
 interface JournalTabsProps {
@@ -18,6 +19,7 @@ const TAB_PANELS: Record<JournalTabId, React.ComponentType<{ journal?: JournalDe
   asosiy: TabPanelAsosiy,
   muallif: TabPanelMuallif,
   redaksiya: TabPanelRedaksiya,
+  etika: TabPanelEtika,
 };
 
 export function JournalTabs({ journal }: JournalTabsProps) {

@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import {
   useArticleUpdate,
-  useJournalRequirements,
   useLanguages,
   useMyApplicationDetail,
   useStudyFields,
@@ -68,7 +67,6 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
   const application = detailResponse?.data;
 
   const journalId = application?.journal_id;
-  const { data: requirementsData } = useJournalRequirements(journalId);
   const { data: languagesData, isLoading: isLanguagesLoading } = useLanguages();
   const { data: studyFieldsData, isLoading: isStudyFieldsLoading } = useStudyFields(journalId);
   const { data: mainAuthor } = useUserProfile();
@@ -85,10 +83,6 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
   );
 
   const isValidJournalId = !!journalId && !isNaN(Number(journalId));
-
-  const isExpertConclusionRequired = requirementsData?.data?.some(
-    (req) => req.requirement === "EXPERT_CONCLUSION",
-  );
 
   const schema = articleEditFormSchema;
 
@@ -197,14 +191,6 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
           ? data.existingExpertConclusionFile
           : null);
 
-      if (isExpertConclusionRequired && (!resolvedExpert || resolvedExpert.trim() === "")) {
-        form.setError("expert_conclusion_file", {
-          type: "manual",
-          message: "Ekspert xulosasini yuklash shart",
-        });
-        return;
-      }
-
       const coAuthorIds = addedAuthors.map((author) => author.id);
 
       const hadExpertBefore = !!application?.article?.expert_conclusion_file?.trim();
@@ -301,7 +287,6 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
         mode="edit"
         journalId={journalId}
         isValidJournalId={isValidJournalId}
-        requirementsData={requirementsData}
         languagesData={languagesData}
         isLanguagesLoading={isLanguagesLoading}
         studyFieldsData={studyFieldsData}

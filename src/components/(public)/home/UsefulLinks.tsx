@@ -7,16 +7,15 @@ import scopusImg from "@/assets/image/img/scopus.svg";
 import slibImg from "@/assets/image/img/slib.svg";
 import clarivateImg from "@/assets/image/img/clarivate.svg";
 import libraryImg from "@/assets/image/img/library.svg";
-import cImg from "@/assets/image/img/c.svg";
 import { SectionHeader } from "@/components/shared";
+import { CrossrefLogo } from "@/assets";
 
 const USEFUL_LINKS = [
-  { name: "Scopus", href: "#", image: scopusImg },
-  { name: "SLIB.UZ", href: "#", image: slibImg },
-  { name: "Clarivate Web of Science", href: "#", image: clarivateImg },
-  { name: "eLIBRARY.RU", href: "#", image: libraryImg },
-  { name: "Crossref", href: "#", image: cImg },
-  { name: "CYBERLENINKA", href: "#", image: libraryImg },
+  { name: "Scopus", href: "https://www.sciencedirect.com", image: scopusImg },
+  { name: "SLIB.UZ", href: "https://slib.uz", image: slibImg },
+  { name: "Clarivate Web of Science", href: "https://clarivate.com", image: clarivateImg },
+  { name: "eLIBRARY.RU", href: "https://elibrary.ru", image: libraryImg },
+  { name: "Crossref", href: "https://www.crossref.org", image: CrossrefLogo },
 ];
 
 export function UsefulLinks() {

@@ -31,13 +31,6 @@ export interface StudyField {
   children: StudyField[] | null;
 }
 
-export interface JournalRequirement {
-  id: number;
-  requirement: string;
-  journal_id: number;
-  journal: JournalDetail | null;
-}
-
 export interface JournalAddress {
   address: string;
   latitude: string;
@@ -72,7 +65,6 @@ export interface JournalDetail {
   publisher_id: number;
   publisher: JournalPublisher;
   study_fields: StudyField[];
-  requirements: JournalRequirement[];
   publishing_price: number;
   selling_price: number | null;
   access_type: number;
@@ -136,21 +128,6 @@ export interface ChiefEditorResponse {
   code: string | null;
   message: string | null;
   data: ChiefEditor[];
-}
-
-export interface JournalRequirementResponse {
-  status: number;
-  code: string | number | null;
-  _code: string | number | null;
-  message: string | null;
-  data: RequirementsType[];
-}
-
-export interface RequirementsType {
-  id: number;
-  requirement: string;
-  journal_id: number;
-  journal: JournalDetail | null;
 }
 
 export interface JournalRatingUser {

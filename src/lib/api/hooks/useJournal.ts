@@ -23,7 +23,6 @@ export const journalKeys = {
   detail: (id: number | string) => [...journalKeys.details(), id] as const,
   chiefEditors: () => [...journalKeys.all, "chiefEditor"] as const,
   chiefEditor: (id: number | string) => [...journalKeys.chiefEditors(), id] as const,
-  requirements: () => [...journalKeys.all, "requirements"] as const,
   ratings: (journalId: number, params?: any) =>
     [...journalKeys.all, "ratings", journalId, params] as const,
   ratingStats: (journalId: number) => [...journalKeys.all, "ratingStats", journalId] as const,
@@ -69,17 +68,6 @@ export function useChiefEditor(id?: number | string) {
     enabled: !!id,
   });
 }
-
-export const useJournalRequirements = (journalId?: number) => {
-  return useQuery({
-    queryKey: journalKeys.requirements(),
-    queryFn: () => {
-      // @ts-ignore
-      return journalService.getJournalRequirements(journalId);
-    },
-    enabled: !!journalId,
-  });
-};
 
 export const useJournalRatings = (
   journalId?: number,

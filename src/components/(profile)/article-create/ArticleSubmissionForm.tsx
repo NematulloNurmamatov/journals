@@ -21,11 +21,7 @@ import AddedAuthorField from "@/components/(profile)/article-create/AddedAuthorF
 import { FileUpload } from "@/components/shared";
 import { GradientButton } from "@/components/ui";
 import type { FieldValues, UseFormReturn } from "react-hook-form";
-import type {
-  JournalRequirementResponse,
-  LanguageListResponse,
-  StudyFieldListResponse,
-} from "@/types";
+import type { LanguageListResponse, StudyFieldListResponse } from "@/types";
 
 type StudyFieldTreeItem = {
   title: string;
@@ -39,7 +35,6 @@ export interface ArticleSubmissionFormProps<T extends FieldValues> {
   mode?: "create" | "edit";
   journalId: number | undefined;
   isValidJournalId: boolean;
-  requirementsData?: JournalRequirementResponse;
   languagesData?: LanguageListResponse;
   isLanguagesLoading: boolean;
   studyFieldsData?: StudyFieldListResponse;
@@ -59,7 +54,6 @@ export function ArticleSubmissionForm<T extends FieldValues>({
   mode = "create",
   journalId,
   isValidJournalId,
-  requirementsData,
   languagesData,
   isLanguagesLoading,
   studyFieldsData,
@@ -73,17 +67,9 @@ export function ArticleSubmissionForm<T extends FieldValues>({
   articleFileHelperText = "Maqola fayli formati: (.docx 20mb)",
   articleIdForPresignedPreview,
 }: ArticleSubmissionFormProps<T>) {
-  const showExpertConclusion = requirementsData?.data?.some(
-    (req) => req.requirement === "EXPERT_CONCLUSION",
-  );
-
   const existingContentFile =
     mode === "edit"
       ? (form.watch("existingContentFile" as never) as unknown as string | undefined)
-      : undefined;
-  const existingExpertFile =
-    mode === "edit"
-      ? (form.watch("existingExpertConclusionFile" as never) as unknown as string | undefined)
       : undefined;
 
   return (
@@ -353,42 +339,6 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                   </FormItem>
                 )}
               />
-              {showExpertConclusion && (
-                <FormField
-                  control={form.control}
-                  name={"expert_conclusion_file" as any}
-                  render={({ field: { onChange, value } }) => (
-                    <FormItem>
-                      <FormLabel className="mb-2 block text-base font-normal text-black">
-                        Ekspert xulosasini yuklash
-                        <span className="text-destructive ml-1">*</span>
-                      </FormLabel>
-                      <FormControl>
-                        <FileUpload
-                          key={`expert_conclusion_${journalId ?? "na"}_${mode}`}
-                          value={
-                            ((value as string | null | undefined) ?? existingExpertFile ?? null) as
-                              | string
-                              | null
-                          }
-                          onChange={onChange}
-                          bucket="PUBLIC"
-                          filename="expert-conclusion"
-                          helperText={
-                            mode === "edit"
-                              ? "Ekspert xulosasini yuklash formati: (.pdf 20mb). Yangi fayl yuklamasangiz, joriy fayl saqlanadi."
-                              : "Ekspert xulosasini yuklash formati: (.pdf 20mb)"
-                          }
-                          accept=".pdf"
-                          maxSizeMB={20}
-                          preferLocalPreview={true}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              )}
             </div>
           </div>
           <div className="pt-6">

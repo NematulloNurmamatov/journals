@@ -22,7 +22,7 @@ const INDEXING_LOGOS: Record<string, { name: string; logo: StaticImageData }> = 
   "web of science": { name: "Clarivate Web of Science", logo: ClarivateLogo },
   wos: { name: "Clarivate Web of Science", logo: ClarivateLogo },
   elibrary: { name: "eLIBRARY.RU", logo: ElibraryLogo },
-  "elibrary.ru": { name: "eLIBRARY.RU", logo: ElibraryLogo },
+  "e-library": { name: "eLIBRARY.RU", logo: ElibraryLogo },
   crossref: { name: "Crossref", logo: CrossrefLogo },
   cyberleninka: { name: "CYBERLENINKA", logo: CyberleninkaLogo },
   orcid: { name: "ORCID", logo: OrcidLogo },

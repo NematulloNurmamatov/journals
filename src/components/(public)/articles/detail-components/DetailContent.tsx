@@ -18,11 +18,11 @@ export const DetailContent: React.FC<DetailContentProps> = ({ annotation }) => {
 
         <div className="px-8 pt-20! pb-6 md:px-12.5 md:pb-10 lg:-skew-x-6">
           <div className="space-y-2.5">
-            <h2 className="font-ibm-sans text-xl font-normal text-black uppercase md:text-2xl">
+            <h2 className="text-xl font-normal text-black uppercase md:text-2xl">
               {t("articles.detail.annotation")}
             </h2>
             <div
-              className="font-ibm-sans journal-description-content wrap-break-words text-xl font-normal text-black/70"
+              className="journal-description-content wrap-break-words [&_*]:!text-xl [&_*]:!font-normal [&_*]:!text-black"
               dangerouslySetInnerHTML={{ __html: annotation }}
             />
           </div>

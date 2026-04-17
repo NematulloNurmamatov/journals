@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import {
   useArticleCreate,
-  useJournalRequirements,
   useLanguages,
   useStudyFields,
   useUserProfile,
@@ -34,7 +33,6 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
   const reduxJournalId = useAppSelector(getJournalId);
   const journalId = id || reduxJournalId || undefined;
 
-  const { data: requirementsData } = useJournalRequirements(journalId);
   const { data: languagesData, isLoading: isLanguagesLoading } = useLanguages();
   const { data: studyFieldsData, isLoading: isStudyFieldsLoading } = useStudyFields(journalId);
   const { data: mainAuthor } = useUserProfile();
@@ -55,10 +53,6 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
   );
 
   const isValidJournalId = !!journalId && !isNaN(Number(journalId));
-
-  const isExpertConclusionRequired = requirementsData?.data?.some(
-    (req) => req.requirement === "EXPERT_CONCLUSION",
-  );
 
   const schema = articleCreateFormSchema;
 
@@ -98,17 +92,6 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
 
       if (!isValidJournalId) {
         message.error("Journal mavjud emas");
-        return;
-      }
-
-      if (
-        isExpertConclusionRequired &&
-        (!data.expert_conclusion_file || data.expert_conclusion_file.trim() === "")
-      ) {
-        form.setError("expert_conclusion_file", {
-          type: "manual",
-          message: "Ekspert xulosasini yuklash shart",
-        });
         return;
       }
 
@@ -179,7 +162,7 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
   const handleModalOk = () => {
     setIsSubmissionModalOpen(false);
     if (isSubmissionSuccess) {
-      router.push(`/my-applications`);
+      router.push(`/profile/my-applications`);
     }
   };
 
@@ -196,7 +179,6 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
         mode="create"
         journalId={journalId}
         isValidJournalId={isValidJournalId}
-        requirementsData={requirementsData}
         languagesData={languagesData}
         isLanguagesLoading={isLanguagesLoading}
         studyFieldsData={studyFieldsData}

@@ -3,7 +3,6 @@ import { GLOBAL_JOURNAL_ID } from "@/constants";
 import {
   JournalDetailResponse,
   ChiefEditorResponse,
-  JournalRequirementResponse,
   JournalRatingListResponse,
   JournalRatingCreatePayload,
   JournalRatingStatsResponse,
@@ -13,7 +12,6 @@ const urls = {
   journalConfig: "/journal-config",
   journalDetail: (id: number | string) => `/journal/detail/${id}`,
   chiefEditor: (id: number | string) => `/chief-editor/${id}`,
-  journalRequirements: (journalId: number) => `/journal/${journalId}/requirements`,
   journalRatings: (journalId: number) => `/journal-rating/list/${journalId}`,
   journalRatingStats: (journalId: number) => `/journal-rating/stats/${journalId}`,
   createJournalRating: "/journal-rating/create",
@@ -54,12 +52,6 @@ export const journalService = {
   },
   getChiefEditor: async (id: number | string): Promise<ChiefEditorResponse> => {
     const response = await apiClient.get<ChiefEditorResponse>(urls.chiefEditor(id));
-    return response.data;
-  },
-  getJournalRequirements: async (journalId: number): Promise<JournalRequirementResponse> => {
-    const response = await apiClient.get<JournalRequirementResponse>(
-      urls.journalRequirements(journalId),
-    );
     return response.data;
   },
   getJournalRatings: async (

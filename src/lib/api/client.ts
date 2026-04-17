@@ -28,7 +28,8 @@ apiClient.interceptors.request.use(
       return Promise.reject(new axios.Cancel("No token provided for profile request"));
     }
 
-    if (token && !config.headers["Authorization"]) {
+    // Har doim xotiradagi token bilan yoziladi — 401 dan keyin refresh qilinganda eski Bearer qolmasin
+    if (token) {
       config.headers["Authorization"] = `Bearer ${token}`;
     }
 

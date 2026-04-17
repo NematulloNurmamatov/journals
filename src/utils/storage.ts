@@ -4,8 +4,12 @@ const FCM_TOKEN_KEY = FCM_TOKEN;
 const NOTIFICATION_PERMISSION_KEY = "notification_permission";
 const ANONYMOUS_TOKEN_KEY = "x_anonymous_token";
 
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api";
+
 // Access token is stored in memory (not localStorage) for XSS protection
 let memoryAccessToken: string | null = null;
+/** Refresh token in memory when login response includes it (same pattern as cookie-based refresh). */
+let memoryRefreshToken: string | null = null;
 
 const safeGet = (key: string): string | null => {
   try {
@@ -20,14 +24,14 @@ const safeSet = (key: string, value: string): void => {
   try {
     if (typeof window === "undefined") return;
     localStorage.setItem(key, value);
-  } catch {}
+  } catch { }
 };
 
 const safeRemove = (key: string): void => {
   try {
     if (typeof window === "undefined") return;
     localStorage.removeItem(key);
-  } catch {}
+  } catch { }
 };
 
 export const TokenService = {
@@ -35,10 +39,12 @@ export const TokenService = {
     return memoryAccessToken;
   },
 
-  setTokens: (accessToken: string, _refreshToken: string): void => {
+  setTokens: (accessToken: string, refreshToken: string): void => {
     memoryAccessToken = accessToken;
-    // Refresh token is managed via httpOnly cookies through /api/auth/* routes
+    memoryRefreshToken = refreshToken || null;
   },
+
+  getRefreshToken: (): string | null => memoryRefreshToken,
 
   setAccessToken: (accessToken: string): void => {
     memoryAccessToken = accessToken;
@@ -46,9 +52,10 @@ export const TokenService = {
 
   clearTokens: (): void => {
     memoryAccessToken = null;
+    memoryRefreshToken = null;
     // Also clear the httpOnly cookie via API
     if (typeof window !== "undefined") {
-      fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+      fetch("/api/auth/logout", { method: "POST" }).catch(() => { });
     }
   },
 
@@ -56,22 +63,74 @@ export const TokenService = {
     return !!memoryAccessToken;
   },
 
-  /** Restore access token from httpOnly cookie via server */
+  /**
+   * Access tokenni yangilash: avvalo Next `/api/auth/refresh` (httpOnly cookie serverda).
+   * Cookie bo‘lmasa yoki 401 bo‘lsa — xotiradagi refresh_token bilan to‘g‘ridan-to‘g‘ri API (POST, keyin 405 bo‘lsa GET).
+   */
   refreshFromCookie: async (): Promise<string | null> => {
     try {
       if (typeof window === "undefined") return null;
-      const res = await fetch("/api/auth/refresh");
-      if (!res.ok) {
-        memoryAccessToken = null;
+
+      const applyRefreshPayload = (data: Record<string, unknown>): string | null => {
+        const payload = (data?.data as Record<string, unknown> | undefined) ?? data;
+        const access =
+          (payload?.access as string | undefined) ??
+          (payload?.access_token as string | undefined);
+        const refresh =
+          (payload?.refresh as string | undefined) ??
+          (payload?.refresh_token as string | undefined);
+        if (access) {
+          memoryAccessToken = access;
+          if (refresh) memoryRefreshToken = refresh;
+          return access;
+        }
         return null;
+      };
+
+      const tryProxyRefresh = async (): Promise<string | null> => {
+        const res = await fetch("/api/auth/refresh", {
+          method: "GET",
+          credentials: "include",
+        });
+        if (!res.ok) return null;
+        const data = (await res.json()) as Record<string, unknown>;
+        const fromPayload = applyRefreshPayload(data);
+        if (fromPayload) return fromPayload;
+        if (data.access_token && typeof data.access_token === "string") {
+          memoryAccessToken = data.access_token;
+          return data.access_token;
+        }
+        return null;
+      };
+
+      const tryDirectRefresh = async (refreshToken: string): Promise<string | null> => {
+        const url = `${API_URL}/auth/refresh-token?refresh_token=${encodeURIComponent(refreshToken)}`;
+        let res = await fetch(url, { method: "POST" });
+        if (!res.ok && res.status === 405) {
+          res = await fetch(url, { method: "GET" });
+        }
+        if (!res.ok) return null;
+        const data = (await res.json()) as Record<string, unknown>;
+        return applyRefreshPayload(data);
+      };
+
+      const fromCookie = await tryProxyRefresh();
+      if (fromCookie) return fromCookie;
+
+      const rt = memoryRefreshToken;
+      if (rt) {
+        try {
+          const direct = await tryDirectRefresh(rt);
+          if (direct) return direct;
+        } catch {
+          /* CORS yoki tarmoq */
+        }
       }
-      const data = await res.json();
-      if (data.access_token) {
-        memoryAccessToken = data.access_token;
-        return data.access_token;
-      }
+
+      memoryAccessToken = null;
       return null;
     } catch {
+      memoryAccessToken = null;
       return null;
     }
   },

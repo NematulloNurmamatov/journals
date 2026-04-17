@@ -3,6 +3,19 @@ import { getAuthCookies, setAuthCookies, clearAuthCookies } from "../cookies";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api";
 
+function refreshUrl(refreshToken: string) {
+  return `${API_URL}/auth/refresh-token?refresh_token=${encodeURIComponent(refreshToken)}`;
+}
+
+async function callBackendRefresh(refreshToken: string): Promise<Response> {
+  const url = refreshUrl(refreshToken);
+  let response = await fetch(url, { method: "POST" });
+  if (!response.ok && response.status === 405) {
+    response = await fetch(url, { method: "GET" });
+  }
+  return response;
+}
+
 export async function GET() {
   try {
     const { refreshToken } = await getAuthCookies();
@@ -11,7 +24,7 @@ export async function GET() {
       return NextResponse.json({ authenticated: false }, { status: 401 });
     }
 
-    const response = await fetch(`${API_URL}/auth/refresh-token?refresh_token=${refreshToken}`);
+    const response = await callBackendRefresh(refreshToken);
 
     if (!response.ok) {
       await clearAuthCookies();
@@ -19,7 +32,9 @@ export async function GET() {
     }
 
     const data = await response.json();
-    const { access, refresh } = data?.data || data || {};
+    const raw = data?.data || data || {};
+    const access = raw.access ?? raw.access_token;
+    const refresh = raw.refresh ?? raw.refresh_token;
 
     if (access) {
       await setAuthCookies(access, refresh || refreshToken);

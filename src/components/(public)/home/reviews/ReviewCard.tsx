@@ -1,7 +1,7 @@
 "use client";
 
 import Image, { StaticImageData } from "next/image";
-import star from "@/assets/image/icon/star-fill.svg";
+import { Star } from "lucide-react";
 import avatarnul from "@/assets/image/img/user-3-fill.svg";
 import calendar from "@/assets/image/icon/calendar.svg";
 
@@ -64,11 +64,10 @@ export function ReviewCard({
                   {date}
                 </p>
               </div>
-              <div className="font-ibm-sans flex items-center gap-1 text-[13px] leading-[20px] font-semibold tracking-normal text-[#161616] sm:text-[16px] sm:leading-[22px] dark:text-zinc-100">
-                <Image
-                  src={star}
-                  alt={userName}
-                  className="h-3.5 w-3.5 fill-[#161616] sm:h-4 sm:w-4 dark:fill-zinc-100"
+              <div className="font-ibm-sans text-brand flex items-center gap-1 text-[13px] leading-5 font-semibold tracking-normal sm:text-[16px] sm:leading-5.5">
+                <Star
+                  className="fill-brand stroke-brand h-3.5 w-3.5 sm:h-4 sm:w-4"
+                  strokeWidth={1.5}
                 />
                 {rating}
               </div>

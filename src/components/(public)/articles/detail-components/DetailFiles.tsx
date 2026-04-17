@@ -60,24 +60,15 @@ export const DetailFiles: React.FC<DetailFilesProps> = ({ articleId, contentFile
           </div>
         </div>
         <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
-          {canView ? (
-            <GradientButton
-              rightIcon={<EyeIcon className="h-5 w-5" />}
-              className="w-full"
-              onClick={handleView}
-              disabled={isPending}
-            >
-              {isPending ? "..." : t("articles.detail.viewFile")}
-            </GradientButton>
-          ) : (
-            <GradientButton
-              rightIcon={<LockKeyhole className="h-5 w-5" />}
-              disabled
-              className="cursor-not-allowed"
-            >
-              {isOpen ? t("articles.detail.noFile") : t("articles.detail.closedAccess")}
-            </GradientButton>
-          )}
+          <GradientButton
+            rightIcon={
+              canView ? <EyeIcon className="h-5 w-5" /> : <LockKeyhole className="h-5 w-5" />
+            }
+            onClick={canView ? handleView : undefined}
+            disabled={!canView || isPending}
+          >
+            {isPending ? "..." : t("articles.detail.viewFile")}
+          </GradientButton>
         </div>
       </div>
 

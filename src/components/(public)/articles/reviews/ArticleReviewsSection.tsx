@@ -9,7 +9,6 @@ import { SectionHeader } from "@/components/shared";
 import { GradientButton } from "@/components/ui";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { useAuth } from "@/contexts/AuthContext";
-import { ArticleAccess } from "@/constants";
 import { Article, ArticleComment } from "@/types";
 import { fullDateTimeFormat, getLocalizedContent } from "@/utils";
 import { useUserProfile } from "@/lib/api/hooks/useUser";
@@ -89,7 +88,6 @@ export function ArticleReviewsSection({ article }: ArticleReviewsSectionProps) {
   }, [statsResponse]);
 
   const articleName = getLocalizedContent(article?.name, locale, "");
-  const canComment = article?.journal?.comment_access === ArticleAccess.OPEN;
 
   const refetchAll = () => {
     if (!articleId) return;
@@ -176,20 +174,12 @@ export function ArticleReviewsSection({ article }: ArticleReviewsSectionProps) {
     <section>
       <SectionHeader
         title={t("articles.reviews.title")}
-        buttonText={canComment ? t("articles.reviews.writeReview") : undefined}
+        buttonText={t("articles.reviews.writeReview")}
         onButtonClick={handleOpenReviewModal}
         rightIcon={<PlusIcon size={20} />}
       />
 
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        <div className="md:col-span-2">
-          {isPreviewLoading
-            ? renderInfoMessage("articles.reviews.loading")
-            : previewReviews.length > 0
-              ? previewReviews.map(renderReview)
-              : renderInfoMessage("articles.reviews.noReviews")}
-        </div>
-
         {reviewsTotal > 0 && (
           <aside className="md:col-span-1 md:h-full">
             <div className="flex flex-col justify-center border border-zinc-200/80 bg-white p-4 dark:border-zinc-700/50 dark:bg-zinc-800">
@@ -205,6 +195,13 @@ export function ArticleReviewsSection({ article }: ArticleReviewsSectionProps) {
             </div>
           </aside>
         )}
+        <div className="md:col-span-2">
+          {isPreviewLoading
+            ? renderInfoMessage("articles.reviews.loading")
+            : previewReviews.length > 0
+              ? previewReviews.map(renderReview)
+              : renderInfoMessage("articles.reviews.noReviews")}
+        </div>
       </div>
 
       <Drawer

@@ -2,7 +2,7 @@
 
 import { useState, ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { FilePen } from "lucide-react";
+import { PlusIcon } from "lucide-react";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { SubmissionGuidelineModal } from "./SubmissionGuidelineModal";
@@ -13,6 +13,7 @@ interface SubmitArticleButtonProps {
   children?: ReactNode;
   rightIcon?: ReactNode;
   fullWidth?: boolean;
+  disabled?: boolean;
 }
 
 export function SubmitArticleButton({
@@ -20,6 +21,7 @@ export function SubmitArticleButton({
   children,
   rightIcon,
   fullWidth = false,
+  disabled = false,
 }: SubmitArticleButtonProps) {
   const { t } = useTranslation();
   const { isAuthenticated, openLoginModal } = useAuth();
@@ -43,7 +45,9 @@ export function SubmitArticleButton({
     <>
       <GradientButton
         onClick={handleClick}
-        rightIcon={rightIcon ?? <FilePen className="h-4 w-4" />}
+        variant="outline"
+        disabled={disabled}
+        rightIcon={rightIcon ?? <PlusIcon className="h-4 w-4" />}
         className={`${fullWidth ? "w-full" : ""} ${className ?? ""}`.trim()}
       >
         {children ?? t("articles.submitButton")}

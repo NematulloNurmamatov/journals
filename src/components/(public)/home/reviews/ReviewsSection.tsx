@@ -181,35 +181,35 @@ export function ReviewsSection({ journal }: ReviewsSectionProps) {
     <section>
       <SectionHeader
         title={t("articles.reviews.title")}
-        buttonText={canComment ? t("articles.reviews.writeReview") : undefined}
+        buttonText={t("articles.reviews.writeReview")}
         onButtonClick={handleOpenReviewModal}
         rightIcon={<PlusIcon size={20} />}
+        disabled={!canComment}
       />
 
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-        <div className="md:col-span-2">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        {reviewsTotal > 0 && (
+          <aside className="lg:col-span-1 lg:h-full">
+            <div className="flex flex-col justify-center border border-zinc-200/80 bg-white p-4 dark:border-zinc-700/50 dark:bg-zinc-800">
+              <div className="mb-4 flex items-center justify-between gap-2">
+                <h3 className="font-ibm-sans text-primary text-lg font-semibold dark:text-zinc-100">
+                  {t("articles.reviews.rateJournal")}
+                </h3>
+                <GradientButton onClick={handleOpenDrawer} className="h-8! px-3! text-xs!">
+                  {t("articles.reviews.viewAll")}
+                </GradientButton>
+              </div>
+              <RatingSummary {...stats} />
+            </div>
+          </aside>
+        )}
+        <div className="lg:col-span-2">
           {isPreviewLoading
             ? renderInfoMessage("articles.reviews.loading")
             : previewReviews.length > 0
               ? previewReviews.map(renderReview).slice(0, 1)
               : renderInfoMessage("articles.reviews.noReviews")}
         </div>
-
-        <aside className="md:col-span-1 md:h-full">
-          <div className="flex flex-col justify-center border border-zinc-200/80 bg-white p-4 dark:border-zinc-700/50 dark:bg-zinc-800">
-            <div className="mb-4 flex items-center justify-between gap-2">
-              <h3 className="font-ibm-sans text-primary text-lg font-semibold dark:text-zinc-100">
-                {t("articles.reviews.rateJournal")}
-              </h3>
-              {reviewsTotal > 0 && (
-                <GradientButton onClick={handleOpenDrawer} className="h-8! px-3! text-xs!">
-                  {t("articles.reviews.viewAll")}
-                </GradientButton>
-              )}
-            </div>
-            <RatingSummary {...stats} />
-          </div>
-        </aside>
       </div>
 
       <Drawer

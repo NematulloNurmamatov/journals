@@ -45,7 +45,10 @@ export function PageBanner({ children, height, mobileHeight, className }: PageBa
 
   return (
     <section
-      className={cn("relative flex items-center justify-center overflow-hidden", className)}
+      className={cn(
+        "bg-primary relative flex items-center justify-center overflow-hidden lg:bg-transparent",
+        className,
+      )}
       style={{
         minHeight: `clamp(${numMobileHeight}px, 20vw, ${numHeight}px)`,
       }}
@@ -54,7 +57,7 @@ export function PageBanner({ children, height, mobileHeight, className }: PageBa
         className="pointer-events-none absolute inset-0 z-0"
         dangerouslySetInnerHTML={{ __html: svgContent }}
       />
-      <div className="relative z-10 flex w-full flex-col items-center px-4 text-center sm:px-8">
+      <div className="relative z-10 flex w-full flex-col items-center px-2 text-center sm:px-8">
         {children}
       </div>
     </section>

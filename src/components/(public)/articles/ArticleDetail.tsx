@@ -71,12 +71,12 @@ const ArticleDetail = () => {
 
   return (
     <>
-      <PageBanner height={374} mobileHeight={340}>
+      <PageBanner height={374} mobileHeight={280}>
         <HeroTitle title={title} />
         <DetailHeader article={article} date={date} />
       </PageBanner>
 
-      <div className="relative -top-35 z-20 container mx-auto px-4 md:-top-30 lg:-top-20 lg:px-8">
+      <div className="relative -top-35 z-20 container mx-auto px-4 md:-top-30 lg:-top-18 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
           <DetailSidebar article={article} />
 

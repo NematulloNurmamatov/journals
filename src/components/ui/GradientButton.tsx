@@ -62,8 +62,12 @@ export function GradientButton({
   let variantClasses = "";
 
   if (isOutline) {
-    variantClasses =
-      "bg-white dark:bg-zinc-950 text-brand m-[1px] h-[calc(40px-2px)] w-[calc(100%-2px)] rounded-[inherit] hover:bg-zinc-50 dark:hover:bg-zinc-900";
+    variantClasses = cn(
+      "m-[1px] h-[calc(40px-2px)] w-[calc(100%-2px)] rounded-[inherit]",
+      isDisabled
+        ? "bg-zinc-100 dark:bg-zinc-800 text-zinc-400 dark:text-zinc-500"
+        : "bg-white dark:bg-zinc-950 text-brand hover:bg-zinc-50 dark:hover:bg-zinc-900",
+    );
   } else if (isGhost) {
     variantClasses = "bg-transparent text-brand h-[40px] hover:bg-zinc-100 dark:hover:bg-zinc-800";
   } else if (isErrorOutline) {
@@ -98,13 +102,17 @@ export function GradientButton({
     </Button>
   );
 
+  const outlineDisabledContainer = isOutline && isDisabled;
+
   return (
     <span
       className={cn(
         "inline-flex overflow-hidden",
-        !isDisabled ? "cursor-pointer" : "cursor-not-allowed opacity-80 *:pointer-events-none",
-        // Only apply gradient background if it is NOT ghost variant
-        !isGhost && !isErrorOutline && containerClassName,
+        !isDisabled ? "cursor-pointer" : "cursor-not-allowed *:pointer-events-none",
+        isDisabled && !outlineDisabledContainer && "opacity-80",
+        // Only apply gradient background if it is NOT ghost variant and not disabled outline
+        !isGhost && !isErrorOutline && !outlineDisabledContainer && containerClassName,
+        outlineDisabledContainer && "bg-zinc-200 dark:bg-zinc-700",
         isGhost && "bg-transparent",
         isOutline && "items-center justify-center p-0",
         isErrorOutline && "items-center justify-center border border-red-500 bg-red-500 p-0",

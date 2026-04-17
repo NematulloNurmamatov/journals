@@ -24,14 +24,14 @@ const safeSet = (key: string, value: string): void => {
   try {
     if (typeof window === "undefined") return;
     localStorage.setItem(key, value);
-  } catch { }
+  } catch {}
 };
 
 const safeRemove = (key: string): void => {
   try {
     if (typeof window === "undefined") return;
     localStorage.removeItem(key);
-  } catch { }
+  } catch {}
 };
 
 export const TokenService = {
@@ -55,7 +55,7 @@ export const TokenService = {
     memoryRefreshToken = null;
     // Also clear the httpOnly cookie via API
     if (typeof window !== "undefined") {
-      fetch("/api/auth/logout", { method: "POST" }).catch(() => { });
+      fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
     }
   },
 
@@ -74,8 +74,7 @@ export const TokenService = {
       const applyRefreshPayload = (data: Record<string, unknown>): string | null => {
         const payload = (data?.data as Record<string, unknown> | undefined) ?? data;
         const access =
-          (payload?.access as string | undefined) ??
-          (payload?.access_token as string | undefined);
+          (payload?.access as string | undefined) ?? (payload?.access_token as string | undefined);
         const refresh =
           (payload?.refresh as string | undefined) ??
           (payload?.refresh_token as string | undefined);

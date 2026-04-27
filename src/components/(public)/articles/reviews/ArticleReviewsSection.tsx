@@ -208,7 +208,7 @@ export function ArticleReviewsSection({ article }: ArticleReviewsSectionProps) {
         open={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
         placement="right"
-        width={576}
+        size={576}
         title={
           <span className="text-white">
             {t("articles.reviews.allReviews")} ({drawerTotal})

@@ -51,8 +51,11 @@ const ImagePreview = ({
       rootClassName={rootClassName}
       className={className}
       onError={() => setImgError(true)}
+      classNames={{
+        cover: "cursor-pointer",
+      }}
       preview={{
-        mask: (
+        cover: (
           <div
             style={{
               position: "absolute",
@@ -66,7 +69,6 @@ const ImagePreview = ({
             <ExpandOutlined style={{ fontSize: iconSize }} />
           </div>
         ),
-        maskClassName: "cursor-pointer",
       }}
     />
   );

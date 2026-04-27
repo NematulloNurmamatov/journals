@@ -2,13 +2,12 @@
 
 import { useState } from "react";
 import { ArrowUpRight, ImageIcon } from "lucide-react";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import { Edition } from "@/types";
 import { fullDateFormat } from "@/utils/dateFormats";
 import { buildFileUrl } from "@/utils";
 import { GradientButton } from "@/components/ui";
-import Link from "next/link";
 
 type EditionCardProps = {
   edition: Edition;
@@ -16,6 +15,7 @@ type EditionCardProps = {
 };
 
 const EditionCard = ({ edition }: EditionCardProps) => {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const [imgError, setImgError] = useState(false);
 
@@ -28,9 +28,9 @@ const EditionCard = ({ edition }: EditionCardProps) => {
   const showImage = !!coverUrl && !imgError;
 
   return (
-    <Link
-      href={detailHref}
-      className="group hover:border-brand/40 relative flex flex-col overflow-hidden border border-zinc-200/80 bg-white transition-colors duration-300"
+    <div
+      onClick={() => router.push(detailHref)}
+      className="group hover:border-brand/40 relative flex cursor-pointer flex-col overflow-hidden border border-zinc-200/80 bg-white transition-colors duration-300"
     >
       <div className="absolute top-3 right-3 z-10 translate-y-1 opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
         <GradientButton
@@ -63,7 +63,7 @@ const EditionCard = ({ edition }: EditionCardProps) => {
           {date && <span className="text-zinc-500 dark:text-zinc-400"> ({date})</span>}
         </p>
       </div>
-    </Link>
+    </div>
   );
 };
 

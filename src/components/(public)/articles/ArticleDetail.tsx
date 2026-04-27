@@ -76,11 +76,11 @@ const ArticleDetail = () => {
         <DetailHeader article={article} date={date} />
       </PageBanner>
 
-      <div className="relative -top-35 z-20 container mx-auto px-4 md:-top-30 lg:-top-18 lg:px-8">
+      <div className="relative -top-30 z-20 container mx-auto px-4 md:-top-30 lg:-top-18 lg:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:gap-8">
           <DetailSidebar article={article} />
 
-          <main className="grow space-y-3 text-zinc-800 lg:space-y-5 dark:text-zinc-200">
+          <main className="grow space-y-3 text-zinc-800 lg:space-y-5">
             <DetailContent annotation={annotation} />
             <DetailFiles
               articleId={article.id}

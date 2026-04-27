@@ -11,7 +11,7 @@ export function FooterBottomBar() {
 
     return (
         <div className="border-t border-white/10">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div className="container mx-auto py-4">
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                     <p className="font-ibm-sans text-[13px] text-white/40">{copyright}</p>
                     {/* <p className="font-ibm-sans text-[13px] text-white/40">

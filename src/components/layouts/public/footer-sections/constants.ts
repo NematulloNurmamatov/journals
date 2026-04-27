@@ -25,7 +25,7 @@ export const STYLES = {
     iconSm: 'w-4 h-4 text-white/70',
     label: 'font-ibm-sans text-[11px] text-white/40',
     linkText: 'font-ibm-sans text-sm text-white font-medium hover:text-white/70 transition-colors',
-    sectionTitle: 'font-ibm-sans font-bold text-[15px] text-white',
+    sectionTitle: 'font-ibm-sans font-bold text-base text-white tracking-wider',
     navLink: 'group font-ibm-sans text-sm text-white/70 hover:text-white transition-colors duration-200 inline-flex items-center gap-1.5',
     contactRow: 'flex items-center gap-2.5',
     contactIcon: 'w-4 h-4 text-white/40 shrink-0',

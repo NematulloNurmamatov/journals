@@ -69,13 +69,12 @@ export function FooterNav() {
     );
 
     return (
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="container mx-auto py-6 md:py-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-8">
                 <div className="flex flex-col gap-4">
-                    <h3 className={STYLES.sectionTitle}>{t('footer.about')}</h3>
-                    <p className="font-ibm-sans text-sm text-white/80 leading-relaxed max-w-72">
-                        {isLoading ? <span className="inline-block w-full h-12 bg-white/5 rounded animate-pulse" /> : journalName}
-                    </p>
+                    <h3 className={STYLES.sectionTitle}> {isLoading ? <span className="inline-block w-full h-12 bg-white/5 rounded animate-pulse" /> : journalName}</h3>
+                    <h3 className={STYLES.sectionTitle}> Ijtimoiy tarmoqlar</h3>
+                   
                     {activeSocials.length > 0 && (
                         <div className="flex items-center gap-2.5 mt-2">
                             {activeSocials.map(({ key, label, icon, bg }) => (

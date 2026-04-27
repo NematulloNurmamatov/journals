@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Drawer, message } from "antd";
 import { useQueryClient } from "@tanstack/react-query";
-import { PlusIcon, X } from "lucide-react";
+import { ArrowRight, PlusIcon, X } from "lucide-react";
 
 import { SectionHeader } from "@/components/shared";
 import { GradientButton } from "@/components/ui";
@@ -181,10 +181,9 @@ export function ReviewsSection({ journal }: ReviewsSectionProps) {
     <section>
       <SectionHeader
         title={t("articles.reviews.title")}
-        buttonText={t("articles.reviews.writeReview")}
-        onButtonClick={handleOpenReviewModal}
-        rightIcon={<PlusIcon size={20} />}
-        disabled={!canComment}
+        buttonText={t("articles.reviews.viewAll")}
+        onButtonClick={handleOpenDrawer}
+        rightIcon={<ArrowRight size={20} />}
       />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
@@ -195,8 +194,13 @@ export function ReviewsSection({ journal }: ReviewsSectionProps) {
                 <h3 className="font-ibm-sans text-primary text-lg font-semibold dark:text-zinc-100">
                   {t("articles.reviews.rateJournal")}
                 </h3>
-                <GradientButton onClick={handleOpenDrawer} className="h-8! px-3! text-xs!">
-                  {t("articles.reviews.viewAll")}
+                <GradientButton
+                  onClick={handleOpenReviewModal}
+                  rightIcon={<PlusIcon size={16} />}
+                  className="h-8! px-3! text-xs!"
+                  disabled={!canComment}
+                >
+                  {t("articles.reviews.writeReview")}
                 </GradientButton>
               </div>
               <RatingSummary {...stats} />

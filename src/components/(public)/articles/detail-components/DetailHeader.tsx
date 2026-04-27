@@ -21,7 +21,7 @@ export const DetailHeader: React.FC<DetailHeaderProps> = ({ article, date }) => 
 
   return (
     <div className="relative z-30 w-full text-white">
-      <div className="container mx-auto px-2 md:px-4 lg:px-8">
+      <div className="container mx-auto py-2 md:py-4 lg:py-8">
         <div className="mx-auto max-w-4xl">
           <div className="flex flex-wrap items-start justify-center gap-x-4 gap-y-3 sm:gap-x-10 sm:gap-y-4 md:gap-x-14">
             <div className="flex flex-col items-center gap-1 sm:gap-2">

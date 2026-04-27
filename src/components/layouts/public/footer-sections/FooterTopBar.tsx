@@ -39,7 +39,7 @@ export function FooterTopBar() {
 
     return (
         <div className="border-b border-white/10">
-            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div className="container mx-auto py-4 lg:py-6">
                 <div className="flex items-center justify-between">
                     <Image src={footerLogo} alt="SLIB.UZ" className="h-12 w-auto sm:h-14" priority />
 

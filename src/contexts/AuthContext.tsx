@@ -42,7 +42,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Try to get token from httpOnly cookie via server
       const session = await TokenService.getSession();
       if (session.authenticated && session.access_token) {
-        TokenService.setAccessToken(session.access_token);
+        // Restore both access and refresh tokens into memory so the
+        // 401 interceptor can use the refresh_token as a fallback
+        TokenService.setTokens(session.access_token, session.refresh_token ?? "");
         setIsAuthenticated(true);
       }
       setIsLoading(false);

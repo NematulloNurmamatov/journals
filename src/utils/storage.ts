@@ -135,14 +135,19 @@ export const TokenService = {
   },
 
   /** Get session status from server cookie */
-  getSession: async (): Promise<{ authenticated: boolean; access_token: string | null }> => {
+  getSession: async (): Promise<{
+    authenticated: boolean;
+    access_token: string | null;
+    refresh_token: string | null;
+  }> => {
     try {
-      if (typeof window === "undefined") return { authenticated: false, access_token: null };
+      if (typeof window === "undefined")
+        return { authenticated: false, access_token: null, refresh_token: null };
       const res = await fetch("/api/auth/session");
-      if (!res.ok) return { authenticated: false, access_token: null };
+      if (!res.ok) return { authenticated: false, access_token: null, refresh_token: null };
       return await res.json();
     } catch {
-      return { authenticated: false, access_token: null };
+      return { authenticated: false, access_token: null, refresh_token: null };
     }
   },
 

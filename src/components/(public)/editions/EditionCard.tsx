@@ -51,7 +51,7 @@ const EditionCard = ({ edition }: EditionCardProps) => {
             onError={() => setImgError(true)}
           />
         ) : (
-          <div className="bg-primary/60 flex h-full w-full items-center justify-center text-white">
+          <div className="flex h-full w-full animate-pulse items-center justify-center bg-gray-300/60 text-white">
             <ImageIcon className="h-12 w-12" strokeWidth={1.5} />
           </div>
         )}

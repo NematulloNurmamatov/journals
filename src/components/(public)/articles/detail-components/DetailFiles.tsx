@@ -11,10 +11,13 @@ import { useTranslation } from "@/contexts/TranslationContext";
 import { useArticleViewUrl } from "@/lib/api/hooks";
 
 interface DetailFilesProps {
-  articleId: number;
-  roi: string | null;
+  articleId?: number;
+  roi?: string | null;
   contentFile: string | null;
-  accessType: number;
+  accessType?: number;
+  onViewClick?: () => void;
+  isPendingOverride?: boolean;
+  title?: string;
 }
 
 function getFileName(path: string | null): string {
@@ -22,15 +25,28 @@ function getFileName(path: string | null): string {
   return path.split("/").pop() || "fayl";
 }
 
-export const DetailFiles: React.FC<DetailFilesProps> = ({ articleId, contentFile, accessType }) => {
+export const DetailFiles: React.FC<DetailFilesProps> = ({
+  articleId,
+  contentFile,
+  accessType = ArticleAccess.OPEN,
+  onViewClick,
+  isPendingOverride = false,
+  title,
+}) => {
   const { t } = useTranslation();
   const isOpen = accessType === ArticleAccess.OPEN;
   const fileName = getFileName(contentFile);
 
-  const { mutate: articleViewUrlMutate, isPending } = useArticleViewUrl();
+  const { mutate: articleViewUrlMutate, isPending: isMutating } = useArticleViewUrl();
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
+  const isPending = isPendingOverride || isMutating;
+
   const handleView = () => {
+    if (onViewClick) {
+      onViewClick();
+      return;
+    }
     if (!articleId || !isOpen) return;
     articleViewUrlMutate(articleId, {
       onSuccess: (response) => {
@@ -44,7 +60,7 @@ export const DetailFiles: React.FC<DetailFilesProps> = ({ articleId, contentFile
 
   return (
     <section>
-      <SectionHeader title={t("articles.detail.fileTitle")} />
+      {title && <SectionHeader title={title} />}
       <div className="flex flex-col items-start justify-between gap-4 bg-white p-2.5 sm:flex-row sm:items-center sm:gap-6 dark:bg-zinc-900">
         <div className="flex items-center gap-3 sm:gap-4">
           <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-[#F4F4F4] sm:h-20 sm:w-20">

@@ -69,7 +69,7 @@ const News = () => {
 
   return (
     <>
-      <PageBanner>
+      <PageBanner height={200}>
         <HeroTitle title="Yangiliklar" />
       </PageBanner>
 

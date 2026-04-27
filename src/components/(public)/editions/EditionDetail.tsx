@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, BookOpen, Calendar, FileText, Globe, Hash, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, BookOpen, Calendar, FileText, Globe, Hash } from "lucide-react";
 
 import { useEditionArticles, useEditionDetail } from "@/lib/api/hooks";
 import { fullDateFormat } from "@/utils/dateFormats";
@@ -17,10 +17,10 @@ import {
   PageBanner,
   Skeleton,
 } from "@/components/shared";
-import { GradientButton } from "@/components/ui";
 import { MostReadArticleCard } from "../home/mostRead/MostReadArticleCard";
 import { Pagination } from "../articles/components/Pagination";
 import { useArticleFilePreview } from "../articles/hooks/useArticleFilePreview";
+import { DetailFiles } from "../articles/detail-components/DetailFiles";
 
 const ARTICLES_PAGE_SIZE = 10;
 
@@ -61,7 +61,7 @@ const EditionDetail = () => {
 
   return (
     <>
-      <PageBanner>
+      <PageBanner height={204}>
         <HeroTitle title={edition?.name || "Nashr"} />
       </PageBanner>
 
@@ -185,18 +185,11 @@ const EditionDetail = () => {
                 </div>
 
                 {edition.file && (
-                  <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-zinc-100 pt-4 dark:border-zinc-800">
-                    <div className="flex items-center gap-1.5 text-xs text-zinc-500">
-                      <FileText className="h-3.5 w-3.5" />
-                      PDF fayl mavjud
-                    </div>
-
-                    <GradientButton
-                      onClick={() => setPreviewUrl(fileUrl)}
-                      rightIcon={<ArrowUpRight className="h-3.5 w-3.5" />}
-                    >
-                      Faylni ko'rish
-                    </GradientButton>
+                  <div className="mt-auto border-t border-zinc-100 pt-4 dark:border-zinc-800">
+                    <DetailFiles
+                      contentFile={edition.file}
+                      onViewClick={() => setPreviewUrl(fileUrl)}
+                    />
                   </div>
                 )}
               </div>

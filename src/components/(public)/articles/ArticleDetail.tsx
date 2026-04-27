@@ -71,7 +71,7 @@ const ArticleDetail = () => {
 
   return (
     <>
-      <PageBanner height={374} mobileHeight={280}>
+      <PageBanner height={354} mobileHeight={260}>
         <HeroTitle title={title} />
         <DetailHeader article={article} date={date} />
       </PageBanner>
@@ -83,6 +83,7 @@ const ArticleDetail = () => {
           <main className="grow space-y-3 text-zinc-800 lg:space-y-5">
             <DetailContent annotation={annotation} />
             <DetailFiles
+              title={t("articles.detail.fileTitle")}
               articleId={article.id}
               roi={article.roi}
               contentFile={article.content_file}

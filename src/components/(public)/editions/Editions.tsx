@@ -96,7 +96,7 @@ const Editions = () => {
 
   return (
     <>
-      <PageBanner>
+      <PageBanner height={224}>
         <HeroTitle title="Nashrlar" />
       </PageBanner>
 

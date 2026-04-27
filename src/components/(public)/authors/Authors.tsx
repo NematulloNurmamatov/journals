@@ -70,7 +70,7 @@ const Authors = () => {
 
   return (
     <>
-      <PageBanner>
+      <PageBanner height={200}>
         <HeroTitle title="Mualliflar" />
       </PageBanner>
 

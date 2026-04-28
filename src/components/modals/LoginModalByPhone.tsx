@@ -8,6 +8,7 @@ import {
   useAuthPhoneLoginMutation,
   getLoginErrorMessage,
 } from "@/lib/api/hooks";
+import { Modal } from "antd";
 import { GradientButton } from "@/components/ui";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
@@ -232,237 +233,235 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
     );
   };
 
-  if (!open) return null;
+  const isPhoneStepLoading = isCheckPhonePending || isSendOtpPending;
 
   const isPhoneValid = phone.replace(/\D/g, "").length >= 9;
   const isCodeValid = code.replace(/\D/g, "").length === 6;
   const scienceIdValidation = validateScienceIdUz(scienceId.trim());
   const isRegisterValid =
     scienceIdValidation.valid && fullName.trim().split(/\s+/).filter(Boolean).length >= 3;
-  const isPhoneStepLoading = isCheckPhonePending || isSendOtpPending;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center">
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/50" onClick={handleClose} />
-
-      {/* Modal */}
-      <div className="relative z-10 mx-4 w-full max-w-[520px] overflow-hidden bg-white">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-gray-100 px-6 pt-5 pb-4">
-          <h2 className="text-lg font-semibold text-gray-900">{title || "Tizimga kirish"}</h2>
-          <button
-            onClick={handleClose}
-            className="text-xl leading-none font-light text-gray-400 transition-colors hover:text-gray-600"
-          >
-            ✕
-          </button>
-        </div>
-
-        {/* Content */}
-        <div className="space-y-4 px-6 py-5">
-          {/* ── PHONE STEP ─────────────────────────────────────────── */}
-          {step === "phone" && (
-            <>
-              <p className="text-sm text-gray-600">
-                Iltimos{" "}
-                <a
-                  href="https://id.ilmiy.uz"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-blue-600 underline hover:text-blue-700"
-                >
-                  id.ilmiy.uz
-                </a>{" "}
-                dagi raqamingizni kiriting.
-              </p>
-              <div>
-                <label className="mb-1 block text-sm font-medium text-gray-700">
-                  Telefon raqami <span className="text-red-500">*</span>
-                </label>
-                <div className="flex items-center overflow-hidden border border-gray-300 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500">
-                  <span className="border-r border-gray-300 bg-gray-50 px-3 py-2.5 text-sm text-gray-600 select-none">
-                    +998
-                  </span>
-                  <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => {
-                      setPhone(formatPhoneNumber(e.target.value));
-                      if (apiError) setApiError("");
-                    }}
-                    placeholder=""
-                    className="flex-1 bg-white px-3 py-2.5 text-sm outline-none"
-                    maxLength={12}
-                    onKeyDown={(e) => e.key === "Enter" && isPhoneValid && handlePhoneSubmit()}
-                  />
-                </div>
-              </div>
-            </>
-          )}
-
-          {/* ── REGISTER STEP ──────────────────────────────────────── */}
-          {step === "register" && (
-            <>
-              <p className="text-sm text-gray-600">
-                Iltimos{" "}
-                <a
-                  href="https://id.ilmiy.uz"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-blue-600 underline hover:text-blue-700"
-                >
-                  id.ilmiy.uz
-                </a>{" "}
-                dagi Science ID va to&apos;liq ismingizni kiriting. So&apos;ng SMS orqali kod
-                yuboriladi.
-              </p>
-              <div>
-                <label className="mb-1 block text-sm font-medium text-gray-700">
-                  Science ID <span className="text-red-500">*</span>
-                </label>
+    <Modal
+      open={open}
+      onCancel={handleClose}
+      footer={null}
+      width={520}
+      title={title || "Tizimga kirish"}
+      centered
+      zIndex={2000}
+      styles={{
+        header: {
+          padding: "20px 24px 16px",
+          borderBottom: "1px solid #f3f4f6",
+          marginBottom: 0,
+        },
+        body: { padding: 0 },
+      }}
+      closeIcon={<span className="text-xl font-light text-gray-400 hover:text-gray-600">✕</span>}
+    >
+      <div className="space-y-4 px-6 py-5">
+        {/* ── PHONE STEP ─────────────────────────────────────────── */}
+        {step === "phone" && (
+          <>
+            <p className="text-sm text-gray-600">
+              Iltimos{" "}
+              <a
+                href="https://id.ilmiy.uz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-blue-600 underline hover:text-blue-700"
+              >
+                id.ilmiy.uz
+              </a>{" "}
+              dagi raqamingizni kiriting.
+            </p>
+            <div>
+              <label className="mb-1 block text-sm font-medium text-gray-700">
+                Telefon raqami <span className="text-red-500">*</span>
+              </label>
+              <div className="flex items-center overflow-hidden border border-gray-300 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500">
+                <span className="border-r border-gray-300 bg-gray-50 px-3 py-2.5 text-sm text-gray-600 select-none">
+                  +998
+                </span>
                 <input
-                  type="text"
-                  value={scienceId}
+                  type="tel"
+                  value={phone}
                   onChange={(e) => {
-                    setScienceId(formatScienceIdUz(e.target.value));
+                    setPhone(formatPhoneNumber(e.target.value));
                     if (apiError) setApiError("");
                   }}
-                  placeholder="BTN-0124-5678"
-                  maxLength={14}
-                  className="w-full border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                  placeholder=""
+                  className="flex-1 bg-white px-3 py-2.5 text-sm outline-none"
+                  maxLength={12}
+                  onKeyDown={(e) => e.key === "Enter" && isPhoneValid && handlePhoneSubmit()}
                 />
               </div>
-              <div>
-                <label className="mb-1 block text-sm font-medium text-gray-700">
-                  To&apos;liq ism <span className="text-red-500">*</span>
-                </label>
-                <input
-                  type="text"
-                  value={fullName}
-                  onChange={(e) => {
-                    setFullName(e.target.value.toUpperCase());
-                    if (apiError) setApiError("");
-                  }}
-                  placeholder="FAMILIYA ISM OTASINING ISMI"
-                  className="w-full border border-gray-300 px-3 py-2.5 text-sm uppercase outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-                />
-                <p className="mt-1 text-xs text-gray-400">
-                  Kamida 3 ta so&apos;z (familiya, ism, sharif)
-                </p>
-              </div>
-            </>
-          )}
+            </div>
+          </>
+        )}
 
-          {/* ── OTP STEP ───────────────────────────────────────────── */}
-          {step === "otp" && (
-            <>
-              <p className="text-sm text-gray-600">
-                <span className="font-medium text-gray-800">+998 {phone}</span> raqamiga SMS orqali
-                yuborilgan 6 xonali kodni kiriting.
-              </p>
-              <div>
-                <label className="mb-1 block text-sm font-medium text-gray-700">
-                  Kod <span className="text-red-500">*</span>
-                </label>
-                <input
-                  ref={codeInputRef}
-                  type="text"
-                  inputMode="numeric"
-                  value={code}
-                  onChange={(e) => {
-                    const val = e.target.value.replace(/\D/g, "").slice(0, 6);
-                    setCode(val);
-                    if (apiError) setApiError("");
-                  }}
-                  placeholder="123456"
-                  maxLength={6}
-                  className="w-full border border-gray-300 px-3 py-2.5 text-center font-mono text-sm tracking-[0.4em] outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-                  onKeyDown={(e) => e.key === "Enter" && isCodeValid && handleOtpSubmit()}
-                />
-              </div>
-              <div className="flex items-center justify-between text-sm">
-                {codeExpiresIn > 0 ? (
-                  <span className="text-gray-500">
-                    Kod amal qilish muddati:{" "}
-                    <span className="font-medium text-gray-800">
-                      {formatCountdown(codeExpiresIn)}
-                    </span>
-                  </span>
-                ) : (
-                  <span className="text-gray-400">Kod muddati tugadi</span>
-                )}
-                <button
-                  onClick={handleResendCode}
-                  disabled={codeExpiresIn > 0 || isSendOtpPending}
-                  className="font-medium text-blue-600 transition-colors hover:text-blue-700 disabled:cursor-not-allowed disabled:text-gray-400"
-                >
-                  {isSendOtpPending ? "Yuborilmoqda..." : "Qayta yuborish"}
-                </button>
-              </div>
-            </>
-          )}
-
-          {/* ── Error ──────────────────────────────────────────────── */}
-          {apiError && <p className="bg-red-50 px-3 py-2 text-sm text-red-500">{apiError}</p>}
-        </div>
-
-        <div className="flex justify-end gap-3 px-6 pb-5">
-          <GradientButton
-            variant="ghost"
-            onClick={handleClose}
-            className="px-4 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:text-gray-800"
-          >
-            Bekor qilish
-          </GradientButton>
-
-          {step === "phone" && (
-            <GradientButton
-              onClick={handlePhoneSubmit}
-              disabled={!isPhoneValid}
-              isLoading={isPhoneStepLoading}
-              className="px-5 py-2.5"
-            >
-              Davom etish
-            </GradientButton>
-          )}
-
-          {step === "register" && (
-            <>
-              <GradientButton
-                variant="outline"
-                onClick={() => {
-                  setStep("phone");
-                  setApiError("");
+        {/* ── REGISTER STEP ──────────────────────────────────────── */}
+        {step === "register" && (
+          <>
+            <p className="text-sm text-gray-600">
+              Iltimos{" "}
+              <a
+                href="https://id.ilmiy.uz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-blue-600 underline hover:text-blue-700"
+              >
+                id.ilmiy.uz
+              </a>{" "}
+              dagi Science ID va to&apos;liq ismingizni kiriting. So&apos;ng SMS orqali kod
+              yuboriladi.
+            </p>
+            <div>
+              <label className="mb-1 block text-sm font-medium text-gray-700">
+                Science ID <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                value={scienceId}
+                onChange={(e) => {
+                  setScienceId(formatScienceIdUz(e.target.value));
+                  if (apiError) setApiError("");
                 }}
-                className="px-4 py-2.5"
-              >
-                Orqaga
-              </GradientButton>
-              <GradientButton
-                onClick={handleRegisterSubmit}
-                disabled={!isRegisterValid}
-                isLoading={isSendOtpPending}
-                className="px-5 py-2.5"
-              >
-                SMS yuborish
-              </GradientButton>
-            </>
-          )}
+                placeholder="BTN-0124-5678"
+                maxLength={14}
+                className="w-full border border-gray-300 px-3 py-2.5 text-sm outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
+            <div>
+              <label className="mb-1 block text-sm font-medium text-gray-700">
+                To&apos;liq ism <span className="text-red-500">*</span>
+              </label>
+              <input
+                type="text"
+                value={fullName}
+                onChange={(e) => {
+                  setFullName(e.target.value.toUpperCase());
+                  if (apiError) setApiError("");
+                }}
+                placeholder="FAMILIYA ISM OTASINING ISMI"
+                className="w-full border border-gray-300 px-3 py-2.5 text-sm uppercase outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+              />
+              <p className="mt-1 text-xs text-gray-400">
+                Kamida 3 ta so&apos;z (familiya, ism, sharif)
+              </p>
+            </div>
+          </>
+        )}
 
-          {step === "otp" && (
+        {/* ── OTP STEP ───────────────────────────────────────────── */}
+        {step === "otp" && (
+          <>
+            <p className="text-sm text-gray-600">
+              <span className="font-medium text-gray-800">+998 {phone}</span> raqamiga SMS orqali
+              yuborilgan 6 xonali kodni kiriting.
+            </p>
+            <div>
+              <label className="mb-1 block text-sm font-medium text-gray-700">
+                Kod <span className="text-red-500">*</span>
+              </label>
+              <input
+                ref={codeInputRef}
+                type="text"
+                inputMode="numeric"
+                value={code}
+                onChange={(e) => {
+                  const val = e.target.value.replace(/\D/g, "").slice(0, 6);
+                  setCode(val);
+                  if (apiError) setApiError("");
+                }}
+                placeholder="123456"
+                maxLength={6}
+                className="w-full border border-gray-300 px-3 py-2.5 text-center font-mono text-sm tracking-[0.4em] outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+                onKeyDown={(e) => e.key === "Enter" && isCodeValid && handleOtpSubmit()}
+              />
+            </div>
+            <div className="flex items-center justify-between text-sm">
+              {codeExpiresIn > 0 ? (
+                <span className="text-gray-500">
+                  Kod amal qilish muddati:{" "}
+                  <span className="font-medium text-gray-800">
+                    {formatCountdown(codeExpiresIn)}
+                  </span>
+                </span>
+              ) : (
+                <span className="text-gray-400">Kod muddati tugadi</span>
+              )}
+              <button
+                onClick={handleResendCode}
+                disabled={codeExpiresIn > 0 || isSendOtpPending}
+                className="font-medium text-blue-600 transition-colors hover:text-blue-700 disabled:cursor-not-allowed disabled:text-gray-400"
+              >
+                {isSendOtpPending ? "Yuborilmoqda..." : "Qayta yuborish"}
+              </button>
+            </div>
+          </>
+        )}
+
+        {/* ── Error ──────────────────────────────────────────────── */}
+        {apiError && <p className="bg-red-50 px-3 py-2 text-sm text-red-500">{apiError}</p>}
+      </div>
+
+      <div className="flex justify-end gap-3 px-6 pb-5">
+        <GradientButton
+          variant="ghost"
+          onClick={handleClose}
+          className="px-4 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:text-gray-800"
+        >
+          Bekor qilish
+        </GradientButton>
+
+        {step === "phone" && (
+          <GradientButton
+            onClick={handlePhoneSubmit}
+            disabled={!isPhoneValid}
+            isLoading={isPhoneStepLoading}
+            className="px-5 py-2.5"
+          >
+            Davom etish
+          </GradientButton>
+        )}
+
+        {step === "register" && (
+          <>
             <GradientButton
-              onClick={handleOtpSubmit}
-              disabled={!isCodeValid}
-              isLoading={isLoginPending}
+              variant="outline"
+              onClick={() => {
+                setStep("phone");
+                setApiError("");
+              }}
+              className="px-4 py-2.5"
+            >
+              Orqaga
+            </GradientButton>
+            <GradientButton
+              onClick={handleRegisterSubmit}
+              disabled={!isRegisterValid}
+              isLoading={isSendOtpPending}
               className="px-5 py-2.5"
             >
-              {isRegistered ? "Kirish" : "Ro'yxatdan o'tish"}
+              SMS yuborish
             </GradientButton>
-          )}
-        </div>
+          </>
+        )}
+
+        {step === "otp" && (
+          <GradientButton
+            onClick={handleOtpSubmit}
+            disabled={!isCodeValid}
+            isLoading={isLoginPending}
+            className="px-5 py-2.5"
+          >
+            {isRegistered ? "Kirish" : "Ro'yxatdan o'tish"}
+          </GradientButton>
+        )}
       </div>
-    </div>
+    </Modal>
   );
 };
 

@@ -3,7 +3,7 @@
 import { useMemo, useState, useRef } from "react";
 import { Drawer, message, Carousel, Pagination } from "antd";
 import { useQueryClient } from "@tanstack/react-query";
-import { ChevronLeft, ChevronRight, PlusIcon, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, PlusIcon, X } from "lucide-react";
 
 import { GradientButton } from "@/components/ui";
 import { useTranslation } from "@/contexts/TranslationContext";
@@ -21,8 +21,9 @@ import {
 } from "@/lib/api/hooks/useArticle";
 
 import { RatingSummary, ReviewAddModal, ReviewCard } from "@/components/(public)/home/reviews";
+import { SectionHeader } from "@/components/shared";
 
-const PREVIEW_COUNT = 2;
+const PREVIEW_COUNT = 15;
 const DRAWER_PAGE_SIZE = 10;
 
 interface ArticleReviewsSectionProps {
@@ -173,19 +174,12 @@ export function ArticleReviewsSection({ article }: ArticleReviewsSectionProps) {
   return (
     <section>
       {reviewsTotal > 0 && (
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="font-ibm-sans text-xl font-bold text-zinc-900 sm:text-2xl dark:text-zinc-100">
-            {t("articles.reviews.title") || "Sharhlar"}
-          </h2>
-          <GradientButton
-            onClick={handleOpenReviewModal}
-            rightIcon={<PlusIcon size={18} />}
-            disabled={!canComment}
-            className="h-10! px-5! text-sm!"
-          >
-            {t("articles.reviews.writeReview") || "Sharh yozish"}
-          </GradientButton>
-        </div>
+        <SectionHeader
+          title={t("articles.reviews.title")}
+          buttonText={t("articles.reviews.viewAll")}
+          onButtonClick={handleOpenDrawer}
+          rightIcon={<ArrowRight size={20} />}
+        />
       )}
 
       {isPreviewLoading ? (
@@ -230,33 +224,12 @@ export function ArticleReviewsSection({ article }: ArticleReviewsSectionProps) {
           </div>
 
           {/* Rating Summary (Right side) */}
-          <div className="rounded-xl border border-zinc-200/50 bg-zinc-50/50 p-4 lg:col-span-1 dark:border-zinc-700/50 dark:bg-zinc-800/50">
+          <div className="bg-white p-4 lg:col-span-1">
             <RatingSummary {...stats} />
           </div>
         </div>
       ) : (
         renderInfoMessage("articles.reviews.noReviews")
-      )}
-
-      {reviewsTotal > 0 && (
-        <button
-          onClick={handleOpenDrawer}
-          className="font-ibm-sans w-full rounded-xl bg-zinc-200/60 py-3.5 text-center text-[16px] font-medium text-zinc-900 transition-colors hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
-        >
-          {t("articles.reviews.viewAll") || "Hamma sharhlarni ko'rish"}
-        </button>
-      )}
-
-      {reviewsTotal === 0 && (
-        <div className="flex justify-center">
-          <GradientButton
-            onClick={handleOpenReviewModal}
-            rightIcon={<PlusIcon size={16} />}
-            disabled={!canComment}
-          >
-            {t("articles.reviews.writeReview")}
-          </GradientButton>
-        </div>
       )}
 
       <Drawer

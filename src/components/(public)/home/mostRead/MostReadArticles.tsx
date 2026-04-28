@@ -1,12 +1,14 @@
 "use client";
 
+import { ArrowRightIcon } from "lucide-react";
 import { MostReadArticleCard } from "./MostReadArticleCard";
-import { SectionHeader } from "@/components/shared";
-import { PlusIcon } from "lucide-react";
+import { SectionHeader, FilePreviewModal } from "@/components/shared";
 import { useArticles } from "@/lib/api/hooks";
 import { Article } from "@/types";
 import { useAppSelector } from "@/redux";
 import { getJournalId } from "@/redux/selectors/useJournalSelector";
+import { useTranslation } from "@/contexts/TranslationContext";
+import { useArticleFilePreview } from "@/components/(public)/articles/hooks/useArticleFilePreview";
 
 interface MostReadArticlesProps {
   journalId?: number;
@@ -15,6 +17,9 @@ interface MostReadArticlesProps {
 export function MostReadArticles({ journalId: propJournalId }: MostReadArticlesProps) {
   const reduxJournalId = useAppSelector(getJournalId);
   const journalId = propJournalId || reduxJournalId;
+  const { t } = useTranslation();
+
+  const { handleViewFile, previewModalProps } = useArticleFilePreview();
 
   const {
     data: response,
@@ -39,7 +44,7 @@ export function MostReadArticles({ journalId: propJournalId }: MostReadArticlesP
   if (isError) {
     return (
       <div className="flex items-center justify-center py-10">
-        <p className="font-medium text-red-500">Ma&apos;lumot yuklashda xatolik yuz berdi</p>
+        <p className="font-medium text-red-500">{t("articles.errorLoading")}</p>
       </div>
     );
   }
@@ -51,17 +56,23 @@ export function MostReadArticles({ journalId: propJournalId }: MostReadArticlesP
   return (
     <section className="bg-zinc-100 dark:bg-zinc-900/30">
       <SectionHeader
-        title="Eng ko'p o'qilgan maqolalar"
-        buttonText="Maqola yuborish"
-        rightIcon={<PlusIcon size={20} />}
+        title={t("articles.mostReadTitle")}
+        buttonText="Barcha maqolalar"
+        href="/articles"
+        rightIcon={<ArrowRightIcon size={20} />}
       />
       <ul className="flex flex-col gap-5">
         {articles.map((article: Article) => (
           <li key={article.id}>
-            <MostReadArticleCard article={article} />
+            <MostReadArticleCard
+              article={article}
+              onViewFileClick={() => handleViewFile(article)}
+            />
           </li>
         ))}
       </ul>
+
+      <FilePreviewModal {...previewModalProps} />
     </section>
   );
 }

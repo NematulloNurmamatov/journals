@@ -1,0 +1,33 @@
+import telegramIcon from '@/assets/image/icon/telegram-2-fill.svg';
+import instagramIcon from '@/assets/image/icon/instagram-fill.svg';
+import youtubeIcon from '@/assets/image/icon/youtube-fill.svg';
+import facebookIcon from '@/assets/image/icon/facebook-circle-fill.svg';
+
+export const SOCIAL_LINKS = [
+    { key: 'telegram', label: 'Telegram', icon: telegramIcon, bg: 'bg-[#2AABEE]' },
+    { key: 'instagram', label: 'Instagram', icon: instagramIcon, bg: 'bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888]' },
+    { key: 'youtube', label: 'YouTube', icon: youtubeIcon, bg: 'bg-[#FF0000]' },
+    { key: 'facebook', label: 'Facebook', icon: facebookIcon, bg: 'bg-[#1877F2]' },
+] as const;
+
+export const USEFUL_LINKS = [
+    { label: 'Slib.uz', href: 'https://slib.uz' },
+];
+
+export const CONTACT = {
+    address: "",
+    phone: '',
+    email: '',
+};
+
+export const STYLES = {
+    iconCircle: 'w-10 h-10 rounded-full bg-white/5 flex items-center justify-center',
+    iconSm: 'w-4 h-4 text-white/70',
+    label: 'font-ibm-sans text-[11px] text-white/40',
+    linkText: 'font-ibm-sans text-sm text-white font-medium hover:text-white/70 transition-colors',
+    sectionTitle: 'font-ibm-sans font-bold text-base text-white tracking-wider',
+    navLink: 'group font-ibm-sans text-sm text-white/70 hover:text-white transition-colors duration-200 inline-flex items-center gap-1.5',
+    contactRow: 'flex items-center gap-2.5',
+    contactIcon: 'w-4 h-4 text-white/40 shrink-0',
+    contactLink: 'font-ibm-sans text-sm text-white/70 hover:text-white transition-colors',
+} as const;

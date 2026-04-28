@@ -10,21 +10,8 @@ import {
   ReactNode,
 } from "react";
 import { TokenService } from "@/utils";
+import { revokeFcmOnLogout } from "@/lib/api/revokeFcmOnLogout";
 import { LoginModalByPhone } from "@/components/modals";
-
-// ─── OAuth (eski tizim — comment qilindi) ──────────────────────────────────
-// import { authService } from "@/lib/api/services/auth.service";
-// const login = async () => {
-//   setIsLoading(true);
-//   try {
-//     const data = await authService.authorizeUrl();
-//     if (data.status === 200 && data.data.login_url) {
-//       window.location.href = data.data.login_url;
-//     }
-//   } catch (error) { console.error("Login error:", error); throw error; }
-//   finally { setIsLoading(false); }
-// };
-// ──────────────────────────────────────────────────────────────────────────────
 
 interface AuthContextType {
   isLoading: boolean;
@@ -42,10 +29,28 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
   const [loginModalTitle, setLoginModalTitle] = useState("Tizimga kirish");
 
+  // On mount: restore access token from httpOnly cookie
   useEffect(() => {
-    const token = TokenService.getToken();
-    setIsAuthenticated(!!token);
-    setIsLoading(false);
+    async function restoreSession() {
+      // First check if we already have a token in memory
+      if (TokenService.isAuthenticated()) {
+        setIsAuthenticated(true);
+        setIsLoading(false);
+        return;
+      }
+
+      // Try to get token from httpOnly cookie via server
+      const session = await TokenService.getSession();
+      if (session.authenticated && session.access_token) {
+        // Restore both access and refresh tokens into memory so the
+        // 401 interceptor can use the refresh_token as a fallback
+        TokenService.setTokens(session.access_token, session.refresh_token ?? "");
+        setIsAuthenticated(true);
+      }
+      setIsLoading(false);
+    }
+
+    restoreSession();
   }, []);
 
   const openLoginModal = useCallback((title?: string) => {
@@ -56,16 +61,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const closeLoginModal = useCallback(() => {
     setIsLoginModalOpen(false);
     setLoginModalTitle("Tizimga kirish");
-    // Token yangilandi — authenticated holatini qayta tekshiramiz
-    const token = TokenService.getToken();
-    setIsAuthenticated(!!token);
+    setIsAuthenticated(TokenService.isAuthenticated());
   }, []);
 
   const logout = useCallback(() => {
-    TokenService.clearTokens();
-    localStorage.removeItem("user");
-    setIsAuthenticated(false);
-    window.location.href = "/";
+    void (async () => {
+      await revokeFcmOnLogout();
+      TokenService.clearTokens();
+      try {
+        localStorage.removeItem("user");
+      } catch {}
+      setIsAuthenticated(false);
+      window.location.href = "/";
+    })();
   }, []);
 
   const contextValue = useMemo(

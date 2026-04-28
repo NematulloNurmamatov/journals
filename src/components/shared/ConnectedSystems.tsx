@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { StaticImageData } from "next/image";
 import { cn } from "@/utils";
+import { useAppSelector } from "@/redux";
+import { getJournalDetail } from "@/redux/selectors/useJournalSelector";
 import {
   ClarivateLogo,
   CrossrefLogo,
@@ -13,25 +16,45 @@ import {
   SlibLogo,
 } from "@/assets";
 
-const RELATED_SYSTEMS = [
-  { name: "SLIB.UZ", href: "#", logo: SlibLogo },
-  { name: "Scopus", href: "#", logo: ScopusLogo },
-  { name: "Clarivate Web of Science", href: "#", logo: ClarivateLogo },
-  { name: "eLIBRARY.RU", href: "#", logo: ElibraryLogo },
-  { name: "Crossref", href: "#", logo: CrossrefLogo },
-  { name: "CYBERLENINKA", href: "#", logo: CyberleninkaLogo },
-  { name: "ORCID", href: "#", logo: OrcidLogo },
-];
+const INDEXING_LOGOS: Record<string, { name: string; logo: StaticImageData }> = {
+  scopus: { name: "Scopus", logo: ScopusLogo },
+  clarivate: { name: "Clarivate Web of Science", logo: ClarivateLogo },
+  "web of science": { name: "Clarivate Web of Science", logo: ClarivateLogo },
+  wos: { name: "Clarivate Web of Science", logo: ClarivateLogo },
+  elibrary: { name: "eLIBRARY.RU", logo: ElibraryLogo },
+  "e-library": { name: "eLIBRARY.RU", logo: ElibraryLogo },
+  crossref: { name: "Crossref", logo: CrossrefLogo },
+  cyberleninka: { name: "CYBERLENINKA", logo: CyberleninkaLogo },
+  orcid: { name: "ORCID", logo: OrcidLogo },
+};
+
+const SLIB_ITEM = { name: "SLIB.UZ", href: "https://slib.uz/", logo: SlibLogo };
 
 export function ConnectedSystems() {
+  const journal = useAppSelector(getJournalDetail);
+  const indexing = journal?.indexing || [];
+
+  const matched = indexing
+    .map((item) => {
+      const key = item.indexing?.trim().toLowerCase();
+      const meta = key ? INDEXING_LOGOS[key] : undefined;
+      if (!meta) return null;
+      return { name: meta.name, logo: meta.logo, href: item.url || "#" };
+    })
+    .filter((item): item is { name: string; logo: StaticImageData; href: string } => item !== null);
+
+  const items = [SLIB_ITEM, ...matched];
+
   return (
     <div className="space-y-3">
-      <h3 className="text-brand px-1 text-lg font-semibold">Bog'langan tizimlar</h3>
+      <h3 className="text-brand px-1 text-lg font-semibold">Bog&apos;langan tizimlar</h3>
       <div className="grid grid-cols-1">
-        {RELATED_SYSTEMS.map((item) => (
+        {items.map((item) => (
           <Link
             key={item.name}
             href={item.href}
+            target={item.href !== "#" ? "_blank" : undefined}
+            rel={item.href !== "#" ? "noopener noreferrer" : undefined}
             className={cn(
               "flex items-center justify-center border p-6 transition-all duration-200",
               "bg-brand-foreground hover:bg-zinc-50",

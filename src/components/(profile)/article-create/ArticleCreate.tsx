@@ -2,16 +2,7 @@
 
 import { useEffect, useState } from "react";
 import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import {
   useArticleCreate,
-  useJournalRequirements,
   useLanguages,
   useStudyFields,
   useUserProfile,
@@ -23,17 +14,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { message } from "antd";
 import {
-  FormInput,
-  FormMultiSelect,
-  FormSelect,
-  FormTag,
-  FormReferences,
-  FormTextarea,
-} from "@/components/forms";
-import { AuthorWorkplaceSection } from "@/components/profile/AuthorWorkplaceSection";
-import AddedAuthorField from "@/components/(profile)/article-create/AddedAuthorField";
-import { FileUpload } from "@/components/shared";
-import {
   useAppSelector,
   getSelectedAuthors,
   useAppDispatch,
@@ -41,8 +21,8 @@ import {
   getJournalId,
 } from "@/redux";
 import { useRouter } from "next/navigation";
-import { GradientButton } from "@/components/ui";
 import { ArticleSubmissionModal } from "@/components/modals";
+import { ArticleSubmissionForm } from "@/components/(profile)/article-create/ArticleSubmissionForm";
 
 interface ArticleCreateProps {
   id: number;
@@ -53,7 +33,6 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
   const reduxJournalId = useAppSelector(getJournalId);
   const journalId = id || reduxJournalId || undefined;
 
-  const { data: requirementsData } = useJournalRequirements(journalId);
   const { data: languagesData, isLoading: isLanguagesLoading } = useLanguages();
   const { data: studyFieldsData, isLoading: isStudyFieldsLoading } = useStudyFields(journalId);
   const { data: mainAuthor } = useUserProfile();
@@ -64,7 +43,7 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
 
   useEffect(() => {
     dispatch(clearAuthors());
-  }, [journalId]);
+  }, [journalId, dispatch]);
 
   const [isSubmissionModalOpen, setIsSubmissionModalOpen] = useState(false);
   const [isSubmissionSuccess, setIsSubmissionSuccess] = useState(false);
@@ -74,10 +53,6 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
   );
 
   const isValidJournalId = !!journalId && !isNaN(Number(journalId));
-
-  const isExpertConclusionRequired = requirementsData?.data?.some(
-    (req) => req.requirement === "EXPERT_CONCLUSION",
-  );
 
   const schema = articleCreateFormSchema;
 
@@ -120,17 +95,6 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
         return;
       }
 
-      if (
-        isExpertConclusionRequired &&
-        (!data.expert_conclusion_file || data.expert_conclusion_file.trim() === "")
-      ) {
-        form.setError("expert_conclusion_file", {
-          type: "manual",
-          message: "Ekspert xulosasini yuklash shart",
-        });
-        return;
-      }
-
       const coAuthorIds = addedAuthors.map((author) => author.id);
 
       const coAuthorsAffiliationIds = addedAuthors
@@ -164,11 +128,6 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
       setIsSubmissionError(false);
       setSubmissionErrorMessage(undefined);
 
-      // console.log(
-      //     'submissionPayload: ',
-      //     JSON.stringify(submissionPayload, null, 2)
-      // );
-
       createArticle(
         {
           body: submissionPayload,
@@ -182,7 +141,7 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
           onError: (error: unknown) => {
             setIsSubmissionSuccess(false);
             setIsSubmissionError(true);
-            const axiosError = error as any; // Temporary cast for dynamic access if needed, but 'unknown' satisfies lint
+            const axiosError = error as { response?: { data?: { message?: string } } };
             setSubmissionErrorMessage(
               axiosError?.response?.data?.message || "Maqola topshirishda xatolik yuz berdi",
             );
@@ -203,7 +162,7 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
   const handleModalOk = () => {
     setIsSubmissionModalOpen(false);
     if (isSubmissionSuccess) {
-      router.push(`/my-applications`);
+      router.push(`/profile/my-applications`);
     }
   };
 
@@ -215,310 +174,22 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
 
   return (
     <>
-      <div className="py-5">
-        <div className="flex w-full items-start justify-start">
-          <h2 className="text-primary text-3xl font-normal">Maqola topshirish</h2>
-        </div>
-        <Form {...form}>
-          <form
-            onSubmit={form.handleSubmit(onSubmit, handleFormError)}
-            className="mt-6 w-full"
-            noValidate
-          >
-            <div className="w-full space-y-4">
-              <div className="grid w-full grid-cols-1 items-start gap-6 sm:grid-cols-3">
-                <FormField
-                  control={form.control}
-                  name="name.uz"
-                  render={({ field }) => (
-                    <FormInput
-                      label="Maqola nomi (uzbek)"
-                      placeholder="Maqola nomi (uzbek)"
-                      value={field.value}
-                      onChange={field.onChange}
-                      required
-                    />
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="name.ru"
-                  render={({ field }) => (
-                    <FormInput
-                      label="Maqola nomi (russian)"
-                      placeholder="Maqola nomi (russian)"
-                      value={field.value}
-                      onChange={field.onChange}
-                      required
-                    />
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="name.en"
-                  render={({ field }) => (
-                    <FormInput
-                      label="Maqola nomi (english)"
-                      placeholder="Maqola nomi (english)"
-                      value={field.value}
-                      onChange={field.onChange}
-                      required
-                    />
-                  )}
-                />
-              </div>
-              <div className="grid w-full grid-cols-1 items-start gap-6 sm:grid-cols-2">
-                <div className="grid w-full grid-cols-1 items-start gap-6 sm:grid-cols-2">
-                  <FormField
-                    control={form.control}
-                    name="language_id"
-                    render={({ field }) => (
-                      <FormSelect
-                        label="Til"
-                        placeholder="Til"
-                        value={field.value}
-                        onChange={field.onChange}
-                        options={
-                          languagesData?.data?.map((language) => ({
-                            label: language?.name?.uz,
-                            value: language?.id,
-                          })) || []
-                        }
-                        loading={isLanguagesLoading}
-                        required
-                        disabled={isLanguagesLoading}
-                      />
-                    )}
-                  />
-                  <FormField
-                    control={form.control}
-                    name="study_fields_ids"
-                    render={({ field }) => {
-                      const childrenIds = new Set<number | string>();
-                      studyFieldsData?.data?.forEach((studyField) => {
-                        studyField?.children?.forEach((child) => {
-                          childrenIds.add(child?.id);
-                        });
-                      });
-
-                      return (
-                        <FormMultiSelect
-                          label="Fan yo'nalishlari"
-                          placeholder="Fan yo'nalishlari"
-                          value={field.value}
-                          onChange={(selectedIds) => {
-                            const filteredIds = selectedIds.filter((id) => childrenIds.has(id));
-                            field.onChange(filteredIds);
-                          }}
-                          loading={isStudyFieldsLoading}
-                          disabled={isStudyFieldsLoading}
-                          treeData={
-                            studyFieldsData?.data?.map((studyField) => ({
-                              title: studyField?.name?.uz || "",
-                              value: studyField?.id,
-                              key: studyField?.id,
-                              children: studyField?.children?.map((child) => ({
-                                title: child?.name?.uz || "",
-                                value: child?.id,
-                                key: child?.id,
-                              })),
-                            })) || []
-                          }
-                          required
-                        />
-                      );
-                    }}
-                  />
-                </div>
-                <FormField
-                  control={form.control}
-                  name="tags"
-                  render={({ field }) => (
-                    <FormTag
-                      label="Kalit so'zlar"
-                      value={field.value}
-                      onChange={field.onChange}
-                      required
-                    />
-                  )}
-                />
-              </div>
-              <div className="w-full">
-                <FormItem>
-                  <FormLabel className="text-gray-light-6 mb-2 block text-base font-normal">
-                    Sizning ish yoki o‘qish joyingiz
-                  </FormLabel>
-                  <AuthorWorkplaceSection />
-                </FormItem>
-              </div>
-              <div className="w-full">
-                <FormField
-                  control={form.control}
-                  name="co_authors_ids"
-                  render={({ field }) => (
-                    <FormItem className="w-full">
-                      <FormLabel className="mb-2 block text-lg font-medium text-black">
-                        Hammuallif qo&apos;shish
-                      </FormLabel>
-                      <FormControl>
-                        <AddedAuthorField
-                          value={field.value?.map((authorId) => ({
-                            id: authorId,
-                            full_name: "",
-                            science_id: "",
-                            organization: undefined,
-                            position_name: undefined,
-                          }))}
-                          onChange={(authors) => {
-                            const authorIds = authors.map((author) => author.id);
-                            field.onChange(authorIds);
-                          }}
-                          mainAuthorId={mainAuthorData?.data?.id}
-                          mainAuthorScienceId={mainAuthorData?.data?.science_id}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-              <div className="w-full">
-                <FormField
-                  control={form.control}
-                  name="references"
-                  render={({ field }) => (
-                    <FormReferences
-                      label="Adabiyotlar"
-                      value={field.value}
-                      onChange={field.onChange}
-                      placeholder="Adabiyot manbasini kiriting"
-                      addButtonText="Adabiyot qo'shish"
-                      required
-                    />
-                  )}
-                />
-              </div>
-              <div className="space-y-4">
-                <FormField
-                  control={form.control}
-                  name="annotation.uz"
-                  render={({ field }) => (
-                    <FormTextarea
-                      label="Annotatsiya (uzbek)"
-                      placeholder="Annotatsiya kiriting"
-                      value={field.value}
-                      onChange={field.onChange}
-                      required
-                      rows={4}
-                      maxLength={1500}
-                    />
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="annotation.ru"
-                  render={({ field }) => (
-                    <FormTextarea
-                      label="Annotatsiya (russian)"
-                      placeholder="Annotatsiya kiriting"
-                      value={field.value}
-                      onChange={field.onChange}
-                      required
-                      rows={4}
-                      maxLength={1500}
-                    />
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="annotation.en"
-                  render={({ field }) => (
-                    <FormTextarea
-                      label="Annotatsiya (english)"
-                      placeholder="Annotatsiya kiriting"
-                      value={field.value}
-                      onChange={field.onChange}
-                      required
-                      rows={4}
-                      maxLength={1500}
-                    />
-                  )}
-                />
-              </div>
-              <div className="grid items-start gap-6 lg:grid-cols-2">
-                <FormField
-                  control={form.control}
-                  name="file"
-                  render={({ field: { onChange, value } }) => (
-                    <FormItem>
-                      <FormLabel className="mb-2 block text-base font-normal text-black">
-                        Maqola fayli
-                        <span className="text-destructive ml-1">*</span>
-                      </FormLabel>
-                      <FormControl>
-                        <FileUpload
-                          key="content_file"
-                          value={(value as string | null | undefined) ?? null}
-                          onChange={onChange}
-                          bucket="PRIVATE"
-                          filename="article"
-                          helperText="Maqola fayli formati: (.docx 20mb)"
-                          accept=".docx"
-                          maxSizeMB={20}
-                          preferLocalPreview={true}
-                        />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                {requirementsData?.data?.some((req) => req.requirement === "EXPERT_CONCLUSION") && (
-                  <FormField
-                    control={form.control}
-                    name="expert_conclusion_file"
-                    render={({ field: { onChange, value } }) => (
-                      <FormItem>
-                        <FormLabel className="mb-2 block text-base font-normal text-black">
-                          Ekspert xulosasini yuklash
-                          <span className="text-destructive ml-1">*</span>
-                        </FormLabel>
-                        <FormControl>
-                          <FileUpload
-                            key="expert_conclusion_file"
-                            value={(value as File | null | undefined) ?? null}
-                            onChange={onChange}
-                            bucket="PUBLIC"
-                            filename="expert-conclusion"
-                            helperText="Ekspert xulosasini yuklash formati: (.pdf 20mb)"
-                            accept=".pdf"
-                            maxSizeMB={20}
-                            preferLocalPreview={true}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                )}
-              </div>
-            </div>
-            <div className="pt-6">
-              <div className="flex justify-start gap-4">
-                <GradientButton
-                  type="submit"
-                  isLoading={isCreatingArticle}
-                  disabled={isCreatingArticle || !isValidJournalId}
-                  className="bg-primary h-auto rounded-md px-8 py-3 font-medium transition-all duration-200 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  {isCreatingArticle ? "Yuklanmoqda..." : "Maqola topshirish"}
-                </GradientButton>
-              </div>
-            </div>
-          </form>
-        </Form>
-      </div>
+      <ArticleSubmissionForm
+        form={form}
+        mode="create"
+        journalId={journalId}
+        isValidJournalId={isValidJournalId}
+        languagesData={languagesData}
+        isLanguagesLoading={isLanguagesLoading}
+        studyFieldsData={studyFieldsData}
+        isStudyFieldsLoading={isStudyFieldsLoading}
+        mainAuthorData={mainAuthorData}
+        onSubmit={onSubmit}
+        onInvalid={handleFormError}
+        isSubmitting={isCreatingArticle}
+        submitLabel="Maqola topshirish"
+        title="Maqola topshirish"
+      />
       <ArticleSubmissionModal
         open={
           isCreatingArticle || isSubmissionModalOpen || isSubmissionSuccess || isSubmissionError

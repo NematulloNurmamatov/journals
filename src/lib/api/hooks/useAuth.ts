@@ -2,25 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { authService } from "../services";
 import type { LoginPhoneBody, LoginPhoneResponse, SendOtpBody, SendOtpResponse } from "@/types";
 import { TokenService } from "../client";
-
-// ─── OAuth (eski tizim — comment qilindi) ──────────────────────────────────
-// import type { AuthLoginBody, AuthLoginResponse, AuthorizeUrlResponse } from "@/types";
-// export const authKeys = { all: ["auth"] as const, authorizeUrl: () => [...authKeys.all, "authorizeUrl"] as const };
-// export function useAuthorizeUrl() {
-//   return useMutation<AuthorizeUrlResponse, Error>({ mutationFn: authService.authorizeUrl });
-// }
-// export function useLogin() {
-//   const queryClient = useQueryClient();
-//   return useMutation<AuthLoginResponse, Error, AuthLoginBody>({
-//     mutationFn: authService.authLogin,
-//     onSuccess: (data) => {
-//       if (data.access) { TokenService.setTokens(data.access, data.refresh); queryClient.invalidateQueries({ queryKey: ["user"] }); }
-//     },
-//   });
-// }
-// ──────────────────────────────────────────────────────────────────────────────
-
-// ─── Phone + OTP (yangi tizim) ────────────────────────────────────────────────
+import { revokeFcmOnLogout } from "@/lib/api/revokeFcmOnLogout";
 
 /** Telefon raqam ro'yxatdan o'tganligini tekshirish */
 export function useCheckPhoneNumberMutation() {
@@ -36,7 +18,7 @@ export function useSendOtpMutation() {
   });
 }
 
-/** Telefon orqali login — muvaffaqiyatda tokenlar saqlanadi */
+/** Telefon orqali login — token xotiraga, refresh_token httpOnly cookie ga saqlanadi */
 export function useAuthPhoneLoginMutation() {
   const queryClient = useQueryClient();
 
@@ -45,6 +27,7 @@ export function useAuthPhoneLoginMutation() {
     onSuccess: (data) => {
       const { access_token, refresh_token } = data?.data || {};
       if (access_token) {
+        // Store access token in memory; refresh token is already in httpOnly cookie
         TokenService.setTokens(access_token, refresh_token);
         queryClient.invalidateQueries({ queryKey: ["user"] });
       }
@@ -63,6 +46,7 @@ export function useLogout() {
   const queryClient = useQueryClient();
   return useMutation<void, Error>({
     mutationFn: async () => {
+      await revokeFcmOnLogout();
       TokenService.clearTokens();
     },
     onSuccess: () => {

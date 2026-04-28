@@ -29,7 +29,7 @@ export const DetailAuthors: React.FC<DetailAuthorsProps> = ({ authors }) => {
                 <h3 className="font-ibm-sans wrap-break-words cursor-pointer text-[16px] leading-6 font-normal! tracking-normal text-[#054C54] hover:underline sm:text-[20px] sm:leading-[28px] dark:text-emerald-400">
                   {author.full_name}
                 </h3>
-                <p className="text-base leading-4.5 font-normal! tracking-[0.32px] text-zinc-700 sm:text-[14px] sm:leading-5 dark:text-zinc-500">
+                <p className="text-base leading-4.5 font-normal! tracking-[0.32px] text-zinc-700 sm:text-sm sm:leading-5">
                   {author.science_id}
                 </p>
               </div>

@@ -1,8 +1,7 @@
 "use client";
 
-import { useMemo, useEffect, useState, useRef } from "react";
-import { Modal, Button } from "antd";
-import { DownloadOutlined } from "@ant-design/icons";
+import { useMemo, useEffect, useLayoutEffect, useState, useRef, useCallback } from "react";
+import { Modal, Spin } from "antd";
 import { renderAsync } from "docx-preview";
 import { FILE_URL } from "@/constants";
 
@@ -10,16 +9,49 @@ interface FilePreviewModalProps {
   isOpen: boolean;
   onClose: () => void;
   file: File | string | null | undefined;
+  title?: string;
 }
 
-export const FilePreviewModal = ({ isOpen, onClose, file }: FilePreviewModalProps) => {
+export function getDisplayFileNameFromFileInput(file: File | string): string {
+  if (file instanceof File) return file.name;
+  const raw = file.trim();
+  if (!raw) return "file";
+  try {
+    if (raw.startsWith("http://") || raw.startsWith("https://")) {
+      const u = new URL(raw);
+      const last = u.pathname.split("/").filter(Boolean).pop();
+      if (last) return decodeURIComponent(last);
+    }
+  } catch {
+    /* ignore */
+  }
+  const noQuery = raw.split("?")[0].split("#")[0];
+  const segment = noQuery.split("/").pop() || noQuery.split("\\").pop();
+  return segment ? decodeURIComponent(segment) : "file";
+}
+
+function getExtensionLower(displayName: string): string | undefined {
+  const base = displayName.split("?")[0].split("#")[0];
+  const i = base.lastIndexOf(".");
+  if (i === -1) return undefined;
+  return base.slice(i + 1).toLowerCase();
+}
+
+const MAX_REF_WAIT_MS = 4000;
+
+export const FilePreviewModal = ({
+  isOpen,
+  onClose,
+  file,
+  title: titleOverride,
+}: FilePreviewModalProps) => {
   const [docxLoading, setDocxLoading] = useState(false);
   const [docxError, setDocxError] = useState<string | null>(null);
   const docxContainerRef = useRef<HTMLDivElement>(null);
 
-  const { fileName, isPDF, blobUrl, fullUrl } = useMemo(() => {
+  const { displayName, isPDF, blobUrl, fullUrl } = useMemo(() => {
     if (!file) {
-      return { fileName: "", isPDF: false, blobUrl: null, fullUrl: "" };
+      return { displayName: "", isPDF: false, blobUrl: null, fullUrl: "" };
     }
 
     const isLocal = typeof file === "object" && file instanceof File;
@@ -37,16 +69,14 @@ export const FilePreviewModal = ({ isOpen, onClose, file }: FilePreviewModalProp
       }
     }
 
-    const name =
-      typeof file === "string"
-        ? file.split("/").pop() || file.split("\\").pop() || "file"
-        : file.name;
-
-    const ext = name.split(".").pop()?.toLowerCase();
+    const name = getDisplayFileNameFromFileInput(file);
+    const ext = getExtensionLower(name);
     const pdf = ext === "pdf";
 
-    return { fileName: name, isPDF: pdf, blobUrl: blob, fullUrl: full };
+    return { displayName: name, isPDF: pdf, blobUrl: blob, fullUrl: full };
   }, [file]);
+
+  const modalTitle = titleOverride?.trim() || displayName || "Fayl";
 
   useEffect(() => {
     return () => {
@@ -56,18 +86,11 @@ export const FilePreviewModal = ({ isOpen, onClose, file }: FilePreviewModalProp
     };
   }, [blobUrl]);
 
-  useEffect(() => {
-    if (!file || !isOpen || isPDF || !docxContainerRef.current) {
-      setDocxError(null);
-      return;
-    }
-
-    const container = docxContainerRef.current;
-    container.innerHTML = "";
-
-    const renderDocx = async (docData: Blob | ArrayBuffer) => {
+  const renderDocxToContainer = useCallback(
+    async (docData: Blob | ArrayBuffer, container: HTMLDivElement) => {
       setDocxLoading(true);
       setDocxError(null);
+      container.innerHTML = "";
       try {
         await renderAsync(docData, container, container, {
           className: "docx-preview",
@@ -86,47 +109,88 @@ export const FilePreviewModal = ({ isOpen, onClose, file }: FilePreviewModalProp
       } finally {
         setDocxLoading(false);
       }
-    };
+    },
+    [],
+  );
 
-    if (file instanceof File) {
-      renderDocx(file);
-    } else if (typeof file === "string" && fullUrl) {
-      fetch(fullUrl)
-        .then((res) => res.blob())
-        .then(renderDocx)
-        .catch(() => {
-          setDocxError("Faylni yuklab bo'lmadi.");
+  useLayoutEffect(() => {
+    if (!file || !isOpen || isPDF) {
+      setDocxError(null);
+      setDocxLoading(false);
+      return;
+    }
+
+    if (typeof file !== "string" && !(file instanceof File)) return;
+
+    const abort = new AbortController();
+    let cancelled = false;
+    let waitTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const tryWhenContainerReady = (deadline: number) => {
+      if (cancelled) return;
+
+      const container = docxContainerRef.current;
+      if (!container) {
+        if (Date.now() > deadline) {
+          setDocxError("Ko'rinish maydoni tayyor bo'lmadi. Qayta urinib ko'ring.");
+          setDocxLoading(false);
+          return;
+        }
+        waitTimer = setTimeout(() => tryWhenContainerReady(deadline), 32);
+        return;
+      }
+
+      if (file instanceof File) {
+        void renderDocxToContainer(file, container);
+        return;
+      }
+
+      if (!fullUrl) return;
+
+      setDocxLoading(true);
+      setDocxError(null);
+
+      fetch(fullUrl, {
+        signal: abort.signal,
+        credentials: "omit",
+        mode: "cors",
+      })
+        .then((res) => {
+          if (!res.ok) throw new Error(String(res.status));
+          return res.blob();
+        })
+        .then((blob) => {
+          if (cancelled) return;
+          return renderDocxToContainer(blob, container);
+        })
+        .catch((err) => {
+          if (cancelled || (err instanceof DOMException && err.name === "AbortError")) return;
+          console.error("FilePreviewModal fetch:", err);
+          setDocxError("Faylni yuklab bo'lmadi (tarmoq yoki CORS).");
           setDocxLoading(false);
         });
-    }
-  }, [file, isOpen, isPDF, fullUrl]);
+    };
 
-  const handleDownload = () => {
-    if (file instanceof File) {
-      const url = URL.createObjectURL(file);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = file.name;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-    } else if (typeof file === "string") {
-      const downloadUrl = fullUrl || file;
-      window.open(downloadUrl, "_blank");
-    }
-  };
+    tryWhenContainerReady(Date.now() + MAX_REF_WAIT_MS);
+
+    return () => {
+      cancelled = true;
+      abort.abort();
+      if (waitTimer) clearTimeout(waitTimer);
+    };
+  }, [file, isOpen, isPDF, fullUrl, renderDocxToContainer]);
 
   const pdfViewerUrl = useMemo(() => {
     if (!fullUrl || !isPDF) return "";
-    return `${fullUrl}#toolbar=0`;
+    const base = fullUrl.split("#")[0];
+    return `${base}#toolbar=0`;
   }, [fullUrl, isPDF]);
 
   if (!file) return null;
 
   return (
     <Modal
-      title={fileName}
+      title={modalTitle}
       open={isOpen}
       onCancel={onClose}
       width="90%"
@@ -134,14 +198,8 @@ export const FilePreviewModal = ({ isOpen, onClose, file }: FilePreviewModalProp
       styles={{
         body: { height: "calc(100vh - 110px)" },
       }}
-      footer={[
-        <Button key="download" type="primary" icon={<DownloadOutlined />} onClick={handleDownload}>
-          Yuklab olish
-        </Button>,
-        <Button key="close" onClick={onClose}>
-          Yopish
-        </Button>,
-      ]}
+      destroyOnHidden
+      footer={[]}
     >
       {isPDF ? (
         <iframe
@@ -154,17 +212,19 @@ export const FilePreviewModal = ({ isOpen, onClose, file }: FilePreviewModalProp
         />
       ) : (
         <div style={{ height: "100%", overflow: "auto", position: "relative" }}>
-          {docxError && !docxLoading && (
-            <div style={{ textAlign: "center", color: "#ff4d4f" }}>{docxError}</div>
-          )}
-          <div
-            ref={docxContainerRef}
-            className="docx-preview-wrapper"
-            style={{
-              minHeight: 200,
-              backgroundColor: "#525659",
-            }}
-          />
+          <Spin spinning={docxLoading} size="large" style={{ minHeight: 200, width: "100%" }}>
+            {docxError && !docxLoading && (
+              <div style={{ textAlign: "center", color: "#ff4d4f", padding: 24 }}>{docxError}</div>
+            )}
+            <div
+              ref={docxContainerRef}
+              className="docx-preview-wrapper"
+              style={{
+                minHeight: 200,
+                backgroundColor: "#525659",
+              }}
+            />
+          </Spin>
         </div>
       )}
     </Modal>

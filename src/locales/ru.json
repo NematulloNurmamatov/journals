@@ -13,6 +13,30 @@
     "noData": "Информация отсутствует",
     "note": "Примечание"
   },
+  "footer": {
+    "about": "О журнале",
+    "pages": "Страницы",
+    "usefulLinks": "Полезные ссылки",
+    "address": "Адрес",
+    "phone": "Телефон",
+    "email": "Email",
+    "copyright": "© {year} SLIB.UZ — Все права защищены",
+    "developedBy": "Сайт разработан компанией {link}",
+    "pageLinks": {
+      "articles": "Статьи",
+      "editions": "Выпуски",
+      "authors": "Авторы",
+      "news": "Новости"
+    }
+  },
+  "searchOverlay": {
+    "placeholder": "Поиск по статьям...",
+    "title": "Поиск статей",
+    "description": "Введите название статьи или ключевые слова.",
+    "noResults": "По запросу \"{query}\" статьи не найдены.",
+    "viewAll": "Показать все результаты по \"{query}\"",
+    "allResults": "Все результаты"
+  },
   "auth": {
     "logout": "Выйти",
     "logoutConfirmationTitle": "Выход из системы",
@@ -64,6 +88,10 @@
     "phoneNumber": "Номер телефона",
     "email": "Email",
     "scienceId": "Science ID",
+    "connectOrcid": "Подключить ORCID",
+    "orcidConnectSuccess": "ORCID успешно привязан",
+    "orcidConnectError": "Не удалось привязать ORCID. Попробуйте снова.",
+    "orcidAuthorizeError": "Не удалось начать вход через ORCID. Попробуйте снова.",
     "pin": "ПИН (ЖШШИР)",
     "personalInfo": {
       "title": "Личные данные",
@@ -99,6 +127,13 @@
       "positionPlaceholder": "Введите должность"
     }
   },
+  "error": {
+    "title": "Произошла ошибка",
+    "description": "Произошла непредвиденная ошибка. Пожалуйста, попробуйте снова.",
+    "retry": "Повторить",
+    "goHome": "Главная",
+    "goBack": "Назад"
+  },
   "validation": {
     "required": "Это поле обязательно"
   },
@@ -116,11 +151,19 @@
     },
     "tabs": {
       "main": "Главная",
-      "author_rules": "Правила для авторов",
-      "editorial": "Редакция"
+      "author_rules": "Руководство для авторов",
+      "editorial": "Редакционная коллегия",
+      "ethics": "Этическая политика"
+    },
+    "editorial": {
+      "chiefEditor": "Главный редактор",
+      "secretary": "Ответственный секретарь"
     }
   },
   "articles": {
+    "mostReadTitle": "Самые читаемые статьи",
+    "submitButton": "Отправить статью",
+    "errorLoading": "Произошла ошибка при загрузке данных",
     "searchPlaceholder": "Поиск по названию статьи...",
     "sort": "Сортировка",
     "sortOptions": {
@@ -166,6 +209,10 @@
       "loading": "Загрузка отзывов...",
       "noReviews": "Отзывов пока нет",
       "unknownUser": "Неизвестно",
+      "rateJournal": "Оцените журнал",
+      "viewAll": "Смотреть все",
+      "allReviews": "Все отзывы",
+      "countSuffix": "отзывов",
       "ratingLabel": "Поделитесь мнением",
       "textareaPlaceholder": "Напишите отзыв (необязательно)",
       "submit": "Отправить",
@@ -179,5 +226,38 @@
         "errorDelete": "Ошибка при удалении"
       }
     }
+  },
+  "myApplications": {
+    "title": "Мои заявки",
+    "searchPlaceholder": "Поиск...",
+    "table": {
+      "number": "№",
+      "articleName": "Название статьи",
+      "submittedDate": "Дата подачи",
+      "status": "Статус"
+    },
+    "stages": {
+      "submission": "Информация о заявке",
+      "technicalReview": "Техническая экспертиза",
+      "plagiarismCheck": "Проверка на плагиат",
+      "review": "Этап проверки (рецензии)",
+      "payment": "Этап оплаты",
+      "final": "Финальный этап",
+      "unknown": "Неизвестно"
+    },
+    "statuses": {
+      "pending": "В процессе",
+      "completed": "Подтверждено",
+      "rejected": "Отклонено"
+    }
+  },
+  "submissionModal": {
+    "title": "ПОДАЧА СТАТЬИ В ЖУРНАЛ",
+    "infoTitle": "Ознакомьтесь перед подачей статьи",
+    "infoText": "Перед подачей статьи в журнал, пожалуйста, подробно ознакомьтесь с руководством по подаче статей этого журнала. В руководстве представлена полная информация о требованиях к статьям, правилах оформления и порядке подачи.",
+    "checkboxText": "Я ознакомился с ",
+    "checkboxLink": "Руководством",
+    "checkboxSuffix": " для авторов",
+    "button": "Отправить статью"
   }
 }

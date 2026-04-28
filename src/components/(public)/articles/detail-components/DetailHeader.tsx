@@ -1,8 +1,7 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
-import { Star } from "lucide-react";
+import { Star, Lock, Unlock, Calendar, Eye } from "lucide-react";
 import { Article } from "@/types";
 import { ArticleAccess } from "@/constants/enums";
 import { useTranslation } from "@/contexts/TranslationContext";
@@ -10,85 +9,53 @@ import { useTranslation } from "@/contexts/TranslationContext";
 interface DetailHeaderProps {
   article: Article;
   date: string;
-  lockIcon: any;
-  calendarIcon: any;
-  eyeIcon: any;
 }
 
-export const DetailHeader: React.FC<DetailHeaderProps> = ({
-  article,
-  date,
-  lockIcon,
-  calendarIcon,
-  eyeIcon,
-}) => {
+export const DetailHeader: React.FC<DetailHeaderProps> = ({ article, date }) => {
   const { t } = useTranslation();
+  const isOpen = article.access_type === ArticleAccess.OPEN;
+
+  const iconClass = "h-3.5 w-3.5 shrink-0 sm:h-5 sm:w-5 md:h-6 md:w-6";
+  const valueClass = "text-[11px] font-bold leading-tight sm:text-sm md:text-base";
+  const labelClass = "text-[9px] uppercase leading-tight text-gray-300 sm:text-xs md:text-sm";
 
   return (
-    <div className="relative z-30 pt-4 pb-12 text-white">
-      <div className="container mx-auto px-4 lg:px-8">
-        <div className="mx-auto max-w-4xl text-center">
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-6 sm:gap-x-12 sm:gap-y-4">
+    <div className="relative z-30 w-full text-white">
+      <div className="container mx-auto py-2 md:py-4 lg:py-8">
+        <div className="mx-auto max-w-4xl">
+          <div className="flex flex-wrap items-start justify-center gap-x-4 gap-y-3 sm:gap-x-10 sm:gap-y-4 md:gap-x-14">
             <div className="flex flex-col items-center gap-1 sm:gap-2">
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <Image
-                  src={lockIcon}
-                  alt=""
-                  width={18}
-                  height={18}
-                  className="brightness-200 sm:h-[20px] sm:w-[20px]"
-                />
-                <span className="text-xs font-bold sm:text-sm">
-                  {article.access_type === ArticleAccess.OPEN
-                    ? t("articles.accessOptions.open")
-                    : t("articles.accessOptions.closed")}
+              <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+                {isOpen ? <Unlock className={iconClass} /> : <Lock className={iconClass} />}
+                <span className={valueClass}>
+                  {isOpen ? t("articles.accessOptions.open") : t("articles.accessOptions.closed")}
                 </span>
               </div>
-              <span className="text-[10px] tracking-widest text-zinc-300 uppercase sm:text-[11px]">
-                {t("articles.detail.articleType")}:
-              </span>
+              <span className={labelClass}>{t("articles.detail.articleType")}</span>
             </div>
 
             <div className="flex flex-col items-center gap-1 sm:gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-bold sm:gap-2 sm:text-sm">
-                <Image
-                  src={calendarIcon}
-                  alt=""
-                  width={18}
-                  height={18}
-                  className="brightness-200 sm:h-[20px] sm:w-[20px]"
-                />
-                <span>{date}</span>
+              <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+                <Calendar className={iconClass} />
+                <span className={valueClass}>{date}</span>
               </div>
-              <span className="text-[10px] tracking-widest text-zinc-300 uppercase sm:text-[11px]">
-                {t("articles.detail.createdDate")}:
-              </span>
+              <span className={labelClass}>{t("articles.detail.createdDate")}</span>
             </div>
 
             <div className="flex flex-col items-center gap-1 sm:gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-bold sm:gap-2 sm:text-sm">
-                <Image
-                  src={eyeIcon}
-                  alt=""
-                  width={18}
-                  height={18}
-                  className="brightness-200 sm:h-[20px] sm:w-[20px]"
-                />
-                <span>{article.views_count}</span>
+              <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+                <Eye className={iconClass} />
+                <span className={valueClass}>{article.views_count}</span>
               </div>
-              <span className="text-[10px] tracking-widest text-zinc-300 uppercase sm:text-[11px]">
-                {t("articles.detail.viewsCount")}:
-              </span>
+              <span className={labelClass}>{t("articles.detail.viewsCount")}</span>
             </div>
 
             <div className="flex flex-col items-center gap-1 sm:gap-2">
-              <div className="flex items-center gap-1.5 text-xs font-bold sm:gap-2 sm:text-sm">
-                <Star className="h-4 w-4 fill-zinc-100 text-zinc-100 sm:h-5 sm:w-5" />
-                <span>{article.rating_avg.toFixed(1)}</span>
+              <div className="flex items-center justify-center gap-1.5 sm:gap-2">
+                <Star className={iconClass} />
+                <span className={valueClass}>{article.rating_avg.toFixed(1)}</span>
               </div>
-              <span className="text-[10px] tracking-widest text-zinc-300 uppercase sm:text-[11px]">
-                {t("articles.detail.rating")}:
-              </span>
+              <span className={labelClass}>{t("articles.detail.rating")}</span>
             </div>
           </div>
         </div>

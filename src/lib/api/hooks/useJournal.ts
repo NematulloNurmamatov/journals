@@ -1,7 +1,20 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { useEffect } from "react";
-import { useAppDispatch } from "@/redux";
+import { useAppDispatch, useAppSelector } from "@/redux";
 import { setJournalConfig } from "@/redux/reducers/journal";
+import {
+  getJournalConfig,
+  getJournalDetail,
+  getJournalId,
+  getJournalWebsiteUrl,
+  getJournalConf,
+  getJournalConfigType,
+  getJournalLanguageId,
+  getJournalConfigId,
+  getJournalConfigIsActive,
+  getJournalConfigCreatedAt,
+  getJournalConfigUpdatedAt,
+} from "@/redux/selectors/useJournalSelector";
 import { journalService } from "../services/journal.service";
 
 export const journalKeys = {
@@ -10,9 +23,11 @@ export const journalKeys = {
   detail: (id: number | string) => [...journalKeys.details(), id] as const,
   chiefEditors: () => [...journalKeys.all, "chiefEditor"] as const,
   chiefEditor: (id: number | string) => [...journalKeys.chiefEditors(), id] as const,
-  requirements: () => [...journalKeys.all, "requirements"] as const,
+  secretaries: () => [...journalKeys.all, "secretary"] as const,
+  secretary: (id: number | string) => [...journalKeys.secretaries(), id] as const,
   ratings: (journalId: number, params?: any) =>
     [...journalKeys.all, "ratings", journalId, params] as const,
+  ratingStats: (journalId: number) => [...journalKeys.all, "ratingStats", journalId] as const,
 };
 
 export function useJournalDetail() {
@@ -32,6 +47,22 @@ export function useJournalDetail() {
   return query;
 }
 
+export function useJournalConfig() {
+  return {
+    config: useAppSelector(getJournalConfig),
+    journal: useAppSelector(getJournalDetail),
+    journalId: useAppSelector(getJournalId),
+    websiteUrl: useAppSelector(getJournalWebsiteUrl),
+    conf: useAppSelector(getJournalConf),
+    type: useAppSelector(getJournalConfigType),
+    languageId: useAppSelector(getJournalLanguageId),
+    configId: useAppSelector(getJournalConfigId),
+    isActive: useAppSelector(getJournalConfigIsActive),
+    createdAt: useAppSelector(getJournalConfigCreatedAt),
+    updatedAt: useAppSelector(getJournalConfigUpdatedAt),
+  };
+}
+
 export function useChiefEditor(id?: number | string) {
   return useQuery({
     queryKey: journalKeys.chiefEditor(id as number | string),
@@ -40,16 +71,13 @@ export function useChiefEditor(id?: number | string) {
   });
 }
 
-export const useJournalRequirements = (journalId?: number) => {
+export function useSecretary(id?: number | string) {
   return useQuery({
-    queryKey: journalKeys.requirements(),
-    queryFn: () => {
-      // @ts-ignore
-      return journalService.getJournalRequirements(journalId);
-    },
-    enabled: !!journalId,
+    queryKey: journalKeys.secretary(id as number | string),
+    queryFn: () => journalService.getSecretary(id as number | string),
+    enabled: !!id,
   });
-};
+}
 
 export const useJournalRatings = (
   journalId?: number,
@@ -58,6 +86,14 @@ export const useJournalRatings = (
   return useQuery({
     queryKey: journalKeys.ratings(journalId as number, params),
     queryFn: () => journalService.getJournalRatings(journalId as number, params),
+    enabled: !!journalId,
+  });
+};
+
+export const useJournalRatingStats = (journalId?: number) => {
+  return useQuery({
+    queryKey: journalKeys.ratingStats(journalId as number),
+    queryFn: () => journalService.getJournalRatingStats(journalId as number),
     enabled: !!journalId,
   });
 };

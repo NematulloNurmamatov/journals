@@ -1,10 +1,17 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { ArticleAccess, Language, PopularTag } from "@/constants/enums";
 import { useArticles } from "@/lib/api/hooks";
 import { ArticleListParams, ArticleSortField } from "@/types";
-import { ArticleSkeleton, PageBanner, HeroTitle, EmptyState } from "@/components/shared";
+import {
+  ArticleSkeleton,
+  PageBanner,
+  HeroTitle,
+  EmptyState,
+  FilePreviewModal,
+} from "@/components/shared";
 import { SlidersHorizontal, X } from "lucide-react";
 
 import { useAppSelector } from "@/redux";
@@ -13,6 +20,7 @@ import { MostReadArticleCard } from "../home/mostRead/MostReadArticleCard";
 import { ArticleFilters } from "./components/ArticleFilters";
 import { ArticleSearchSort } from "./components/ArticleSearchSort";
 import { Pagination } from "./components/Pagination";
+import { useArticleFilePreview } from "./hooks/useArticleFilePreview";
 
 const POPULAR_TAGS = Object.values(PopularTag);
 
@@ -20,10 +28,15 @@ const PAGE_SIZE = 10;
 
 const Articles = () => {
   const journalId = useAppSelector(getJournalId);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const initialQuery = searchParams.get("q") ?? "";
+  const initialPage = Math.max(1, Number(searchParams.get("page")) || 1);
 
   // Filters State
-  const [searchQuery, setSearchQuery] = useState("");
-  const [debouncedSearch, setDebouncedSearch] = useState("");
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
+  const [debouncedSearch, setDebouncedSearch] = useState(initialQuery);
   const [accessTypes, setAccessTypes] = useState<ArticleAccess[]>([]);
   const [selectedLangs, setSelectedLangs] = useState<(string | number)[]>([Language.ALL]);
   const [dateFrom, setDateFrom] = useState("");
@@ -31,17 +44,47 @@ const Articles = () => {
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [selectedStudyFields, setSelectedStudyFields] = useState<number[]>([]);
   const [sort, setSort] = useState<ArticleSortField>();
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(initialPage);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
 
   // Search Debounce Logic
   useEffect(() => {
+    if (searchQuery === debouncedSearch) return;
     const timer = setTimeout(() => {
       setDebouncedSearch(searchQuery);
       setPage(1);
     }, 500);
     return () => clearTimeout(timer);
-  }, [searchQuery]);
+  }, [searchQuery, debouncedSearch]);
+
+  // Sync URL → state (when navigating to same page with new ?q=)
+  useEffect(() => {
+    setSearchQuery(initialQuery);
+    setDebouncedSearch(initialQuery);
+  }, [initialQuery]);
+
+  // Sync URL → page state
+  useEffect(() => {
+    setPage(initialPage);
+  }, [initialPage]);
+
+  // Sync search query + page to URL
+  useEffect(() => {
+    const params = new URLSearchParams(searchParams.toString());
+    const trimmed = debouncedSearch.trim();
+    if (trimmed) {
+      params.set("q", trimmed);
+    } else {
+      params.delete("q");
+    }
+    if (page > 1) {
+      params.set("page", String(page));
+    } else {
+      params.delete("page");
+    }
+    const qs = params.toString();
+    router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
+  }, [debouncedSearch, page]);
 
   // Query Parameters Construction
   const params: ArticleListParams = {
@@ -60,6 +103,8 @@ const Articles = () => {
 
   const { data: response, isLoading, isError } = useArticles(params);
   const articles = response?.data?.items || [];
+
+  const { handleViewFile, previewModalProps } = useArticleFilePreview();
   const totalItems = response?.data?.total || 0;
   const totalPages = Math.ceil(totalItems / PAGE_SIZE);
 
@@ -232,7 +277,11 @@ const Articles = () => {
               ) : articles.length > 0 ? (
                 <div className="flex flex-col gap-3 sm:gap-4">
                   {articles.map((article) => (
-                    <MostReadArticleCard key={article.id} article={article} />
+                    <MostReadArticleCard
+                      key={article.id}
+                      article={article}
+                      onViewFileClick={() => handleViewFile(article)}
+                    />
                   ))}
                 </div>
               ) : (
@@ -262,6 +311,8 @@ const Articles = () => {
           </div>
         </div>
       </div>
+
+      <FilePreviewModal {...previewModalProps} />
     </>
   );
 };

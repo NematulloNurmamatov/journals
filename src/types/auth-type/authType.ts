@@ -48,7 +48,20 @@ export interface LoginPhoneResponse {
   };
 }
 
-// ─── User ─────────────────────────────────────────────────────────────────────
+export interface OrcidAuthorizeUrlData {
+  authorize_uri: string;
+  redirect_uri: string;
+}
+
+export interface OrcidAuthorizeUrlResponse {
+  data: OrcidAuthorizeUrlData;
+  status: number;
+}
+
+export interface OrcidConnectBody {
+  code: string;
+  redirect_uri: string;
+}
 
 export interface UserData {
   id: number;

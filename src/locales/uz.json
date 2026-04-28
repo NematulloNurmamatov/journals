@@ -13,6 +13,30 @@
     "noData": "Ma'lumot mavjud emas",
     "note": "Eslatma"
   },
+  "footer": {
+    "about": "Jurnal haqida",
+    "pages": "Sahifalar",
+    "usefulLinks": "Foydali havolalar",
+    "address": "Manzil",
+    "phone": "Telefon",
+    "email": "Email",
+    "copyright": "© {year} SLIB.UZ — Barcha huquqlar himoyalangan",
+    "developedBy": "Sayt {link} tomonidan ishlab chiqilgan",
+    "pageLinks": {
+      "articles": "Maqolalar",
+      "editions": "Nashrlar",
+      "authors": "Mualliflar",
+      "news": "Yangiliklar"
+    }
+  },
+  "searchOverlay": {
+    "placeholder": "Maqolalar ichidan izlash...",
+    "title": "Maqolalarni qidirish",
+    "description": "Maqola nomi yoki kalit so'zlarni kiriting.",
+    "noResults": "\"{query}\" bo'yicha maqola topilmadi.",
+    "viewAll": "\"{query}\" bo'yicha barcha natijalarni ko'rish",
+    "allResults": "Barcha natijalar"
+  },
   "auth": {
     "logout": "Chiqish",
     "logoutConfirmationTitle": "Tizimdan chiqish",
@@ -64,6 +88,10 @@
     "phoneNumber": "Telefon raqam",
     "email": "Email",
     "scienceId": "Science ID",
+    "connectOrcid": "ORCID ni ulash",
+    "orcidConnectSuccess": "ORCID muvaffaqiyatli ulandi",
+    "orcidConnectError": "ORCID ulanmadi. Qayta urinib ko'ring.",
+    "orcidAuthorizeError": "ORCID kirishini boshlab bo'lmadi. Qayta urinib ko'ring.",
     "pin": "PIN (JSHSHIR)",
     "personalInfo": {
       "title": "Shaxsiy ma'lumotlar",
@@ -99,6 +127,13 @@
       "positionPlaceholder": "Lavozimni kiriting"
     }
   },
+  "error": {
+    "title": "Xatolik yuz berdi",
+    "description": "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
+    "retry": "Qayta urinish",
+    "goHome": "Bosh sahifa",
+    "goBack": "Orqaga qaytish"
+  },
   "validation": {
     "required": "Bu maydon to'ldirilishi shart"
   },
@@ -116,11 +151,19 @@
     },
     "tabs": {
       "main": "Asosiy",
-      "author_rules": "Muallif uchun qoidalar",
-      "editorial": "Redaksiya"
+      "author_rules": "Muallif uchun qo'llanma",
+      "editorial": "Tahririyat",
+      "ethics": "Etika siyosati"
+    },
+    "editorial": {
+      "chiefEditor": "Bosh muharrir",
+      "secretary": "Mas'ul kotib"
     }
   },
   "articles": {
+    "mostReadTitle": "Eng ko'p o'qilgan maqolalar",
+    "submitButton": "Maqola yuborish",
+    "errorLoading": "Ma'lumot yuklashda xatolik yuz berdi",
     "searchPlaceholder": "Maqola nomini izlash...",
     "sort": "Saralash",
     "sortOptions": {
@@ -166,6 +209,10 @@
       "loading": "Sharhlar yuklanmoqda...",
       "noReviews": "Hozircha sharhlar yo'q",
       "unknownUser": "Noma'lum",
+      "rateJournal": "Jurnalni baholang",
+      "viewAll": "Barchasi ko'rish",
+      "allReviews": "Barcha sharhlar",
+      "countSuffix": "ta",
       "ratingLabel": "Fikr bildiring",
       "textareaPlaceholder": "Sharh yozing (ixtiyoriy)",
       "submit": "Yuborish",
@@ -179,5 +226,38 @@
         "errorDelete": "O'chirishda xatolik yuz berdi"
       }
     }
+  },
+  "myApplications": {
+    "title": "Mening arizalarim",
+    "searchPlaceholder": "Izlash...",
+    "table": {
+      "number": "№",
+      "articleName": "Maqola nomi",
+      "submittedDate": "Yuborilgan sana",
+      "status": "Holati"
+    },
+    "stages": {
+      "submission": "Ariza ma'lumoti",
+      "technicalReview": "Texnik ekspertiza",
+      "plagiarismCheck": "Plagiatga tekshirish",
+      "review": "Taqriz bosqichi",
+      "payment": "To'lov bosqichi",
+      "final": "Yakuniy bosqich",
+      "unknown": "Noma'lum"
+    },
+    "statuses": {
+      "pending": "Jarayonda",
+      "completed": "Tasdiqlandi",
+      "rejected": "Rad etildi"
+    }
+  },
+  "submissionModal": {
+    "title": "JURNALGA MAQOLA TOPSHIRISH",
+    "infoTitle": "Maqola topshirishdan oldin tanishing",
+    "infoText": "Jurnalga maqola topshirishdan oldin iltimos, ushbu jurnalning maqola topshirish qo'llanmasi bilan batafsil tanishib chiqing. Qo'llanmada maqola talablari, formatlash qoidalari va yuborish tartibi haqida to'liq ma'lumot berilgan.",
+    "checkboxText": "Mualif uchun ",
+    "checkboxLink": "Qo'llanma",
+    "checkboxSuffix": " bilan tanishib chiqdim",
+    "button": "Maqola yuborish"
   }
 }

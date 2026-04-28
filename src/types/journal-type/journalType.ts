@@ -31,17 +31,17 @@ export interface StudyField {
   children: StudyField[] | null;
 }
 
-export interface JournalRequirement {
-  id: number;
-  requirement: string;
-  journal_id: number;
-  journal: JournalDetail | null;
-}
-
 export interface JournalAddress {
   address: string;
   latitude: string;
   longitude: string;
+}
+
+export interface JournalSocialNetworks {
+  facebook: string | null;
+  instagram: string | null;
+  telegram: string | null;
+  youtube: string | null;
 }
 
 export interface JournalDetail {
@@ -59,15 +59,17 @@ export interface JournalDetail {
   certificate_url: string;
   email: string;
   address: JournalAddress;
+  social_networks: JournalSocialNetworks | null;
   phone_number: string;
   cover_image_url: string;
   publisher_id: number;
   publisher: JournalPublisher;
   study_fields: StudyField[];
-  requirements: JournalRequirement[];
   publishing_price: number;
   selling_price: number | null;
   access_type: number;
+  submission_access: number;
+  comment_access: number;
   oak_certificate_url: string;
   peer_review_method: number;
   is_active: boolean;
@@ -92,6 +94,7 @@ export interface JournalConfig {
   website_url: string;
   conf: {
     type: string;
+    journal_language_id?: number;
     [key: string]: any;
   };
   is_active: boolean;
@@ -127,25 +130,11 @@ export interface ChiefEditorResponse {
   data: ChiefEditor[];
 }
 
-export interface JournalRequirementResponse {
-  status: number;
-  code: string | number | null;
-  _code: string | number | null;
-  message: string | null;
-  data: RequirementsType[];
-}
-
-export interface RequirementsType {
-  id: number;
-  requirement: string;
-  journal_id: number;
-  journal: JournalDetail | null;
-}
-
 export interface JournalRatingUser {
   id: number;
   full_name: string;
   science_id: string;
+  photo?: string;
 }
 
 export interface JournalRating {
@@ -174,5 +163,17 @@ export interface JournalRatingListResponse {
     size: number;
     total: number;
     items: JournalRating[];
+  };
+}
+
+export interface JournalRatingStatsResponse {
+  status: number;
+  data: {
+    total: number;
+    rating1: number;
+    rating2: number;
+    rating3: number;
+    rating4: number;
+    rating5: number;
   };
 }

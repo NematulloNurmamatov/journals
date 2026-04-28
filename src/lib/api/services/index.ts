@@ -1,5 +1,7 @@
 export { authService } from "./auth.service";
 export { journalService } from "./journal.service";
+export { editionService } from "./edition.service";
+export { newsService } from "./news.service";
 export { articleService } from "./article.service";
 export { authorService } from "./author.service";
 export { studyFieldService } from "./studyfield.service";
@@ -7,3 +9,4 @@ export { languageService } from "./language.service";
 export { userService } from "./user.service";
 export { fileUploadService } from "./fileupload.service";
 export { researchMetricService } from "./research-metric.service";
+export { notificationService } from "./notification.service";

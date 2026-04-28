@@ -12,6 +12,7 @@ import { NewsSection } from "./news";
 import { Skeleton } from "@/components/shared";
 import { useAppSelector } from "@/redux";
 import { getJournalId } from "@/redux/selectors/useJournalSelector";
+import { HeroContent } from "./hero/HeroContent";
 
 interface HomeProps {
   hero?: React.ReactNode;
@@ -64,11 +65,12 @@ const Home = ({ hero }: HomeProps) => {
     <main className="min-h-screen bg-[#F4F4F4]">
       {hero}
       <div className="relative container mx-auto px-4 pb-10 lg:px-8">
-        <div className="-mt-12 grid grid-cols-1 gap-5 md:-mt-50 lg:-mt-62 lg:grid-cols-4">
+        <div className="-mt-46 grid grid-cols-1 gap-5 md:-mt-95 lg:-mt-102 lg:grid-cols-4">
           <div className="z-10 col-span-1">
             <JournalSidebar journal={journal} />
           </div>
           <div className="col-span-1 space-y-4 md:space-y-6 lg:col-span-3">
+            <HeroContent />
             <JournalInfo journal={journal} />
             <JournalDescription journal={journal} />
             <JournalTabs journal={journal} />
@@ -77,9 +79,9 @@ const Home = ({ hero }: HomeProps) => {
 
         <div className="mt-10 space-y-0 md:space-y-4">
           <StudyFields studyFields={studyFields} />
+          <NewsSection />
           <ReviewsSection journal={journal} />
           <UsefulLinks />
-          <NewsSection />
         </div>
       </div>
     </main>

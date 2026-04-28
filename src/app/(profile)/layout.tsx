@@ -35,7 +35,7 @@ export default function RootProfileLayout({ children }: { children: React.ReactN
     <div className="bg-[#F4F4F4]">
       <Header />
       <main className="container mx-auto min-h-screen p-3 md:p-5 lg:p-0">{children}</main>
-      <Footer flat />
+      <Footer />
     </div>
   );
 }

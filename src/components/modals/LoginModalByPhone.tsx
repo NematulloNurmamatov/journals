@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { formatScienceIdUz, validateScienceIdUz } from "@/utils/scienceIdMask";
 import {
   useCheckPhoneNumberMutation,
@@ -58,6 +58,8 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
   const [apiError, setApiError] = useState("");
   const [codeExpiresIn, setCodeExpiresIn] = useState(0);
 
+  const codeInputRef = useRef<HTMLInputElement>(null);
+
   const { mutate: checkPhone, isPending: isCheckPhonePending } = useCheckPhoneNumberMutation();
   const { mutate: sendOtp, isPending: isSendOtpPending } = useSendOtpMutation();
   const { mutate: login, isPending: isLoginPending } = useAuthPhoneLoginMutation();
@@ -69,6 +71,14 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
       setCodeExpiresIn((prev) => (prev <= 1 ? 0 : prev - 1));
     }, 1000);
     return () => clearInterval(timer);
+  }, [step]);
+
+  // ── Auto-focus OTP input ───────────────────────────────────────────────────
+  useEffect(() => {
+    if (step === "otp") {
+      const t = setTimeout(() => codeInputRef.current?.focus(), 50);
+      return () => clearTimeout(t);
+    }
   }, [step]);
 
   // ── Reset on close ─────────────────────────────────────────────────────────
@@ -356,6 +366,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
                   Kod <span className="text-red-500">*</span>
                 </label>
                 <input
+                  ref={codeInputRef}
                   type="text"
                   inputMode="numeric"
                   value={code}

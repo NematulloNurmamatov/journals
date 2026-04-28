@@ -1,16 +1,9 @@
-import { FooterBanner } from '@/components/shared';
-import { FooterContent } from './FooterContent';
+import { FooterContent } from './footer-sections';
 
-interface FooterProps {
-  flat?: boolean;
-}
-
-export function Footer({ flat }: FooterProps) {
+export function Footer() {
   return (
-    <div className="hidden lg:block">
-      <FooterBanner flat={flat}>
-        <FooterContent />
-      </FooterBanner>
-    </div>
+    <footer className="hidden lg:block bg-primary text-white">
+      <FooterContent />
+    </footer>
   );
 }

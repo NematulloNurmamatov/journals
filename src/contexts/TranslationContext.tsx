@@ -132,6 +132,3 @@ export function useTranslation() {
   }
   return context;
 }
-
-// Alias for compatibility
-export const useLocale = useTranslation;

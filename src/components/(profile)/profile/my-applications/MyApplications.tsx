@@ -1,96 +1,57 @@
 "use client";
-
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Search } from "lucide-react";
+import { fullDateTimeFormat } from "@/utils/dateFormats";
 import { ProfilePageTitle } from "@/components/layouts/profile/profile-page-title";
 import { Input } from "@/components/ui/input";
-import { Search } from "lucide-react";
 import TableComponent from "@/components/table/TableComponent";
-import { useColumns, Application } from "./components";
-import { useRouter } from "next/navigation";
-
-// Mock Data
-const applications: Application[] = [
-  {
-    id: 1,
-    title:
-      "O'zbekiston Yengil sanoatining tiklangan va rivojlangan ishlab chiqarish korxonalarining roli",
-    date: "12.05.2025",
-    status: {
-      stage: "Texnik ekspertiza",
-      detail: "Jarayonda",
-      color: "text-orange-500",
-    },
-  },
-  {
-    id: 2,
-    title: "O'zbek adabiyotida o'rin olgan qiziqarli hikoyalar",
-    date: "21.04.2025",
-    status: {
-      stage: "Taqrizlash bosqichi",
-      detail: "Rad etilgan",
-      color: "text-red-500",
-    },
-  },
-  {
-    id: 3,
-    title: "An'anaviy muzika asarlarining tushuntirishlari",
-    date: "30.06.2025",
-    status: {
-      stage: "O'rganish jarayoni",
-      detail: "Davom etmoqda",
-      color: "text-orange-500",
-    },
-  },
-  {
-    id: 4,
-    title: "Zamonaviy san'at va uning tarixi",
-    date: "15.05.2025",
-    status: {
-      stage: "Tahlil qilingan",
-      detail: "Tugallandi",
-      color: "text-green-500",
-    },
-  },
-  {
-    id: 5,
-    title: "O'zbekistonning tarixiy joylari",
-    date: "10.07.2025",
-    status: {
-      stage: "Natijalar taqdimoti",
-      detail: "Rejalashtirilmoqda",
-      color: "text-orange-500",
-    },
-  },
-  {
-    id: 6,
-    title: "Toshkentning arxitekturasi va madaniyati",
-    date: "22.08.2025",
-    status: {
-      stage: "O'zgarishlar kiritish",
-      detail: "Tugallandi",
-      color: "text-green-500",
-    },
-  },
-];
-
+import { useColumns } from "./components";
+import { useMyApplications } from "@/lib/api/hooks";
+import { useTranslation } from "@/contexts/TranslationContext";
 export function MyApplications() {
   const router = useRouter();
+  const { locale, t } = useTranslation();
+  const [params, setParams] = useState({ page: 1, page_size: 10 });
+
+  const { data, isLoading } = useMyApplications(params);
 
   const pagination = {
-    page: 1,
-    pageSize: 10,
-    total: applications.length,
+    page: params.page,
+    pageSize: params.page_size,
+    total: data?.data?.total || 0,
   };
 
-  const columns = useColumns({ pagination });
+  const columns = useColumns({ t, pagination });
+
+  const applications =
+    data?.data?.items?.map((item) => {
+      const title =
+        item.article?.name?.[locale as "uz" | "ru" | "en"] ||
+        item.article?.name?.uz ||
+        "Nomsiz maqola";
+
+      return {
+        id: item.id,
+        title,
+        date: item.article?.publication_date
+          ? fullDateTimeFormat(item.article.publication_date)
+          : "-",
+        status: {
+          stage: item.current_stage?.stage ?? 0,
+          status: item.current_stage?.status ?? 0,
+        },
+      };
+    }) || [];
 
   return (
     <div className="space-y-5">
       <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-        <ProfilePageTitle title="Mening arizalarim" />
+        <ProfilePageTitle title={t("myApplications.title")} />
         <div className="relative w-full md:w-80">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <Input
-            placeholder="Muallif nomini bilan izlash..."
+            placeholder={t("myApplications.searchPlaceholder")}
             className="border-zinc-200 bg-white pl-9"
           />
         </div>
@@ -100,9 +61,11 @@ export function MyApplications() {
         <TableComponent
           columns={columns}
           data={applications}
-          isLoading={false}
+          isLoading={isLoading}
           pagination={pagination}
-          showPagination={false}
+          showPagination={true}
+          setPage={(page) => setParams((prev) => ({ ...prev, page }))}
+          setPageSize={(page_size) => setParams((prev) => ({ ...prev, page_size }))}
           scroll={{ x: 960 }}
           onRow={(record) => ({
             className: "cursor-pointer hover:bg-zinc-50",

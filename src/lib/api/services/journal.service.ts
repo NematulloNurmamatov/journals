@@ -3,16 +3,18 @@ import { GLOBAL_JOURNAL_ID } from "@/constants";
 import {
   JournalDetailResponse,
   ChiefEditorResponse,
-  JournalRequirementResponse,
   JournalRatingListResponse,
   JournalRatingCreatePayload,
+  JournalRatingStatsResponse,
 } from "@/types";
 
 const urls = {
   journalConfig: "/journal-config",
+  journalDetail: (id: number | string) => `/journal/detail/${id}`,
   chiefEditor: (id: number | string) => `/chief-editor/${id}`,
-  journalRequirements: (journalId: number) => `/journal/${journalId}/requirements`,
+  secretary: (id: number | string) => `/secretary/${id}`,
   journalRatings: (journalId: number) => `/journal-rating/list/${journalId}`,
+  journalRatingStats: (journalId: number) => `/journal-rating/stats/${journalId}`,
   createJournalRating: "/journal-rating/create",
   deleteJournalRating: (id: number) => `/journal-rating/${id}`,
 };
@@ -32,16 +34,29 @@ export const journalService = {
     const params = isNotProduction ? { journal_id: GLOBAL_JOURNAL_ID } : { website_url: origin };
 
     const response = await apiClient.get<JournalDetailResponse>(urls.journalConfig, { params });
+
+    // After getting the config, fetch the detailed journal data using the id
+    if (response.data?.data?.journal_id) {
+      try {
+        const detailResponse = await apiClient.get(
+          urls.journalDetail(response.data.data.journal_id),
+        );
+        if (detailResponse.data?.data) {
+          response.data.data.journal = detailResponse.data.data;
+        }
+      } catch (error) {
+        console.error("Failed to fetch journal detail:", error);
+      }
+    }
+
     return response.data;
   },
   getChiefEditor: async (id: number | string): Promise<ChiefEditorResponse> => {
     const response = await apiClient.get<ChiefEditorResponse>(urls.chiefEditor(id));
     return response.data;
   },
-  getJournalRequirements: async (journalId: number): Promise<JournalRequirementResponse> => {
-    const response = await apiClient.get<JournalRequirementResponse>(
-      urls.journalRequirements(journalId),
-    );
+  getSecretary: async (id: number | string): Promise<ChiefEditorResponse> => {
+    const response = await apiClient.get<ChiefEditorResponse>(urls.secretary(id));
     return response.data;
   },
   getJournalRatings: async (
@@ -53,6 +68,12 @@ export const journalService = {
       {
         params,
       },
+    );
+    return response.data;
+  },
+  getJournalRatingStats: async (journalId: number): Promise<JournalRatingStatsResponse> => {
+    const response = await apiClient.get<JournalRatingStatsResponse>(
+      urls.journalRatingStats(journalId),
     );
     return response.data;
   },

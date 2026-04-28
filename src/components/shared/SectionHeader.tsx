@@ -7,6 +7,7 @@ export interface SectionHeaderProps {
   onButtonClick?: () => void;
   rightIcon?: ReactNode;
   href?: string;
+  disabled?: boolean;
 }
 
 export function SectionHeader({
@@ -15,6 +16,7 @@ export function SectionHeader({
   onButtonClick,
   rightIcon,
   href,
+  disabled,
 }: SectionHeaderProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 py-2 sm:py-4">
@@ -22,8 +24,14 @@ export function SectionHeader({
         {title}
       </h2>
       {buttonText && (
-        <GradientButton onClick={onButtonClick} href={href} rightIcon={rightIcon}>
-          {buttonText}
+        <GradientButton
+          onClick={onButtonClick}
+          href={href}
+          rightIcon={rightIcon}
+          disabled={disabled}
+          className="px-3! sm:px-4!"
+        >
+          <span className="hidden sm:inline">{buttonText}</span>
         </GradientButton>
       )}
     </div>

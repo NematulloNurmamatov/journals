@@ -6,17 +6,18 @@ import { Search, Menu, X } from 'lucide-react';
 import { cn } from '@/utils';
 import React from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { LanguageSwitcher, ThemeColorPicker, UserProfileDropdown, NotificationDropdown } from '@/components/shared';
+import { LanguageSwitcher, ThemeColorPicker, UserProfileDropdown, NotificationDropdown, SubmitArticleButton } from '@/components/shared';
 import { LoginButton } from '@/components/auth/LoginButton';
 import { useJournalDetail } from '@/lib/api/hooks/useJournal';
 import { useTranslation } from '@/contexts/TranslationContext';
 import { getLocalizedContent } from '@/utils/formatters';
+import { ArticleAccess } from '@/constants/enums';
 import { SearchOverlay } from './SearchOverlay';
 
 const NAV_LINKS = [
   { href: '/', label: 'Bosh sahifa' },
   { href: '/articles', label: 'Maqolalar' },
-  { href: '/publications', label: 'Nashrlar' },
+  { href: '/editions', label: 'Nashrlar' },
   { href: '/authors', label: 'Mualliflar' },
   { href: '/news', label: 'Yangiliklar' },
 ] as const;
@@ -46,7 +47,7 @@ export function HeaderMainNav() {
     : "-";
 
   return (
-    <div className="container mx-auto px-4 md:px-0">
+    <div className="container mx-auto px-4 lg:px-8">
       <div className="flex items-center justify-between py-2 md:py-4">
         <Link
           href="/"
@@ -113,7 +114,12 @@ export function HeaderMainNav() {
           >
             <Search className="w-5 h-5 text-primary" />
           </button>
-          <MobileNav pathname={pathname} isAuthenticated={isAuthenticated} onSearchOpen={() => setIsSearchOpen(true)}  />
+          <MobileNav
+            pathname={pathname}
+            isAuthenticated={isAuthenticated}
+            onSearchOpen={() => setIsSearchOpen(true)}
+            canSubmitArticle={journalData?.submission_access === ArticleAccess.OPEN}
+          />
         </div>
       </div>
 
@@ -123,14 +129,16 @@ export function HeaderMainNav() {
   );
 }
 
-function MobileNav({ 
-  pathname, 
+function MobileNav({
+  pathname,
   isAuthenticated,
-  onSearchOpen 
-}: { 
-  pathname: string, 
+  onSearchOpen,
+  canSubmitArticle,
+}: {
+  pathname: string,
   isAuthenticated: boolean,
-  onSearchOpen: () => void
+  onSearchOpen: () => void,
+  canSubmitArticle: boolean,
 }) {
   const [isOpen, setIsOpen] = React.useState(false);
 
@@ -214,6 +222,12 @@ function MobileNav({
                 )
               })}
             </nav>
+
+            {canSubmitArticle && (
+              <div className="p-4 border-t dark:border-zinc-800" onClick={() => setIsOpen(false)}>
+                <SubmitArticleButton />
+              </div>
+            )}
           </div>
         </div>
       )}

@@ -1,38 +1,66 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { EyeIcon, LockKeyhole } from "lucide-react";
-import { SectionHeader } from "@/components/shared";
+import { SectionHeader, FilePreviewModal } from "@/components/shared";
 import Image from "next/image";
 import pdfIcon from "@/assets/image/icon/pdf.svg";
 import { GradientButton } from "@/components/ui";
 import { ArticleAccess } from "@/constants/enums";
 import { useTranslation } from "@/contexts/TranslationContext";
+import { useArticleViewUrl } from "@/lib/api/hooks";
 
 interface DetailFilesProps {
-  articleId: number;
-  roi: string | null;
+  articleId?: number;
+  roi?: string | null;
   contentFile: string | null;
-  accessType: number;
+  accessType?: number;
+  onViewClick?: () => void;
+  isPendingOverride?: boolean;
+  title?: string;
 }
-
-const MEDIA_URL =
-  process.env.NEXT_PUBLIC_MEDIA_URL || process.env.NEXT_PUBLIC_API_URL?.replace("/api", "") || "";
 
 function getFileName(path: string | null): string {
   if (!path) return "fayl";
   return path.split("/").pop() || "fayl";
 }
 
-export const DetailFiles: React.FC<DetailFilesProps> = ({ contentFile, accessType }) => {
+export const DetailFiles: React.FC<DetailFilesProps> = ({
+  articleId,
+  contentFile,
+  accessType = ArticleAccess.OPEN,
+  onViewClick,
+  isPendingOverride = false,
+  title,
+}) => {
   const { t } = useTranslation();
   const isOpen = accessType === ArticleAccess.OPEN;
-  const fileUrl = contentFile && isOpen ? `${MEDIA_URL}/media/${contentFile}` : null;
   const fileName = getFileName(contentFile);
+
+  const { mutate: articleViewUrlMutate, isPending: isMutating } = useArticleViewUrl();
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+
+  const isPending = isPendingOverride || isMutating;
+
+  const handleView = () => {
+    if (onViewClick) {
+      onViewClick();
+      return;
+    }
+    if (!articleId || !isOpen) return;
+    articleViewUrlMutate(articleId, {
+      onSuccess: (response) => {
+        const url = response?.data?.url ?? "";
+        if (url) setPreviewUrl(url);
+      },
+    });
+  };
+
+  const canView = !!contentFile && isOpen;
 
   return (
     <section>
-      <SectionHeader title={t("articles.detail.fileTitle")} />
+      {title && <SectionHeader title={title} />}
       <div className="flex flex-col items-start justify-between gap-4 bg-white p-2.5 sm:flex-row sm:items-center sm:gap-6 dark:bg-zinc-900">
         <div className="flex items-center gap-3 sm:gap-4">
           <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-[#F4F4F4] sm:h-20 sm:w-20">
@@ -48,29 +76,24 @@ export const DetailFiles: React.FC<DetailFilesProps> = ({ contentFile, accessTyp
           </div>
         </div>
         <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
-          {fileUrl ? (
-            <a
-              href={fileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto"
-            >
-              <GradientButton rightIcon={<EyeIcon className="h-5 w-5" />} className="w-full">
-                {t("articles.detail.viewFile")}
-              </GradientButton>
-            </a>
-          ) : (
-            <GradientButton
-              rightIcon={<LockKeyhole className="h-5 w-5" />}
-              disabled
-              // variant="outline"
-              className="cursor-not-allowed"
-            >
-              {isOpen ? t("articles.detail.noFile") : t("articles.detail.closedAccess")}
-            </GradientButton>
-          )}
+          <GradientButton
+            rightIcon={
+              canView ? <EyeIcon className="h-5 w-5" /> : <LockKeyhole className="h-5 w-5" />
+            }
+            onClick={canView ? handleView : undefined}
+            disabled={!canView || isPending}
+          >
+            {isPending ? "..." : t("articles.detail.viewFile")}
+          </GradientButton>
         </div>
       </div>
+
+      <FilePreviewModal
+        isOpen={!!previewUrl}
+        onClose={() => setPreviewUrl(null)}
+        file={previewUrl}
+        title={fileName}
+      />
     </section>
   );
 };

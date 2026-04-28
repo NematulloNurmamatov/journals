@@ -1,19 +1,41 @@
 "use client";
 
-import { FileText, Mail, Star, Clock, Trash2 } from "lucide-react";
+import { FileText, Mail, Star, Clock } from "lucide-react";
 import { cn } from "@/utils";
-import { Notification } from "./types";
+import type { Notification } from "@/types/notification-ui";
 
 interface NotificationItemProps {
   notification: Notification;
+  onOpenDetail?: (id: number) => void;
 }
 
-export function NotificationItem({ notification: n }: NotificationItemProps) {
+function statusDotClass(variant: Notification["statusVariant"]): string {
+  switch (variant) {
+    case "error":
+      return "bg-red-500";
+    case "success":
+      return "bg-emerald-500";
+    case "pending":
+      return "bg-amber-400";
+    default:
+      return "bg-sky-500";
+  }
+}
+
+export function NotificationItem({ notification: n, onOpenDetail }: NotificationItemProps) {
+  const openDetail = () => {
+    onOpenDetail?.(n.id);
+  };
+
   return (
-    <div
+    <article
+      onClick={openDetail}
+      aria-label={`Bildirishnoma: ${n.title}${n.isRead ? "" : ". O‘qilmagan"}`}
       className={cn(
-        "group relative overflow-hidden border bg-white transition-all hover:shadow-md dark:bg-zinc-900",
-        !n.isRead ? "border-primary/20 shadow-sm" : "border-zinc-200 dark:border-zinc-800",
+        "group relative cursor-pointer overflow-hidden rounded-xl border bg-white transition-all hover:shadow-md dark:bg-zinc-900",
+        !n.isRead
+          ? "border-primary/35 ring-primary/15 dark:ring-primary/25 shadow-md ring-1"
+          : "border-zinc-200 dark:border-zinc-800",
       )}
     >
       {!n.isRead && <div className="bg-primary absolute top-0 bottom-0 left-0 w-1" />}
@@ -34,12 +56,21 @@ export function NotificationItem({ notification: n }: NotificationItemProps) {
           {n.type === "system" && <Star size={20} className="md:size-6" />}
         </div>
 
-        <div className="flex-1 space-y-2 md:space-y-1">
-          <div className="flex flex-col justify-between gap-1 md:flex-row md:items-center md:gap-4">
-            <h3 className="text-sm font-bold tracking-tight text-zinc-900 uppercase md:text-base dark:text-zinc-100">
-              {n.title}
-            </h3>
-            <div className="flex items-center gap-3 text-zinc-400 md:gap-4">
+        <div className="min-w-0 flex-1 space-y-2 md:space-y-1">
+          <div className="flex flex-col justify-between gap-1 md:flex-row md:items-start md:gap-4">
+            <div className="flex min-w-0 flex-1 items-start gap-2">
+              <div
+                className={cn(
+                  "mt-1.5 h-3 w-3 shrink-0 rounded-full md:mt-2 md:h-3.5 md:w-3.5",
+                  statusDotClass(n.statusVariant ?? "default"),
+                )}
+                aria-hidden
+              />
+              <h3 className="text-sm font-bold tracking-tight text-zinc-900 uppercase md:text-base dark:text-zinc-100">
+                {n.title}
+              </h3>
+            </div>
+            <div className="flex shrink-0 items-center gap-3 text-zinc-400 md:gap-4">
               <div className="flex items-center gap-1 text-[10px] md:text-[11px]">
                 <Clock size={12} className="md:size-[14px]" />
                 {n.time}
@@ -54,21 +85,27 @@ export function NotificationItem({ notification: n }: NotificationItemProps) {
             {n.message}
           </p>
 
-          <div className="flex items-center justify-between pt-3 opacity-100 transition-opacity group-hover:opacity-100 md:pt-4 md:opacity-0">
-            <div className="flex items-center gap-3 md:gap-4">
-              <button className="text-primary text-[10px] font-extrabold tracking-tighter uppercase hover:underline md:text-[11px]">
+          <div className="flex items-center pt-3 md:pt-4">
+            <div className="flex flex-wrap items-center gap-3 md:gap-4">
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  openDetail();
+                }}
+                className="text-primary cursor-pointer text-[10px] font-extrabold tracking-tighter uppercase underline-offset-2 hover:underline md:text-[11px]"
+              >
                 Tafsilotlar
               </button>
-              <button className="text-[10px] font-extrabold tracking-tighter text-zinc-400 uppercase transition-colors hover:text-zinc-600 md:text-[11px]">
-                O'qilgan
-              </button>
+              {!n.isRead && (
+                <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase">
+                  Yangi
+                </span>
+              )}
             </div>
-            <button className="p-2 text-zinc-300 transition-colors hover:text-red-500">
-              <Trash2 size={16} />
-            </button>
           </div>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

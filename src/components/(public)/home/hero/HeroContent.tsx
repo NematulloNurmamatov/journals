@@ -14,16 +14,18 @@ export function HeroContent() {
     ? getLocalizedContent(journalData.name, locale).toUpperCase()
     : "-";
 
-  const publisherName = journalData?.publisher?.name || "-";
+  const publisherName = journalData?.publisher?.name;
 
   return (
-    <>
-      <h1 className="font-ibm-sans text-brand-foreground text-lg font-normal sm:text-2xl md:text-[32px] md:leading-10">
+    <div className="flex flex-col items-start justify-center gap-2 p-8 text-center">
+      <h1 className="font-ibm-sans text-brand lg:text-brand-foreground text-lg font-normal sm:text-2xl md:text-[32px] md:leading-10">
         {isLoading ? "..." : journalName}
       </h1>
-      <p className="font-ibm-sans text-brand-foreground text-sm font-normal sm:text-base md:text-xl">
-        Nashriyot: {publisherName}
-      </p>
-    </>
+      {publisherName && (
+        <p className="font-ibm-sans text-brand lg:text-brand-foreground text-sm font-normal sm:text-base md:text-xl">
+          Nashriyot: {publisherName}
+        </p>
+      )}
+    </div>
   );
 }

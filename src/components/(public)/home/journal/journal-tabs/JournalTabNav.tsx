@@ -3,13 +3,14 @@
 import { cn } from "@/utils";
 import { useTranslation } from "@/contexts/TranslationContext";
 
-export const JOURNAL_TAB_IDS = ["asosiy", "muallif", "redaksiya"] as const;
+export const JOURNAL_TAB_IDS = ["asosiy", "muallif", "redaksiya", "etika"] as const;
 export type JournalTabId = (typeof JOURNAL_TAB_IDS)[number];
 
 export const JOURNAL_TABS: { id: JournalTabId; labelKey: string }[] = [
   { id: "asosiy", labelKey: "journal.tabs.main" },
   { id: "muallif", labelKey: "journal.tabs.author_rules" },
   { id: "redaksiya", labelKey: "journal.tabs.editorial" },
+  { id: "etika", labelKey: "journal.tabs.ethics" },
 ];
 
 interface JournalTabNavProps {

@@ -13,7 +13,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [primaryColor, setPrimaryColor] = useState<string>("#004953");
 
   useEffect(() => {
-    // Load from localStorage on mount to sync React state with what the head script did
     const savedColor = localStorage.getItem("primaryColor");
     if (savedColor && savedColor.startsWith("#")) {
       setPrimaryColor(savedColor);

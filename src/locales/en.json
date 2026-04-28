@@ -13,6 +13,30 @@
     "noData": "Information not available",
     "note": "Note"
   },
+  "footer": {
+    "about": "About the journal",
+    "pages": "Pages",
+    "usefulLinks": "Useful links",
+    "address": "Address",
+    "phone": "Phone",
+    "email": "Email",
+    "copyright": "© {year} SLIB.UZ — All rights reserved",
+    "developedBy": "Website developed by {link}",
+    "pageLinks": {
+      "articles": "Articles",
+      "editions": "Editions",
+      "authors": "Authors",
+      "news": "News"
+    }
+  },
+  "searchOverlay": {
+    "placeholder": "Search articles...",
+    "title": "Search articles",
+    "description": "Enter an article title or keywords.",
+    "noResults": "No articles found for \"{query}\".",
+    "viewAll": "View all results for \"{query}\"",
+    "allResults": "All results"
+  },
   "auth": {
     "logout": "Logout",
     "logoutConfirmationTitle": "Confirm Logout",
@@ -64,6 +88,10 @@
     "phoneNumber": "Phone Number",
     "email": "Email",
     "scienceId": "Science ID",
+    "connectOrcid": "Connect ORCID",
+    "orcidConnectSuccess": "ORCID linked successfully",
+    "orcidConnectError": "Could not link ORCID. Try again.",
+    "orcidAuthorizeError": "Could not start ORCID sign-in. Try again.",
     "pin": "PIN (JSHSHIR)",
     "personalInfo": {
       "title": "Personal Information",
@@ -99,6 +127,13 @@
       "positionPlaceholder": "Enter position"
     }
   },
+  "error": {
+    "title": "Something went wrong",
+    "description": "An unexpected error occurred. Please try again.",
+    "retry": "Try again",
+    "goHome": "Go home",
+    "goBack": "Go back"
+  },
   "validation": {
     "required": "This field is required"
   },
@@ -116,11 +151,19 @@
     },
     "tabs": {
       "main": "Main",
-      "author_rules": "Author Rules",
-      "editorial": "Editorial"
+      "author_rules": "Author Guidelines",
+      "editorial": "Editorial Board",
+      "ethics": "Ethics Policy"
+    },
+    "editorial": {
+      "chiefEditor": "Chief Editor",
+      "secretary": "Managing Secretary"
     }
   },
   "articles": {
+    "mostReadTitle": "Most Read Articles",
+    "submitButton": "Submit Article",
+    "errorLoading": "An error occurred while loading data",
     "searchPlaceholder": "Search by article title...",
     "sort": "Sort",
     "sortOptions": {
@@ -166,6 +209,10 @@
       "loading": "Loading reviews...",
       "noReviews": "No reviews yet",
       "unknownUser": "Unknown",
+      "rateJournal": "Rate the journal",
+      "viewAll": "View all",
+      "allReviews": "All reviews",
+      "countSuffix": "reviews",
       "ratingLabel": "Share your opinion",
       "textareaPlaceholder": "Write a review (optional)",
       "submit": "Submit",
@@ -179,5 +226,38 @@
         "errorDelete": "Error deleting review"
       }
     }
+  },
+  "myApplications": {
+    "title": "My Applications",
+    "searchPlaceholder": "Search...",
+    "table": {
+      "number": "№",
+      "articleName": "Article Name",
+      "submittedDate": "Submitted Date",
+      "status": "Status"
+    },
+    "stages": {
+      "submission": "Application Info",
+      "technicalReview": "Technical Review",
+      "plagiarismCheck": "Plagiarism Check",
+      "review": "Review Stage",
+      "payment": "Payment Stage",
+      "final": "Final Stage",
+      "unknown": "Unknown"
+    },
+    "statuses": {
+      "pending": "In Progress",
+      "completed": "Approved",
+      "rejected": "Rejected"
+    }
+  },
+  "submissionModal": {
+    "title": "SUBMIT ARTICLE TO JOURNAL",
+    "infoTitle": "Read before submitting article",
+    "infoText": "Before submitting an article to the journal, please read this journal's article submission guidelines in detail. The guidelines provide full information about article requirements, formatting rules, and submission procedures.",
+    "checkboxText": "I have read the ",
+    "checkboxLink": "Guidelines",
+    "checkboxSuffix": " for authors",
+    "button": "Submit Article"
   }
 }

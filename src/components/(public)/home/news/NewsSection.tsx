@@ -1,54 +1,25 @@
 "use client";
 
-import { NewsCard } from "./NewsCard";
-import type { NewsItem } from "./NewsCard";
-import bgImg from "@/assets/image/img/image (3).svg";
-import { SectionHeader } from "@/components/shared";
 import { ArrowRightIcon } from "lucide-react";
+import { SectionHeader, Skeleton } from "@/components/shared";
+import { useNewsList } from "@/lib/api/hooks";
+import { useAppSelector } from "@/redux";
+import { getJournalId } from "@/redux/selectors/useJournalSelector";
+import { NewsListCard } from "../../news/NewsListCard";
 
-const MOCK_NEWS: NewsItem[] = [
-  {
-    id: "1",
-    title: "Umumiy sintezning kelajagi",
-    description:
-      "Zamonaviy kimyo va sintez texnologiyalari bo'yicha yangi tadqiqotlar va istiqbollar.",
-    date: "30-apr, 2022",
-    views: 760,
-    image: bgImg,
-    href: "#",
-  },
-  {
-    id: "2",
-    title: "Sirli elektridlar bilan tanishing. Ushbu kimyoviy g'alati narsalar...",
-    description:
-      "Elektridlar — noyob kimyoviy birikmalar, ularning xossalari va qo'llanilishi haqida.",
-    date: "15-may, 2022",
-    views: 542,
-    image: bgImg,
-    href: "#",
-  },
-  {
-    id: "3",
-    title: "Batareyalar va yangi energiya saqlash texnologiyalari",
-    description:
-      "Zamonaviy batareya turlari, ularning afzalliklari va kelajakdagi rivojlanish yo'nalishlari.",
-    date: "22-iyun, 2022",
-    views: 421,
-    image: bgImg,
-    href: "#",
-  },
-  {
-    id: "4",
-    title: "Ilmiy anjumanlar va xalqaro hamkorlik",
-    description: "So'nggi konferensiyalar va mutaxassislar o'rtasidagi muhokamalar haqida hisobot.",
-    date: "10-iyul, 2022",
-    views: 318,
-    image: bgImg,
-    href: "#",
-  },
-];
+const HOME_LIMIT = 4;
 
 export function NewsSection() {
+  const journalId = useAppSelector(getJournalId);
+  const { data, isLoading } = useNewsList(journalId || undefined, {
+    page: 1,
+    page_size: HOME_LIMIT,
+  });
+
+  const items = (data?.data?.items || []).slice(0, HOME_LIMIT);
+
+  if (!isLoading && items.length === 0) return null;
+
   return (
     <section>
       <SectionHeader
@@ -58,9 +29,11 @@ export function NewsSection() {
         href="/news"
       />
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        {MOCK_NEWS.map((item) => (
-          <NewsCard key={item.id} item={item} />
-        ))}
+        {isLoading
+          ? Array.from({ length: HOME_LIMIT }).map((_, i) => (
+              <Skeleton key={i} className="h-45 w-full" />
+            ))
+          : items.map((item) => <NewsListCard key={item.id} item={item} />)}
       </div>
     </section>
   );

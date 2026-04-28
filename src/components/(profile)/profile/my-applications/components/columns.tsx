@@ -1,20 +1,20 @@
 import { useMemo } from "react";
 import type { ColumnsType } from "antd/es/table";
 import { TableHeaderText } from "@/components/table";
-import { cn } from "@/lib/utils";
+import { StatusBadge } from "@/components";
 
 export interface Application {
   id: number;
   title: string;
   date: string;
   status: {
-    stage: string;
-    detail: string;
-    color: string;
+    stage: number;
+    status: number;
   };
 }
 
 interface UseColumnsProps {
+  t: (key: string) => string;
   pagination?: {
     page: number;
     pageSize: number;
@@ -22,11 +22,11 @@ interface UseColumnsProps {
   };
 }
 
-export const useColumns = ({ pagination }: UseColumnsProps = {}): ColumnsType<Application> => {
+export const useColumns = ({ t, pagination }: UseColumnsProps): ColumnsType<Application> => {
   return useMemo(
     () => [
       {
-        title: <TableHeaderText text="№" />,
+        title: <TableHeaderText text={t("myApplications.table.number")} />,
         dataIndex: "id",
         key: "id",
         width: 30,
@@ -39,33 +39,31 @@ export const useColumns = ({ pagination }: UseColumnsProps = {}): ColumnsType<Ap
         },
       },
       {
-        title: <TableHeaderText text="Maqola nomi" />,
+        title: <TableHeaderText text={t("myApplications.table.articleName")} />,
         dataIndex: "title",
         key: "title",
         width: 400,
         render: (text: string) => <span className="font-medium text-zinc-700">{text}</span>,
       },
       {
-        title: <TableHeaderText text="Yuborilgan sana" />,
+        title: <TableHeaderText text={t("myApplications.table.submittedDate")} />,
         dataIndex: "date",
         key: "date",
         width: 200,
         render: (text: string) => <span className="text-zinc-500">{text}</span>,
       },
       {
-        title: <TableHeaderText text="Holati" />,
+        title: <TableHeaderText text={t("myApplications.table.status")} />,
         key: "status",
         width: 200,
-        render: (_, record: Application) => (
-          <div className="flex flex-col">
-            <span className="font-medium text-zinc-700">{record.status.stage}</span>
-            <span className={cn("text-xs font-medium", record.status.color)}>
-              {record.status.detail}
-            </span>
-          </div>
-        ),
+        render: (_: unknown, record: Application) => {
+          if (record.status == null) {
+            return <span className="text-base font-normal text-gray-500">-</span>;
+          }
+          return <StatusBadge stage={record.status.stage} status={record.status.status} />;
+        },
       },
     ],
-    [pagination],
+    [pagination, t],
   );
 };

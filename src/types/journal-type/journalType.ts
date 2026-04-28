@@ -134,6 +134,7 @@ export interface JournalRatingUser {
   id: number;
   full_name: string;
   science_id: string;
+  photo?: string;
 }
 
 export interface JournalRating {

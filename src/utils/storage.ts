@@ -4,7 +4,7 @@ const FCM_TOKEN_KEY = FCM_TOKEN;
 const NOTIFICATION_PERMISSION_KEY = "notification_permission";
 const ANONYMOUS_TOKEN_KEY = "x_anonymous_token";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "";
 
 // Access token is stored in memory (not localStorage) for XSS protection
 let memoryAccessToken: string | null = null;

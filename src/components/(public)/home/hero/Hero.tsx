@@ -1,10 +1,11 @@
 import { HeroBanner } from "./HeroBanner";
-import { HeroContent } from "./HeroContent";
+// import { HeroContent } from "./HeroContent";
 
 export function Hero() {
   return (
     <HeroBanner>
-      <HeroContent />
+      <div></div>
+      {/* <HeroContent /> */}
     </HeroBanner>
   );
 }

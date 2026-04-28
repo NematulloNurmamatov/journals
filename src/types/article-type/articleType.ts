@@ -125,6 +125,7 @@ export interface ArticleCommentUser {
   id: number;
   science_id: string;
   full_name: string;
+  photo?: string;
 }
 
 export interface ArticleComment {

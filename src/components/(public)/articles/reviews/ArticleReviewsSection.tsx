@@ -3,9 +3,8 @@
 import { useMemo, useState, useRef } from "react";
 import { Drawer, message, Carousel, Pagination } from "antd";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, ChevronLeft, ChevronRight, PlusIcon, X } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react";
 
-import { GradientButton } from "@/components/ui";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { ArticleAccess } from "@/constants";
@@ -150,8 +149,6 @@ export function ArticleReviewsSection({ article }: ArticleReviewsSectionProps) {
     setIsDrawerOpen(true);
   };
 
-  const handleScroll = () => {};
-
   const renderReview = (review: ArticleComment, isSlider = false) => (
     <div key={review.id} className={isSlider ? "md:px-2" : "w-full md:mb-4"}>
       <ReviewCard
@@ -186,6 +183,14 @@ export function ArticleReviewsSection({ article }: ArticleReviewsSectionProps) {
         renderInfoMessage("articles.reviews.loading")
       ) : previewReviews.length > 0 ? (
         <div className="mb-6 grid grid-cols-1 gap-8 lg:grid-cols-3">
+          {/* Rating Summary (Right side) */}
+          <div className="bg-white p-4 lg:col-span-1">
+            <RatingSummary
+              {...stats}
+              onWriteReview={handleOpenReviewModal}
+              canWriteReview={canComment}
+            />
+          </div>
           {/* Carousel (Left side) */}
           <div className="min-w-0 lg:col-span-2">
             <div className="group relative md:px-2">
@@ -222,11 +227,6 @@ export function ArticleReviewsSection({ article }: ArticleReviewsSectionProps) {
               </button>
             </div>
           </div>
-
-          {/* Rating Summary (Right side) */}
-          <div className="bg-white p-4 lg:col-span-1">
-            <RatingSummary {...stats} />
-          </div>
         </div>
       ) : (
         renderInfoMessage("articles.reviews.noReviews")
@@ -248,21 +248,14 @@ export function ArticleReviewsSection({ article }: ArticleReviewsSectionProps) {
           header: { background: "var(--color-primary, #054C54)", borderBottom: "none" },
           body: { padding: 0 },
         }}
-        extra={
-          <GradientButton
-            onClick={handleOpenReviewModal}
-            rightIcon={<PlusIcon size={16} />}
-            variant="outline"
-            className="h-8! px-3! text-xs!"
-            disabled={!canComment}
-          >
-            {t("articles.reviews.writeReview")}
-          </GradientButton>
-        }
       >
-        <div className="h-full overflow-y-auto" onScroll={handleScroll} ref={drawerScrollRef}>
+        <div className="h-full overflow-y-auto" ref={drawerScrollRef}>
           <div className="border-b border-zinc-200/80 px-5 py-6 dark:border-zinc-800">
-            <RatingSummary {...stats} />
+            <RatingSummary
+              {...stats}
+              onWriteReview={handleOpenReviewModal}
+              canWriteReview={canComment}
+            />
           </div>
           <div className="px-5 py-4">
             {drawerReviews.length > 0

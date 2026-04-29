@@ -93,10 +93,9 @@ const ArticleDetail = () => {
             <DetailReferences references={article.references} />
             <DetailTags tags={article.tags} />
             <DetailStudyFields studyFields={article.study_fields} locale={locale} />
-
-            <ArticleReviewsSection article={article} />
           </main>
         </div>
+        <ArticleReviewsSection article={article} />
       </div>
     </>
   );

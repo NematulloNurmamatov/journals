@@ -252,9 +252,10 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
       zIndex={2000}
       styles={{
         header: {
-          padding: "20px 24px 16px",
+          padding: "12px 24px 10px",
           borderBottom: "1px solid #f3f4f6",
           marginBottom: 0,
+          borderRadius: "0px",
         },
         body: { padding: 0 },
       }}

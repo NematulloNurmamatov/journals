@@ -20,7 +20,7 @@ type ImagePreviewProps = {
 };
 
 const DefaultFallback = () => (
-  <div className="bg-primary/60 relative flex h-full w-full flex-col items-center justify-center p-6 text-white backdrop-blur-sm">
+  <div className="relative flex h-full w-full animate-pulse flex-col items-center justify-center bg-gray-300/60 p-6 text-white backdrop-blur-sm">
     <ImageIcon className="h-15 w-15" strokeWidth={1.5} />
   </div>
 );

@@ -13,7 +13,7 @@ export const articleKeys = {
   list: (params?: ArticleListParams) => [...articleKeys.lists(), params] as const,
   details: () => [...articleKeys.all, "detail"] as const,
   detail: (id: string | number) => [...articleKeys.details(), id] as const,
-  myApplications: (params?: { page?: number; page_size?: number }) =>
+  myApplications: (params?: { page?: number; page_size?: number; journal_id?: number }) =>
     [...articleKeys.all, "myApplications", params] as const,
   myApplicationDetail: (applicationId: number) =>
     [...articleKeys.all, "myApplicationDetail", applicationId] as const,
@@ -35,7 +35,11 @@ export const articleKeys = {
   ) => [...articleKeys.all, "authorArticles", scienceId, params] as const,
 };
 
-export const useMyApplications = (params?: { page?: number; page_size?: number }) => {
+export const useMyApplications = (params?: {
+  page?: number;
+  page_size?: number;
+  journal_id?: number;
+}) => {
   return useQuery({
     queryKey: articleKeys.myApplications(params),
     queryFn: () => articleService.getMyApplications(params),

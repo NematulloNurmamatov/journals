@@ -4,7 +4,7 @@ import {
   DashboardInfoBox,
   OverallStats,
   ExternalMetricsGrid,
-  ArticleStatsGrid,
+  // ArticleStatsGrid,
   ArticlesChart,
 } from "@/components/(profile)/profile/dashboard";
 
@@ -19,7 +19,7 @@ const Profile = () => {
         <ExternalMetricsGrid />
       </div>
 
-      <ArticleStatsGrid />
+      {/* <ArticleStatsGrid /> */}
 
       <ArticlesChart />
     </div>

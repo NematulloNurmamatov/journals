@@ -3,7 +3,8 @@
 import Image from "next/image";
 import scopusLogo from "@/assets/image/scopus.png";
 import wosLogo from "@/assets/image/wos.png";
-import etaqrizLogo from "@/assets/image/taqriz.png";
+import { Clock, FileText } from "lucide-react";
+// import etaqrizLogo from "@/assets/image/taqriz.png";
 
 export const ExternalMetricsGrid = () => {
   return (
@@ -29,9 +30,29 @@ export const ExternalMetricsGrid = () => {
           <p className="text-brand/70 text-sm font-medium">H-index Wos</p>
         </div>
       </div>
+      {/* Articles Count */}
+      <div className="flex items-center gap-2.5 border bg-white p-6">
+        <div className="text-brand flex h-10 w-10 items-center justify-center bg-cyan-100">
+          <FileText className="h-6 w-6" />
+        </div>
+        <div>
+          <p className="text-brand text-2xl font-normal">0</p>
+          <p className="text-brand/70 text-sm font-medium">Maqolalar soni</p>
+        </div>
+      </div>
 
+      {/* In Progress */}
+      <div className="flex items-center gap-2.5 border bg-white p-6">
+        <div className="text-brand flex h-10 w-10 items-center justify-center bg-cyan-100">
+          <Clock className="h-6 w-6" />
+        </div>
+        <div>
+          <p className="text-brand text-2xl font-normal">0</p>
+          <p className="text-brand/70 text-sm font-medium">Jarayondagi maqolalar</p>
+        </div>
+      </div>
       {/* E-Taqriz Rating */}
-      <div className="flex items-center border bg-white">
+      {/* <div className="flex items-center border bg-white">
         <div className="relative h-25 w-25">
           <Image src={etaqrizLogo} alt="E-Taqriz" fill className="object-contain" />
         </div>
@@ -39,10 +60,10 @@ export const ExternalMetricsGrid = () => {
           <p className="text-brand text-2xl font-normal">0</p>
           <p className="text-brand/70 text-sm font-medium">E-Taqrizdagi reytingi</p>
         </div>
-      </div>
+      </div> */}
 
       {/* Reviews Given */}
-      <div className="flex items-center border bg-white">
+      {/* <div className="flex items-center border bg-white">
         <div className="relative h-25 w-25">
           <Image src={etaqrizLogo} alt="Reviews Given" fill className="object-contain" />
         </div>
@@ -50,7 +71,7 @@ export const ExternalMetricsGrid = () => {
           <p className="text-brand text-2xl font-normal">0</p>
           <p className="text-brand/70 text-sm font-medium">Bergan taqrizlari soni</p>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 };

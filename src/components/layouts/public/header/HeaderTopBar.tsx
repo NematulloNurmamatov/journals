@@ -2,7 +2,7 @@
 
 import { Loader2 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
-import { LanguageSwitcher, ThemeColorPicker, UserProfileDropdown } from '@/components/shared';
+import { LanguageSwitcher, UserProfileDropdown } from '@/components/shared';
 import { LoginButton } from '@/components/auth/LoginButton';
 import { HeaderContact } from './HeaderContact';
 import { SocialLinks } from './SocialLinks';
@@ -21,7 +21,7 @@ export function HeaderTopBar() {
             <div className="hidden md:block">
               <SocialLinks />
             </div>
-            <ThemeColorPicker />
+            {/* <ThemeColorPicker /> */}
             <LanguageSwitcher
               iconClassName="text-primary"
               className="font-ibm-sans text-[16px] leading-5.5"

@@ -19,37 +19,73 @@ const urls = {
   deleteJournalRating: (id: number) => `/journal-rating/${id}`,
 };
 
+let cachedJournalResponse: JournalDetailResponse | null = null;
+
 export const journalService = {
   getJournalDetail: async (): Promise<JournalDetailResponse> => {
-    const isNotProduction =
-      process.env.NODE_ENV !== "production" ||
-      (typeof window !== "undefined" &&
-        (window.location.hostname === "localhost" ||
-          window.location.hostname === "127.0.0.1" ||
-          window.location.hostname.includes("ngrok-free.app")));
+    let finalResponse: JournalDetailResponse | null = null;
 
-    const origin = typeof window !== "undefined" ? window.location.origin : "";
-    // const cleanUrl = origin.replace(/^(?:https?:\/\/)?(?:www\.)?/i, "").split(/[?#]/)[0];
+    // 1. Try to get config from memory or localStorage
+    if (cachedJournalResponse) {
+      finalResponse = { ...cachedJournalResponse };
+    } else if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("journal_config");
+      if (saved) {
+        try {
+          finalResponse = JSON.parse(saved);
+          cachedJournalResponse = { ...finalResponse! };
+        } catch (e) {
+          console.error("Failed to parse cached journal config", e);
+        }
+      }
+    }
 
-    const params = isNotProduction ? { journal_id: GLOBAL_JOURNAL_ID } : { website_url: origin };
+    // 2. If no config, fetch it
+    if (!finalResponse) {
+      const isNotProduction =
+        process.env.NODE_ENV !== "production" ||
+        (typeof window !== "undefined" &&
+          (window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1" ||
+            window.location.hostname.includes("ngrok-free.app")));
 
-    const response = await apiClient.get<JournalDetailResponse>(urls.journalConfig, { params });
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
+      const params = isNotProduction ? { journal_id: GLOBAL_JOURNAL_ID } : { website_url: origin };
 
-    // After getting the config, fetch the detailed journal data using the id
-    if (response.data?.data?.journal_id) {
+      const response = await apiClient.get<JournalDetailResponse>(urls.journalConfig, { params });
+      finalResponse = response.data;
+
+      // Initial cache for config
+      if (finalResponse?.data) {
+        cachedJournalResponse = { ...finalResponse };
+        if (typeof window !== "undefined") {
+          localStorage.setItem("journal_config", JSON.stringify(finalResponse));
+          localStorage.setItem("journal_id", String(finalResponse.data.journal_id));
+        }
+      }
+    }
+
+    // 3. ALWAYS fetch the detailed journal data using the id (as requested)
+    if (finalResponse?.data?.journal_id) {
       try {
         const detailResponse = await apiClient.get(
-          urls.journalDetail(response.data.data.journal_id),
+          urls.journalDetail(finalResponse.data.journal_id),
         );
         if (detailResponse.data?.data) {
-          response.data.data.journal = detailResponse.data.data;
+          finalResponse.data.journal = detailResponse.data.data;
+
+          // Update cache with fresh journal details too
+          cachedJournalResponse = { ...finalResponse };
+          if (typeof window !== "undefined") {
+            localStorage.setItem("journal_config", JSON.stringify(finalResponse));
+          }
         }
       } catch (error) {
         console.error("Failed to fetch journal detail:", error);
       }
     }
 
-    return response.data;
+    return finalResponse!;
   },
   getChiefEditor: async (id: number | string): Promise<ChiefEditorResponse> => {
     const response = await apiClient.get<ChiefEditorResponse>(urls.chiefEditor(id));

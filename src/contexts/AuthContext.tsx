@@ -69,7 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await revokeFcmOnLogout();
       TokenService.clearTokens();
       try {
-        localStorage.removeItem("user");
+        localStorage.clear();
       } catch {}
       setIsAuthenticated(false);
       window.location.href = "/";

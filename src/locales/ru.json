@@ -163,6 +163,9 @@
   },
   "articles": {
     "mostReadTitle": "Самые читаемые статьи",
+    "mostReadEmptyTitle": "Статьи не найдены",
+    "mostReadEmptyDesc": "В настоящее время нет самых читаемых статей.",
+    "viewAllArticles": "Все статьи",
     "submitButton": "Отправить статью",
     "errorLoading": "Произошла ошибка при загрузке данных",
     "searchPlaceholder": "Поиск по названию статьи...",

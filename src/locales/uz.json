@@ -163,6 +163,9 @@
   },
   "articles": {
     "mostReadTitle": "Eng ko'p o'qilgan maqolalar",
+    "mostReadEmptyTitle": "Maqolalar topilmadi",
+    "mostReadEmptyDesc": "Hozircha eng ko'p o'qilgan maqolalar mavjud emas.",
+    "viewAllArticles": "Barcha maqolalar",
     "submitButton": "Maqola yuborish",
     "errorLoading": "Ma'lumot yuklashda xatolik yuz berdi",
     "searchPlaceholder": "Maqola nomini izlash...",

@@ -2,7 +2,7 @@
 
 import { ArrowRightIcon } from "lucide-react";
 import { MostReadArticleCard } from "./MostReadArticleCard";
-import { SectionHeader, FilePreviewModal } from "@/components/shared";
+import { SectionHeader, FilePreviewModal, EmptyState } from "@/components/shared";
 import { useArticles } from "@/lib/api/hooks";
 import { Article } from "@/types";
 import { useAppSelector } from "@/redux";
@@ -49,28 +49,34 @@ export function MostReadArticles({ journalId: propJournalId }: MostReadArticlesP
     );
   }
 
-  if (articles.length === 0) {
-    return null;
-  }
-
   return (
     <section className="bg-zinc-100 dark:bg-zinc-900/30">
       <SectionHeader
         title={t("articles.mostReadTitle")}
-        buttonText="Barcha maqolalar"
+        buttonText={t("articles.viewAllArticles")}
         href="/articles"
         rightIcon={<ArrowRightIcon size={20} />}
       />
-      <ul className="flex flex-col gap-5">
-        {articles.map((article: Article) => (
-          <li key={article.id}>
-            <MostReadArticleCard
-              article={article}
-              onViewFileClick={() => handleViewFile(article)}
-            />
-          </li>
-        ))}
-      </ul>
+      {articles.length === 0 ? (
+        <div className="py-8">
+          <EmptyState
+            title={t("articles.mostReadEmptyTitle")}
+            description={t("articles.mostReadEmptyDesc")}
+            className="border-none bg-transparent"
+          />
+        </div>
+      ) : (
+        <ul className="flex flex-col gap-5">
+          {articles.map((article: Article) => (
+            <li key={article.id}>
+              <MostReadArticleCard
+                article={article}
+                onViewFileClick={() => handleViewFile(article)}
+              />
+            </li>
+          ))}
+        </ul>
+      )}
 
       <FilePreviewModal {...previewModalProps} />
     </section>

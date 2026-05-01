@@ -77,8 +77,8 @@ export function EditorialBoard({ journal }: EditorialBoardProps) {
   const { data: chiefEditorData, isLoading: isChiefLoading } = useChiefEditor(journalId);
   const { data: secretaryData, isLoading: isSecretaryLoading } = useSecretary(journalId);
 
-  const chiefEditor = chiefEditorData?.data;
-  const secretary = secretaryData?.data;
+  const chiefEditor = chiefEditorData?.data || [];
+  const secretary = secretaryData?.data || [];
 
   if (isChiefLoading || isSecretaryLoading) {
     return (
@@ -97,7 +97,7 @@ export function EditorialBoard({ journal }: EditorialBoardProps) {
 
   return (
     <div className="bg-brand-foreground border border-zinc-100 p-4 sm:p-6 lg:p-8 dark:border-zinc-800 dark:bg-zinc-900">
-      {chiefEditor && (
+      {chiefEditor?.length > 0 && (
         <section className="mb-10">
           <h2 className="font-ibm-sans mb-4 text-[22px] font-semibold text-zinc-900 dark:text-zinc-100">
             {t("journal.editorial.chiefEditor")}
@@ -108,7 +108,7 @@ export function EditorialBoard({ journal }: EditorialBoardProps) {
         </section>
       )}
 
-      {secretary && (
+      {secretary?.length > 0 && (
         <section>
           <h2 className="font-ibm-sans mb-4 text-[22px] font-semibold text-zinc-900 dark:text-zinc-100">
             {t("journal.editorial.secretary")}

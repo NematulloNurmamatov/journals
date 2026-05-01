@@ -29,7 +29,8 @@ apiClient.interceptors.request.use(
     }
 
     // Har doim xotiradagi token bilan yoziladi — 401 dan keyin refresh qilinganda eski Bearer qolmasin
-    if (token) {
+    // Emma /journal-config uchun tokenni yubormaslik kerak
+    if (token && !config.url?.includes("/journal-config")) {
       config.headers["Authorization"] = `Bearer ${token}`;
     }
 

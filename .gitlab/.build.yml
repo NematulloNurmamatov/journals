@@ -1,60 +1,60 @@
-stages: [build]
+# stages: [build]
 
-variables:
-  BRANCH_PROD: "main"
-  BRANCH_DEV: "develop"
-  DOCKER_TLS_CERTDIR: ""
-  IMAGE_APP_PROD: "$CI_REGISTRY_IMAGE/app"
-  IMAGE_APP_DEV: "$CI_REGISTRY_IMAGE/app-dev"
+# variables:
+#   BRANCH_PROD: "main"
+#   BRANCH_DEV: "develop"
+#   DOCKER_TLS_CERTDIR: ""
+#   IMAGE_APP_PROD: "$CI_REGISTRY_IMAGE/app"
+#   IMAGE_APP_DEV: "$CI_REGISTRY_IMAGE/app-dev"
 
-# -------- Common build template --------
-.build_app_base:
-  stage: build
-  image: docker:27
-  services: [docker:27-dind]
+# # -------- Common build template --------
+# .build_app_base:
+#   stage: build
+#   image: docker:27
+#   services: [docker:27-dind]
 
-  before_script:
-    - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+#   before_script:
+#     - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
 
-  script:
-    - docker build -f Dockerfile
-      --build-arg NEXT_PUBLIC_FILE_URL="$NEXT_PUBLIC_FILE_URL"
-      --build-arg NEXT_PUBLIC_API_URL="$NEXT_PUBLIC_API_URL"
-      --build-arg NEXT_PUBLIC_REDIRECT_URL="$NEXT_PUBLIC_REDIRECT_URL"
-      -t "$IMAGE:sha-$CI_COMMIT_SHA" .
+#   script:
+#     - docker build -f Dockerfile
+#       --build-arg NEXT_PUBLIC_FILE_URL="$NEXT_PUBLIC_FILE_URL"
+#       --build-arg NEXT_PUBLIC_API_URL="$NEXT_PUBLIC_API_URL"
+#       --build-arg NEXT_PUBLIC_REDIRECT_URL="$NEXT_PUBLIC_REDIRECT_URL"
+#       -t "$IMAGE:sha-$CI_COMMIT_SHA" .
 
-    - docker push "$IMAGE:sha-$CI_COMMIT_SHA"
-    - docker tag "$IMAGE:sha-$CI_COMMIT_SHA" "$IMAGE:latest"
-    - docker push "$IMAGE:latest"
+#     - docker push "$IMAGE:sha-$CI_COMMIT_SHA"
+#     - docker tag "$IMAGE:sha-$CI_COMMIT_SHA" "$IMAGE:latest"
+#     - docker push "$IMAGE:latest"
 
-# -------- DEV --------
-build_app_dev:
-  extends: .build_app_base
-  variables:
-    IMAGE: "$IMAGE_APP_DEV"
-    NEXT_PUBLIC_API_URL: "$DEV_NEXT_PUBLIC_API_URL_DEV"
-    NEXT_PUBLIC_FILE_URL: "$DEV_NEXT_PUBLIC_FILE_URL_DEV"
-    NEXT_PUBLIC_REDIRECT_URL: "$DEV_NEXT_PUBLIC_REDIRECT_URL_DEV"
-  rules:
-    - if: "$CI_COMMIT_BRANCH == $BRANCH_DEV"
-      when: on_success
-    - if: "$CI_COMMIT_BRANCH == $BRANCH_DEV"
-      when: manual
-      allow_failure: true
-    - when: never
+# # -------- DEV --------
+# build_app_dev:
+#   extends: .build_app_base
+#   variables:
+#     IMAGE: "$IMAGE_APP_DEV"
+#     NEXT_PUBLIC_API_URL: "$DEV_NEXT_PUBLIC_API_URL_DEV"
+#     NEXT_PUBLIC_FILE_URL: "$DEV_NEXT_PUBLIC_FILE_URL_DEV"
+#     NEXT_PUBLIC_REDIRECT_URL: "$DEV_NEXT_PUBLIC_REDIRECT_URL_DEV"
+#   rules:
+#     - if: "$CI_COMMIT_BRANCH == $BRANCH_DEV"
+#       when: on_success
+#     - if: "$CI_COMMIT_BRANCH == $BRANCH_DEV"
+#       when: manual
+#       allow_failure: true
+#     - when: never
 
-# -------- PROD --------
-build_app_prod:
-  extends: .build_app_base
-  variables:
-    IMAGE: "$IMAGE_APP_PROD"
-    NEXT_PUBLIC_API_URL: "$MAIN_NEXT_PUBLIC_API_URL_DEV"
-    NEXT_PUBLIC_FILE_URL: "$MAIN_NEXT_PUBLIC_FILE_URL_DEV"
-    NEXT_PUBLIC_REDIRECT_URL: "$MAIN_NEXT_PUBLIC_REDIRECT_URL_DEV"
-  rules:
-    - if: "$CI_COMMIT_BRANCH == $BRANCH_PROD"
-      when: on_success
-    - if: "$CI_COMMIT_BRANCH == $BRANCH_PROD"
-      when: manual
-      allow_failure: true
-    - when: never
+# # -------- PROD --------
+# build_app_prod:
+#   extends: .build_app_base
+#   variables:
+#     IMAGE: "$IMAGE_APP_PROD"
+#     NEXT_PUBLIC_API_URL: "$MAIN_NEXT_PUBLIC_API_URL_DEV"
+#     NEXT_PUBLIC_FILE_URL: "$MAIN_NEXT_PUBLIC_FILE_URL_DEV"
+#     NEXT_PUBLIC_REDIRECT_URL: "$MAIN_NEXT_PUBLIC_REDIRECT_URL_DEV"
+#   rules:
+#     - if: "$CI_COMMIT_BRANCH == $BRANCH_PROD"
+#       when: on_success
+#     - if: "$CI_COMMIT_BRANCH == $BRANCH_PROD"
+#       when: manual
+#       allow_failure: true
+#     - when: never

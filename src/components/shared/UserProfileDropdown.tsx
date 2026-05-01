@@ -1,6 +1,13 @@
 "use client";
 
-import { User as UserIcon, UserCircle, ChevronDown, LogOut, FilePen } from "lucide-react";
+import {
+  User as UserIcon,
+  UserCircle,
+  ChevronDown,
+  LogOut,
+  FileText,
+  BookOpen,
+} from "lucide-react";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -12,11 +19,9 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import { LogoutConfirmationModal } from "./LogoutConfirmationModal";
-import { SubmissionGuidelineModal } from "./SubmissionGuidelineModal";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { useUserProfile } from "@/lib/api/hooks/useUser";
-import { useJournalDetail } from "@/lib/api/hooks/useJournal";
-import { ArticleAccess, FILE_URL } from "@/constants";
+import { FILE_URL } from "@/constants";
 import Image from "next/image";
 
 interface UserProfileTriggerProps {
@@ -73,13 +78,9 @@ export const UserProfileDropdown = () => {
   const { t } = useTranslation();
   const router = useRouter();
   const { data: user } = useUserProfile();
-  const { data: journalResponse } = useJournalDetail();
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
-  const [guidelineModalOpen, setGuidelineModalOpen] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [imgError, setImgError] = useState(false);
-
-  const canSubmitArticle = journalResponse?.data?.journal?.submission_access === ArticleAccess.OPEN;
 
   // Cast to any to access properties
   const userData = user?.data as any;
@@ -97,15 +98,6 @@ export const UserProfileDropdown = () => {
 
   const handleProfileClick = () => {
     router.push("/profile");
-  };
-
-  const handleSubmitArticleClick = () => {
-    setGuidelineModalOpen(true);
-  };
-
-  const handleGuidelineConfirm = () => {
-    setGuidelineModalOpen(false);
-    router.push("/article-create");
   };
 
   return (
@@ -157,12 +149,19 @@ export const UserProfileDropdown = () => {
           </DropdownMenuItem>
 
           <DropdownMenuItem
-            onClick={canSubmitArticle ? handleSubmitArticleClick : undefined}
-            disabled={!canSubmitArticle}
+            onClick={() => router.push("/profile/my-applications")}
             className="cursor-pointer py-3"
           >
-            <FilePen className="mr-3 h-5 w-5" />
-            <span className="text-base font-medium">{t("articles.submitButton")}</span>
+            <FileText className="mr-3 h-5 w-5" />
+            <span className="text-base font-medium">{t("myApplications.title")}</span>
+          </DropdownMenuItem>
+
+          <DropdownMenuItem
+            onClick={() => router.push("/profile/published")}
+            className="cursor-pointer py-3"
+          >
+            <BookOpen className="mr-3 h-5 w-5" />
+            <span className="text-base font-medium">{t("profile.published")}</span>
           </DropdownMenuItem>
 
           <DropdownMenuItem
@@ -174,13 +173,6 @@ export const UserProfileDropdown = () => {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-
-      {/* Submission Guideline Modal */}
-      <SubmissionGuidelineModal
-        isOpen={guidelineModalOpen}
-        onClose={() => setGuidelineModalOpen(false)}
-        onConfirm={handleGuidelineConfirm}
-      />
 
       {/* Logout Confirmation Modal */}
       <LogoutConfirmationModal open={logoutModalOpen} onOpenChange={setLogoutModalOpen} />

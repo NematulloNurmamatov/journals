@@ -2,7 +2,7 @@
   "common": {
     "login": "Войти",
     "logout": "Выйти",
-    "profile": "Профиль",
+    "profile": "Мой профиль",
     "save": "Сохранить",
     "cancel": "Отмена",
     "edit": "Редактировать",
@@ -125,7 +125,8 @@
       "noOrganizations": "Организации не найдены",
       "positionLabel": "Должность",
       "positionPlaceholder": "Введите должность"
-    }
+    },
+    "published": "Опубликованные"
   },
   "error": {
     "title": "Произошла ошибка",

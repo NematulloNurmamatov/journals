@@ -1,5 +1,6 @@
 'use client';
 
+import { Loader2 } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { LanguageSwitcher, ThemeColorPicker, UserProfileDropdown } from '@/components/shared';
 import { LoginButton } from '@/components/auth/LoginButton';
@@ -7,7 +8,7 @@ import { HeaderContact } from './HeaderContact';
 import { SocialLinks } from './SocialLinks';
 
 export function HeaderTopBar() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isLoading } = useAuth();
 
   return (
     <div className="hidden md:block border-b">
@@ -25,7 +26,11 @@ export function HeaderTopBar() {
               iconClassName="text-primary"
               className="font-ibm-sans text-[16px] leading-5.5"
             />
-            {isAuthenticated ? (
+            {isLoading ? (
+              <div className="flex h-10 w-28 items-center justify-center">
+                <Loader2 className="h-5 w-5 animate-spin text-zinc-400" />
+              </div>
+            ) : isAuthenticated ? (
               <UserProfileDropdown />
             ) : (
               <LoginButton />

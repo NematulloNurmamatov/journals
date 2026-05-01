@@ -2,7 +2,7 @@
   "common": {
     "login": "Tizimga kirish",
     "logout": "Chiqish",
-    "profile": "Profil",
+    "profile": "Profilim",
     "save": "Saqlash",
     "cancel": "Bekor qilish",
     "edit": "Tahrirlash",
@@ -125,7 +125,8 @@
       "noOrganizations": "Tashkilotlar topilmadi",
       "positionLabel": "Lavozim",
       "positionPlaceholder": "Lavozimni kiriting"
-    }
+    },
+    "published": "Chop etilganlar"
   },
   "error": {
     "title": "Xatolik yuz berdi",

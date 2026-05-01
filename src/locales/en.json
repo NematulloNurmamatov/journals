@@ -2,7 +2,7 @@
   "common": {
     "login": "Login",
     "logout": "Logout",
-    "profile": "Profile",
+    "profile": "My Profile",
     "save": "Save",
     "cancel": "Cancel",
     "edit": "Edit",
@@ -125,7 +125,8 @@
       "noOrganizations": "Organizations not found",
       "positionLabel": "Position",
       "positionPlaceholder": "Enter position"
-    }
+    },
+    "published": "Published Articles"
   },
   "error": {
     "title": "Something went wrong",

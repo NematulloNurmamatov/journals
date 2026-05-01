@@ -2,6 +2,8 @@
 
 import Image from "next/image";
 import scopusLogo from "@/assets/image/scopus.png";
+import wosLogo from "@/assets/image/wos.png";
+import etaqrizLogo from "@/assets/image/taqriz.png";
 
 export const ExternalMetricsGrid = () => {
   return (
@@ -20,7 +22,7 @@ export const ExternalMetricsGrid = () => {
       {/* WoS H-index */}
       <div className="flex items-center border bg-white">
         <div className="relative h-25 w-25">
-          <Image src={scopusLogo} alt="Scopus" fill className="object-contain" />
+          <Image src={wosLogo} alt="WoS" fill className="object-contain" />
         </div>
         <div className="space-1">
           <p className="text-brand text-2xl font-normal">0</p>
@@ -31,7 +33,7 @@ export const ExternalMetricsGrid = () => {
       {/* E-Taqriz Rating */}
       <div className="flex items-center border bg-white">
         <div className="relative h-25 w-25">
-          <Image src={scopusLogo} alt="Scopus" fill className="object-contain" />
+          <Image src={etaqrizLogo} alt="E-Taqriz" fill className="object-contain" />
         </div>
         <div className="space-1">
           <p className="text-brand text-2xl font-normal">0</p>
@@ -42,7 +44,7 @@ export const ExternalMetricsGrid = () => {
       {/* Reviews Given */}
       <div className="flex items-center border bg-white">
         <div className="relative h-25 w-25">
-          <Image src={scopusLogo} alt="Scopus" fill className="object-contain" />
+          <Image src={etaqrizLogo} alt="Reviews Given" fill className="object-contain" />
         </div>
         <div className="space-1">
           <p className="text-brand text-2xl font-normal">0</p>

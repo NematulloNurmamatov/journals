@@ -47,6 +47,7 @@ export const articleService = {
   getMyApplications: async (params?: {
     page?: number;
     page_size?: number;
+    journal_id?: number;
   }): Promise<MyApplicationsResponse> => {
     const response = await apiClient.get<MyApplicationsResponse>(url.myApplications, {
       params,

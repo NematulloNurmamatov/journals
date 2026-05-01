@@ -9,12 +9,19 @@ import TableComponent from "@/components/table/TableComponent";
 import { useColumns } from "./components";
 import { useMyApplications } from "@/lib/api/hooks";
 import { useTranslation } from "@/contexts/TranslationContext";
+import { useAppSelector } from "@/redux";
+import { getJournalId } from "@/redux/selectors/useJournalSelector";
+
 export function MyApplications() {
   const router = useRouter();
   const { locale, t } = useTranslation();
+  const journalId = useAppSelector(getJournalId);
   const [params, setParams] = useState({ page: 1, page_size: 10 });
 
-  const { data, isLoading } = useMyApplications(params);
+  const { data, isLoading } = useMyApplications({
+    ...params,
+    journal_id: journalId || undefined,
+  });
 
   const pagination = {
     page: params.page,

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { User as UserIcon } from "lucide-react";
+import { User as UserIcon, Copy, Check } from "lucide-react";
 import { JournalDetail, ChiefEditor } from "@/types";
 import { useChiefEditor, useSecretary } from "@/lib/api/hooks/useJournal";
 import { useTranslation } from "@/contexts/TranslationContext";
@@ -14,6 +14,14 @@ interface PersonCardProps {
 
 function PersonCard({ person }: PersonCardProps) {
   const [imgError, setImgError] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    navigator.clipboard.writeText(person.science_id);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
 
   // Use same URL logic as UserProfileDropdown
   const photo = person.photo;
@@ -21,7 +29,7 @@ function PersonCard({ person }: PersonCardProps) {
 
   return (
     <div className="group flex items-center gap-4 py-3">
-      <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden border border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-800/50">
+      <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden border border-zinc-200 bg-zinc-50">
         {avatarUrl && !imgError ? (
           <Image
             src={avatarUrl}
@@ -35,20 +43,24 @@ function PersonCard({ person }: PersonCardProps) {
         )}
       </div>
       <div className="flex flex-col">
-        <h3 className="font-ibm-sans text-[17px] leading-tight font-semibold text-zinc-900 dark:text-zinc-100">
+        <h3 className="font-ibm-sans text-[17px] leading-tight font-semibold text-zinc-900">
           {person.full_name}
         </h3>
-        <p className="font-ibm-sans mt-1 text-sm text-zinc-500 dark:text-zinc-400">
-          ScienceID:{" "}
-          <a
-            href={`https://scienceweb.uz/profile/${person.science_id}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-primary font-medium hover:underline"
+        <div className="font-ibm-sans mt-1 flex items-center gap-1.5 text-sm text-zinc-500">
+          <span>ScienceID:</span>
+          <span className="text-primary font-medium">{person.science_id}</span>
+          <button
+            onClick={handleCopy}
+            className="hover:text-primary transition-colors focus:outline-none"
+            title="Copy ScienceID"
           >
-            {person.science_id}
-          </a>
-        </p>
+            {copied ? (
+              <Check size={14} className="text-emerald-500" />
+            ) : (
+              <Copy size={14} className="text-zinc-400 hover:text-zinc-600" />
+            )}
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -65,8 +77,8 @@ export function EditorialBoard({ journal }: EditorialBoardProps) {
   const { data: chiefEditorData, isLoading: isChiefLoading } = useChiefEditor(journalId);
   const { data: secretaryData, isLoading: isSecretaryLoading } = useSecretary(journalId);
 
-  const chiefEditor = chiefEditorData?.data?.[0];
-  const secretary = secretaryData?.data?.[0];
+  const chiefEditor = chiefEditorData?.data;
+  const secretary = secretaryData?.data;
 
   if (isChiefLoading || isSecretaryLoading) {
     return (
@@ -90,7 +102,9 @@ export function EditorialBoard({ journal }: EditorialBoardProps) {
           <h2 className="font-ibm-sans mb-4 text-[22px] font-semibold text-zinc-900 dark:text-zinc-100">
             {t("journal.editorial.chiefEditor")}
           </h2>
-          <PersonCard person={chiefEditor} />
+          {chiefEditor.map((person) => (
+            <PersonCard key={person.id} person={person} />
+          ))}
         </section>
       )}
 
@@ -99,7 +113,9 @@ export function EditorialBoard({ journal }: EditorialBoardProps) {
           <h2 className="font-ibm-sans mb-4 text-[22px] font-semibold text-zinc-900 dark:text-zinc-100">
             {t("journal.editorial.secretary")}
           </h2>
-          <PersonCard person={secretary} />
+          {secretary.map((person) => (
+            <PersonCard key={person.id} person={person} />
+          ))}
         </section>
       )}
 

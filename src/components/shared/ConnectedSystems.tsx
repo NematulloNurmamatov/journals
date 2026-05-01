@@ -28,11 +28,15 @@ const INDEXING_LOGOS: Record<string, { name: string; logo: StaticImageData }> = 
   orcid: { name: "ORCID", logo: OrcidLogo },
 };
 
-const SLIB_ITEM = { name: "SLIB.UZ", href: "https://slib.uz/", logo: SlibLogo };
-
 export function ConnectedSystems() {
   const journal = useAppSelector(getJournalDetail);
   const indexing = journal?.indexing || [];
+
+  const slibItem = {
+    name: "SLIB.UZ",
+    href: journal?.id ? `https://slib.uz/journal/${journal.id}` : "https://slib.uz/",
+    logo: SlibLogo,
+  };
 
   const matched = indexing
     .map((item) => {
@@ -43,7 +47,7 @@ export function ConnectedSystems() {
     })
     .filter((item): item is { name: string; logo: StaticImageData; href: string } => item !== null);
 
-  const items = [SLIB_ITEM, ...matched];
+  const items = [slibItem, ...matched];
 
   return (
     <div className="space-y-3">

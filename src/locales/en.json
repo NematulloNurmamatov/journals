@@ -162,7 +162,10 @@
     }
   },
   "articles": {
-    "mostReadTitle": "Most Read Articles",
+    "mostReadTitle": "Most read articles",
+    "mostReadEmptyTitle": "No articles found",
+    "mostReadEmptyDesc": "There are no most read articles available at the moment.",
+    "viewAllArticles": "All articles",
     "submitButton": "Submit Article",
     "errorLoading": "An error occurred while loading data",
     "searchPlaceholder": "Search by article title...",

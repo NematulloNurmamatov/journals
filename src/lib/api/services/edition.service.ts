@@ -5,10 +5,12 @@ import {
   EditionDetailResponse,
   EditionListParams,
   EditionListResponse,
+  EditionListByYearResponse,
 } from "@/types";
 
 const url = {
   list: (journalId: number) => `/edition/${journalId}/list`,
+  listByYear: (journalId: number) => `/edition/${journalId}/list-by-year`,
   detail: (id: number) => `/edition/${id}/detail`,
   articles: "/edition/articles",
 };
@@ -19,6 +21,15 @@ export const editionService = {
     params?: EditionListParams,
   ): Promise<EditionListResponse> => {
     const response = await apiClient.get<EditionListResponse>(url.list(journalId), {
+      params,
+    });
+    return response.data;
+  },
+  getEditionsByYear: async (
+    journalId: number,
+    params?: EditionListParams,
+  ): Promise<EditionListByYearResponse> => {
+    const response = await apiClient.get<EditionListByYearResponse>(url.listByYear(journalId), {
       params,
     });
     return response.data;

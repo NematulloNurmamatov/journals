@@ -52,3 +52,18 @@ export interface EditionListResponse {
     items: Edition[];
   };
 }
+
+export interface EditionYearGroup {
+  year: number;
+  editions: Edition[];
+}
+
+export interface EditionListByYearResponse {
+  status: number;
+  data: {
+    years: EditionYearGroup[];
+    total: number;
+    page: number;
+    per_page: number;
+  };
+}

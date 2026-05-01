@@ -177,18 +177,16 @@ export function ReviewsSection({ journal }: ReviewsSectionProps) {
 
   return (
     <section>
-      {reviewsTotal > 0 && (
-        <SectionHeader
-          title={t("articles.reviews.title")}
-          buttonText={t("articles.reviews.viewAll")}
-          onButtonClick={handleOpenDrawer}
-          rightIcon={<ArrowRight size={20} />}
-        />
-      )}
+      <SectionHeader
+        title={t("articles.reviews.title")}
+        buttonText={reviewsTotal > 0 ? t("articles.reviews.viewAll") : undefined}
+        onButtonClick={reviewsTotal > 0 ? handleOpenDrawer : undefined}
+        rightIcon={<ArrowRight size={20} />}
+      />
 
       {isPreviewLoading ? (
         renderInfoMessage("articles.reviews.loading")
-      ) : previewReviews.length > 0 ? (
+      ) : (
         <div className="mb-6 grid grid-cols-1 gap-8 lg:grid-cols-3">
           {/* Rating Summary (Right side) */}
           <div className="bg-white p-4 lg:col-span-1">
@@ -200,43 +198,51 @@ export function ReviewsSection({ journal }: ReviewsSectionProps) {
           </div>
           {/* Carousel (Left side) */}
           <div className="min-w-0 lg:col-span-2">
-            <div className="group relative md:px-2">
-              <button
-                onClick={() => carouselRef.current?.prev()}
-                className="absolute top-1/2 -left-1 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 opacity-0 shadow-sm transition-all group-hover:opacity-100 hover:bg-zinc-50 sm:-left-2 sm:flex"
-              >
-                <ChevronLeft size={20} />
-              </button>
+            {previewReviews.length > 0 ? (
+              <div className="group relative md:px-2">
+                {previewReviews.length > 2 && (
+                  <button
+                    onClick={() => carouselRef.current?.prev()}
+                    className="absolute top-1/2 -left-1 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 opacity-0 shadow-sm transition-all group-hover:opacity-100 hover:bg-zinc-50 sm:-left-2 sm:flex"
+                  >
+                    <ChevronLeft size={20} />
+                  </button>
+                )}
 
-              <Carousel
-                ref={carouselRef}
-                dots={true}
-                infinite={previewReviews.length > 3}
-                draggable={true}
-                swipe={true}
-                slidesToShow={2}
-                slidesToScroll={1}
-                responsive={[
-                  {
-                    breakpoint: 768,
-                    settings: { slidesToShow: 1, dots: true },
-                  },
-                ]}
-              >
-                {previewReviews.map((review) => renderReview(review, true))}
-              </Carousel>
+                <Carousel
+                  ref={carouselRef}
+                  dots={true}
+                  infinite={previewReviews.length > 3}
+                  draggable={true}
+                  swipe={true}
+                  slidesToShow={2}
+                  slidesToScroll={1}
+                  responsive={[
+                    {
+                      breakpoint: 768,
+                      settings: { slidesToShow: 1, dots: true },
+                    },
+                  ]}
+                >
+                  {previewReviews.map((review) => renderReview(review, true))}
+                </Carousel>
 
-              <button
-                onClick={() => carouselRef.current?.next()}
-                className="absolute top-1/2 -right-1 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 opacity-0 shadow-sm transition-all group-hover:opacity-100 hover:bg-zinc-50 sm:-right-2 sm:flex"
-              >
-                <ChevronRight size={20} />
-              </button>
-            </div>
+                {previewReviews.length > 2 && (
+                  <button
+                    onClick={() => carouselRef.current?.next()}
+                    className="absolute top-1/2 -right-1 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 opacity-0 shadow-sm transition-all group-hover:opacity-100 hover:bg-zinc-50 sm:-right-2 sm:flex"
+                  >
+                    <ChevronRight size={20} />
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="flex h-full items-center justify-center rounded-xl border-2 border-dashed border-zinc-100 bg-zinc-50/30 p-8">
+                {renderInfoMessage("articles.reviews.noReviews")}
+              </div>
+            )}
           </div>
         </div>
-      ) : (
-        renderInfoMessage("articles.reviews.noReviews")
       )}
 
       <Drawer

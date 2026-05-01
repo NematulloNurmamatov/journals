@@ -15,7 +15,7 @@ export async function setAuthCookies(accessToken: string, refreshToken: string) 
 
   cookieStore.set(ACCESS_TOKEN_COOKIE, accessToken, {
     ...COOKIE_OPTIONS,
-    maxAge: 60 * 30, // 30 minutes
+    maxAge: 60 * 60 * 24 * 7, // 1 week
   });
 
   cookieStore.set(REFRESH_TOKEN_COOKIE, refreshToken, {

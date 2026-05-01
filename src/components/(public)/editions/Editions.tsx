@@ -4,23 +4,12 @@ import { useEffect, useState } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { Search } from "lucide-react";
 import { PageBanner, HeroTitle, EmptyState, Skeleton, FilePreviewModal } from "@/components/shared";
-import { useEditions } from "@/lib/api/hooks";
+import { useEditionsByYear } from "@/lib/api/hooks";
 import { useAppSelector } from "@/redux";
 import { getJournalId } from "@/redux/selectors/useJournalSelector";
 import { Edition } from "@/types";
-import { yearFormat } from "@/utils/dateFormats";
 import EditionCard from "./EditionCard";
 import { Pagination } from "../articles/components/Pagination";
-
-const groupByYear = (items: Edition[]) => {
-  const groups = new Map<string, Edition[]>();
-  items.forEach((edition) => {
-    const year = edition.published_at ? yearFormat(edition.published_at) : "—";
-    if (!groups.has(year)) groups.set(year, []);
-    groups.get(year)!.push(edition);
-  });
-  return Array.from(groups.entries()).sort(([a], [b]) => b.localeCompare(a));
-};
 
 const PAGE_SIZE = 8;
 
@@ -78,15 +67,15 @@ const Editions = () => {
     data: response,
     isLoading,
     isError,
-  } = useEditions(journalId || undefined, {
+  } = useEditionsByYear(journalId || undefined, {
     page,
     page_size: PAGE_SIZE,
     search: debouncedSearch || undefined,
   });
 
-  const editions = response?.data?.items || [];
+  const yearGroups = response?.data?.years || [];
   const totalItems = response?.data?.total || 0;
-  const totalPages = Math.ceil(totalItems / PAGE_SIZE);
+  const totalPages = Math.ceil(totalItems / (response?.data?.per_page || PAGE_SIZE));
 
   const handleViewFile = (edition: Edition) => {
     if (!edition.file) return;
@@ -136,22 +125,22 @@ const Editions = () => {
               description="Ma'lumotlarni yuklashda muammo yuzaga keldi. Iltimos, qayta urinib ko'ring."
               className="border border-zinc-100 bg-white dark:border-zinc-800 dark:bg-zinc-900"
             />
-          ) : editions.length > 0 ? (
+          ) : yearGroups.length > 0 ? (
             <>
               <div className="flex flex-col gap-8">
-                {groupByYear(editions).map(([year, items]) => (
-                  <section key={year}>
+                {yearGroups.map((group) => (
+                  <section key={group.year}>
                     <div className="mb-4 flex items-center gap-3">
                       <h2 className="font-ibm-sans text-brand text-lg font-bold sm:text-xl dark:text-teal-400">
-                        {year}
+                        {group.year}
                       </h2>
                       <div className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
                       <span className="font-ibm-sans text-xs text-zinc-500 dark:text-zinc-400">
-                        {items.length} ta
+                        {group.editions.length} ta
                       </span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6 lg:gap-4">
-                      {items.map((edition) => (
+                      {group.editions.map((edition) => (
                         <EditionCard
                           key={edition.id}
                           edition={edition}

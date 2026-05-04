@@ -12,13 +12,15 @@ import PageLoading from "@/components/shared/PageLoading";
 import { useNotificationListQuery } from "@/lib/api/hooks";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { mapApiNotificationToUi } from "@/lib/notification/mapApiNotification";
+import type { NotificationApiItem } from "@/types/notification-api";
+import type { Notification } from "@/types/notification-ui";
 
 const DEFAULT_PAGE_SIZE = 10;
 
 export function NotificationsView() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE);
   const [detailId, setDetailId] = useState<number | null>(null);
@@ -30,7 +32,7 @@ export function NotificationsView() {
 
   const notifications = useMemo(() => {
     const items = data?.items ?? [];
-    return items.map((item) => mapApiNotificationToUi(item, locale));
+    return items.map((item: NotificationApiItem) => mapApiNotificationToUi(item, locale));
   }, [data?.items, locale]);
 
   const total = data?.total ?? 0;
@@ -84,14 +86,14 @@ export function NotificationsView() {
       {isError && (
         <div className="rounded-xl border border-red-200 bg-red-50/80 px-4 py-8 text-center dark:border-red-900/50 dark:bg-red-950/30">
           <p className="text-sm text-red-700 dark:text-red-300">
-            Bildirishnomalarni yuklab bo&apos;lmadi. Internet aloqasini tekshiring.
+            {t("notifications.errorLoading")}
           </p>
           <button
             type="button"
             onClick={() => void refetch()}
             className="text-primary mt-3 text-sm font-medium underline"
           >
-            Qayta urinish
+            {t("notifications.retry")}
           </button>
         </div>
       )}
@@ -101,13 +103,13 @@ export function NotificationsView() {
           {isFetching && !isPending && (
             <div className="absolute top-0 right-0 z-10 flex items-center gap-2 rounded-lg bg-white/90 px-2 py-1 text-[11px] text-zinc-500 shadow-sm dark:bg-zinc-900/90 dark:text-zinc-400">
               <span className="border-primary h-3 w-3 animate-spin rounded-full border-2 border-t-transparent" />
-              Yangilanmoqda
+              {t("notifications.updating")}
             </div>
           )}
 
           <div className="grid grid-cols-1 gap-3 md:gap-4">
             {showList &&
-              notifications.map((notification) => (
+              notifications.map((notification: Notification) => (
                 <NotificationItem
                   key={notification.id}
                   notification={notification}
@@ -135,7 +137,7 @@ export function NotificationsView() {
       <Modal
         title={
           <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
-            Bildirishnoma
+            {t("notifications.detailTitle")}
           </span>
         }
         open={detailId !== null}

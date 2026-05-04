@@ -471,5 +471,30 @@
       "rating": "Rating",
       "academicTitle": "Academic Title"
     }
+  },
+  "notifications": {
+    "errorLoading": "Failed to load notifications. Check your internet connection.",
+    "retry": "Retry",
+    "updating": "Updating",
+    "detailTitle": "Notification",
+    "pageTitle": "Notifications",
+    "comingSoon": "Coming soon",
+    "markAllAsRead": "Mark all as read",
+    "clear": "Clear",
+    "unread": "Unread",
+    "details": "Details",
+    "new": "New",
+    "emptyTitle": "No notifications",
+    "emptyDesc": "You don't have any notifications yet. New messages will appear here.",
+    "loading": "Loading...",
+    "detailError": "Failed to load detail.",
+    "notFound": "Notification not found.",
+    "goToApp": "Go to application →",
+    "refresh": "Refresh",
+    "refreshList": "Refresh list",
+    "untilApi": "Until Server API is added",
+    "loadError": "An error occurred while loading.",
+    "emptyDescShort": "New messages will appear here",
+    "viewAll": "View all"
   }
 }

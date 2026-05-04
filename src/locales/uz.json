@@ -471,5 +471,30 @@
       "rating": "Reyting",
       "academicTitle": "Unvoni"
     }
+  },
+  "notifications": {
+    "errorLoading": "Bildirishnomalarni yuklab bo'lmadi. Internet aloqasini tekshiring.",
+    "retry": "Qayta urinish",
+    "updating": "Yangilanmoqda",
+    "detailTitle": "Bildirishnoma",
+    "pageTitle": "Bildirishnomalar",
+    "comingSoon": "Tez orada",
+    "markAllAsRead": "Hammasini o'qilgan",
+    "clear": "Tozalash",
+    "unread": "O'qilmagan",
+    "details": "Tafsilotlar",
+    "new": "Yangi",
+    "emptyTitle": "Hech qanday bildirishnoma yo'q",
+    "emptyDesc": "Hozircha sizda bildirishnomalar mavjud emas. Yangi xabarlar kelganda shu yerda ko'rinadi.",
+    "loading": "Yuklanmoqda...",
+    "detailError": "Tafsilotni yuklab bo'lmadi.",
+    "notFound": "Bildirishnoma topilmadi.",
+    "goToApp": "Arizaga o'tish →",
+    "refresh": "Yangilash",
+    "refreshList": "Ro'yxatni yangilash",
+    "untilApi": "Server API qo'shilguncha",
+    "loadError": "Yuklashda xatolik yuz berdi.",
+    "emptyDescShort": "Yangi xabarlar shu yerda ko'rinadi",
+    "viewAll": "Barchasini ko'rish"
   }
 }

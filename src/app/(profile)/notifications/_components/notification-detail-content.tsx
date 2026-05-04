@@ -27,7 +27,7 @@ function statusDotClass(variant: NotificationStatusVariant) {
 }
 
 export function NotificationDetailContent({ notificationId }: NotificationDetailContentProps) {
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
   const { data, isPending, isError, refetch } = useNotificationDetailQuery(notificationId);
 
   const ui = useMemo(() => (data ? mapApiNotificationToUi(data, locale) : null), [data, locale]);
@@ -36,7 +36,7 @@ export function NotificationDetailContent({ notificationId }: NotificationDetail
     return (
       <div className="px-1 py-8 text-center">
         <div className="border-primary mx-auto mb-3 h-8 w-8 animate-spin rounded-full border-2 border-t-transparent" />
-        <p className="text-sm text-zinc-500 dark:text-zinc-400">Yuklanmoqda...</p>
+        <p className="text-sm text-zinc-500 dark:text-zinc-400">{t("notifications.loading")}</p>
       </div>
     );
   }
@@ -44,13 +44,13 @@ export function NotificationDetailContent({ notificationId }: NotificationDetail
   if (isError) {
     return (
       <div className="px-1 py-8 text-center">
-        <p className="text-sm text-red-600 dark:text-red-400">Tafsilotni yuklab bo&apos;lmadi.</p>
+        <p className="text-sm text-red-600 dark:text-red-400">{t("notifications.detailError")}</p>
         <button
           type="button"
           onClick={() => void refetch()}
           className="text-primary mt-2 text-sm font-medium underline"
         >
-          Qayta urinish
+          {t("notifications.retry")}
         </button>
       </div>
     );
@@ -59,7 +59,7 @@ export function NotificationDetailContent({ notificationId }: NotificationDetail
   if (!ui || !data) {
     return (
       <div className="px-1 py-8 text-center text-sm text-zinc-500 dark:text-zinc-400">
-        Bildirishnoma topilmadi.
+        {t("notifications.notFound")}
       </div>
     );
   }
@@ -92,7 +92,7 @@ export function NotificationDetailContent({ notificationId }: NotificationDetail
             href={`/my-applications/${ui.applicationId}`}
             className="text-primary w-fit text-sm font-medium hover:underline"
           >
-            Arizaga o‘tish →
+            {t("notifications.goToApp")}
           </Link>
         )}
       </div>

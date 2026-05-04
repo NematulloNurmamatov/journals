@@ -70,11 +70,14 @@ export const FilePreviewModal = ({
     }
 
     const name = getDisplayFileNameFromFileInput(file);
-    const ext = getExtensionLower(name);
+    let ext = getExtensionLower(name);
+    if (!ext && titleOverride) {
+      ext = getExtensionLower(titleOverride);
+    }
     const pdf = ext === "pdf";
 
     return { displayName: name, isPDF: pdf, blobUrl: blob, fullUrl: full };
-  }, [file]);
+  }, [file, titleOverride]);
 
   const modalTitle = titleOverride?.trim() || displayName || "Fayl";
 

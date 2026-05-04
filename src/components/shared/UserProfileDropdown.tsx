@@ -62,12 +62,12 @@ const UserProfileTrigger = ({
           {fullName.split(" ").slice(0, 2).join(" ") || fullName}
         </span>
         <span className="mt-0.5 text-xs text-zinc-500">
-          ScienceID: <span className="text-primary">{scienceId}</span>
+          ScienceID: <span className="text-brand">{scienceId}</span>
         </span>
       </div>
       {showChevron && (
         <ChevronDown
-          className={`text-primary ml-2 h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+          className={`text-brand ml-2 h-4 w-4 transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
         />
       )}
     </div>
@@ -135,7 +135,7 @@ export const UserProfileDropdown = () => {
                 {fullName}
               </h3>
               <p className="text-xs text-gray-500">
-                ScienceID: <span className="text-primary font-medium">{scienceId}</span>
+                ScienceID: <span className="text-brand font-medium">{scienceId}</span>
               </p>
             </div>
           </div>

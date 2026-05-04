@@ -23,7 +23,7 @@ export function HeaderTopBar() {
             </div>
             {/* <ThemeColorPicker /> */}
             <LanguageSwitcher
-              iconClassName="text-primary"
+              iconClassName="text-brand"
               className="font-ibm-sans text-[16px] leading-5.5"
             />
             {isLoading ? (

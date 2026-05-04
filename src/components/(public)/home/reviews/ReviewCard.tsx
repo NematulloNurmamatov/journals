@@ -58,7 +58,7 @@ export function ReviewCard({
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-start justify-between gap-2 sm:items-center">
-                <p className="font-ibm-sans text-primary dark:text-primary text-[16px] leading-[22px] font-normal tracking-normal sm:text-[20px] sm:leading-[28px]">
+                <p className="font-ibm-sans text-brand text-[16px] leading-5.5 font-normal tracking-normal sm:text-[20px] sm:leading-7">
                   {formatUserName(userName)}
                 </p>
               </div>
@@ -84,7 +84,7 @@ export function ReviewCard({
             </div>
           </div>
 
-          <p className="font-ibm-sans mt-2 line-clamp-1 text-[14px] leading-[22px] font-normal tracking-normal text-zinc-500 sm:text-[16px] sm:leading-[25px] md:text-[18px] md:leading-[28px] dark:text-zinc-400">
+          <p className="font-ibm-sans mt-2 line-clamp-1 text-[14px] leading-5.5 font-normal tracking-normal text-zinc-500 sm:text-[16px] sm:leading-6.25 md:text-[18px] md:leading-7 dark:text-zinc-400">
             {text}
           </p>
 

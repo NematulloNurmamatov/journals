@@ -33,7 +33,7 @@ export function ProfilePageTitle({ title, className, showBackButton }: ProfilePa
           <ArrowLeft className="h-5 w-5 text-zinc-600" />
         </div>
       )}
-      <h1 className={cn("text-primary text-xl font-normal md:text-[28px]", className)}>{title}</h1>
+      <h1 className={cn("text-brand text-xl font-normal md:text-[28px]", className)}>{title}</h1>
     </div>
   );
 }

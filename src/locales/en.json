@@ -11,11 +11,95 @@
     "loading": "Loading...",
     "or": "or",
     "noData": "Information not available",
-    "note": "Note"
+    "note": "Note",
+    "readMore": "Read More",
+    "readLess": "Read Less"
+  },
+  "alerts": {
+    "finalStage": {
+      "complaint": "Submit a complaint",
+      "pending": {
+        "title": "Final stage in progress",
+        "descBefore": "Your application is currently in the ",
+        "descHighlight": "final stage",
+        "descMiddle": ". If the journal does not respond within the specified timeframe, you can contact us via the ",
+        "descAfter": " button."
+      },
+      "completed": {
+        "title": "Final stage completed successfully",
+        "congrats": "Congratulations! Your article publishing process is complete or final approval has been received. You can access the article or additional materials via the links below.",
+        "article": "Article",
+        "view": "View",
+        "roiFile": "ROI file",
+        "open": "Open"
+      },
+      "rejected": {
+        "title": "Rejected at final stage",
+        "descBefore": "Your application was rejected at the ",
+        "descHighlight": "final stage",
+        "descAfter": ". If necessary, you can contact support via ",
+        "descAfterLink": ".",
+        "reason": "Reason",
+        "edit": "Edit Application"
+      }
+    },
+    "review": {
+      "pending": {
+        "title": "Review stage in progress",
+        "descBefore": "Your article is currently in the ",
+        "descHighlight": "review stage",
+        "descAfter": ". You will be notified about the next stage after the reviewers' conclusion."
+      },
+      "rejected": {
+        "title": "Rejected at review stage",
+        "descBefore": "Your article was rejected at the ",
+        "descHighlight": "review stage",
+        "descAfter": ". You can update the application in accordance with the requirements and recommendations.",
+        "edit": "Edit Application"
+      },
+      "completed": {
+        "title": "Review stage completed successfully",
+        "desc": "The review process has been completed positively. Subsequent stages (e.g., payment or publication) will continue in accordance with the journal's procedures."
+      }
+    },
+    "technicalReview": {
+      "complaint": "Submit a complaint",
+      "pending": {
+        "title": "Technical review in progress",
+        "descBefore": "Your application is currently in the ",
+        "descHighlight": "technical review stage",
+        "descMiddle": ". This process usually takes 3-5 working days. If the journal does not review your application within this timeframe, you can contact us via the ",
+        "descMiddle2": " button for the reason \"application not reviewed\". We will certainly review your request."
+      },
+      "rejected": {
+        "title": "Rejected at technical review stage",
+        "descBefore": "Your application was rejected at the ",
+        "descHighlight": "technical review stage",
+        "descAfter": ". You can update the application in accordance with the requirements and recommendations.",
+        "reason": "Reason",
+        "edit": "Edit Application"
+      },
+      "completed": {
+        "title": "Confirmed at technical review stage",
+        "desc": "Technical review has been completed positively. Subsequent stages (e.g., review) will continue in accordance with the journal's procedures."
+      }
+    }
+  },
+  "header": {
+    "nav": {
+      "home": "Home",
+      "articles": "Articles",
+      "editions": "Editions",
+      "authors": "Authors",
+      "news": "News"
+    },
+    "submitArticle": "Submit Article",
+    "search": "Search (Ctrl+K)"
   },
   "footer": {
     "about": "About the journal",
     "pages": "Pages",
+    "socials": "Social Networks",
     "usefulLinks": "Useful links",
     "address": "Address",
     "phone": "Phone",
@@ -125,6 +209,59 @@
       "noOrganizations": "Organizations not found",
       "positionLabel": "Position",
       "positionPlaceholder": "Enter position"
+    },
+    "dashboard": {
+      "chart": {
+        "title": "Article Statistics",
+        "yearly": "By Years",
+        "monthly": "By Months",
+        "articles": "Articles",
+        "applications": "Applications",
+        "m1": "Jan",
+        "m2": "Feb",
+        "m3": "Mar",
+        "m4": "Apr",
+        "m5": "May",
+        "m6": "Jun",
+        "m7": "Jul",
+        "m8": "Aug",
+        "m9": "Sep",
+        "m10": "Oct",
+        "m11": "Nov",
+        "m12": "Dec"
+      },
+      "info": {
+        "title": "Note",
+        "description": "Please fill in your profile information completely and accurately.",
+        "workplaceLabel": "Workplace",
+        "workplaceDescription": "Your workplace (Position) or educational institution (Bachelor, Master, Independent Researcher, PhD, DSc, etc.)",
+        "hindexLabel": "H-index",
+        "hindexDescription": "Your H-index indicators in Scopus and Web of Science",
+        "footer": "Providing accurate information ensures the precision of ratings and recommendations in the system."
+      },
+      "overallStats": {
+        "citations": "Citation count",
+        "publications": "Publications",
+        "views": "Views",
+        "ratings": "Article ratings",
+        "engagement": "Engagement",
+        "hindex": "H-index (UzSCI)"
+      },
+      "externalMetrics": {
+        "scopusHIndex": "Scopus H-index",
+        "wosHIndex": "WoS H-index",
+        "totalArticles": "Total Articles",
+        "articlesInProgress": "Articles in Progress",
+        "etaqrizRating": "E-Taqriz Rating",
+        "reviewsGiven": "Number of Reviews Given"
+      }
+    },
+    "sidebar": {
+      "dashboard": "Dashboard",
+      "personalInfo": "Personal Information",
+      "myApplications": "My Applications",
+      "published": "Published Articles",
+      "logout": "Logout"
     },
     "published": "Published Articles"
   },

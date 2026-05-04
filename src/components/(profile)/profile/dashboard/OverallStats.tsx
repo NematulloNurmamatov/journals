@@ -2,8 +2,11 @@
 
 import { BarChart3, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 export const OverallStats = () => {
+  const { t } = useTranslation();
+
   return (
     <div className="flex flex-col justify-between border bg-white p-5 lg:col-span-4">
       <div className="mb-2.5 space-y-2.5">
@@ -15,11 +18,11 @@ export const OverallStats = () => {
         </div>
 
         <div className="text-brand text-base">
-          <p>Iqtiboslar soni (Citation count)</p>
-          <p>Maqolalar soni (Publications)</p>
-          <p>Ko'rishlar soni (Views)</p>
-          <p>Reytinglar (Article ratings)</p>
-          <p>Faollik ko'rsatkichi (Engagement)</p>
+          <p>{t("profile.dashboard.overallStats.citations")}</p>
+          <p>{t("profile.dashboard.overallStats.publications")}</p>
+          <p>{t("profile.dashboard.overallStats.views")}</p>
+          <p>{t("profile.dashboard.overallStats.ratings")}</p>
+          <p>{t("profile.dashboard.overallStats.engagement")}</p>
         </div>
       </div>
 
@@ -28,7 +31,7 @@ export const OverallStats = () => {
           href="#"
           className="flex items-center gap-1 text-base font-medium text-blue-600 hover:text-blue-700"
         >
-          H-index (UzSCI) <ArrowRight className="h-5 w-5" />
+          {t("profile.dashboard.overallStats.hindex")} <ArrowRight className="h-5 w-5" />
         </Link>
       </div>
     </div>

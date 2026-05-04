@@ -73,7 +73,7 @@ export function FooterNav() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-8">
                 <div className="flex flex-col gap-4">
                     <h3 className={STYLES.sectionTitle}> {isLoading ? <span className="inline-block w-full h-12 bg-white/5 rounded animate-pulse" /> : journalName}</h3>
-                    <h3 className={STYLES.sectionTitle}> Ijtimoiy tarmoqlar</h3>
+                    <h3 className={STYLES.sectionTitle}>{t('footer.socials')}</h3>
                    
                     {activeSocials.length > 0 && (
                         <div className="flex items-center gap-2.5 mt-2">

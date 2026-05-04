@@ -16,6 +16,7 @@ import { GradientButton } from "@/components/ui";
 import { useCreateOrganizationQuery, useOrganizationQuery } from "@/lib/api/hooks/useOrganization";
 import { useUserProfile } from "@/lib/api/hooks/useUser";
 import { useTranslation } from "@/contexts/TranslationContext";
+import { Organization } from "@/types";
 
 import { OrganizationItem } from "./OrganizationItem";
 
@@ -125,7 +126,7 @@ export function WorkplaceDialog({
             onScroll={handleScroll}
             className="custom-scrollbar max-h-[350px] space-y-1 overflow-y-auto pr-2"
           >
-            {organizations.map((org) => (
+            {organizations.map((org: Organization) => (
               <OrganizationItem
                 key={org.id}
                 name={org.name}

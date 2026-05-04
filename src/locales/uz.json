@@ -11,11 +11,95 @@
     "loading": "Yuklanmoqda...",
     "or": "yoki",
     "noData": "Ma'lumot mavjud emas",
-    "note": "Eslatma"
+    "note": "Eslatma",
+    "readMore": "Batafsil",
+    "readLess": "Qisqartirish"
+  },
+  "alerts": {
+    "finalStage": {
+      "complaint": "Shikoyat yuborish",
+      "pending": {
+        "title": "Yakuniy bosqichda jarayonda",
+        "descBefore": "Sizning arizangiz hozirda ",
+        "descHighlight": "yakuniy bosqichda",
+        "descMiddle": " ko'rib chiqilmoqda. Agar jurnal belgilangan muddat ichida javob bermasa ",
+        "descAfter": " tugmasi orqali murojaat qilishingiz mumkin."
+      },
+      "completed": {
+        "title": "Yakuniy bosqich muvaffaqiyatli yakunlandi",
+        "congrats": "Tabriklaymiz! Maqolangiz chop etish jarayoni yakunlandi yoki yakuniy tasdiq olindi. Quyidagi havolalar orqali maqola yoki qo'shimcha materiallarga o'tishingiz mumkin.",
+        "article": "Maqola",
+        "view": "Ko'rish",
+        "roiFile": "ROI fayli",
+        "open": "Ochish"
+      },
+      "rejected": {
+        "title": "Yakuniy bosqichda rad etildi",
+        "descBefore": "Arizangiz ",
+        "descHighlight": "yakuniy bosqichda",
+        "descAfter": " rad etildi. Zarurat bo'lsa ",
+        "descAfterLink": " orqali qo'llab-quvvatlashga murojaat qilishingiz mumkin.",
+        "reason": "Sabab",
+        "edit": "Arizani tahrirlash"
+      }
+    },
+    "review": {
+      "pending": {
+        "title": "Taqriz bosqichida jarayonda",
+        "descBefore": "Sizning maqolangiz hozirda ",
+        "descHighlight": "taqriz bosqichida",
+        "descAfter": " ko'rib chiqilmoqda. Taqrizchilar xulosasidan keyin keyingi bosqich haqida xabar beriladi."
+      },
+      "rejected": {
+        "title": "Taqriz bosqichida rad etildi",
+        "descBefore": "Maqolangiz ",
+        "descHighlight": "taqriz bosqichida",
+        "descAfter": " rad etildi. Talab va tavsiyalarga muvofiq arizani yangilashingiz mumkin.",
+        "edit": "Arizani tahrirlash"
+      },
+      "completed": {
+        "title": "Taqriz bosqichi muvaffaqiyatli yakunlandi",
+        "desc": "Taqriz jarayoni ijobiy yakunlandi. Keyingi bosqichlar (masalan, to'lov yoki chop etish) jurnal tartibiga muvofiq davom etadi."
+      }
+    },
+    "technicalReview": {
+      "complaint": "Shikoyat yuborish",
+      "pending": {
+        "title": "Texnik ekspertiza bosqichida jarayonda",
+        "descBefore": "Sizning arizangiz hozirda ",
+        "descHighlight": "texnik ekspertiza bosqichida",
+        "descMiddle": ". Ushbu jarayon odatda 3-5 ish kunini oladi. Agar jurnal ushbu muddat ichida arizangizni ko'rib chiqmasa ",
+        "descMiddle2": " tugmasi orqali \"ariza tekshirilmagan\" sababli shikoyat yuborishingiz mumkin. Biz sizning murojaatingizni albatta ko'rib chiqamiz."
+      },
+      "rejected": {
+        "title": "Texnik ekspertiza bosqichida rad etildi",
+        "descBefore": "Arizangiz ",
+        "descHighlight": "texnik ekspertiza bosqichida",
+        "descAfter": " rad etildi. Talab va tavsiyalarga muvofiq arizani yangilashingiz mumkin.",
+        "reason": "Sabab",
+        "edit": "Arizani tahrirlash"
+      },
+      "completed": {
+        "title": "Texnik ekspertiza bosqichida tasdiqlandi",
+        "desc": "Texnik ekspertiza ijobiy yakunlandi. Keyingi bosqichlar (masalan, taqriz) jurnal tartibiga muvofiq davom etadi."
+      }
+    }
+  },
+  "header": {
+    "nav": {
+      "home": "Bosh sahifa",
+      "articles": "Maqolalar",
+      "editions": "Nashrlar",
+      "authors": "Mualliflar",
+      "news": "Yangiliklar"
+    },
+    "submitArticle": "Maqola yuborish",
+    "search": "Qidirish (Ctrl+K)"
   },
   "footer": {
     "about": "Jurnal haqida",
     "pages": "Sahifalar",
+    "socials": "Ijtimoiy tarmoqlar",
     "usefulLinks": "Foydali havolalar",
     "address": "Manzil",
     "phone": "Telefon",
@@ -125,6 +209,59 @@
       "noOrganizations": "Tashkilotlar topilmadi",
       "positionLabel": "Lavozim",
       "positionPlaceholder": "Lavozimni kiriting"
+    },
+    "dashboard": {
+      "chart": {
+        "title": "Maqolalar statistikasi",
+        "yearly": "Yillar kesimida",
+        "monthly": "Oylar kesimida",
+        "articles": "Maqolalar",
+        "applications": "Arizalar",
+        "m1": "Yan",
+        "m2": "Fev",
+        "m3": "Mar",
+        "m4": "Apr",
+        "m5": "May",
+        "m6": "Iyun",
+        "m7": "Iyul",
+        "m8": "Avg",
+        "m9": "Sen",
+        "m10": "Okt",
+        "m11": "Noy",
+        "m12": "Dek"
+      },
+      "info": {
+        "title": "Eslatma",
+        "description": "Iltimos profil ma'lumotlaringizni to'liq va aniq to'ldiring.",
+        "workplaceLabel": "Ish joyi",
+        "workplaceDescription": "Ish joyingiz (Lavozim) yoki tahsil olayotgan muassasa (Bakalavr, Magistr, Mustaqil izlanuvchi, PhD, DSc va h.k.)",
+        "hindexLabel": "H-index",
+        "hindexDescription": "Scopus va Web of Science'dagi H-index ko'rsatkichlaringiz",
+        "footer": "To'g'ri ma'lumot kiritish tizimdagi reyting va tavsiyalar aniqligini ta'minlaydi."
+      },
+      "overallStats": {
+        "citations": "Iqtiboslar soni",
+        "publications": "Maqolalar soni",
+        "views": "Ko'rishlar soni",
+        "ratings": "Reytinglar",
+        "engagement": "Faollik ko'rsatkichi",
+        "hindex": "H-index (UzSCI)"
+      },
+      "externalMetrics": {
+        "scopusHIndex": "H-index Scopus",
+        "wosHIndex": "H-index WoS",
+        "totalArticles": "Maqolalar soni",
+        "articlesInProgress": "Jarayondagi maqolalar",
+        "etaqrizRating": "E-Taqrizdagi reytingi",
+        "reviewsGiven": "Bergan taqrizlari soni"
+      }
+    },
+    "sidebar": {
+      "dashboard": "Bosh sahifa",
+      "personalInfo": "Shaxsiy ma'lumotlar",
+      "myApplications": "Mening arizalarim",
+      "published": "Chop etilganlar",
+      "logout": "Tizimdan chiqish"
     },
     "published": "Chop etilganlar"
   },

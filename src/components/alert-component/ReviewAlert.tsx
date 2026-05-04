@@ -4,6 +4,7 @@ import React from "react";
 import { Edit } from "lucide-react";
 import { AlertBox, GradientButton } from "@/components/ui";
 import { StageStatus } from "@/types/article-type/userApplicationType";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface ReviewAlertProps {
   status: StageStatus;
@@ -11,26 +12,32 @@ interface ReviewAlertProps {
 }
 
 const ReviewAlert: React.FC<ReviewAlertProps> = ({ status, onEditApplication }) => {
+  const { t } = useTranslation();
+
   switch (status) {
     case StageStatus.Pending:
       return (
-        <AlertBox title="Taqriz bosqichida jarayonda" variant="warning">
+        <AlertBox title={t("alerts.review.pending.title")} variant="warning">
           <p className="text-base leading-relaxed">
-            Sizning maqolangiz hozirda{" "}
-            <strong className="text-foreground font-semibold">taqriz bosqichida</strong> ko&apos;rib
-            chiqilmoqda. Taqrizchilar xulosasidan keyin keyingi bosqich haqida xabar beriladi.
+            {t("alerts.review.pending.descBefore")}
+            <strong className="text-foreground font-semibold">
+              {t("alerts.review.pending.descHighlight")}
+            </strong>
+            {t("alerts.review.pending.descAfter")}
           </p>
         </AlertBox>
       );
 
     case StageStatus.Rejected:
       return (
-        <AlertBox title="Taqriz bosqichida rad etildi" variant="error">
+        <AlertBox title={t("alerts.review.rejected.title")} variant="error">
           <div className="space-y-3 text-base leading-relaxed">
             <p>
-              Maqolangiz{" "}
-              <strong className="text-foreground font-semibold">taqriz bosqichida</strong> rad
-              etildi. Talab va tavsiyalarga muvofiq arizani yangilashingiz mumkin.
+              {t("alerts.review.rejected.descBefore")}
+              <strong className="text-foreground font-semibold">
+                {t("alerts.review.rejected.descHighlight")}
+              </strong>
+              {t("alerts.review.rejected.descAfter")}
             </p>
             {onEditApplication ? (
               <GradientButton
@@ -39,7 +46,7 @@ const ReviewAlert: React.FC<ReviewAlertProps> = ({ status, onEditApplication }) 
                 leftIcon={<Edit className="h-4 w-4" />}
                 className="inline-flex items-center gap-2"
               >
-                Arizani tahrirlash
+                {t("alerts.review.rejected.edit")}
               </GradientButton>
             ) : null}
           </div>
@@ -48,11 +55,8 @@ const ReviewAlert: React.FC<ReviewAlertProps> = ({ status, onEditApplication }) 
 
     case StageStatus.Completed:
       return (
-        <AlertBox title="Taqriz bosqichi muvaffaqiyatli yakunlandi" variant="success">
-          <p className="text-base leading-relaxed">
-            Taqriz jarayoni ijobiy yakunlandi. Keyingi bosqichlar (masalan, to&apos;lov yoki chop
-            etish) jurnal tartibiga muvofiq davom etadi.
-          </p>
+        <AlertBox title={t("alerts.review.completed.title")} variant="success">
+          <p className="text-base leading-relaxed">{t("alerts.review.completed.desc")}</p>
         </AlertBox>
       );
 

@@ -4,6 +4,7 @@ import React from "react";
 import { Edit } from "lucide-react";
 import { AlertBox, GradientButton } from "@/components/ui";
 import { StageStatus } from "@/types/article-type/userApplicationType";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 const linkClass =
   "text-blue font-medium underline-offset-2 transition-colors hover:underline dark:text-blue";
@@ -21,43 +22,50 @@ const TechnicalReviewAlert: React.FC<TechnicalReviewAlertProps> = ({
   onEditApplication,
   onComplaint,
 }) => {
+  const { t } = useTranslation();
+
   const complaintControl = onComplaint ? (
     <button type="button" onClick={onComplaint} className={linkClass}>
-      &quot;Shikoyat yuborish&quot;
+      &quot;{t("alerts.technicalReview.complaint")}&quot;
     </button>
   ) : (
-    <strong className="text-blue font-semibold">&quot;Shikoyat yuborish&quot;</strong>
+    <strong className="text-blue font-semibold">
+      &quot;{t("alerts.technicalReview.complaint")}&quot;
+    </strong>
   );
 
   switch (status) {
     case StageStatus.Pending:
       return (
-        <AlertBox title="Texnik ekspertiza bosqichida jarayonda" variant="warning">
+        <AlertBox title={t("alerts.technicalReview.pending.title")} variant="warning">
           <p className="text-base leading-relaxed">
-            Sizning arizangiz hozirda{" "}
-            <strong className="text-foreground font-semibold">texnik ekspertiza bosqichida</strong>.
-            Ushbu jarayon odatda 3-5 ish kunini oladi. Agar jurnal ushbu muddat ichida arizangizni
-            ko&apos;rib chiqmasa {complaintControl} tugmasi orqali &quot;ariza tekshirilmagan&quot;
-            sababli shikoyat yuborishingiz mumkin. Biz sizning murojaatingizni albatta ko&apos;rib
-            chiqamiz.
+            {t("alerts.technicalReview.pending.descBefore")}
+            <strong className="text-foreground font-semibold">
+              {t("alerts.technicalReview.pending.descHighlight")}
+            </strong>
+            {t("alerts.technicalReview.pending.descMiddle")}
+            {complaintControl}
+            {t("alerts.technicalReview.pending.descMiddle2")}
           </p>
         </AlertBox>
       );
 
     case StageStatus.Rejected:
       return (
-        <AlertBox title="Texnik ekspertiza bosqichida rad etildi" variant="error">
+        <AlertBox title={t("alerts.technicalReview.rejected.title")} variant="error">
           <div className="space-y-3 text-base leading-relaxed">
             <p>
-              Arizangiz{" "}
+              {t("alerts.technicalReview.rejected.descBefore")}
               <strong className="text-foreground font-semibold">
-                texnik ekspertiza bosqichida
-              </strong>{" "}
-              rad etildi. Talab va tavsiyalarga muvofiq arizani yangilashingiz mumkin.
+                {t("alerts.technicalReview.rejected.descHighlight")}
+              </strong>
+              {t("alerts.technicalReview.rejected.descAfter")}
             </p>
             {reason ? (
               <p>
-                <span className="text-muted-foreground">Sabab: </span>
+                <span className="text-muted-foreground">
+                  {t("alerts.technicalReview.rejected.reason")}:{" "}
+                </span>
                 <span className="text-destructive font-semibold">{reason}</span>
               </p>
             ) : null}
@@ -68,7 +76,7 @@ const TechnicalReviewAlert: React.FC<TechnicalReviewAlertProps> = ({
                 leftIcon={<Edit className="h-4 w-4" />}
                 className="inline-flex items-center gap-2"
               >
-                Arizani tahrirlash
+                {t("alerts.technicalReview.rejected.edit")}
               </GradientButton>
             ) : null}
           </div>
@@ -77,11 +85,8 @@ const TechnicalReviewAlert: React.FC<TechnicalReviewAlertProps> = ({
 
     case StageStatus.Completed:
       return (
-        <AlertBox title="Texnik ekspertiza bosqichida tasdiqlandi" variant="success">
-          <p className="text-base leading-relaxed">
-            Texnik ekspertiza ijobiy yakunlandi. Keyingi bosqichlar (masalan, taqriz) jurnal
-            tartibiga muvofiq davom etadi.
-          </p>
+        <AlertBox title={t("alerts.technicalReview.completed.title")} variant="success">
+          <p className="text-base leading-relaxed">{t("alerts.technicalReview.completed.desc")}</p>
         </AlertBox>
       );
 

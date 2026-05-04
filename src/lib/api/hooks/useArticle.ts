@@ -33,6 +33,9 @@ export const articleKeys = {
       journal_id?: number;
     },
   ) => [...articleKeys.all, "authorArticles", scienceId, params] as const,
+  statisticByYear: (year: number) => [...articleKeys.all, "statisticByYear", year] as const,
+  statisticByYearRange: (from: number, to: number) =>
+    [...articleKeys.all, "statisticByYearRange", from, to] as const,
 };
 
 export const useMyApplications = (params?: {
@@ -190,5 +193,21 @@ export const useInvoiceCreate = () => {
       queryClient.invalidateQueries({ queryKey: articleKeys.myApplicationDetail(application_id) });
       queryClient.invalidateQueries({ queryKey: [...articleKeys.all, "myApplications"] });
     },
+  });
+};
+
+export const useArticleStatisticByYear = (year: number) => {
+  return useQuery({
+    queryKey: articleKeys.statisticByYear(year),
+    queryFn: () => articleService.getArticleStatisticByYear(year),
+    enabled: !!year,
+  });
+};
+
+export const useArticleStatisticByYearRange = (params: { from: number; to: number }) => {
+  return useQuery({
+    queryKey: articleKeys.statisticByYearRange(params.from, params.to),
+    queryFn: () => articleService.getArticleStatisticByYearRange(params),
+    enabled: !!params.from && !!params.to,
   });
 };

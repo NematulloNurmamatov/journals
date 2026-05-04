@@ -14,20 +14,20 @@ import { getLocalizedContent } from '@/utils/formatters';
 import { ArticleAccess } from '@/constants/enums';
 import { SearchOverlay } from './SearchOverlay';
 
-const NAV_LINKS = [
-  { href: '/', label: 'Bosh sahifa' },
-  { href: '/articles', label: 'Maqolalar' },
-  { href: '/editions', label: 'Nashrlar' },
-  { href: '/authors', label: 'Mualliflar' },
-  { href: '/news', label: 'Yangiliklar' },
-] as const;
-
 export function HeaderMainNav() {
   const pathname = usePathname();
   const { isAuthenticated } = useAuth();
   const { data: journalResponse, isLoading } = useJournalDetail();
-  const { locale } = useTranslation();
+  const { t, locale } = useTranslation();
   const [isSearchOpen, setIsSearchOpen] = React.useState(false);
+
+  const navLinks = [
+    { href: '/', label: t('header.nav.home') },
+    { href: '/articles', label: t('header.nav.articles') },
+    { href: '/editions', label: t('header.nav.editions') },
+    { href: '/authors', label: t('header.nav.authors') },
+    { href: '/news', label: t('header.nav.news') },
+  ];
 
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -58,7 +58,7 @@ export function HeaderMainNav() {
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-0">
-          {NAV_LINKS.map(({ href, label }) => {
+          {navLinks.map(({ href, label }) => {
             const isActive =
               href === '/' ? pathname === '/' : pathname.startsWith(href);
             return (
@@ -91,13 +91,13 @@ export function HeaderMainNav() {
               type="button"
               onClick={() => setIsSearchOpen(true)}
               className="group relative flex items-center gap-2 rounded-full border border-zinc-200 p-1.5 pr-2.5 transition-all hover:bg-zinc-100 active:scale-95 dark:border-zinc-800 dark:hover:bg-zinc-800"
-              aria-label="Qidiruv"
+              aria-label={t('common.search')}
             >
               <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary transition-transform group-hover:scale-110">
                 <Search size={18} />
               </div>
               <div className="hidden items-center gap-1 xl:flex">
-                <span className="text-zinc-400 text-xs font-medium">Qidirish</span>
+                <span className="text-zinc-400 text-xs font-medium">{t('common.search')}</span>
                 <kbd className="flex items-center gap-1 rounded border border-zinc-200 bg-white px-1.5 py-0.5 font-sans text-[10px] font-bold text-zinc-400 shadow-xs dark:border-zinc-700 dark:bg-zinc-900">
                   <span className="text-[12px]">⌘</span>K
                 </kbd>
@@ -111,6 +111,7 @@ export function HeaderMainNav() {
           <button 
             onClick={() => setIsSearchOpen(true)}
             className="p-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-lg"
+            aria-label={t('common.search')}
           >
             <Search className="w-5 h-5 text-primary" />
           </button>
@@ -119,6 +120,7 @@ export function HeaderMainNav() {
             isAuthenticated={isAuthenticated}
             onSearchOpen={() => setIsSearchOpen(true)}
             canSubmitArticle={journalData?.submission_access === ArticleAccess.OPEN}
+            navLinks={navLinks}
           />
         </div>
       </div>
@@ -134,13 +136,16 @@ function MobileNav({
   isAuthenticated,
   onSearchOpen,
   canSubmitArticle,
+  navLinks,
 }: {
   pathname: string,
   isAuthenticated: boolean,
   onSearchOpen: () => void,
   canSubmitArticle: boolean,
+  navLinks: Array<{ href: string, label: string }>,
 }) {
   const [isOpen, setIsOpen] = React.useState(false);
+  const { t } = useTranslation();
 
   return (
     <>
@@ -194,7 +199,7 @@ function MobileNav({
                       onSearchOpen();
                     }}
                     className="p-2 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 rounded-full transition-all active:scale-90"
-                    aria-label="Qidiruv"
+                    aria-label={t('common.search')}
                   >
                     <Search size={20} className="text-primary" />
                   </button>
@@ -203,7 +208,7 @@ function MobileNav({
             </div>
 
             <nav className="flex-1 overflow-y-auto p-4 space-y-1">
-              {NAV_LINKS.map(({ href, label }) => {
+              {navLinks.map(({ href, label }) => {
                 const isActive = href === '/' ? pathname === '/' : pathname.startsWith(href);
                 return (
                   <Link

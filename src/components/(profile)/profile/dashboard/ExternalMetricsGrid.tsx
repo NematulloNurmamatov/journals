@@ -4,9 +4,12 @@ import Image from "next/image";
 import scopusLogo from "@/assets/image/scopus.png";
 import wosLogo from "@/assets/image/wos.png";
 import { Clock, FileText } from "lucide-react";
+import { useTranslation } from "@/contexts/TranslationContext";
 // import etaqrizLogo from "@/assets/image/taqriz.png";
 
 export const ExternalMetricsGrid = () => {
+  const { t } = useTranslation();
+
   return (
     <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2 md:gap-5 lg:col-span-8">
       {/* Scopus H-index */}
@@ -16,7 +19,9 @@ export const ExternalMetricsGrid = () => {
         </div>
         <div className="space-1">
           <p className="text-brand text-2xl font-normal">0</p>
-          <p className="text-brand/70 text-sm font-medium">H-index Scopus</p>
+          <p className="text-brand/70 text-sm font-medium">
+            {t("profile.dashboard.externalMetrics.scopusHIndex")}
+          </p>
         </div>
       </div>
 
@@ -27,7 +32,9 @@ export const ExternalMetricsGrid = () => {
         </div>
         <div className="space-1">
           <p className="text-brand text-2xl font-normal">0</p>
-          <p className="text-brand/70 text-sm font-medium">H-index Wos</p>
+          <p className="text-brand/70 text-sm font-medium">
+            {t("profile.dashboard.externalMetrics.wosHIndex")}
+          </p>
         </div>
       </div>
       {/* Articles Count */}
@@ -37,7 +44,9 @@ export const ExternalMetricsGrid = () => {
         </div>
         <div>
           <p className="text-brand text-2xl font-normal">0</p>
-          <p className="text-brand/70 text-sm font-medium">Maqolalar soni</p>
+          <p className="text-brand/70 text-sm font-medium">
+            {t("profile.dashboard.externalMetrics.totalArticles")}
+          </p>
         </div>
       </div>
 
@@ -48,7 +57,9 @@ export const ExternalMetricsGrid = () => {
         </div>
         <div>
           <p className="text-brand text-2xl font-normal">0</p>
-          <p className="text-brand/70 text-sm font-medium">Jarayondagi maqolalar</p>
+          <p className="text-brand/70 text-sm font-medium">
+            {t("profile.dashboard.externalMetrics.articlesInProgress")}
+          </p>
         </div>
       </div>
       {/* E-Taqriz Rating */}
@@ -58,7 +69,7 @@ export const ExternalMetricsGrid = () => {
         </div>
         <div className="space-1">
           <p className="text-brand text-2xl font-normal">0</p>
-          <p className="text-brand/70 text-sm font-medium">E-Taqrizdagi reytingi</p>
+          <p className="text-brand/70 text-sm font-medium">{t("profile.dashboard.externalMetrics.etaqrizRating")}</p>
         </div>
       </div> */}
 
@@ -69,7 +80,7 @@ export const ExternalMetricsGrid = () => {
         </div>
         <div className="space-1">
           <p className="text-brand text-2xl font-normal">0</p>
-          <p className="text-brand/70 text-sm font-medium">Bergan taqrizlari soni</p>
+          <p className="text-brand/70 text-sm font-medium">{t("profile.dashboard.externalMetrics.reviewsGiven")}</p>
         </div>
       </div> */}
     </div>

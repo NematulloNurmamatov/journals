@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { LogoutConfirmationModal } from "@/components/shared";
 import { MENU_ITEMS } from "../menu-items";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface ProfileSidebarDesktopProps {
   onClose?: () => void;
@@ -13,11 +14,12 @@ interface ProfileSidebarDesktopProps {
 
 export function ProfileSidebarDesktop({ onClose }: ProfileSidebarDesktopProps) {
   const pathname = usePathname();
+  const { t } = useTranslation();
   const [logoutModalOpen, setLogoutModalOpen] = useState(false);
 
   return (
     <nav className="hidden space-y-0.5 border lg:block">
-      {MENU_ITEMS.map(({ href, label, icon: Icon }) => {
+      {MENU_ITEMS.map(({ href, labelKey, icon: Icon }) => {
         const isActive =
           pathname === href || (href !== "/profile" && pathname?.startsWith(`${href}/`));
 
@@ -38,7 +40,7 @@ export function ProfileSidebarDesktop({ onClose }: ProfileSidebarDesktopProps) {
             <span
               className={`font-medium ${isActive ? "text-primary font-semibold" : "group-hover:text-primary"}`}
             >
-              {label}
+              {t(labelKey)}
             </span>
           </Link>
         );
@@ -50,7 +52,7 @@ export function ProfileSidebarDesktop({ onClose }: ProfileSidebarDesktopProps) {
         className="flex w-full cursor-pointer items-center gap-3 border-l-4 border-transparent bg-red-50 px-4 py-5 text-red-600 hover:border-red-500 hover:bg-red-100"
       >
         <LogOut className="h-5 w-5 shrink-0" />
-        <span className="font-medium">Tizimdan chiqish</span>
+        <span className="font-medium">{t("profile.sidebar.logout")}</span>
       </button>
 
       {/* Logout Confirmation Modal */}

@@ -1,8 +1,10 @@
 "use client";
 
 import { FileText, Clock, Quote } from "lucide-react";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 export const ArticleStatsGrid = () => {
+  const { t } = useTranslation();
   return (
     <div className="grid grid-cols-1 gap-2.5 md:grid-cols-3 md:gap-5">
       {/* Articles Count */}
@@ -12,7 +14,7 @@ export const ArticleStatsGrid = () => {
         </div>
         <div>
           <p className="text-brand text-2xl font-normal">0</p>
-          <p className="text-brand/70 text-sm font-medium">Maqolalar soni</p>
+          <p className="text-brand/70 text-sm font-medium">{t("dashboard.articleCount")}</p>
         </div>
       </div>
 
@@ -23,7 +25,7 @@ export const ArticleStatsGrid = () => {
         </div>
         <div>
           <p className="text-brand text-2xl font-normal">0</p>
-          <p className="text-brand/70 text-sm font-medium">Jarayondagi maqolalar</p>
+          <p className="text-brand/70 text-sm font-medium">{t("dashboard.inProcessArticles")}</p>
         </div>
       </div>
 
@@ -34,7 +36,7 @@ export const ArticleStatsGrid = () => {
         </div>
         <div>
           <p className="text-brand text-2xl font-normal">0</p>
-          <p className="text-brand/70 text-sm font-medium">Iqtiboslar soni</p>
+          <p className="text-brand/70 text-sm font-medium">{t("dashboard.citationCount")}</p>
         </div>
       </div>
     </div>

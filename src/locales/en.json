@@ -13,7 +13,9 @@
     "noData": "Information not available",
     "note": "Note",
     "readMore": "Read more",
-    "readLess": "Read less"
+    "readLess": "Read less",
+    "no": "№",
+    "fullName": "F.I.O"
   },
   "alerts": {
     "finalStage": {
@@ -265,6 +267,16 @@
     },
     "published": "Published"
   },
+  "published": {
+    "title": "Published",
+    "publishedTitle": "Published",
+    "searchPlaceholder": "Search...",
+    "table": {
+      "journal": "Journal",
+      "studyField": "Study field",
+      "publishedDate": "Published date"
+    }
+  },
   "error": {
     "title": "An error occurred",
     "description": "An unexpected error occurred. Please try again.",
@@ -496,5 +508,63 @@
     "loadError": "An error occurred while loading.",
     "emptyDescShort": "New messages will appear here",
     "viewAll": "View all"
+  },
+  "dashboard": {
+    "articleCount": "Article count",
+    "inProcessArticles": "Articles in process",
+    "citationCount": "Citation count"
+  },
+  "personalInfo": {
+    "hIndex": "H-index",
+    "profilePicture": "Profile picture",
+    "profile": "Profile",
+    "cropImage": "Crop image",
+    "save": "Save",
+    "cancel": "Cancel",
+    "fileSizeLimit": "File size must not exceed 2MB.",
+    "acceptedFormats": "Accepted formats:",
+    "loading": "Loading...",
+    "uploadImage": "Upload image"
+  },
+  "applications": {
+    "untitledArticle": "Untitled article",
+    "statusAlertTitle": "In Technical Review Stage",
+    "statusAlertText1": "Your application is currently in the ",
+    "statusAlertTechReview": "Technical Review Stage",
+    "statusAlertText2": ". This process usually takes 3-5 business days. If the journal does not review your application within this period, you can submit a complaint using the ",
+    "statusAlertComplaint": "\"Submit Complaint\"",
+    "statusAlertText3": " button stating \"application not reviewed\". We will definitely consider your appeal.",
+    "editApplication": "Edit Application",
+    "appId": "Application ID",
+    "readGuide": "Read guide",
+    "submitter": "Submitter",
+    "coAuthors": "Co-authors",
+    "roiResult": "Roi result",
+    "similarityWarning": "Your article is similar to the following article",
+    "similarityPercent": "Similarity percentage:",
+    "similarArticleRoi": "Similar article roi:",
+    "similarityTooHigh": "Similarity is too high, this article cannot be published",
+    "sentDate": "Sent date",
+    "acceptedDate": "Accepted date",
+    "guide": "Guide"
+  },
+  "articleCreate": {
+    "enterScienceId": "Enter Science ID",
+    "scienceIdError": "Invalid Science ID",
+    "isThisYourId": "This Science ID might be yours",
+    "authorAlreadyAdded": "Author already added",
+    "authorAddedSuccessfully": "Author added successfully",
+    "authorNotFound": "Author not found",
+    "authorNotFoundRetry": "Author not found, please try again",
+    "authorDeleted": "Author deleted",
+    "scienceIdFormat": "Format: AAA-0000-0000 (3 letters, 4 numbers, 4 numbers)",
+    "addedAuthors": "Added authors"
+  },
+  "applicant": {
+    "scienceId": "Science ID:",
+    "educationLevel": "Education level:",
+    "academicTitle": "Academic title:",
+    "organization": "Organization",
+    "position": "Position"
   }
 }

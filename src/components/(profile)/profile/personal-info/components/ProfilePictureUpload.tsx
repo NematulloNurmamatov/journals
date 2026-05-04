@@ -6,6 +6,7 @@ import { GradientButton } from "@/components/ui";
 import ImgCrop from "antd-img-crop";
 import { Upload } from "antd";
 import Image from "next/image";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface ProfilePictureUploadProps {
   photoUrl?: string;
@@ -18,6 +19,7 @@ export function ProfilePictureUpload({
   onFileSelect,
   isLoading = false,
 }: ProfilePictureUploadProps) {
+  const { t } = useTranslation();
   const [imgError, setImgError] = useState(false);
   const lastPhotoUrl = useRef(photoUrl);
 
@@ -71,9 +73,9 @@ export function ProfilePictureUpload({
             rotationSlider
             showGrid
             showReset
-            modalTitle="Rasmni kesish"
-            modalOk="Saqlash"
-            modalCancel="Bekor qilish"
+            modalTitle={t("personalInfo.cropImage")}
+            modalOk={t("personalInfo.save")}
+            modalCancel={t("personalInfo.cancel")}
             cropShape="rect"
             quality={1}
             cropperProps={{ objectFit: "contain" } as any}
@@ -100,10 +102,12 @@ export function ProfilePictureUpload({
 
       <div className="flex w-full flex-col items-center space-y-4 text-center transition-all md:items-start md:text-left">
         <div className="space-y-2">
-          <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">Profil uchun rasm</h3>
+          <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">
+            {t("personalInfo.profilePicture")}
+          </h3>
           <p className="max-w-xs text-sm font-normal text-zinc-500 dark:text-zinc-400">
-            Fayl hajmi 2MB dan oshmasligi kerak.
-            <br className="hidden md:block" /> Qabul qilinadigan format: .png, .jpeg, .jpg
+            {t("personalInfo.fileSizeLimit")}
+            <br className="hidden md:block" /> {t("personalInfo.acceptedFormats")} .png, .jpeg, .jpg
           </p>
         </div>
 
@@ -112,9 +116,9 @@ export function ProfilePictureUpload({
             rotationSlider
             showGrid
             showReset
-            modalTitle="Rasmni kesish"
-            modalOk="Saqlash"
-            modalCancel="Bekor qilish"
+            modalTitle={t("personalInfo.cropImage")}
+            modalOk={t("personalInfo.save")}
+            modalCancel={t("personalInfo.cancel")}
             cropShape="rect"
             quality={1}
             cropperProps={{ objectFit: "contain" } as any}
@@ -124,7 +128,7 @@ export function ProfilePictureUpload({
           >
             <Upload {...uploadProps}>
               <GradientButton disabled={isLoading} className="cursor-pointer px-8">
-                {isLoading ? "Yuklanmoqda..." : "Rasm yuklash"}
+                {isLoading ? t("personalInfo.loading") : t("personalInfo.uploadImage")}
               </GradientButton>
             </Upload>
           </ImgCrop>

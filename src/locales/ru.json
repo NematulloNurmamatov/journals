@@ -13,7 +13,9 @@
     "noData": "Информация недоступна",
     "note": "Примечание",
     "readMore": "Подробнее",
-    "readLess": "Свернуть"
+    "readLess": "Свернуть",
+    "no": "№",
+    "fullName": "Ф.И.О"
   },
   "alerts": {
     "finalStage": {
@@ -265,6 +267,16 @@
     },
     "published": "Опубликованные"
   },
+  "published": {
+    "title": "Опубликованные",
+    "publishedTitle": "Опубликованные",
+    "searchPlaceholder": "Поиск...",
+    "table": {
+      "journal": "Журнал",
+      "studyField": "Направление",
+      "publishedDate": "Дата публикации"
+    }
+  },
   "error": {
     "title": "Произошла ошибка",
     "description": "Произошла непредвиденная ошибка. Пожалуйста, попробуйте еще раз.",
@@ -496,5 +508,63 @@
     "loadError": "Произошла ошибка при загрузке.",
     "emptyDescShort": "Здесь появятся новые сообщения",
     "viewAll": "Посмотреть все"
+  },
+  "dashboard": {
+    "articleCount": "Количество статей",
+    "inProcessArticles": "Статьи в процессе",
+    "citationCount": "Количество цитирований"
+  },
+  "personalInfo": {
+    "hIndex": "H-index",
+    "profilePicture": "Фото профиля",
+    "profile": "Профиль",
+    "cropImage": "Обрезать фото",
+    "save": "Сохранить",
+    "cancel": "Отмена",
+    "fileSizeLimit": "Размер файла не должен превышать 2 МБ.",
+    "acceptedFormats": "Допустимые форматы:",
+    "loading": "Загрузка...",
+    "uploadImage": "Загрузить фото"
+  },
+  "applications": {
+    "untitledArticle": "Статья без названия",
+    "statusAlertTitle": "На стадии технической экспертизы",
+    "statusAlertText1": "Ваша заявка в настоящее время находится на ",
+    "statusAlertTechReview": "стадии технической экспертизы",
+    "statusAlertText2": ". Этот процесс обычно занимает 3-5 рабочих дней. Если журнал не рассмотрит вашу заявку в течение этого периода, вы можете подать жалобу, используя кнопку ",
+    "statusAlertComplaint": "\"Отправить жалобу\"",
+    "statusAlertText3": ", указав причину \"заявка не рассмотрена\". Мы обязательно рассмотрим ваше обращение.",
+    "editApplication": "Редактировать заявку",
+    "appId": "ID заявки",
+    "readGuide": "Читать руководство",
+    "submitter": "Отправитель статьи",
+    "coAuthors": "Соавторы",
+    "roiResult": "Результат Roi",
+    "similarityWarning": "Ваша статья похожа на следующую статью",
+    "similarityPercent": "Процент сходства:",
+    "similarArticleRoi": "Roi похожей статьи:",
+    "similarityTooHigh": "Сходство слишком высокое, эта статья не может быть опубликована",
+    "sentDate": "Дата отправки",
+    "acceptedDate": "Дата принятия",
+    "guide": "Руководство"
+  },
+  "articleCreate": {
+    "enterScienceId": "Введите Science ID",
+    "scienceIdError": "Ошибка Science ID",
+    "isThisYourId": "Этот Science ID может быть вашим",
+    "authorAlreadyAdded": "Автор уже добавлен",
+    "authorAddedSuccessfully": "Автор успешно добавлен",
+    "authorNotFound": "Автор не найден",
+    "authorNotFoundRetry": "Автор не найден, пожалуйста, попробуйте еще раз",
+    "authorDeleted": "Автор удален",
+    "scienceIdFormat": "Формат: AAA-0000-0000 (3 буквы, 4 цифры, 4 цифры)",
+    "addedAuthors": "Добавленные авторы"
+  },
+  "applicant": {
+    "scienceId": "Science ID:",
+    "educationLevel": "Уровень образования:",
+    "academicTitle": "Ученое звание:",
+    "organization": "Организация",
+    "position": "Должность"
   }
 }

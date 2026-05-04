@@ -5,9 +5,11 @@ import { useSearchAuthor } from "@/lib/api";
 import { Input, Button, message } from "antd";
 import { formatScienceId } from "@/utils";
 import Image from "next/image";
+import { SearchAuthorResponseType } from "@/types";
 import { addAuthor, removeAuthor } from "@/redux";
 import { getSelectedAuthors, useAppDispatch, useAppSelector } from "@/redux";
 import { AuthorOrganizationModal } from "@/components";
+import { useTranslation } from "@/contexts/TranslationContext";
 import avatar from "@/assets/image/icon/avatar.svg";
 import plusIcon from "@/assets/image/icon/addedIcon.svg";
 
@@ -39,6 +41,7 @@ const AddedAuthorField: React.FC<AddedAuthorFieldProps> = ({
   mainAuthorId,
   mainAuthorScienceId,
 }) => {
+  const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const { mutate: searchUserMutate, isPending } = useSearchAuthor();
   const [searchValue, setSearchValue] = useState("");
@@ -79,33 +82,30 @@ const AddedAuthorField: React.FC<AddedAuthorFieldProps> = ({
     const trimmedValue = searchValue.trim();
 
     if (!trimmedValue) {
-      message.warning("Science ID ni kiriting");
+      message.warning(t("articleCreate.enterScienceId"));
       return;
     }
 
     if (!isValidScienceId(trimmedValue)) {
-      message.error("Science ID xatolik");
+      message.error(t("articleCreate.scienceIdError"));
       return;
     }
 
-    if (
-      mainAuthorScienceId &&
-      normalizeScienceId(trimmedValue) === normalizeScienceId(mainAuthorScienceId)
-    ) {
-      message.warning(`Bu Science ID sizniki bo\'lishi mumkin`);
+    if (normalizeScienceId(trimmedValue) === normalizeScienceId(mainAuthorScienceId)) {
+      message.warning(t("articleCreate.isThisYourId"));
       return;
     }
 
     if (isAuthorAlreadyAdded(trimmedValue)) {
-      message.warning("Muallif allaqachon qo&apos;shilgan");
+      message.warning(t("articleCreate.authorAlreadyAdded"));
       return;
     }
 
     searchUserMutate(trimmedValue, {
-      onSuccess: (data) => {
+      onSuccess: (data: SearchAuthorResponseType) => {
         if (data?.data) {
           if (mainAuthorId && data.data.id === mainAuthorId) {
-            message.warning("Bu Science ID sizniki bo'lishi mumkin");
+            message.warning(t("articleCreate.isThisYourId"));
             setSearchValue("");
             return;
           }
@@ -132,7 +132,7 @@ const AddedAuthorField: React.FC<AddedAuthorFieldProps> = ({
               }),
             );
             setSearchValue("");
-            message.success("Muallif muvaffaqiyatli qo&apos;shildi");
+            message.success(t("articleCreate.authorAddedSuccessfully"));
           } else {
             dispatch(addAuthor(authorData));
             setPendingAuthor(authorData);
@@ -140,18 +140,18 @@ const AddedAuthorField: React.FC<AddedAuthorFieldProps> = ({
             setShowOrgModal(true);
           }
         } else {
-          message.error("Muallif topilmadi xatolik");
+          message.error(t("articleCreate.authorNotFound"));
         }
       },
       onError: () => {
-        message.error("Muallif topilmadi xatolik, iltimos qayta urining");
+        message.error(t("articleCreate.authorNotFoundRetry"));
       },
     });
   };
 
   const handleRemoveAuthor = (authorId: number, authorName: string) => {
     dispatch(removeAuthor(authorId));
-    message.info(`Muallif o&apos;chirildi: ${authorName}`);
+    message.info(`${t("articleCreate.authorDeleted")}: ${authorName}`);
   };
 
   const handleKeyPress = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -186,7 +186,7 @@ const AddedAuthorField: React.FC<AddedAuthorFieldProps> = ({
           value={searchValue}
           onChange={handleInputChange}
           onKeyDown={handleKeyPress}
-          placeholder="Science ID ni kiriting"
+          placeholder={t("articleCreate.enterScienceId")}
           className="border-input max-w-[440px] px-[14px] py-3 text-base"
           style={{
             borderRadius: "1px",
@@ -216,13 +216,11 @@ const AddedAuthorField: React.FC<AddedAuthorFieldProps> = ({
       </div>
 
       {searchValue && !isValidScienceId(searchValue) && (
-        <div className="text-gray-foreground text-xs">
-          Format: AAA-0000-0000 (3 ta harf, 4 ta raqam, 4 ta raqam)
-        </div>
+        <div className="text-gray-foreground text-xs">{t("articleCreate.scienceIdFormat")}</div>
       )}
       {addedAuthors.length > 0 ? (
         <div className="space-y-2">
-          <div className="text-sm font-medium text-gray-700">Qo&apos;shilgan mualliflar</div>
+          <div className="text-sm font-medium text-gray-700">{t("articleCreate.addedAuthors")}</div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {addedAuthors.map((author) => (
               <div
@@ -240,7 +238,7 @@ const AddedAuthorField: React.FC<AddedAuthorFieldProps> = ({
                         {author.full_name}
                       </div>
                       <div className="text-gray-light-6 text-sm font-normal">
-                        Science ID:{" "}
+                        {t("applicant.scienceId")}{" "}
                         <span className="font-medium text-black">{author.science_id}</span>
                       </div>
                       {author.organization && (
@@ -261,7 +259,7 @@ const AddedAuthorField: React.FC<AddedAuthorFieldProps> = ({
                     className="text-destructive cursor-pointer text-sm font-medium underline"
                     aria-label={`Delete author ${author.full_name}`}
                   >
-                    O&apos;chirish
+                    {t("common.delete")}
                   </button>
                 </div>
               </div>

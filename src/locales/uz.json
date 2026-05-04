@@ -13,7 +13,9 @@
     "noData": "Ma'lumot mavjud emas",
     "note": "Eslatma",
     "readMore": "Batafsil",
-    "readLess": "Qisqartirish"
+    "readLess": "Qisqartirish",
+    "no": "№",
+    "fullName": "F.I.O"
   },
   "alerts": {
     "finalStage": {
@@ -265,6 +267,16 @@
     },
     "published": "Chop etilganlar"
   },
+  "published": {
+    "title": "Chop etilganlar",
+    "publishedTitle": "Chop etilgan",
+    "searchPlaceholder": "Qidirish...",
+    "table": {
+      "journal": "Jurnal",
+      "studyField": "Fan yo'nalishi",
+      "publishedDate": "Chop etilgan sana"
+    }
+  },
   "error": {
     "title": "Xatolik yuz berdi",
     "description": "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
@@ -496,5 +508,63 @@
     "loadError": "Yuklashda xatolik yuz berdi.",
     "emptyDescShort": "Yangi xabarlar shu yerda ko'rinadi",
     "viewAll": "Barchasini ko'rish"
+  },
+  "dashboard": {
+    "articleCount": "Maqolalar soni",
+    "inProcessArticles": "Jarayondagi maqolalar",
+    "citationCount": "Iqtiboslar soni"
+  },
+  "personalInfo": {
+    "hIndex": "H-index",
+    "profilePicture": "Profil uchun rasm",
+    "profile": "Profil",
+    "cropImage": "Rasmni kesish",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "fileSizeLimit": "Fayl hajmi 2MB dan oshmasligi kerak.",
+    "acceptedFormats": "Qabul qilinadigan format:",
+    "loading": "Yuklanmoqda...",
+    "uploadImage": "Rasm yuklash"
+  },
+  "applications": {
+    "untitledArticle": "Nomsiz maqola",
+    "statusAlertTitle": "Texnik ekspertiza bosqichida jarayonda",
+    "statusAlertText1": "Sizning arizangiz hozirda ",
+    "statusAlertTechReview": "Texnik ekspertiza bosqichida",
+    "statusAlertText2": ". Ushbu jarayon odatda 3-5 ish kunini oladi. Agar jurnal ushbu muddat ichida arizangizni ko'rib chiqmasa ",
+    "statusAlertComplaint": "\"Shikoyat yuborish\"",
+    "statusAlertText3": " tugmasi orqali \"ariza tekshirilmagan\" sababli shikoyat yuborishingiz mumkin. Biz sizning murojaatingizni albatta ko'rib chiqamiz.",
+    "editApplication": "Arizani tahrirlash",
+    "appId": "Ariza ID",
+    "readGuide": "Qo'llanma o'qish",
+    "submitter": "Maqola yuboruvchi",
+    "coAuthors": "Hammualliflar",
+    "roiResult": "Roi natijasi",
+    "similarityWarning": "Sizning maqolangiz quyidagi maqolaga o'xshaydi",
+    "similarityPercent": "O'xshashlik foizi:",
+    "similarArticleRoi": "O'xshash maqola roi:",
+    "similarityTooHigh": "O'xshashlik juda yuqori, bu maqolani chop etib bo'lmaydi",
+    "sentDate": "Yuborilgan sana",
+    "acceptedDate": "Qabul qilingan sana",
+    "guide": "Qo'llanma"
+  },
+  "articleCreate": {
+    "enterScienceId": "Science ID ni kiriting",
+    "scienceIdError": "Science ID xato",
+    "isThisYourId": "Bu Science ID sizniki bo'lishi mumkin",
+    "authorAlreadyAdded": "Muallif allaqachon qo'shilgan",
+    "authorAddedSuccessfully": "Muallif muvaffaqiyatli qo'shildi",
+    "authorNotFound": "Muallif topilmadi",
+    "authorNotFoundRetry": "Muallif topilmadi, iltimos qayta urining",
+    "authorDeleted": "Muallif o'chirildi",
+    "scienceIdFormat": "Format: AAA-0000-0000 (3 ta harf, 4 ta raqam, 4 ta raqam)",
+    "addedAuthors": "Qo'shilgan mualliflar"
+  },
+  "applicant": {
+    "scienceId": "Science ID:",
+    "educationLevel": "Ta'lim daraja:",
+    "academicTitle": "Ilmiy unvoni:",
+    "organization": "Tashkilot",
+    "position": "Lavozim"
   }
 }

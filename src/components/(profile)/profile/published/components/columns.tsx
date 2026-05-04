@@ -13,23 +13,25 @@ interface UseColumnsProps {
     total: number;
   };
   onTitleClick: (id: number) => void;
+  t: (key: string) => string;
 }
 
 export const useColumns = ({
   locale,
   pagination,
   onTitleClick,
+  t,
 }: UseColumnsProps): ColumnsType<Article> => {
   return useMemo(
     () => [
       {
-        title: <TableHeaderText text="№" />,
+        title: <TableHeaderText text={t("common.no")} />,
         key: "index",
         width: 30,
         render: (_, __, index) => (pagination.page - 1) * pagination.pageSize + index + 1,
       },
       {
-        title: <TableHeaderText text="Maqola nomi" />,
+        title: <TableHeaderText text={t("myApplications.table.articleName")} />,
         key: "name",
         width: 360,
         render: (_, record) => (
@@ -41,7 +43,7 @@ export const useColumns = ({
         ),
       },
       {
-        title: <TableHeaderText text="Jurnal" />,
+        title: <TableHeaderText text={t("published.table.journal")} />,
         key: "journal",
         width: 240,
         render: (_, record) => (
@@ -49,7 +51,7 @@ export const useColumns = ({
         ),
       },
       {
-        title: <TableHeaderText text="Fan yo'nalishi" />,
+        title: <TableHeaderText text={t("published.table.studyField")} />,
         key: "study_fields",
         width: 320,
         render: (_, record) => {
@@ -65,13 +67,13 @@ export const useColumns = ({
         },
       },
       {
-        title: <TableHeaderText text="Yuborilgan sana" />,
+        title: <TableHeaderText text={t("published.table.publishedDate")} />,
         dataIndex: "publication_date",
         key: "publication_date",
         width: 160,
         render: (date: string) => <TableText text={date ? fullDateFormat(date) : "-"} disabled />,
       },
     ],
-    [locale, pagination.page, pagination.pageSize, onTitleClick],
+    [locale, pagination.page, pagination.pageSize, onTitleClick, t],
   );
 };

@@ -3,12 +3,14 @@
 import { User, Building2, Briefcase } from "lucide-react";
 import { ProfilePageTitle } from "@/components/layouts/profile/profile-page-title";
 import { useUserProfile } from "@/lib/api";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 export function ApplicantInfo() {
+  const { t } = useTranslation();
   const { data: userProfile } = useUserProfile();
   return (
     <div className="space-y-2 md:space-y-4">
-      <ProfilePageTitle title="Maqola yuboruvchi" />
+      <ProfilePageTitle title={t("applications.submitter")} />
 
       <div className="bg-brand-foreground border-t-2 p-4">
         <div className="flex flex-col items-start gap-6 md:flex-row">
@@ -26,7 +28,7 @@ export function ApplicantInfo() {
                 </h4>
                 <div className="text-brand/70 flex flex-col items-center justify-center gap-1 text-sm md:flex-row md:items-start md:justify-start md:gap-4">
                   <div className="flex items-center gap-1">
-                    <span>Science ID:</span>
+                    <span>{t("applicant.scienceId")}</span>
                     <span className="text-primary font-semibold">
                       {userProfile?.data?.science_id}
                     </span>
@@ -35,7 +37,7 @@ export function ApplicantInfo() {
                 <div className="text-brand/70 flex flex-wrap items-center justify-center gap-3 text-sm md:justify-start">
                   {userProfile?.data?.academic_degree && (
                     <div className="flex items-center gap-1">
-                      <span>Ta&apos;lim daraja:</span>
+                      <span>{t("applicant.educationLevel")}</span>
                       <span className="text-primary font-semibold">
                         {userProfile?.data?.academic_degree}
                       </span>
@@ -43,7 +45,7 @@ export function ApplicantInfo() {
                   )}
                   {userProfile?.data?.academic_title && (
                     <div className="flex items-center gap-1">
-                      <span>Ilmiy unvoni:</span>
+                      <span>{t("applicant.academicTitle")}</span>
                       <span className="text-primary font-semibold">
                         {userProfile?.data?.academic_title}
                       </span>

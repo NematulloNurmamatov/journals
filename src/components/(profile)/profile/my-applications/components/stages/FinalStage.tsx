@@ -7,12 +7,14 @@ import { useArticleRoiResultQuery } from "@/lib/api/hooks/useArticle";
 import { ApplicationDetailType, StageStatus } from "@/types/article-type/userApplicationType";
 import { fullDateTimeFormat } from "@/utils";
 import { REDIRECT_URL_JOURNAL } from "@/constants/envUrl";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface FinalStageProps {
   applicationDetail: ApplicationDetailType;
 }
 
 export function FinalStage({ applicationDetail }: FinalStageProps) {
+  const { t } = useTranslation();
   const applicationId = applicationDetail?.number;
   const { data: roiResult, isLoading: isLoadingRoiResult } = useArticleRoiResultQuery(
     Number(applicationDetail?.id),
@@ -47,16 +49,16 @@ export function FinalStage({ applicationDetail }: FinalStageProps) {
       return (
         <Alert
           type="warning"
-          message="Roi natijasi"
+          message={t("applications.roiResult")}
           description={
             <div>
-              <div className="mb-2">{`Sizning maqolangiz quyidagi maqolaga o'xshaydi`}</div>
+              <div className="mb-2">{t("applications.similarityWarning")}</div>
               <div>
-                <strong>{`O'xshashlik foizi:`}</strong> {roiPercent}%
+                <strong>{t("applications.similarityPercent")}</strong> {roiPercent}%
               </div>
               {roiUrl && (
                 <div className="mt-2">
-                  <strong>{`O'xshash maqola roi:`}</strong>{" "}
+                  <strong>{t("applications.similarArticleRoi")}</strong>{" "}
                   <a
                     href={roiUrl}
                     target="_blank"
@@ -79,15 +81,13 @@ export function FinalStage({ applicationDetail }: FinalStageProps) {
       return (
         <Alert
           type="error"
-          message="Roi natijasi"
+          message={t("applications.roiResult")}
           description={
             <div>
-              <div className="mb-2">
-                O&apos;xshashlik juda yuqori, bu maqolani chop etib bo&apos;lmaydi
-              </div>
+              <div className="mb-2">{t("applications.similarityTooHigh")}</div>
               {roiUrl && (
                 <div className="mb-2">
-                  <strong>O&apos;xshash maqola roi:</strong>{" "}
+                  <strong>{t("applications.similarArticleRoi")}</strong>{" "}
                   <a
                     href={roiUrl}
                     target="_blank"
@@ -99,7 +99,7 @@ export function FinalStage({ applicationDetail }: FinalStageProps) {
                 </div>
               )}
               <div>
-                <strong>O&apos;xshashlik foizi:</strong> {roiPercent}%
+                <strong>{t("applications.similarityPercent")}</strong> {roiPercent}%
               </div>
             </div>
           }
@@ -123,10 +123,10 @@ export function FinalStage({ applicationDetail }: FinalStageProps) {
           approvedDate={
             finalStage?.reviewed_at ? fullDateTimeFormat(finalStage.reviewed_at) : undefined
           }
-          receivedDateLabel={"Yuborilgan sana"}
-          approvedDateLabel={"Qabul qilingan sana"}
-          guideLabel={"Qo'llanma"}
-          guideLinkText={"Qo'llanma"}
+          receivedDateLabel={t("applications.sentDate")}
+          approvedDateLabel={t("applications.acceptedDate")}
+          guideLabel={t("applications.guide")}
+          guideLinkText={t("applications.guide")}
           onGuideClick={handleGuideClick}
         />
       </div>

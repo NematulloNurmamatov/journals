@@ -19,7 +19,7 @@ const SEARCH_DEBOUNCE_MS = 400;
 
 export function Published() {
   const router = useRouter();
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
   const { journalId } = useJournalConfig();
   const { data: userProfile } = useUserProfile();
   const scienceId = userProfile?.data?.science_id;
@@ -51,18 +51,18 @@ export function Published() {
 
   const onTitleClick = useCallback((id: number) => router.push(`/articles/${id}`), [router]);
 
-  const columns = useColumns({ locale, pagination, onTitleClick });
+  const columns = useColumns({ locale, pagination, onTitleClick, t });
 
   return (
     <div className="space-y-5">
       <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
-        <ProfilePageTitle title="Chop etilgan" />
+        <ProfilePageTitle title={t("published.publishedTitle")} />
         <div className="relative w-full md:w-80">
           <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-zinc-400" />
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Qidirish..."
+            placeholder={t("published.searchPlaceholder")}
             className="border-zinc-200 bg-white pl-9"
           />
         </div>

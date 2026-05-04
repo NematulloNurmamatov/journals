@@ -1,5 +1,6 @@
 import React from "react";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface ApplicationInfoCardProps {
   applicationId?: string;
@@ -29,6 +30,7 @@ const ApplicationInfoCard: React.FC<ApplicationInfoCardProps> = ({
   className = "",
   onGuideClick,
 }) => {
+  const { t } = useTranslation();
   const defaultGuideLinkText = guideLinkText || "Qo'llanma";
   const showReceivedDate = receivedDateLabel && receivedDate;
   const showApprovedDate = approvedDateLabel && approvedDate !== undefined;
@@ -65,7 +67,7 @@ const ApplicationInfoCard: React.FC<ApplicationInfoCardProps> = ({
       <div className={cn("grid grid-cols-1 gap-6", gridColsClass)}>
         {applicationId && (
           <div>
-            <div className={cn(labelClass, "mb-2")}>Ariza ID</div>
+            <div className={cn(labelClass, "mb-2")}>{t("applications.appId")}</div>
             <div className={valueClass}>{applicationId}</div>
           </div>
         )}
@@ -99,7 +101,7 @@ const ApplicationInfoCard: React.FC<ApplicationInfoCardProps> = ({
               ) : (
                 <span className="text-blue text-base font-semibold">{defaultGuideLinkText}</span>
               )}{" "}
-              <span className="text-muted-foreground">Qo&apos;llanma o&apos;qish</span>
+              <span className="text-muted-foreground">{t("applications.readGuide")}</span>
             </div>
           </div>
         )}

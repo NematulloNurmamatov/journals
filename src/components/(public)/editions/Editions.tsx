@@ -7,13 +7,15 @@ import { PageBanner, HeroTitle, EmptyState, Skeleton, FilePreviewModal } from "@
 import { useEditionsByYear } from "@/lib/api/hooks";
 import { useAppSelector } from "@/redux";
 import { getJournalId } from "@/redux/selectors/useJournalSelector";
-import { Edition } from "@/types";
+import { Edition, EditionYearGroup } from "@/types";
+import { useTranslation } from "@/contexts/TranslationContext";
 import EditionCard from "./EditionCard";
 import { Pagination } from "../articles/components/Pagination";
 
 const PAGE_SIZE = 8;
 
 const Editions = () => {
+  const { t } = useTranslation();
   const journalId = useAppSelector(getJournalId);
   const router = useRouter();
   const pathname = usePathname();
@@ -86,7 +88,7 @@ const Editions = () => {
   return (
     <>
       <PageBanner height={224}>
-        <HeroTitle title="Nashrlar" />
+        <HeroTitle title={t("editions.title")} />
       </PageBanner>
 
       <div className="relative -top-8 md:-top-10 lg:-top-20">
@@ -128,7 +130,7 @@ const Editions = () => {
           ) : yearGroups.length > 0 ? (
             <>
               <div className="flex flex-col gap-8">
-                {yearGroups.map((group) => (
+                {yearGroups.map((group: EditionYearGroup) => (
                   <section key={group.year}>
                     <div className="mb-4 flex items-center gap-3">
                       <h2 className="font-ibm-sans text-brand text-lg font-bold sm:text-xl dark:text-teal-400">
@@ -136,11 +138,11 @@ const Editions = () => {
                       </h2>
                       <div className="h-px flex-1 bg-zinc-200 dark:bg-zinc-800" />
                       <span className="font-ibm-sans text-xs text-zinc-500 dark:text-zinc-400">
-                        {group.editions.length} ta
+                        {group.editions.length} {t("articles.reviews.countSuffix")}
                       </span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6 lg:gap-4">
-                      {group.editions.map((edition) => (
+                      {group.editions.map((edition: Edition) => (
                         <EditionCard
                           key={edition.id}
                           edition={edition}
@@ -155,11 +157,9 @@ const Editions = () => {
             </>
           ) : (
             <EmptyState
-              title="Nashrlar topilmadi"
+              title={t("editions.notFoundTitle")}
               description={
-                searchQuery
-                  ? "Qidiruv bo'yicha hech qanday nashr topilmadi."
-                  : "Hozircha nashrlar mavjud emas."
+                searchQuery ? t("editions.notFoundSearchDesc") : t("editions.noEditionsDesc")
               }
               className="border border-zinc-100 bg-white dark:border-zinc-800 dark:bg-zinc-900"
             />

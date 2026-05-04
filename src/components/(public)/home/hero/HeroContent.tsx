@@ -6,7 +6,7 @@ import { getLocalizedContent } from "@/utils/formatters";
 
 export function HeroContent() {
   const { data: journalResponse, isLoading } = useJournalDetail();
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
 
   const journalData = journalResponse?.data?.journal;
 
@@ -23,7 +23,7 @@ export function HeroContent() {
       </h1>
       {publisherName && (
         <p className="font-ibm-sans text-brand lg:text-brand-foreground text-sm font-normal sm:text-base md:text-xl">
-          Nashriyot: {publisherName}
+          {t("journal.info.publisherLabel")} {publisherName}
         </p>
       )}
     </div>

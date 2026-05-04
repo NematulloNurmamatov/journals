@@ -9,6 +9,7 @@ import { PRICE_DIVISOR } from "@/constants";
 import { useChiefEditor } from "@/lib/api/hooks";
 import { useAppSelector } from "@/redux";
 import { getJournalId } from "@/redux/selectors/useJournalSelector";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface JournalSidebarProps {
   journal?: JournalDetail;
@@ -39,9 +40,13 @@ const EditorSection = ({
   isLoading?: boolean;
   isError?: boolean;
 }) => {
+  const { t } = useTranslation();
+
   return (
     <div className="space-y-3">
-      <h3 className="text-brand px-1 text-lg font-semibold sm:text-xl">Bosh muharrir</h3>
+      <h3 className="text-brand px-1 text-lg font-semibold sm:text-xl">
+        {t("journal.sidebar.chiefEditor")}
+      </h3>
       <div className="bg-brand-foreground p-4 sm:p-8">
         {isLoading ? (
           <div className="flex animate-pulse flex-row items-center gap-4 lg:flex-col lg:gap-0">
@@ -51,7 +56,7 @@ const EditorSection = ({
         ) : isError ? (
           <div className="flex flex-col items-center justify-center p-4 text-center">
             <p className="rounded bg-red-50 p-3 text-sm font-medium text-red-500">
-              Ma&apos;lumot yuklashda xatolik
+              {t("journal.sidebar.loadError")}
             </p>
           </div>
         ) : editor ? (
@@ -89,7 +94,7 @@ const EditorSection = ({
               <User className="text-brand fill-brand relative z-10 h-10 w-10 opacity-80 sm:h-12 sm:w-12" />
             </div>
             <p className="text-brand text-base font-semibold uppercase sm:text-lg lg:text-center">
-              Muharrir biriktirilmagan
+              {t("journal.sidebar.noEditor")}
             </p>
           </div>
         )}
@@ -99,6 +104,7 @@ const EditorSection = ({
 };
 
 export function JournalSidebar({ journal }: JournalSidebarProps) {
+  const { t } = useTranslation();
   const reduxJournalId = useAppSelector(getJournalId);
   const {
     data: response,
@@ -108,12 +114,12 @@ export function JournalSidebar({ journal }: JournalSidebarProps) {
   const chiefEditor = response?.data?.[0];
 
   const issnData = [
-    { label: "Online ISSN", value: journal?.issn_online || "-" },
-    { label: "Print ISSN", value: journal?.issn || "-" },
+    { label: t("journal.sidebar.onlineIssn"), value: journal?.issn_online || "-" },
+    { label: t("journal.sidebar.printIssn"), value: journal?.issn || "-" },
     {
-      label: "Chop etish narxi",
+      label: t("journal.sidebar.publishingPrice"),
       value: journal?.publishing_price
-        ? `${(journal.publishing_price / PRICE_DIVISOR).toLocaleString()} so‘m`
+        ? `${(journal.publishing_price / PRICE_DIVISOR).toLocaleString()} ${t("journal.sidebar.currency")}`
         : "-",
     },
   ];

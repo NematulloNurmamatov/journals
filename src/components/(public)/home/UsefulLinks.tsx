@@ -9,6 +9,7 @@ import clarivateImg from "@/assets/image/img/clarivate.svg";
 import libraryImg from "@/assets/image/img/library.svg";
 import { SectionHeader } from "@/components/shared";
 import { CrossrefLogo } from "@/assets";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 const USEFUL_LINKS = [
   { name: "Scopus", href: "https://www.sciencedirect.com", image: scopusImg },
@@ -19,9 +20,10 @@ const USEFUL_LINKS = [
 ];
 
 export function UsefulLinks() {
+  const { t } = useTranslation();
   return (
     <section>
-      <SectionHeader title="Foydali havolalar" />
+      <SectionHeader title={t("footer.usefulLinks")} />
       <div className="overflow-hidden">
         <div className="animate-useful-links-marquee flex w-max gap-2 sm:gap-2.5">
           {[...USEFUL_LINKS, ...USEFUL_LINKS].map((link, index) => (

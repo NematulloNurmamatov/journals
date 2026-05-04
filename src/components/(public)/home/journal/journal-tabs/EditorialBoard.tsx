@@ -102,7 +102,7 @@ export function EditorialBoard({ journal }: EditorialBoardProps) {
           <h2 className="font-ibm-sans mb-4 text-[22px] font-semibold text-zinc-900 dark:text-zinc-100">
             {t("journal.editorial.chiefEditor")}
           </h2>
-          {chiefEditor.map((person) => (
+          {chiefEditor.map((person: ChiefEditor) => (
             <PersonCard key={person.id} person={person} />
           ))}
         </section>
@@ -113,7 +113,7 @@ export function EditorialBoard({ journal }: EditorialBoardProps) {
           <h2 className="font-ibm-sans mb-4 text-[22px] font-semibold text-zinc-900 dark:text-zinc-100">
             {t("journal.editorial.secretary")}
           </h2>
-          {secretary.map((person) => (
+          {secretary.map((person: ChiefEditor) => (
             <PersonCard key={person.id} person={person} />
           ))}
         </section>

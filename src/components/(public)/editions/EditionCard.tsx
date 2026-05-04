@@ -8,6 +8,7 @@ import { Edition } from "@/types";
 import { fullDateFormat } from "@/utils/dateFormats";
 import { buildFileUrl } from "@/utils";
 import { GradientButton } from "@/components/ui";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 type EditionCardProps = {
   edition: Edition;
@@ -15,6 +16,7 @@ type EditionCardProps = {
 };
 
 const EditionCard = ({ edition }: EditionCardProps) => {
+  const { t } = useTranslation();
   const router = useRouter();
   const searchParams = useSearchParams();
   const [imgError, setImgError] = useState(false);
@@ -38,7 +40,7 @@ const EditionCard = ({ edition }: EditionCardProps) => {
           rightIcon={<ArrowUpRight className="h-3.5 w-3.5" />}
           className="h-8! px-3! text-[12px]!"
         >
-          Batafsil
+          {t("common.readMore")}
         </GradientButton>
       </div>
 

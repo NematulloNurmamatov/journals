@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useTranslation } from "@/contexts/TranslationContext";
 import { useParams, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, BookOpen, Calendar, FileText, Globe, Hash } from "lucide-react";
@@ -21,10 +22,12 @@ import { MostReadArticleCard } from "../home/mostRead/MostReadArticleCard";
 import { Pagination } from "../articles/components/Pagination";
 import { useArticleFilePreview } from "../articles/hooks/useArticleFilePreview";
 import { DetailFiles } from "../articles/detail-components/DetailFiles";
+import { Article } from "@/types";
 
 const ARTICLES_PAGE_SIZE = 10;
 
 const EditionDetail = () => {
+  const { t } = useTranslation();
   const params = useParams<{ id: string }>();
   const searchParams = useSearchParams();
   const fromQs = searchParams.get("from") ?? "";
@@ -62,7 +65,7 @@ const EditionDetail = () => {
   return (
     <>
       <PageBanner height={204}>
-        <HeroTitle title={edition?.name || "Nashr"} />
+        <HeroTitle title={edition?.name || t("editions.detail.fallbackTitle")} />
       </PageBanner>
 
       <div className="relative -top-8 lg:-top-20">
@@ -72,7 +75,7 @@ const EditionDetail = () => {
             className="mb-5 inline-flex cursor-pointer items-center gap-1.5 text-sm text-gray-50 transition-colors"
           >
             <ArrowLeft className="h-4 w-4" />
-            Orqaga
+            {t("error.goBack")}
           </Link>
 
           {isLoading ? (
@@ -87,8 +90,8 @@ const EditionDetail = () => {
             </div>
           ) : isError || !edition ? (
             <EmptyState
-              title="Nashr topilmadi"
-              description="So'ralgan nashr mavjud emas yoki yuklashda xatolik yuz berdi."
+              title={t("editions.notFoundTitle")}
+              description={t("editions.detail.notFoundDesc")}
               className="border border-zinc-100 bg-white dark:border-zinc-800 dark:bg-zinc-900"
             />
           ) : (
@@ -126,7 +129,7 @@ const EditionDetail = () => {
                       </div>
                       <div>
                         <div className="text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
-                          Chiqarilgan sana
+                          {t("editions.detail.publishedDate")}
                         </div>
                         <div className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
                           {date}
@@ -142,7 +145,7 @@ const EditionDetail = () => {
                       </div>
                       <div>
                         <div className="text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
-                          Volume
+                          {t("editions.detail.volume")}
                         </div>
                         <div className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
                           {edition.volume}
@@ -158,7 +161,7 @@ const EditionDetail = () => {
                       </div>
                       <div>
                         <div className="text-[11px] font-medium tracking-wider text-zinc-400 uppercase">
-                          Son
+                          {t("editions.detail.number")}
                         </div>
                         <div className="text-sm font-medium text-zinc-800 dark:text-zinc-200">
                           №{issueValue}
@@ -200,10 +203,12 @@ const EditionDetail = () => {
             <section className="mt-10">
               <div className="mb-5 flex items-end justify-between gap-4">
                 <h2 className="font-ibm-sans text-lg font-semibold text-zinc-900 sm:text-xl dark:text-zinc-100">
-                  Tegishli maqolalar
+                  {t("editions.detail.relatedArticles")}
                 </h2>
                 {articlesTotal > 0 && (
-                  <span className="text-sm text-zinc-500">{`Jami: ${articlesTotal} ta`}</span>
+                  <span className="text-sm text-zinc-500">
+                    {t("articles.totalCount").replace("{count}", String(articlesTotal))}
+                  </span>
                 )}
               </div>
 
@@ -215,7 +220,7 @@ const EditionDetail = () => {
                 </div>
               ) : articles.length > 0 ? (
                 <div className="flex flex-col gap-3 sm:gap-4">
-                  {articles.map((article) => (
+                  {articles.map((article: Article) => (
                     <MostReadArticleCard
                       key={article.id}
                       article={article}
@@ -225,8 +230,8 @@ const EditionDetail = () => {
                 </div>
               ) : (
                 <EmptyState
-                  title="Maqolalar topilmadi"
-                  description="Bu nashrga biriktirilgan maqolalar mavjud emas."
+                  title={t("articles.mostReadEmptyTitle")}
+                  description={t("editions.detail.noArticlesDesc")}
                   className="border border-zinc-100 bg-white dark:border-zinc-800 dark:bg-zinc-900"
                 />
               )}

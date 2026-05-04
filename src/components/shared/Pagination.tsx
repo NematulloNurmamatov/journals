@@ -1,4 +1,5 @@
 import React from "react";
+import { useTranslation } from "@/contexts/TranslationContext";
 import { Pagination as AntPagination } from "antd";
 import type { PaginationProps as AntPaginationProps } from "antd";
 import "./Pagination.css";
@@ -20,6 +21,7 @@ const Pagination: React.FC<PaginationProps> = ({
   showSizeChanger = false,
   className = "",
 }) => {
+  const { t } = useTranslation();
   const handleChange: AntPaginationProps["onChange"] = (page, pageSize) => {
     onChange?.(page, pageSize);
   };
@@ -48,12 +50,12 @@ const Pagination: React.FC<PaginationProps> = ({
                 strokeLinejoin="round"
               />
             </svg>
-            <span className="hidden sm:inline">Oldingi</span>
+            <span className="hidden sm:inline">{t("articles.pagination.prev")}</span>
           </span>
         }
         nextIcon={
           <span className="pagination-nav-btn hover:bg-gray-bg flex items-center gap-1 rounded-lg p-1">
-            <span className="hidden sm:inline">Keyingi</span>
+            <span className="hidden sm:inline">{t("articles.pagination.next")}</span>
             <svg
               width="16"
               height="16"

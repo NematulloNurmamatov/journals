@@ -9,13 +9,13 @@ interface ManuscriptRulesProps {
 }
 
 export function ManuscriptRules({ journal }: ManuscriptRulesProps) {
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
   const rules = getLocalizedContent(journal?.rule, locale);
 
   return (
     <div className="bg-brand-foreground border border-zinc-100 p-4 sm:p-6 lg:p-8 dark:border-zinc-800 dark:bg-zinc-900">
       <h1 className="font-ibm-sans text-brand mb-6 text-lg font-normal sm:mb-8 sm:text-xl lg:text-2xl dark:text-emerald-400">
-        Maqola qo'lyozmasini taqdim etish qoidalari
+        {t("journal.tabs.manuscript_rules_title")}
       </h1>
 
       {rules ? (

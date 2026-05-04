@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useTranslation } from "@/contexts/TranslationContext";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { Search } from "lucide-react";
 import { useAuthorListQuery } from "@/lib/api/hooks";
@@ -9,6 +10,7 @@ import { PageBanner, HeroTitle } from "@/components/shared";
 import { useColumns } from "./components";
 
 const Authors = () => {
+  const { t } = useTranslation();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -70,8 +72,8 @@ const Authors = () => {
 
   return (
     <>
-      <PageBanner height={200}>
-        <HeroTitle title="Mualliflar" />
+      <PageBanner height={224}>
+        <HeroTitle title={t("authors.title")} />
       </PageBanner>
 
       <div className="relative -top-8 lg:-top-20">
@@ -82,7 +84,7 @@ const Authors = () => {
               <Search className="group-focus-within:text-brand absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-400 transition-colors dark:group-focus-within:text-teal-400" />
               <input
                 type="text"
-                placeholder="Muallif nomi bilan izlash..."
+                placeholder={t("authors.searchPlaceholder")}
                 value={inputValue}
                 onChange={handleSearch}
                 className="h-11 w-full bg-transparent pr-4 pl-10 text-sm text-zinc-700 outline-none placeholder:text-zinc-400 sm:h-12 dark:text-zinc-200"
@@ -90,11 +92,8 @@ const Authors = () => {
             </div>
 
             <div className="flex w-full items-center justify-between gap-2 text-xs text-zinc-500 sm:text-sm md:w-auto md:justify-end dark:text-zinc-400">
-              <span className="font-medium tracking-wider text-zinc-400 uppercase md:hidden">
-                Ma'lumotlar:
-              </span>
               <span className="rounded bg-zinc-100 px-3 py-1 dark:bg-zinc-800">
-                Jami: <b className="text-brand dark:text-emerald-400">{pagination.total}</b> ta
+                {t("authors.totalCount").replace("{count}", String(pagination.total))}
               </span>
             </div>
           </div>

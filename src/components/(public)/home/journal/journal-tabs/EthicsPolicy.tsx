@@ -9,13 +9,13 @@ interface EthicsPolicyProps {
 }
 
 export function EthicsPolicy({ journal }: EthicsPolicyProps) {
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
   const rules = getLocalizedContent(journal?.rule, locale);
 
   return (
     <div className="bg-brand-foreground border border-zinc-100 p-4 sm:p-6 lg:p-8 dark:border-zinc-800 dark:bg-zinc-900">
       <h1 className="font-ibm-sans text-brand mb-6 text-lg font-normal sm:mb-8 sm:text-xl lg:text-2xl dark:text-emerald-400">
-        Etika siyosati
+        {t("journal.tabs.ethics")}
       </h1>
 
       {rules ? (

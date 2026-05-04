@@ -8,7 +8,7 @@ import type { News } from "@/types";
 import { buildImageUrl } from "../utils";
 
 export function RelatedNewsCard({ item }: { item: News }) {
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
   const title = getLocalizedContent(item.title, locale);
   const imageUrl = buildImageUrl(item.image);
 
@@ -26,7 +26,7 @@ export function RelatedNewsCard({ item }: { item: News }) {
         <h3 className="font-ibm-sans group-hover:text-primary line-clamp-3 text-[13px] leading-4.25 font-semibold text-zinc-800 transition-colors">
           {title}
         </h3>
-        <span className="mt-1.5 inline-block text-[11px] text-zinc-500">Yangilik</span>
+        <span className="mt-1.5 inline-block text-[11px] text-zinc-500">{t("news.title")}</span>
       </div>
     </Link>
   );

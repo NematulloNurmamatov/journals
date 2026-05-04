@@ -26,7 +26,7 @@ export function MostReadArticleCard({
   onAnnotatsiyaClick,
   onViewFileClick,
 }: MostReadArticleCardProps) {
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
   const [isAnnotatsiyaOpen, setIsAnnotatsiyaOpen] = useState(false);
 
   const title = getLocalizedContent(article.name, locale);
@@ -75,10 +75,10 @@ export function MostReadArticleCard({
           {/* Authors */}
           <div className="mb-1 flex min-w-0 flex-wrap items-start gap-1 text-[12px] leading-tight sm:mb-2 sm:text-[14px]">
             <span className="shrink-0 font-bold text-zinc-800 dark:text-zinc-200">
-              Hammualliflar:
+              {t("articles.detail.authors")}:
             </span>
             <span className="wrap-break-words min-w-0 text-zinc-500 dark:text-zinc-400">
-              {authors || "Ma'lumot mavjud emas"}
+              {authors || t("common.noData")}
             </span>
           </div>
 
@@ -131,7 +131,7 @@ export function MostReadArticleCard({
               onClick={handleAnnotatsiyaToggle}
               className="flex items-center gap-1 text-[12px] font-medium text-zinc-600 transition-colors hover:text-zinc-900 sm:text-[14px] dark:text-zinc-400 dark:hover:text-zinc-200"
             >
-              Anotatsiya
+              {t("articles.detail.annotation")}
               <ChevronDown
                 className={cn(
                   "h-3.5 w-3.5 transition-transform duration-200 sm:h-4 sm:w-4",
@@ -148,7 +148,7 @@ export function MostReadArticleCard({
                   onClick={onViewFileClick}
                   className="text-brand flex items-center gap-1.5 text-[12px] font-medium transition-colors hover:opacity-80 sm:text-sm"
                 >
-                  <span className="whitespace-nowrap">Faylni ko'rish</span>
+                  <span className="whitespace-nowrap">{t("articles.detail.viewFile")}</span>
                   <Image src={fileText} alt="" width={16} height={16} className="sm:h-5 sm:w-5" />
                 </button>
               </div>
@@ -165,11 +165,11 @@ export function MostReadArticleCard({
         >
           <div className="rounded-lg border border-[#E9EFF2] bg-[#F9FBFC] p-2 text-[12px] leading-relaxed text-zinc-600 shadow-inner sm:p-4 sm:text-[14px] dark:border-zinc-800 dark:bg-zinc-800/50 dark:text-zinc-400">
             <h4 className="mb-1.5 text-[10px] font-bold tracking-wider text-[#054C54] uppercase sm:text-[12px] dark:text-emerald-400">
-              Anotatsiya:
+              {t("articles.detail.annotation")}:
             </h4>
             <div
               className="journal-description-content prose prose-sm dark:prose-invert max-w-none text-[12px] leading-relaxed text-zinc-600 sm:text-[14px] dark:text-zinc-400"
-              dangerouslySetInnerHTML={{ __html: annotation || "Annotatsiya mavjud emas." }}
+              dangerouslySetInnerHTML={{ __html: annotation || t("articles.detail.noAnnotation") }}
             />
           </div>
         </div>

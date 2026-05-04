@@ -2,7 +2,7 @@
   "common": {
     "login": "Login",
     "logout": "Logout",
-    "profile": "My Profile",
+    "profile": "Profile",
     "save": "Save",
     "cancel": "Cancel",
     "edit": "Edit",
@@ -12,22 +12,22 @@
     "or": "or",
     "noData": "Information not available",
     "note": "Note",
-    "readMore": "Read More",
-    "readLess": "Read Less"
+    "readMore": "Read more",
+    "readLess": "Read less"
   },
   "alerts": {
     "finalStage": {
       "complaint": "Submit a complaint",
       "pending": {
-        "title": "Final stage in progress",
-        "descBefore": "Your application is currently in the ",
+        "title": "In progress at final stage",
+        "descBefore": "Your application is currently being reviewed at the ",
         "descHighlight": "final stage",
-        "descMiddle": ". If the journal does not respond within the specified timeframe, you can contact us via the ",
+        "descMiddle": ". If the journal does not respond within the specified time, you can contact us via the ",
         "descAfter": " button."
       },
       "completed": {
         "title": "Final stage completed successfully",
-        "congrats": "Congratulations! Your article publishing process is complete or final approval has been received. You can access the article or additional materials via the links below.",
+        "congrats": "Congratulations! Your article publication process is complete or final approval has been received. You can access the article or additional materials via the links below.",
         "article": "Article",
         "view": "View",
         "roiFile": "ROI file",
@@ -38,38 +38,38 @@
         "descBefore": "Your application was rejected at the ",
         "descHighlight": "final stage",
         "descAfter": ". If necessary, you can contact support via ",
-        "descAfterLink": ".",
+        "descAfterLink": " link.",
         "reason": "Reason",
-        "edit": "Edit Application"
+        "edit": "Edit application"
       }
     },
     "review": {
       "pending": {
-        "title": "Review stage in progress",
-        "descBefore": "Your article is currently in the ",
+        "title": "In progress at review stage",
+        "descBefore": "Your article is currently being reviewed at the ",
         "descHighlight": "review stage",
-        "descAfter": ". You will be notified about the next stage after the reviewers' conclusion."
+        "descAfter": ". You will be notified of the next stage after the reviewers' conclusion."
       },
       "rejected": {
         "title": "Rejected at review stage",
         "descBefore": "Your article was rejected at the ",
         "descHighlight": "review stage",
         "descAfter": ". You can update the application in accordance with the requirements and recommendations.",
-        "edit": "Edit Application"
+        "edit": "Edit application"
       },
       "completed": {
         "title": "Review stage completed successfully",
-        "desc": "The review process has been completed positively. Subsequent stages (e.g., payment or publication) will continue in accordance with the journal's procedures."
+        "desc": "The review process has been completed positively. Subsequent stages (e.g., payment or publication) will continue according to the journal's procedures."
       }
     },
     "technicalReview": {
       "complaint": "Submit a complaint",
       "pending": {
-        "title": "Technical review in progress",
-        "descBefore": "Your application is currently in the ",
+        "title": "In progress at technical review stage",
+        "descBefore": "Your application is currently at the ",
         "descHighlight": "technical review stage",
-        "descMiddle": ". This process usually takes 3-5 working days. If the journal does not review your application within this timeframe, you can contact us via the ",
-        "descMiddle2": " button for the reason \"application not reviewed\". We will certainly review your request."
+        "descMiddle": ". This process usually takes 3-5 business days. If the journal does not review your application within this period, you can send a complaint using the ",
+        "descMiddle2": " button for the reason \"application not checked\". We will definitely consider your appeal."
       },
       "rejected": {
         "title": "Rejected at technical review stage",
@@ -77,11 +77,11 @@
         "descHighlight": "technical review stage",
         "descAfter": ". You can update the application in accordance with the requirements and recommendations.",
         "reason": "Reason",
-        "edit": "Edit Application"
+        "edit": "Edit application"
       },
       "completed": {
-        "title": "Confirmed at technical review stage",
-        "desc": "Technical review has been completed positively. Subsequent stages (e.g., review) will continue in accordance with the journal's procedures."
+        "title": "Approved at technical review stage",
+        "desc": "The technical review was completed positively. Subsequent stages (e.g., review) will continue according to the journal's procedures."
       }
     }
   },
@@ -93,14 +93,14 @@
       "authors": "Authors",
       "news": "News"
     },
-    "submitArticle": "Submit Article",
+    "submitArticle": "Submit article",
     "search": "Search (Ctrl+K)"
   },
   "footer": {
-    "about": "About the journal",
+    "about": "About Journal",
     "pages": "Pages",
     "socials": "Social Networks",
-    "usefulLinks": "Useful links",
+    "usefulLinks": "Useful Links",
     "address": "Address",
     "phone": "Phone",
     "email": "Email",
@@ -115,39 +115,39 @@
   },
   "searchOverlay": {
     "placeholder": "Search articles...",
-    "title": "Search articles",
-    "description": "Enter an article title or keywords.",
+    "title": "Search Articles",
+    "description": "Enter article title or keywords.",
     "noResults": "No articles found for \"{query}\".",
     "viewAll": "View all results for \"{query}\"",
     "allResults": "All results"
   },
   "auth": {
     "logout": "Logout",
-    "logoutConfirmationTitle": "Confirm Logout",
+    "logoutConfirmationTitle": "Logout",
     "logoutConfirmationDescription": "Are you sure you want to log out?"
   },
   "home": {
     "badge": "Scientific Publishing Platform",
     "title": "Present your scientific articles",
     "titleHighlight": "to the world",
-    "subtitle": "Journal SLIB - a modern platform for publishing scientific articles and research. Quality peer review, fast publication, and global distribution.",
-    "getStarted": "Get Started",
-    "learnMore": "Learn More",
+    "subtitle": "Journal SLIB - a modern platform for publishing scientific articles and research. Quality review, fast publication, and global distribution.",
+    "getStarted": "Get started",
+    "learnMore": "Learn more",
     "stats": {
       "articles": "Articles",
       "journals": "Journals",
       "authors": "Authors"
     },
     "features": {
-      "title": "Platform Features",
-      "subtitle": "All the tools you need to manage and publish your scientific articles",
+      "title": "Platform Capabilities",
+      "subtitle": "All necessary tools to manage and publish your scientific articles",
       "upload": {
-        "title": "Article Upload",
-        "description": "Easily upload and manage your scientific articles"
+        "title": "Upload Article",
+        "description": "Upload and manage your scientific articles easily"
       },
       "review": {
         "title": "Review Process",
-        "description": "Reviewed by professional peer reviewers"
+        "description": "Reviewed by professional reviewers"
       },
       "publish": {
         "title": "Publication",
@@ -155,12 +155,12 @@
       },
       "global": {
         "title": "Global Distribution",
-        "description": "Reach the scientific community worldwide"
+        "description": "Deliver to the scientific community worldwide"
       }
     },
     "cta": {
-      "title": "Start Today!",
-      "subtitle": "Login to the platform to start using it",
+      "title": "Start today!",
+      "subtitle": "Log in to use the platform",
       "button": "Login"
     },
     "footer": "All rights reserved."
@@ -168,43 +168,43 @@
   "profile": {
     "title": "Profile",
     "id": "ID",
-    "fullName": "Full Name",
-    "phoneNumber": "Phone Number",
+    "fullName": "Full name",
+    "phoneNumber": "Phone number",
     "email": "Email",
     "scienceId": "Science ID",
     "connectOrcid": "Connect ORCID",
-    "orcidConnectSuccess": "ORCID linked successfully",
-    "orcidConnectError": "Could not link ORCID. Try again.",
-    "orcidAuthorizeError": "Could not start ORCID sign-in. Try again.",
-    "pin": "PIN (JSHSHIR)",
+    "orcidConnectSuccess": "ORCID connected successfully",
+    "orcidConnectError": "ORCID connection failed. Please try again.",
+    "orcidAuthorizeError": "Could not initiate ORCID login. Please try again.",
+    "pin": "PIN",
     "personalInfo": {
       "title": "Personal Information",
-      "notFound": "User data not found",
+      "notFound": "User information not found",
       "fileSizeError": "File size must not exceed 2MB",
-      "photoUpdateSuccess": "Profile picture updated successfully",
-      "photoUpdateError": "Error uploading image",
-      "updateSuccess": "Personal details updated successfully",
-      "updateError": "Error saving data",
-      "lastName": "Last Name",
-      "firstName": "First Name",
+      "photoUpdateSuccess": "Profile photo updated successfully",
+      "photoUpdateError": "An error occurred while uploading the photo",
+      "updateSuccess": "Personal information updated successfully",
+      "updateError": "An error occurred while saving information",
+      "lastName": "Last name",
+      "firstName": "First name",
       "patronymic": "Patronymic",
-      "academicTitle": "Academic Title",
-      "academicDegree": "Academic Degree",
+      "academicTitle": "Academic title",
+      "academicDegree": "Academic degree",
       "selectAcademicDegree": "Select academic degree",
       "orcidId": "ORCID ID",
-      "city": "Region/City",
+      "city": "Region",
       "notEntered": "Not entered",
-      "urlNotFound": "URL not provided"
+      "urlNotFound": "URL not entered"
     },
     "workplace": {
       "title": "Workplace and Position",
-      "noticeDescription": "Please enter your organization and position information in your profile. This information will be displayed as official author data when submitting an article. For example: Tashkent State Transport University (Senior Researcher, Associate Professor, Researcher, Student...)",
-      "addOrganization": "Add Organization",
+      "noticeDescription": "Please enter your organization and position information in your profile. This information will be displayed as official author information when submitting an article. Example: Tashkent State Transport University (Senior Researcher, Associate Professor, Researcher, Student...)",
+      "addOrganization": "Add organization",
       "saveSuccess": "Workplace saved successfully",
-      "saveError": "Error saving data",
+      "saveError": "An error occurred while saving",
       "deleteSuccess": "Workplace deleted",
-      "deleteError": "Error deleting workplace",
-      "modalTitle": "Enter Workplace and Position",
+      "deleteError": "An error occurred while deleting",
+      "modalTitle": "Enter workplace and position",
       "searchPlaceholder": "Search organization...",
       "noOrganizations": "Organizations not found",
       "positionLabel": "Position",
@@ -213,8 +213,8 @@
     "dashboard": {
       "chart": {
         "title": "Article Statistics",
-        "yearly": "By Years",
-        "monthly": "By Months",
+        "yearly": "By years",
+        "monthly": "By months",
         "articles": "Articles",
         "applications": "Applications",
         "m1": "Jan",
@@ -234,119 +234,145 @@
         "title": "Note",
         "description": "Please fill in your profile information completely and accurately.",
         "workplaceLabel": "Workplace",
-        "workplaceDescription": "Your workplace (Position) or educational institution (Bachelor, Master, Independent Researcher, PhD, DSc, etc.)",
+        "workplaceDescription": "Your workplace (Position) or the institution where you are studying (Bachelor, Master, Independent Researcher, PhD, DSc, etc.)",
         "hindexLabel": "H-index",
         "hindexDescription": "Your H-index indicators in Scopus and Web of Science",
-        "footer": "Providing accurate information ensures the precision of ratings and recommendations in the system."
+        "footer": "Providing accurate information ensures the accuracy of ratings and recommendations in the system."
       },
       "overallStats": {
-        "citations": "Citation count",
-        "publications": "Publications",
-        "views": "Views",
-        "ratings": "Article ratings",
-        "engagement": "Engagement",
+        "citations": "Number of citations",
+        "publications": "Number of articles",
+        "views": "Number of views",
+        "ratings": "Ratings",
+        "engagement": "Engagement rate",
         "hindex": "H-index (UzSCI)"
       },
       "externalMetrics": {
         "scopusHIndex": "Scopus H-index",
         "wosHIndex": "WoS H-index",
-        "totalArticles": "Total Articles",
-        "articlesInProgress": "Articles in Progress",
-        "etaqrizRating": "E-Taqriz Rating",
-        "reviewsGiven": "Number of Reviews Given"
+        "totalArticles": "Number of articles",
+        "articlesInProgress": "Articles in progress",
+        "etaqrizRating": "Rating in E-Taqriz",
+        "reviewsGiven": "Number of reviews given"
       }
     },
     "sidebar": {
       "dashboard": "Dashboard",
       "personalInfo": "Personal Information",
       "myApplications": "My Applications",
-      "published": "Published Articles",
+      "published": "Published",
       "logout": "Logout"
     },
-    "published": "Published Articles"
+    "published": "Published"
   },
   "error": {
-    "title": "Something went wrong",
+    "title": "An error occurred",
     "description": "An unexpected error occurred. Please try again.",
-    "retry": "Try again",
-    "goHome": "Go home",
-    "goBack": "Go back"
+    "retry": "Retry",
+    "loadError": "An error occurred while loading data",
+    "refreshPage": "Refresh page",
+    "goHome": "Go Home",
+    "goBack": "Go Back"
   },
-  "validation": {
-    "required": "This field is required"
+  "enums": {
+    "articleAccess": {
+      "open": "Open",
+      "closed": "Closed"
+    }
   },
   "journal": {
+    "sidebar": {
+      "onlineIssn": "Online ISSN",
+      "printIssn": "Print ISSN",
+      "publishingPrice": "Publishing price",
+      "currency": "UZS",
+      "chiefEditor": "Editor-in-chief",
+      "noEditor": "No editor assigned",
+      "loadError": "Error loading data",
+      "connectedSystems": "Connected systems"
+    },
     "description": {
       "title": "Journal Description",
-      "p1": "The scientific-technical journal \"JOURNAL OF INNOVATIVE RESEARCH IN TEXTILE AND LIGHT INDUSTRY\" was founded in 2021 by \"Research and Innovation Center\" LLC and specializes in publishing the results of scientific research in the textile field. Its main purpose is to highlight scientific and practical achievements in the field of textile, light industry, cotton industry, ecology and labor protection, and industrial economy.",
-      "p2": "The publication is included in the list of peer-reviewed scientific publications in which the main scientific results of dissertations for the degree of Doctor of Philosophy (PhD) and Doctor of Science (DSc) in the field should be published."
+      "p1": "“JOURNAL OF INNOVATIVE RESEARCH IN TEXTILE AND LIGHT INDUSTRY” scientific-technical journal was founded in 2021 by \"Research and Innovation Center\" LLC and specializes in publishing the results of scientific research in the textile field. Its main goal is to cover scientific and practical achievements in the field of textile, light, cotton industry, ecology and labor protection, and industrial economics.",
+      "p2": "The publication is included in the list of peer-reviewed scientific publications where the main scientific results of dissertations for the degree of Doctor of Philosophy (PhD) and Doctor of Science (DSc) in the field should be published."
     },
     "info": {
-      "typeLabel": "Journal type:",
+      "typeLabel": "Journal type",
       "typeValue": "Open",
-      "dateLabel": "Created date:",
-      "dateValue": "Dec 21, 2021"
+      "dateLabel": "Created date",
+      "publisherLabel": "Publisher:",
+      "viewsLabel": "Total views",
+      "ratingsLabel": "Ratings",
+      "accessSuffix": "access",
+      "yearSuffix": "year"
     },
     "tabs": {
       "main": "Main",
       "author_rules": "Author Guidelines",
       "editorial": "Editorial Board",
-      "ethics": "Ethics Policy"
+      "ethics": "Ethical Policy",
+      "manuscript_rules_title": "Rules for Submitting Article Manuscript"
     },
     "editorial": {
-      "chiefEditor": "Chief Editor",
-      "secretary": "Managing Secretary"
+      "chiefEditor": "Editor-in-chief",
+      "secretary": "Responsible secretary"
     }
   },
   "articles": {
     "mostReadTitle": "Most read articles",
-    "mostReadEmptyTitle": "No articles found",
-    "mostReadEmptyDesc": "There are no most read articles available at the moment.",
+    "mostReadEmptyTitle": "Articles not found",
+    "mostReadEmptyDesc": "There are no most read articles yet.",
     "viewAllArticles": "All articles",
-    "submitButton": "Submit Article",
+    "totalCount": "Total: {count}",
+    "status": {
+      "open": "Open article",
+      "closed": "Closed article"
+    },
+    "submitButton": "Submit article",
     "errorLoading": "An error occurred while loading data",
-    "searchPlaceholder": "Search by article title...",
+    "searchPlaceholder": "Search article title...",
     "sort": "Sort",
     "sortOptions": {
-      "date": "Publication Date",
-      "views": "View Count",
-      "rating": "Top Rated"
+      "date": "Published date",
+      "views": "Number of views",
+      "rating": "Highest rating"
     },
     "filter": "Filter",
-    "accessType": "Publication Model",
+    "accessType": "Publication model",
     "languages": "Languages",
     "studyFields": "Category",
     "dateFrom": "From",
     "dateTo": "To",
-    "tags": "Popular Tags",
-    "filterButton": "View Results",
+    "tags": "Popular tags",
+    "filterButton": "View results",
     "clearButton": "Clear",
     "accessOptions": {
-      "open": "Open Access",
-      "closed": "Closed Access"
+      "open": "Open access",
+      "closed": "Closed access"
     },
     "allLanguages": "All",
     "detail": {
       "authors": "Co-authors",
-      "annotation": "Article Annotation",
-      "fileTitle": "View Article File",
-      "viewFile": "View File",
+      "annotation": "Article annotation",
+      "fileTitle": "View article file",
+      "viewFile": "View file",
       "noFile": "File not available",
-      "closedAccess": "Closed Access",
+      "closedAccess": "Closed access",
       "references": "References",
-      "studyFields": "Study Fields",
+      "studyFields": "Fields of study",
       "tags": "Tags",
-      "articleType": "Article Type",
-      "createdDate": "Created Date",
-      "viewsCount": "Views Count",
+      "articleType": "Article type",
+      "createdDate": "Created date",
+      "viewsCount": "Number of views",
       "rating": "Rating",
-      "notAvailable": "Not Available"
+      "notAvailable": "Not available",
+      "noAnnotation": "Annotation not available."
     },
-    "notFoundTitle": "Article Not Found",
+    "notFoundTitle": "Article not found",
     "notFoundDescription": "Sorry, the requested article does not exist in the system.",
     "reviews": {
       "title": "Reviews",
-      "writeReview": "Leave a review",
+      "writeReview": "Write a review",
       "loading": "Loading reviews...",
       "noReviews": "No reviews yet",
       "unknownUser": "Unknown",
@@ -354,18 +380,22 @@
       "viewAll": "View all",
       "allReviews": "All reviews",
       "countSuffix": "reviews",
-      "ratingLabel": "Share your opinion",
+      "ratingLabel": "Leave a feedback",
       "textareaPlaceholder": "Write a review (optional)",
       "submit": "Submit",
       "submitting": "Submitting...",
       "deleting": "Deleting...",
       "messages": {
         "success": "Your review has been accepted!",
-        "alreadyExists": "You have already rated this journal!",
-        "errorAdd": "Error adding review",
+        "alreadyExists": "You have already rated the journal!",
+        "errorAdd": "An error occurred while leaving a review",
         "successDelete": "Review deleted!",
-        "errorDelete": "Error deleting review"
+        "errorDelete": "An error occurred while deleting"
       }
+    },
+    "pagination": {
+      "prev": "Previous",
+      "next": "Next"
     }
   },
   "myApplications": {
@@ -373,21 +403,21 @@
     "searchPlaceholder": "Search...",
     "table": {
       "number": "№",
-      "articleName": "Article Name",
-      "submittedDate": "Submitted Date",
+      "articleName": "Article name",
+      "submittedDate": "Submitted date",
       "status": "Status"
     },
     "stages": {
-      "submission": "Application Info",
-      "technicalReview": "Technical Review",
-      "plagiarismCheck": "Plagiarism Check",
-      "review": "Review Stage",
-      "payment": "Payment Stage",
-      "final": "Final Stage",
+      "submission": "Application info",
+      "technicalReview": "Technical review",
+      "plagiarismCheck": "Plagiarism check",
+      "review": "Review stage",
+      "payment": "Payment stage",
+      "final": "Final stage",
       "unknown": "Unknown"
     },
     "statuses": {
-      "pending": "In Progress",
+      "pending": "In progress",
       "completed": "Approved",
       "rejected": "Rejected"
     }
@@ -395,10 +425,51 @@
   "submissionModal": {
     "title": "SUBMIT ARTICLE TO JOURNAL",
     "infoTitle": "Read before submitting article",
-    "infoText": "Before submitting an article to the journal, please read this journal's article submission guidelines in detail. The guidelines provide full information about article requirements, formatting rules, and submission procedures.",
+    "infoText": "Before submitting an article to the journal, please read the article submission guidelines of this journal in detail. The guidelines provide complete information about article requirements, formatting rules, and submission procedures.",
     "checkboxText": "I have read the ",
-    "checkboxLink": "Guidelines",
-    "checkboxSuffix": " for authors",
-    "button": "Submit Article"
+    "checkboxLink": "Author Guidelines",
+    "checkboxSuffix": "",
+    "button": "Submit article"
+  },
+  "news": {
+    "title": "News",
+    "allNews": "All News",
+    "searchPlaceholder": "Search news...",
+    "totalCount": "Total: {count}",
+    "notFoundTitle": "News not found",
+    "notFoundSearchDesc": "No news found for your search.",
+    "noNewsDesc": "There are no news yet.",
+    "detail": {
+      "backLink": "News list",
+      "notFoundTitle": "News not found",
+      "notFoundDesc": "This news does not exist or has been deleted.",
+      "relatedNews": "Other news"
+    }
+  },
+  "editions": {
+    "title": "Editions",
+    "notFoundTitle": "Editions not found",
+    "notFoundSearchDesc": "No editions found for your search.",
+    "noEditionsDesc": "There are no editions yet.",
+    "detail": {
+      "fallbackTitle": "Edition",
+      "publishedDate": "Published date",
+      "volume": "Volume",
+      "number": "Number",
+      "relatedArticles": "Related articles",
+      "noArticlesDesc": "There are no articles attached to this edition.",
+      "notFoundDesc": "The requested edition does not exist or an error occurred while loading."
+    }
+  },
+  "authors": {
+    "title": "Authors",
+    "searchPlaceholder": "Search by author name...",
+    "totalCount": "Total: {count}",
+    "columns": {
+      "fullName": "Full Name",
+      "articles": "Articles",
+      "rating": "Rating",
+      "academicTitle": "Academic Title"
+    }
   }
 }

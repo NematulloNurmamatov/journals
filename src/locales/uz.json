@@ -269,29 +269,49 @@
     "title": "Xatolik yuz berdi",
     "description": "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
     "retry": "Qayta urinish",
+    "loadError": "Ma'lumot yuklashda xatolik yuz berdi",
+    "refreshPage": "Sahifani yangilash",
     "goHome": "Bosh sahifa",
     "goBack": "Orqaga qaytish"
   },
-  "validation": {
-    "required": "Bu maydon to'ldirilishi shart"
+  "enums": {
+    "articleAccess": {
+      "open": "Ochiq",
+      "closed": "Yopiq"
+    }
   },
   "journal": {
+    "sidebar": {
+      "onlineIssn": "Online ISSN",
+      "printIssn": "Print ISSN",
+      "publishingPrice": "Chop etish narxi",
+      "currency": "so'm",
+      "chiefEditor": "Bosh muharrir",
+      "noEditor": "Muharrir biriktirilmagan",
+      "loadError": "Ma'lumot yuklashda xatolik",
+      "connectedSystems": "Bog'langan tizimlar"
+    },
     "description": {
       "title": "Jurnal tavsifi",
       "p1": "“TO'QIMACHILIK VA YENGIL SANOAT SOHASIDA INNOVATSION TADQIQOTLAR JURNALI” ilmiy texnik jurnali \"Research and Innovation Center\" MCHJ tomonidan 2021-yilda ta'sis etilgan bo'lib, to'qimachilik sohasidagi ilmiy tadqiqotlar natijalarini chop etishga ixtisoslashgan. Uning asosiy maqsadi to'qimachilik, yengil, paxta sanoati, ekologiya va mehnatni muhofaza qilish hamda sanoat iqtisodiyoti sohasidagi ilmiy va amaliy yutuqlarni yoritib borishdan iborat.",
       "p2": "Nashr, soha bo'yicha falsafa doktori va fan doktori ilmiy darajasini olish uchun dissertatsiyalarning asosiy ilmiy natijalari e'lon qilinishi kerak bo'lgan taqrizlanadigan ilmiy nashrlar ro'yxatiga kiritilgan."
     },
     "info": {
-      "typeLabel": "Jurnal turi:",
+      "typeLabel": "Jurnal turi",
       "typeValue": "Ochiq",
-      "dateLabel": "Yaratilgan sana:",
-      "dateValue": "21-dek, 2021"
+      "dateLabel": "Yaratilgan sana",
+      "publisherLabel": "Nashriyot:",
+      "viewsLabel": "Jami ko'rishlar",
+      "ratingsLabel": "Reytinglar",
+      "accessSuffix": "kirish",
+      "yearSuffix": "yil"
     },
     "tabs": {
       "main": "Asosiy",
       "author_rules": "Muallif uchun qo'llanma",
       "editorial": "Tahririyat",
-      "ethics": "Etika siyosati"
+      "ethics": "Etika siyosati",
+      "manuscript_rules_title": "Maqola qo'lyozmasini taqdim etish qoidalari"
     },
     "editorial": {
       "chiefEditor": "Bosh muharrir",
@@ -303,6 +323,11 @@
     "mostReadEmptyTitle": "Maqolalar topilmadi",
     "mostReadEmptyDesc": "Hozircha eng ko'p o'qilgan maqolalar mavjud emas.",
     "viewAllArticles": "Barcha maqolalar",
+    "totalCount": "Jami: {count} ta",
+    "status": {
+      "open": "Ochiq maqola",
+      "closed": "Yopiq maqola"
+    },
     "submitButton": "Maqola yuborish",
     "errorLoading": "Ma'lumot yuklashda xatolik yuz berdi",
     "searchPlaceholder": "Maqola nomini izlash...",
@@ -340,7 +365,8 @@
       "createdDate": "Yaratilgan sana",
       "viewsCount": "Ko'rishlar soni",
       "rating": "Reyting",
-      "notAvailable": "Mavjud emas"
+      "notAvailable": "Mavjud emas",
+      "noAnnotation": "Annotatsiya mavjud emas."
     },
     "notFoundTitle": "Maqola topilmadi",
     "notFoundDescription": "Kechirasiz, so'ralgan maqola tizimda mavjud emas.",
@@ -366,6 +392,10 @@
         "successDelete": "Sharh o'chirildi!",
         "errorDelete": "O'chirishda xatolik yuz berdi"
       }
+    },
+    "pagination": {
+      "prev": "Oldingi",
+      "next": "Keyingi"
     }
   },
   "myApplications": {
@@ -400,5 +430,46 @@
     "checkboxLink": "Qo'llanma",
     "checkboxSuffix": " bilan tanishib chiqdim",
     "button": "Maqola yuborish"
+  },
+  "news": {
+    "title": "Yangiliklar",
+    "allNews": "Barcha yangiliklar",
+    "searchPlaceholder": "Yangiliklar ichidan izlash...",
+    "totalCount": "Jami: {count} ta",
+    "notFoundTitle": "Yangiliklar topilmadi",
+    "notFoundSearchDesc": "Qidiruv bo'yicha hech qanday yangilik topilmadi.",
+    "noNewsDesc": "Hozircha yangiliklar mavjud emas.",
+    "detail": {
+      "backLink": "Yangiliklar ro'yxati",
+      "notFoundTitle": "Yangilik topilmadi",
+      "notFoundDesc": "Ushbu yangilik mavjud emas yoki o'chirilgan.",
+      "relatedNews": "Boshqa yangiliklar"
+    }
+  },
+  "editions": {
+    "title": "Nashrlar",
+    "notFoundTitle": "Nashrlar topilmadi",
+    "notFoundSearchDesc": "Qidiruv bo'yicha hech qanday nashr topilmadi.",
+    "noEditionsDesc": "Hozircha nashrlar mavjud emas.",
+    "detail": {
+      "fallbackTitle": "Nashr",
+      "publishedDate": "Chiqarilgan sana",
+      "volume": "Volume",
+      "number": "Son",
+      "relatedArticles": "Tegishli maqolalar",
+      "noArticlesDesc": "Bu nashrga biriktirilgan maqolalar mavjud emas.",
+      "notFoundDesc": "So'ralgan nashr mavjud emas yoki yuklashda xatolik yuz berdi."
+    }
+  },
+  "authors": {
+    "title": "Mualliflar",
+    "searchPlaceholder": "Muallif nomi bilan izlash...",
+    "totalCount": "Jami: {count} ta",
+    "columns": {
+      "fullName": "F.I.O",
+      "articles": "Maqolalar",
+      "rating": "Reyting",
+      "academicTitle": "Unvoni"
+    }
   }
 }

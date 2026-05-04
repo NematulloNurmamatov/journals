@@ -12,10 +12,12 @@ import { useTranslation } from "@/contexts/TranslationContext";
 import { getLocalizedContent } from "@/utils/formatters";
 import { fullDateFormat } from "@/utils/dateFormats";
 import { RelatedNewsCard } from "./detail-components";
+import { News } from "@/types";
 
 const RELATED_LIMIT = 6;
 
 function Shell({ children }: { children: React.ReactNode }) {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-zinc-50 py-6 sm:py-8">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -24,7 +26,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           className="hover:text-brand mb-6 inline-flex items-center gap-2 text-sm font-medium text-zinc-700 transition-colors"
         >
           <ArrowLeft className="h-4 w-4" />
-          Yangiliklar ro'yxati
+          {t("news.detail.backLink")}
         </Link>
         {children}
       </div>
@@ -36,7 +38,7 @@ export function NewsDetail() {
   const params = useParams<{ id: string }>();
   const newsId = Number(params?.id);
   const journalId = useAppSelector(getJournalId);
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
 
   const [heroOut, setHeroOut] = useState(false);
   const heroRef = useCallback((el: HTMLDivElement | null) => {
@@ -78,8 +80,8 @@ export function NewsDetail() {
     return (
       <Shell>
         <EmptyState
-          title="Yangilik topilmadi"
-          description="Ushbu yangilik mavjud emas yoki o'chirilgan."
+          title={t("news.detail.notFoundTitle")}
+          description={t("news.detail.notFoundDesc")}
           className="border border-zinc-100 bg-white"
         />
       </Shell>
@@ -90,7 +92,7 @@ export function NewsDetail() {
   const body = getLocalizedContent(news.body, locale);
   const date = fullDateFormat(news.created_at);
   const related = (listData?.data?.items || [])
-    .filter((n) => n.id !== newsId)
+    .filter((n: News) => n.id !== newsId)
     .slice(0, RELATED_LIMIT);
 
   return (
@@ -141,10 +143,10 @@ export function NewsDetail() {
           {related.length > 0 && (
             <div className="bg-white p-4">
               <h3 className="font-ibm-sans mb-3 border-b border-zinc-100 pb-3 text-base font-semibold text-zinc-900">
-                Boshqa yangiliklar
+                {t("news.detail.relatedNews")}
               </h3>
               <div className="flex flex-col divide-y divide-zinc-100">
-                {related.map((item) => (
+                {related.map((item: News) => (
                   <RelatedNewsCard key={item.id} item={item} />
                 ))}
               </div>

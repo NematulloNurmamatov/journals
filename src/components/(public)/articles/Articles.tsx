@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { ArticleAccess, Language, PopularTag } from "@/constants/enums";
 import { useArticles } from "@/lib/api/hooks";
-import { ArticleListParams, ArticleSortField } from "@/types";
+import { ArticleListParams, ArticleSortField, Article } from "@/types";
+import { useTranslation } from "@/contexts/TranslationContext";
 import {
   ArticleSkeleton,
   PageBanner,
@@ -27,6 +28,7 @@ const POPULAR_TAGS = Object.values(PopularTag);
 const PAGE_SIZE = 10;
 
 const Articles = () => {
+  const { t } = useTranslation();
   const journalId = useAppSelector(getJournalId);
   const router = useRouter();
   const pathname = usePathname();
@@ -187,9 +189,9 @@ const Articles = () => {
   return (
     <>
       <PageBanner>
-        <HeroTitle title="Maqolalar" />
+        <HeroTitle title={t("header.nav.articles")} />
         <p className="font-ibm-sans text-sm text-white/80 md:text-base">
-          {`Jami: ${totalItems} ta`}
+          {t("articles.totalCount").replace("{count}", String(totalItems))}
         </p>
       </PageBanner>
 
@@ -202,7 +204,7 @@ const Articles = () => {
               className="text-brand flex items-center gap-2 bg-white px-4 py-2 text-sm font-medium shadow-sm"
             >
               <SlidersHorizontal className="h-4 w-4" />
-              Filtrlar
+              {t("articles.filter")}
               {hasActiveFilters && (
                 <span className="bg-brand ml-1 flex h-5 w-5 items-center justify-center rounded-full text-xs text-white">
                   {
@@ -230,7 +232,7 @@ const Articles = () => {
               {/* Drawer */}
               <div className="relative ml-auto h-full w-[85vw] max-w-sm overflow-y-auto bg-white shadow-xl">
                 <div className="sticky top-0 z-10 flex items-center justify-between border-b bg-white px-4 py-3">
-                  <span className="text-brand font-semibold">Filtrlar</span>
+                  <span className="text-brand font-semibold">{t("articles.filter")}</span>
                   <button onClick={() => setIsFilterOpen(false)}>
                     <X className="h-5 w-5 text-zinc-500" />
                   </button>
@@ -262,21 +264,21 @@ const Articles = () => {
                 </div>
               ) : isError ? (
                 <EmptyState
-                  title="Xatolik yuz berdi"
-                  description="Ma'lumotlarni yuklashda muammo yuzaga keldi. Iltimos, internet aloqasini tekshiring yoki qayta urinib ko'ring."
+                  title={t("error.title")}
+                  description={t("articles.errorLoading")}
                   className="border border-zinc-100 bg-white dark:border-zinc-800 dark:bg-zinc-900"
                   action={
                     <button
                       onClick={() => window.location.reload()}
                       className="bg-brand hover:bg-brand/90 rounded px-6 py-2 font-medium text-white transition-colors"
                     >
-                      Qayta urinish
+                      {t("error.retry")}
                     </button>
                   }
                 />
               ) : articles.length > 0 ? (
                 <div className="flex flex-col gap-3 sm:gap-4">
-                  {articles.map((article) => (
+                  {articles.map((article: Article) => (
                     <MostReadArticleCard
                       key={article.id}
                       article={article}

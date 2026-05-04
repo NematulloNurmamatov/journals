@@ -1,39 +1,45 @@
+"use client";
 import { Eye, Star, LockOpen, Calendar } from "lucide-react";
 import { JournalDetail } from "@/types";
-import { getArticleAccessLabel } from "@/constants/enums";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface JournalStatsProps {
   journal?: JournalDetail;
 }
 
 export function JournalStats({ journal }: JournalStatsProps) {
+  const { t } = useTranslation();
   const iconClass = "h-4 w-4 shrink-0 sm:h-5 sm:w-5";
 
-  const accessTypeText = journal ? getArticleAccessLabel(journal.access_type) + " kirish" : "—";
+  const accessTypeText = journal
+    ? `${journal.access_type === 10 ? t("enums.articleAccess.open") : t("enums.articleAccess.closed")} ${t("journal.info.accessSuffix")}`
+    : "—";
+
+  const yearSuffix = t("journal.info.yearSuffix");
   const formattedDate = journal?.date_of_established
-    ? `${new Date(journal.date_of_established).getFullYear()} - yil`
+    ? `${new Date(journal.date_of_established).getFullYear()}${yearSuffix ? ` - ${yearSuffix}` : ""}`
     : "—";
 
   const stats = [
     {
       icon: <LockOpen className={iconClass} strokeWidth={1.75} />,
       value: accessTypeText,
-      label: "Jurnal turi",
+      label: t("journal.info.typeLabel"),
     },
     {
       icon: <Calendar className={iconClass} strokeWidth={1.75} />,
       value: formattedDate,
-      label: "Yaratilgan sana",
+      label: t("journal.info.dateLabel"),
     },
     {
       icon: <Eye className={iconClass} strokeWidth={1.75} />,
       value: journal?.views_count ? journal.views_count.toLocaleString() : "0",
-      label: "Jami ko‘rishlar",
+      label: t("journal.info.viewsLabel"),
     },
     {
       icon: <Star className={iconClass} strokeWidth={1.75} />,
       value: journal ? journal.rating_avg.toFixed(1) : "0",
-      label: "Reytinglar",
+      label: t("journal.info.ratingsLabel"),
     },
   ];
 
@@ -43,7 +49,7 @@ export function JournalStats({ journal }: JournalStatsProps) {
         <div key={label} className="min-w-0 text-center">
           <div className="mb-1.5 flex items-center justify-center gap-2 sm:mb-2">
             {icon}
-            <p className="font-ibm-sans text-base leading-tight font-bold sm:text-lg lg:text-xl">
+            <p className="font-ibm-sans text-base leading-tight font-bold whitespace-nowrap sm:text-lg lg:text-xl">
               {value}
             </p>
           </div>

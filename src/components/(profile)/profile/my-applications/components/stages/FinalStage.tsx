@@ -6,7 +6,7 @@ import ApplicationInfoCard from "../ApplicationInfoCard";
 import { useArticleRoiResultQuery } from "@/lib/api/hooks/useArticle";
 import { ApplicationDetailType, StageStatus } from "@/types/article-type/userApplicationType";
 import { fullDateTimeFormat } from "@/utils";
-import { REDIRECT_URL_JOURNAL } from "@/constants/envUrl";
+
 import { useTranslation } from "@/contexts/TranslationContext";
 
 interface FinalStageProps {
@@ -20,9 +20,9 @@ export function FinalStage({ applicationDetail }: FinalStageProps) {
     Number(applicationDetail?.id),
   );
 
-  const handleGuideClick = () => {};
+  const handleGuideClick = () => { };
 
-  const handleEditApplication = () => {};
+  const handleEditApplication = () => { };
 
   const finalStage = applicationDetail?.review_stages?.find((stage) => stage.stage === 40);
 
@@ -32,7 +32,7 @@ export function FinalStage({ applicationDetail }: FinalStageProps) {
   const isFinalRejected = finalStatus === StageStatus.Rejected;
 
   const articleId = applicationDetail?.article_id;
-  const articleUrl = articleId ? `${REDIRECT_URL_JOURNAL}article/${articleId}` : undefined;
+  const articleUrl = articleId ? `${window.location.origin}/articles/${articleId}` : undefined;
 
   const roi = applicationDetail?.article?.roi;
 

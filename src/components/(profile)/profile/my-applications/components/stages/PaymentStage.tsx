@@ -5,8 +5,7 @@ import { WaitingMoney, FreePayment, PaymentReceipt } from "@/components/payment-
 import { ApplicationDetailType, StageStatus } from "@/types/article-type/userApplicationType";
 import { fullDateTimeFormat } from "@/utils";
 import { PaymentAlert } from "@/components/alert-component";
-import { useInvoiceCreate } from "@/lib/api/hooks/useArticle";
-import { extractInvoicePaymentUrl } from "@/types";
+import { usePaymentMutation } from "@/lib/api/hooks/usePaymentMutation";
 
 interface PaymentStageProps {
   applicationDetail: ApplicationDetailType;
@@ -14,27 +13,19 @@ interface PaymentStageProps {
 
 export function PaymentStage({ applicationDetail }: PaymentStageProps) {
   const applicationId = applicationDetail?.number;
-  const { mutateAsync: createInvoice, isPending } = useInvoiceCreate();
+  const { mutate: payment, isPending } = usePaymentMutation();
 
-  const handleGuideClick = () => {};
+  const handleGuideClick = () => { };
 
   const handlePaymentClick = async () => {
-    const callbackUrl = `${window.location.origin}/my-applications/${applicationDetail?.id}`;
-    try {
-      const res = await createInvoice({
-        application_id: Number(applicationDetail?.id),
-        article_id: Number(applicationDetail?.article_id),
-        callback_url: callbackUrl,
-        payment_category: "PUBLISH_ARTICLE",
-        payment_provider: "PAYME",
-      });
-      const paymentUrl = extractInvoicePaymentUrl(res.data);
-      if (paymentUrl) {
-        window.location.assign(paymentUrl);
-      }
-    } catch {
-      // xato API / tarmoq — keyinroq toast qo‘shish mumkin
-    }
+    const redirectUrl = `${window.location.origin}/my-applications/${applicationDetail?.id}`;
+    await payment({
+      application_id: Number(applicationDetail?.id),
+      article_id: Number(applicationDetail?.article_id),
+      journal_id: Number(applicationDetail?.journal_id),
+      amount: Number(applicationDetail?.journal?.publishing_price ?? 0),
+      redirect_url: redirectUrl,
+    });
   };
 
   const paymentStage = applicationDetail?.review_stages?.find(
@@ -88,11 +79,10 @@ export function PaymentStage({ applicationDetail }: PaymentStageProps) {
         ) : isPaymentPending ? (
           <PaymentAlert
             message="To'lov jarayonda"
-            description={`To'lov jarayonda ${
-              applicationDetail?.journal?.publishing_price
+            description={`To'lov jarayonda ${applicationDetail?.journal?.publishing_price
                 ? applicationDetail?.journal?.publishing_price / 100
                 : 0
-            } ${"UZS"}`}
+              } ${"UZS"}`}
             type="warning"
             paymentAmount={
               applicationDetail?.journal?.publishing_price

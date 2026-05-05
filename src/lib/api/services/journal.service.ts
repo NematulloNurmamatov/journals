@@ -2,6 +2,7 @@ import apiClient from "@/lib/api/client";
 import { GLOBAL_JOURNAL_ID } from "@/constants";
 import {
   JournalDetailResponse,
+  JournalDetail,
   ChiefEditorResponse,
   JournalRatingListResponse,
   JournalRatingCreatePayload,
@@ -131,6 +132,11 @@ export const journalService = {
   },
   getReviewers: async (id: number | string): Promise<ReviewerResponse> => {
     const response = await apiClient.get<ReviewerResponse>(urls.reviewers(id));
+    return response.data;
+  },
+
+  getJournalById: async (id: number | string): Promise<{ data: JournalDetail }> => {
+    const response = await apiClient.get<{ data: JournalDetail }>(urls.journalDetail(id));
     return response.data;
   },
 };

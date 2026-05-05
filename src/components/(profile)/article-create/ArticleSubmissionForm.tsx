@@ -72,6 +72,11 @@ export function ArticleSubmissionForm<T extends FieldValues>({
       ? (form.watch("existingContentFile" as never) as unknown as string | undefined)
       : undefined;
 
+  const existingExpertConclusionFile =
+    mode === "edit"
+      ? (form.watch("existingExpertConclusionFile" as never) as unknown as string | undefined)
+      : undefined;
+
   return (
     <div className="py-5">
       <div className="flex w-full items-start justify-start">
@@ -333,6 +338,39 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                         articleIdForPresignedPreview={
                           mode === "edit" ? articleIdForPresignedPreview : undefined
                         }
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name={"expert_conclusion_file" as any}
+                render={({ field: { onChange, value } }) => (
+                  <FormItem>
+                    <FormLabel className="mb-2 block text-base font-normal text-black">
+                      Ekspert xulosasi fayli
+                    </FormLabel>
+                    <FormControl>
+                      <FileUpload
+                        key={`expert_conclusion_file_${journalId ?? "na"}_${mode}`}
+                        value={
+                          ((value as string | null | undefined) ??
+                            existingExpertConclusionFile ??
+                            null) as string | null
+                        }
+                        onChange={onChange}
+                        bucket="PUBLIC"
+                        filename="expert-conclusion"
+                        helperText={
+                          mode === "edit"
+                            ? "Ekspert xulosasi fayli formati: (.pdf 20mb) Yangi fayl yuklamasangiz, joriy fayl saqlanadi."
+                            : "Ekspert xulosasi fayli formati: (.pdf 20mb)"
+                        }
+                        accept=".pdf"
+                        maxSizeMB={20}
+                        preferLocalPreview={true}
                       />
                     </FormControl>
                     <FormMessage />

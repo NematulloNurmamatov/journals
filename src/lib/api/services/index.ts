@@ -10,3 +10,4 @@ export { userService } from "./user.service";
 export { fileUploadService } from "./fileupload.service";
 export { researchMetricService } from "./research-metric.service";
 export { notificationService } from "./notification.service";
+export { paymentService } from "./payment.service";

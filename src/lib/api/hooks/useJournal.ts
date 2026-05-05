@@ -64,6 +64,14 @@ export function useJournalConfig() {
   };
 }
 
+export function useJournalById(id?: number | string) {
+  return useQuery({
+    queryKey: journalKeys.detail(id as number | string),
+    queryFn: () => journalService.getJournalById(id as number | string),
+    enabled: !!id,
+  });
+}
+
 export function useChiefEditor(id?: number | string) {
   return useQuery({
     queryKey: journalKeys.chiefEditor(id as number | string),

@@ -84,6 +84,11 @@ export interface JournalDetail {
     name: LocalizedString;
     code: string;
   };
+  languages: {
+    id: number;
+    name: LocalizedString;
+    code: string;
+  }[];
   application_id: number;
 }
 

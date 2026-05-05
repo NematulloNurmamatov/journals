@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import {
   useArticleCreate,
-  useLanguages,
   useStudyFields,
   useUserProfile,
   useMainAuthor,
 } from "@/lib/api";
+import { useJournalById } from "@/lib/api/hooks/useJournal";
 import { articleCreateFormSchema } from "@/lib/validations";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -33,7 +33,18 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
   const reduxJournalId = useAppSelector(getJournalId);
   const journalId = id || reduxJournalId || undefined;
 
-  const { data: languagesData, isLoading: isLanguagesLoading } = useLanguages();
+  const { data: journalDetail, isLoading: isJournalDetailLoading } = useJournalById(journalId);
+  const journalLanguages = journalDetail?.data?.languages?.length
+    ? journalDetail.data.languages
+    : journalDetail?.data?.language
+      ? [journalDetail.data.language]
+      : [];
+  const languagesData = {
+    status: 200,
+    code: null,
+    message: null,
+    data: journalLanguages,
+  };
   const { data: studyFieldsData, isLoading: isStudyFieldsLoading } = useStudyFields(journalId);
   const { data: mainAuthor } = useUserProfile();
   const { data: mainAuthorData } = useMainAuthor(mainAuthor?.data?.science_id || "");
@@ -180,7 +191,7 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
         journalId={journalId}
         isValidJournalId={isValidJournalId}
         languagesData={languagesData}
-        isLanguagesLoading={isLanguagesLoading}
+        isLanguagesLoading={isJournalDetailLoading}
         studyFieldsData={studyFieldsData}
         isStudyFieldsLoading={isStudyFieldsLoading}
         mainAuthorData={mainAuthorData}

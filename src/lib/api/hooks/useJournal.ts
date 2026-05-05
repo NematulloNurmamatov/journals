@@ -28,6 +28,7 @@ export const journalKeys = {
   ratings: (journalId: number, params?: any) =>
     [...journalKeys.all, "ratings", journalId, params] as const,
   ratingStats: (journalId: number) => [...journalKeys.all, "ratingStats", journalId] as const,
+  reviewers: (id: number | string) => [...journalKeys.all, "reviewers", id] as const,
 };
 
 export function useJournalDetail() {
@@ -75,6 +76,14 @@ export function useSecretary(id?: number | string) {
   return useQuery({
     queryKey: journalKeys.secretary(id as number | string),
     queryFn: () => journalService.getSecretary(id as number | string),
+    enabled: !!id,
+  });
+}
+
+export function useReviewers(id?: number | string) {
+  return useQuery({
+    queryKey: journalKeys.reviewers(id as number | string),
+    queryFn: () => journalService.getReviewers(id as number | string),
     enabled: !!id,
   });
 }

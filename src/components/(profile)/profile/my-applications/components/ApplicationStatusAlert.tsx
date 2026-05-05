@@ -2,26 +2,26 @@
 
 import { Edit } from "lucide-react";
 import { AlertBox, GradientButton } from "@/components/ui";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface ApplicationStatusAlertProps {
   applicationId: number;
 }
 
 export function ApplicationStatusAlert({ applicationId }: ApplicationStatusAlertProps) {
+  const { t } = useTranslation();
   return (
-    <AlertBox title="Texnik ekspertiza bosqichida jarayonda" variant="warning">
+    <AlertBox title={t("applications.statusAlertTitle")} variant="warning">
       <div className="space-y-4">
         <div>
           <p className="text-brand text-base leading-relaxed">
-            Sizning arizangiz hozirda{" "}
-            <strong className="text-zinc-900">Texnik ekspertiza bosqichida</strong>. Ushbu jarayon
-            odatda 3-5 ish kunini oladi. Agar jurnal ushbu muddat ichida arizangizni ko&apos;rib
-            chiqmasa{" "}
+            {t("applications.statusAlertText1")}
+            <strong className="text-zinc-900">{t("applications.statusAlertTechReview")}</strong>
+            {t("applications.statusAlertText2")}
             <a href="#" className="inline text-blue-600 hover:underline">
-              &quot;Shikoyat yuborish&quot;
+              {t("applications.statusAlertComplaint")}
             </a>{" "}
-            tugmasi orqali &quot;ariza tekshirilmagan&quot; sababli shikoyat yuborishingiz mumkin.
-            Biz sizning murojaatingizni albatta ko&apos;rib chiqamiz.
+            {t("applications.statusAlertText3")}
           </p>
         </div>
         <GradientButton
@@ -29,7 +29,7 @@ export function ApplicationStatusAlert({ applicationId }: ApplicationStatusAlert
           leftIcon={<Edit className="h-4 w-4" />}
           className="inline-flex items-center gap-2"
         >
-          Arizani tahrirlash
+          {t("applications.editApplication")}
         </GradientButton>
       </div>
     </AlertBox>

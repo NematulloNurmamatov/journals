@@ -4,48 +4,50 @@ import { ProfilePageTitle } from "@/components/layouts/profile/profile-page-titl
 import TableComponent from "@/components/table/TableComponent";
 import { CoAuthor } from "@/types";
 import { ColumnsType } from "antd/es/table";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 export interface CoAuthorsTableProps {
   coAuthors: CoAuthor[];
 }
 
 export function CoAuthorsTable({ coAuthors }: CoAuthorsTableProps) {
+  const { t } = useTranslation();
   const columns: ColumnsType<CoAuthor> = [
     {
-      title: "№",
+      title: t("common.no"),
       dataIndex: "id",
       key: "id",
       width: 50,
       render: (_: unknown, __: CoAuthor, index: number) => index + 1,
     },
     {
-      title: "F.I.O",
+      title: t("common.fullName"),
       dataIndex: "full_name",
       key: "full_name",
       width: 350,
       render: (text) => <span className="font-medium text-zinc-700 uppercase">{text}</span>,
     },
     {
-      title: "Science ID",
+      title: t("applicant.scienceId").replace(":", ""),
       dataIndex: "science_id",
       key: "science_id",
       width: 150,
     },
     {
-      title: "Tashkilot",
+      title: t("applicant.organization"),
       key: "organization",
       render: (_, record) => (
         <span className="uppercase">{record.job?.organization_name ?? "—"}</span>
       ),
     },
     {
-      title: "Lavozim",
+      title: t("applicant.position"),
       key: "position",
       width: 150,
       render: (_, record) => record.job?.position_name ?? "—",
     },
     {
-      title: "Ta'lim darajasi",
+      title: t("applicant.educationLevel"),
       key: "degree",
       width: 150,
       render: (_, record) => record.user?.academic_degree ?? "—",
@@ -54,7 +56,7 @@ export function CoAuthorsTable({ coAuthors }: CoAuthorsTableProps) {
 
   return (
     <div className="space-y-2 md:space-y-4">
-      <ProfilePageTitle title="Hammualiflar" />
+      <ProfilePageTitle title={t("applications.coAuthors")} />
 
       <div className="hidden overflow-hidden border md:block">
         <TableComponent
@@ -84,19 +86,20 @@ export function CoAuthorsTable({ coAuthors }: CoAuthorsTableProps) {
                   {author.full_name}
                 </h4>
                 <p className="text-xs text-zinc-500">
-                  Science ID: <span className="text-primary font-medium">{author.science_id}</span>
+                  {t("applicant.scienceId")}{" "}
+                  <span className="text-primary font-medium">{author.science_id}</span>
                 </p>
               </div>
 
               <div className="space-y-2 border-t border-zinc-100 pt-3">
                 <div>
-                  <p className="text-xs text-zinc-400">Tashkilot</p>
+                  <p className="text-xs text-zinc-400">{t("applicant.organization")}</p>
                   <p className="text-sm text-zinc-700 uppercase">
                     {author.job?.organization_name ?? "—"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-zinc-400">Lavozim</p>
+                  <p className="text-xs text-zinc-400">{t("applicant.position")}</p>
                   <p className="text-sm text-zinc-700">{author.job?.position_name ?? "—"}</p>
                 </div>
               </div>

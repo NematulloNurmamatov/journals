@@ -3,12 +3,14 @@
 import { Newspaper } from "lucide-react";
 import type { News } from "@/types";
 import { RelatedNewsCard } from "./RelatedNewsCard";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface Props {
   related: News[];
 }
 
 export function NewsDetailSidebar({ related }: Props) {
+  const { t } = useTranslation();
   if (related.length === 0) return null;
 
   return (
@@ -17,7 +19,7 @@ export function NewsDetailSidebar({ related }: Props) {
         <div className="mb-3 flex items-center gap-2">
           <Newspaper className="text-brand h-4 w-4 dark:text-teal-400" />
           <h2 className="font-ibm-sans text-sm font-bold tracking-wider text-zinc-700 uppercase dark:text-zinc-200">
-            Boshqa yangiliklar
+            {t("news.detail.relatedNews")}
           </h2>
         </div>
         <div className="flex flex-col gap-3">

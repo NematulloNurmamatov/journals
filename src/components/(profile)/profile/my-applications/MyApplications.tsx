@@ -11,6 +11,7 @@ import { useMyApplications } from "@/lib/api/hooks";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { useAppSelector } from "@/redux";
 import { getJournalId } from "@/redux/selectors/useJournalSelector";
+import { UserApplication } from "@/types/article-type/userApplicationType";
 
 export function MyApplications() {
   const router = useRouter();
@@ -32,11 +33,11 @@ export function MyApplications() {
   const columns = useColumns({ t, pagination });
 
   const applications =
-    data?.data?.items?.map((item) => {
+    data?.data?.items?.map((item: UserApplication) => {
       const title =
         item.article?.name?.[locale as "uz" | "ru" | "en"] ||
         item.article?.name?.uz ||
-        "Nomsiz maqola";
+        t("applications.untitledArticle");
 
       return {
         id: item.id,

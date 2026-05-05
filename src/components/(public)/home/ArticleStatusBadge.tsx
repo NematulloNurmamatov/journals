@@ -4,11 +4,15 @@ import Image from "next/image";
 import lock from "@/assets/image/icon/lock.svg";
 import lockOpen from "@/assets/image/icon/unlock.svg";
 
+import { useTranslation } from "@/contexts/TranslationContext";
+
 export interface ArticleStatusBadgeProps {
   isOpen: boolean;
 }
 
 export function ArticleStatusBadge({ isOpen }: ArticleStatusBadgeProps) {
+  const { t } = useTranslation();
+
   return (
     <span
       className={
@@ -34,7 +38,7 @@ export function ArticleStatusBadge({ isOpen }: ArticleStatusBadgeProps) {
           className="brightness-110 dark:brightness-200 dark:invert"
         />
       )}
-      {isOpen ? "Ochiq maqola" : "Yopiq maqola"}
+      {isOpen ? t("articles.status.open") : t("articles.status.closed")}
     </span>
   );
 }

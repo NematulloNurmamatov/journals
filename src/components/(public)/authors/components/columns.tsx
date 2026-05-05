@@ -4,6 +4,7 @@ import { User } from "lucide-react";
 import { AuthorDetail } from "@/types";
 import { TableHeaderText, TableText } from "@/components/table";
 import { ImagePreview } from "@/components/shared";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 const AuthorAvatarFallback = () => (
   <div className="flex h-full w-full items-center justify-center bg-gray-100">
@@ -20,6 +21,7 @@ interface UseColumnsProps {
 }
 
 export const useColumns = ({ pagination }: UseColumnsProps): ColumnsType<AuthorDetail> => {
+  const { t } = useTranslation();
   return useMemo(
     () => [
       {
@@ -34,7 +36,7 @@ export const useColumns = ({ pagination }: UseColumnsProps): ColumnsType<AuthorD
         },
       },
       {
-        title: <TableHeaderText text="F.I.O" />,
+        title: <TableHeaderText text={t("authors.columns.fullName")} />,
         dataIndex: "full_name",
         key: "full_name",
         width: 250,
@@ -70,7 +72,7 @@ export const useColumns = ({ pagination }: UseColumnsProps): ColumnsType<AuthorD
         ),
       },
       {
-        title: <TableHeaderText text="Maqolalar" />,
+        title: <TableHeaderText text={t("authors.columns.articles")} />,
         dataIndex: "article_count",
         key: "article_count",
         width: 100,
@@ -83,7 +85,7 @@ export const useColumns = ({ pagination }: UseColumnsProps): ColumnsType<AuthorD
         ),
       },
       {
-        title: <TableHeaderText text="Reyting" />,
+        title: <TableHeaderText text={t("authors.columns.rating")} />,
         dataIndex: "research_metrics",
         key: "rating",
         width: 100,
@@ -98,7 +100,7 @@ export const useColumns = ({ pagination }: UseColumnsProps): ColumnsType<AuthorD
         },
       },
       {
-        title: <TableHeaderText text="Unvoni" />,
+        title: <TableHeaderText text={t("authors.columns.academicTitle")} />,
         dataIndex: "academic_title",
         key: "academic_title",
         width: 180,

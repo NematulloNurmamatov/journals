@@ -6,6 +6,7 @@ import { StaticImageData } from "next/image";
 import { cn } from "@/utils";
 import { useAppSelector } from "@/redux";
 import { getJournalDetail } from "@/redux/selectors/useJournalSelector";
+import { useTranslation } from "@/contexts/TranslationContext";
 import {
   ClarivateLogo,
   CrossrefLogo,
@@ -29,6 +30,7 @@ const INDEXING_LOGOS: Record<string, { name: string; logo: StaticImageData }> = 
 };
 
 export function ConnectedSystems() {
+  const { t } = useTranslation();
   const journal = useAppSelector(getJournalDetail);
   const indexing = journal?.indexing || [];
 
@@ -51,7 +53,9 @@ export function ConnectedSystems() {
 
   return (
     <div className="space-y-3">
-      <h3 className="text-brand px-1 text-lg font-semibold">Bog&apos;langan tizimlar</h3>
+      <h3 className="text-brand px-1 text-lg font-semibold">
+        {t("journal.sidebar.connectedSystems")}
+      </h3>
       <div className="grid grid-cols-1">
         {items.map((item) => (
           <Link

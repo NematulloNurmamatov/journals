@@ -3,6 +3,7 @@
 import { FileText, Mail, Star, Clock } from "lucide-react";
 import { cn } from "@/utils";
 import type { Notification } from "@/types/notification-ui";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface NotificationItemProps {
   notification: Notification;
@@ -23,6 +24,7 @@ function statusDotClass(variant: Notification["statusVariant"]): string {
 }
 
 export function NotificationItem({ notification: n, onOpenDetail }: NotificationItemProps) {
+  const { t } = useTranslation();
   const openDetail = () => {
     onOpenDetail?.(n.id);
   };
@@ -30,7 +32,7 @@ export function NotificationItem({ notification: n, onOpenDetail }: Notification
   return (
     <article
       onClick={openDetail}
-      aria-label={`Bildirishnoma: ${n.title}${n.isRead ? "" : ". O‘qilmagan"}`}
+      aria-label={`${t("notifications.detailTitle")}: ${n.title}${n.isRead ? "" : `. ${t("notifications.unread")}`}`}
       className={cn(
         "group relative cursor-pointer overflow-hidden rounded-xl border bg-white transition-all hover:shadow-md dark:bg-zinc-900",
         !n.isRead
@@ -95,11 +97,11 @@ export function NotificationItem({ notification: n, onOpenDetail }: Notification
                 }}
                 className="text-primary cursor-pointer text-[10px] font-extrabold tracking-tighter uppercase underline-offset-2 hover:underline md:text-[11px]"
               >
-                Tafsilotlar
+                {t("notifications.details")}
               </button>
               {!n.isRead && (
                 <span className="bg-primary/10 text-primary rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase">
-                  Yangi
+                  {t("notifications.new")}
                 </span>
               )}
             </div>

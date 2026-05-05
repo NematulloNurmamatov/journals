@@ -20,7 +20,7 @@ export const JobCard = ({ userData, onEdit, onDelete, isDeleting }: JobCardProps
       </div>
       <div className="space-y-3 p-6">
         <div className="space-y-2">
-          <h3 className="text-primary text-xl font-bold">{userData.job?.organization_name}</h3>
+          <h3 className="text-brand text-xl font-bold">{userData.job?.organization_name}</h3>
           <p className="text-brand/70 text-lg font-medium">{userData.job?.position_name}</p>
         </div>
         <div className="flex items-center gap-2.5 pt-2">

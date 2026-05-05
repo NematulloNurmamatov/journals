@@ -3,7 +3,7 @@ import { formatPhoneNumber } from "@/utils/formatters";
 import { UserProfileData } from "@/types/user-type/userProfileType";
 import { User } from "lucide-react";
 import Image from "next/image";
-import { FILE_URL } from "@/constants";
+import { buildFileUrl } from "@/utils";
 
 interface ProfileInfoProps {
   userData: UserProfileData;
@@ -15,8 +15,7 @@ export function ProfileInfo({ userData }: ProfileInfoProps) {
   const phone = userData.phone || "";
   const email = userData.email || "";
   const photo = userData.photo;
-  const avatarUrl =
-    photo && !imgError ? (photo.startsWith("http") ? photo : FILE_URL + photo) : null;
+  const avatarUrl = !imgError ? buildFileUrl(photo) : null;
 
   return (
     <div className="flex w-full items-start gap-3 md:w-auto md:items-center md:gap-5">

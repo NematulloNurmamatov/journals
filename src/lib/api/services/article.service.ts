@@ -14,6 +14,8 @@ import {
   ArticleCommentListResponse,
   ArticleCommentStatsResponse,
   ArticleCommentCreatePayload,
+  ArticleStatisticByYearResponse,
+  ArticleStatisticByYearRangeResponse,
 } from "@/types";
 
 const url = {
@@ -34,6 +36,8 @@ const url = {
   createArticleComment: "/comment/create",
   deleteArticleComment: (id: number) => `/comment/${id}`,
   authorArticles: (scienceId: string) => `/articles/author/${scienceId}`,
+  articleStatisticByYear: (year: number) => `/user/article/statistic/by-year/${year}`,
+  articleStatisticByYearRange: "/user/article/statistic/by-year-range",
 };
 
 export const articleService = {
@@ -144,6 +148,22 @@ export const articleService = {
     const response = await apiClient.get<ArticleListResponse>(url.authorArticles(scienceId), {
       params,
     });
+    return response.data;
+  },
+  getArticleStatisticByYear: async (year: number): Promise<ArticleStatisticByYearResponse> => {
+    const response = await apiClient.get<ArticleStatisticByYearResponse>(
+      url.articleStatisticByYear(year),
+    );
+    return response.data;
+  },
+  getArticleStatisticByYearRange: async (params: {
+    from: number;
+    to: number;
+  }): Promise<ArticleStatisticByYearRangeResponse> => {
+    const response = await apiClient.get<ArticleStatisticByYearRangeResponse>(
+      url.articleStatisticByYearRange,
+      { params },
+    );
     return response.data;
   },
 };

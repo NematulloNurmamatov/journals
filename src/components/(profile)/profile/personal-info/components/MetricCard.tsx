@@ -26,7 +26,7 @@ export const MetricCard = ({ logo, sourceName, hIndex, url, onEdit }: MetricCard
           <p className="text-sm font-medium tracking-wider text-zinc-400 uppercase">{sourceName}</p>
           <div className="flex items-baseline gap-2">
             <span className="text-brand text-4xl font-bold">{hIndex}</span>
-            <span className="text-sm font-medium text-zinc-500">H-index</span>
+            <span className="text-sm font-medium text-zinc-500">{t("personalInfo.hIndex")}</span>
           </div>
 
           <div className="pt-1">
@@ -36,7 +36,7 @@ export const MetricCard = ({ logo, sourceName, hIndex, url, onEdit }: MetricCard
                 target="_blank"
                 className="flex items-center gap-1.5 text-xs font-medium text-blue-600 transition-colors hover:text-blue-700"
               >
-                Profile <ExternalLink className="h-3 w-3" />
+                {t("personalInfo.profile")} <ExternalLink className="h-3 w-3" />
               </Link>
             ) : (
               <span className="text-xs font-medium text-zinc-400">

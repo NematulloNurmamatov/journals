@@ -9,10 +9,13 @@ import { useAppSelector } from "@/redux";
 import { getJournalId } from "@/redux/selectors/useJournalSelector";
 import { Pagination } from "../articles/components/Pagination";
 import { NewsListCard } from "./NewsListCard";
+import { useTranslation } from "@/contexts/TranslationContext";
+import type { News as NewsItem } from "@/types";
 
 const PAGE_SIZE = 10;
 
 const News = () => {
+  const { t } = useTranslation();
   const journalId = useAppSelector(getJournalId);
   const router = useRouter();
   const pathname = usePathname();
@@ -70,7 +73,7 @@ const News = () => {
   return (
     <>
       <PageBanner height={200}>
-        <HeroTitle title="Yangiliklar" />
+        <HeroTitle title={t("news.title")} />
       </PageBanner>
 
       <div className="relative -top-8 lg:-top-20">
@@ -82,17 +85,14 @@ const News = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Yangiliklar ichidan izlash..."
+                placeholder={t("news.searchPlaceholder")}
                 className="h-11 w-full bg-transparent pr-4 pl-10 text-sm text-zinc-700 outline-none placeholder:text-zinc-400 sm:h-12 dark:text-zinc-200"
               />
             </div>
 
             <div className="flex w-full items-center justify-between gap-2 text-xs text-zinc-500 sm:text-sm md:w-auto md:justify-end dark:text-zinc-400">
-              <span className="font-medium tracking-wider text-zinc-400 uppercase md:hidden">
-                Ma&apos;lumotlar:
-              </span>
               <span className="rounded bg-zinc-100 px-3 py-1 dark:bg-zinc-800">
-                Jami: <b className="text-brand dark:text-emerald-400">{totalItems}</b> ta
+                {t("news.totalCount").replace("{count}", String(totalItems))}
               </span>
             </div>
           </div>
@@ -105,14 +105,14 @@ const News = () => {
             </div>
           ) : isError ? (
             <EmptyState
-              title="Xatolik yuz berdi"
-              description="Ma'lumotlarni yuklashda muammo yuzaga keldi. Iltimos, qayta urinib ko'ring."
+              title={t("error.title")}
+              description={t("error.loadError")}
               className="border border-zinc-100 bg-white dark:border-zinc-800 dark:bg-zinc-900"
             />
           ) : items.length > 0 ? (
             <>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
-                {items.map((news) => (
+                {items.map((news: NewsItem) => (
                   <NewsListCard key={news.id} item={news} />
                 ))}
               </div>
@@ -120,12 +120,8 @@ const News = () => {
             </>
           ) : (
             <EmptyState
-              title="Yangiliklar topilmadi"
-              description={
-                searchQuery
-                  ? "Qidiruv bo'yicha hech qanday yangilik topilmadi."
-                  : "Hozircha yangiliklar mavjud emas."
-              }
+              title={t("news.notFoundTitle")}
+              description={searchQuery ? t("news.notFoundSearchDesc") : t("news.noNewsDesc")}
               className="border border-zinc-100 bg-white dark:border-zinc-800 dark:bg-zinc-900"
             />
           )}

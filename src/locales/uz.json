@@ -11,11 +11,97 @@
     "loading": "Yuklanmoqda...",
     "or": "yoki",
     "noData": "Ma'lumot mavjud emas",
-    "note": "Eslatma"
+    "note": "Eslatma",
+    "readMore": "Batafsil",
+    "readLess": "Qisqartirish",
+    "no": "№",
+    "fullName": "F.I.O"
+  },
+  "alerts": {
+    "finalStage": {
+      "complaint": "Shikoyat yuborish",
+      "pending": {
+        "title": "Yakuniy bosqichda jarayonda",
+        "descBefore": "Sizning arizangiz hozirda ",
+        "descHighlight": "yakuniy bosqichda",
+        "descMiddle": " ko'rib chiqilmoqda. Agar jurnal belgilangan muddat ichida javob bermasa ",
+        "descAfter": " tugmasi orqali murojaat qilishingiz mumkin."
+      },
+      "completed": {
+        "title": "Yakuniy bosqich muvaffaqiyatli yakunlandi",
+        "congrats": "Tabriklaymiz! Maqolangiz chop etish jarayoni yakunlandi yoki yakuniy tasdiq olindi. Quyidagi havolalar orqali maqola yoki qo'shimcha materiallarga o'tishingiz mumkin.",
+        "article": "Maqola",
+        "view": "Ko'rish",
+        "roiFile": "ROI fayli",
+        "open": "Ochish"
+      },
+      "rejected": {
+        "title": "Yakuniy bosqichda rad etildi",
+        "descBefore": "Arizangiz ",
+        "descHighlight": "yakuniy bosqichda",
+        "descAfter": " rad etildi. Zarurat bo'lsa ",
+        "descAfterLink": " orqali qo'llab-quvvatlashga murojaat qilishingiz mumkin.",
+        "reason": "Sabab",
+        "edit": "Arizani tahrirlash"
+      }
+    },
+    "review": {
+      "pending": {
+        "title": "Taqriz bosqichida jarayonda",
+        "descBefore": "Sizning maqolangiz hozirda ",
+        "descHighlight": "taqriz bosqichida",
+        "descAfter": " ko'rib chiqilmoqda. Taqrizchilar xulosasidan keyin keyingi bosqich haqida xabar beriladi."
+      },
+      "rejected": {
+        "title": "Taqriz bosqichida rad etildi",
+        "descBefore": "Maqolangiz ",
+        "descHighlight": "taqriz bosqichida",
+        "descAfter": " rad etildi. Talab va tavsiyalarga muvofiq arizani yangilashingiz mumkin.",
+        "edit": "Arizani tahrirlash"
+      },
+      "completed": {
+        "title": "Taqriz bosqichi muvaffaqiyatli yakunlandi",
+        "desc": "Taqriz jarayoni ijobiy yakunlandi. Keyingi bosqichlar (masalan, to'lov yoki chop etish) jurnal tartibiga muvofiq davom etadi."
+      }
+    },
+    "technicalReview": {
+      "complaint": "Shikoyat yuborish",
+      "pending": {
+        "title": "Texnik ekspertiza bosqichida jarayonda",
+        "descBefore": "Sizning arizangiz hozirda ",
+        "descHighlight": "texnik ekspertiza bosqichida",
+        "descMiddle": ". Ushbu jarayon odatda 3-5 ish kunini oladi. Agar jurnal ushbu muddat ichida arizangizni ko'rib chiqmasa ",
+        "descMiddle2": " tugmasi orqali \"ariza tekshirilmagan\" sababli shikoyat yuborishingiz mumkin. Biz sizning murojaatingizni albatta ko'rib chiqamiz."
+      },
+      "rejected": {
+        "title": "Texnik ekspertiza bosqichida rad etildi",
+        "descBefore": "Arizangiz ",
+        "descHighlight": "texnik ekspertiza bosqichida",
+        "descAfter": " rad etildi. Talab va tavsiyalarga muvofiq arizani yangilashingiz mumkin.",
+        "reason": "Sabab",
+        "edit": "Arizani tahrirlash"
+      },
+      "completed": {
+        "title": "Texnik ekspertiza bosqichida tasdiqlandi",
+        "desc": "Texnik ekspertiza ijobiy yakunlandi. Keyingi bosqichlar (masalan, taqriz) jurnal tartibiga muvofiq davom etadi."
+      }
+    }
+  },
+  "header": {
+    "nav": {
+      "home": "Bosh sahifa",
+      "articles": "Maqolalar",
+      "editions": "Nashrlar",
+      "authors": "Mualliflar",
+      "news": "Yangiliklar"
+    },
+    "submitArticle": "Maqola yuborish",
+    "search": "Qidirish (Ctrl+K)"
   },
   "footer": {
     "about": "Jurnal haqida",
     "pages": "Sahifalar",
+    "socials": "Ijtimoiy tarmoqlar",
     "usefulLinks": "Foydali havolalar",
     "address": "Manzil",
     "phone": "Telefon",
@@ -126,39 +212,123 @@
       "positionLabel": "Lavozim",
       "positionPlaceholder": "Lavozimni kiriting"
     },
+    "dashboard": {
+      "chart": {
+        "title": "Maqolalar statistikasi",
+        "yearly": "Yillar kesimida",
+        "monthly": "Oylar kesimida",
+        "articles": "Maqolalar",
+        "applications": "Arizalar",
+        "m1": "Yan",
+        "m2": "Fev",
+        "m3": "Mar",
+        "m4": "Apr",
+        "m5": "May",
+        "m6": "Iyun",
+        "m7": "Iyul",
+        "m8": "Avg",
+        "m9": "Sen",
+        "m10": "Okt",
+        "m11": "Noy",
+        "m12": "Dek"
+      },
+      "info": {
+        "title": "Eslatma",
+        "description": "Iltimos profil ma'lumotlaringizni to'liq va aniq to'ldiring.",
+        "workplaceLabel": "Ish joyi",
+        "workplaceDescription": "Ish joyingiz (Lavozim) yoki tahsil olayotgan muassasa (Bakalavr, Magistr, Mustaqil izlanuvchi, PhD, DSc va h.k.)",
+        "hindexLabel": "H-index",
+        "hindexDescription": "Scopus va Web of Science'dagi H-index ko'rsatkichlaringiz",
+        "footer": "To'g'ri ma'lumot kiritish tizimdagi reyting va tavsiyalar aniqligini ta'minlaydi."
+      },
+      "overallStats": {
+        "citations": "Iqtiboslar soni",
+        "publications": "Maqolalar soni",
+        "views": "Ko'rishlar soni",
+        "ratings": "Reytinglar",
+        "engagement": "Faollik ko'rsatkichi",
+        "hindex": "H-index (UzSCI)"
+      },
+      "externalMetrics": {
+        "scopusHIndex": "H-index Scopus",
+        "wosHIndex": "H-index WoS",
+        "totalArticles": "Maqolalar soni",
+        "articlesInProgress": "Jarayondagi maqolalar",
+        "etaqrizRating": "E-Taqrizdagi reytingi",
+        "reviewsGiven": "Bergan taqrizlari soni"
+      }
+    },
+    "sidebar": {
+      "dashboard": "Bosh sahifa",
+      "personalInfo": "Shaxsiy ma'lumotlar",
+      "myApplications": "Mening arizalarim",
+      "published": "Chop etilganlar",
+      "logout": "Tizimdan chiqish"
+    },
     "published": "Chop etilganlar"
+  },
+  "published": {
+    "title": "Chop etilganlar",
+    "publishedTitle": "Chop etilgan",
+    "searchPlaceholder": "Qidirish...",
+    "table": {
+      "journal": "Jurnal",
+      "studyField": "Fan yo'nalishi",
+      "publishedDate": "Chop etilgan sana"
+    }
   },
   "error": {
     "title": "Xatolik yuz berdi",
     "description": "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
     "retry": "Qayta urinish",
+    "loadError": "Ma'lumot yuklashda xatolik yuz berdi",
+    "refreshPage": "Sahifani yangilash",
     "goHome": "Bosh sahifa",
     "goBack": "Orqaga qaytish"
   },
-  "validation": {
-    "required": "Bu maydon to'ldirilishi shart"
+  "enums": {
+    "articleAccess": {
+      "open": "Ochiq",
+      "closed": "Yopiq"
+    }
   },
   "journal": {
+    "sidebar": {
+      "onlineIssn": "Online ISSN",
+      "printIssn": "Print ISSN",
+      "publishingPrice": "Chop etish narxi",
+      "currency": "so'm",
+      "chiefEditor": "Bosh muharrir",
+      "noEditor": "Muharrir biriktirilmagan",
+      "loadError": "Ma'lumot yuklashda xatolik",
+      "connectedSystems": "Bog'langan tizimlar"
+    },
     "description": {
       "title": "Jurnal tavsifi",
       "p1": "“TO'QIMACHILIK VA YENGIL SANOAT SOHASIDA INNOVATSION TADQIQOTLAR JURNALI” ilmiy texnik jurnali \"Research and Innovation Center\" MCHJ tomonidan 2021-yilda ta'sis etilgan bo'lib, to'qimachilik sohasidagi ilmiy tadqiqotlar natijalarini chop etishga ixtisoslashgan. Uning asosiy maqsadi to'qimachilik, yengil, paxta sanoati, ekologiya va mehnatni muhofaza qilish hamda sanoat iqtisodiyoti sohasidagi ilmiy va amaliy yutuqlarni yoritib borishdan iborat.",
       "p2": "Nashr, soha bo'yicha falsafa doktori va fan doktori ilmiy darajasini olish uchun dissertatsiyalarning asosiy ilmiy natijalari e'lon qilinishi kerak bo'lgan taqrizlanadigan ilmiy nashrlar ro'yxatiga kiritilgan."
     },
     "info": {
-      "typeLabel": "Jurnal turi:",
+      "typeLabel": "Jurnal turi",
       "typeValue": "Ochiq",
-      "dateLabel": "Yaratilgan sana:",
-      "dateValue": "21-dek, 2021"
+      "dateLabel": "Yaratilgan sana",
+      "publisherLabel": "Nashriyot:",
+      "viewsLabel": "Jami ko'rishlar",
+      "ratingsLabel": "Reytinglar",
+      "accessSuffix": "kirish",
+      "yearSuffix": "yil"
     },
     "tabs": {
       "main": "Asosiy",
       "author_rules": "Muallif uchun qo'llanma",
       "editorial": "Tahririyat",
-      "ethics": "Etika siyosati"
+      "ethics": "Etika siyosati",
+      "manuscript_rules_title": "Maqola qo'lyozmasini taqdim etish qoidalari"
     },
     "editorial": {
       "chiefEditor": "Bosh muharrir",
-      "secretary": "Mas'ul kotib"
+      "secretary": "Mas'ul kotib",
+      "reviewers": "Tahririyat a'zolari"
     }
   },
   "articles": {
@@ -166,6 +336,11 @@
     "mostReadEmptyTitle": "Maqolalar topilmadi",
     "mostReadEmptyDesc": "Hozircha eng ko'p o'qilgan maqolalar mavjud emas.",
     "viewAllArticles": "Barcha maqolalar",
+    "totalCount": "Jami: {count} ta",
+    "status": {
+      "open": "Ochiq maqola",
+      "closed": "Yopiq maqola"
+    },
     "submitButton": "Maqola yuborish",
     "errorLoading": "Ma'lumot yuklashda xatolik yuz berdi",
     "searchPlaceholder": "Maqola nomini izlash...",
@@ -203,7 +378,8 @@
       "createdDate": "Yaratilgan sana",
       "viewsCount": "Ko'rishlar soni",
       "rating": "Reyting",
-      "notAvailable": "Mavjud emas"
+      "notAvailable": "Mavjud emas",
+      "noAnnotation": "Annotatsiya mavjud emas."
     },
     "notFoundTitle": "Maqola topilmadi",
     "notFoundDescription": "Kechirasiz, so'ralgan maqola tizimda mavjud emas.",
@@ -229,6 +405,10 @@
         "successDelete": "Sharh o'chirildi!",
         "errorDelete": "O'chirishda xatolik yuz berdi"
       }
+    },
+    "pagination": {
+      "prev": "Oldingi",
+      "next": "Keyingi"
     }
   },
   "myApplications": {
@@ -263,5 +443,129 @@
     "checkboxLink": "Qo'llanma",
     "checkboxSuffix": " bilan tanishib chiqdim",
     "button": "Maqola yuborish"
+  },
+  "news": {
+    "title": "Yangiliklar",
+    "allNews": "Barcha yangiliklar",
+    "searchPlaceholder": "Yangiliklar ichidan izlash...",
+    "totalCount": "Jami: {count} ta",
+    "notFoundTitle": "Yangiliklar topilmadi",
+    "notFoundSearchDesc": "Qidiruv bo'yicha hech qanday yangilik topilmadi.",
+    "noNewsDesc": "Hozircha yangiliklar mavjud emas.",
+    "detail": {
+      "backLink": "Yangiliklar ro'yxati",
+      "notFoundTitle": "Yangilik topilmadi",
+      "notFoundDesc": "Ushbu yangilik mavjud emas yoki o'chirilgan.",
+      "relatedNews": "Boshqa yangiliklar"
+    }
+  },
+  "editions": {
+    "title": "Nashrlar",
+    "notFoundTitle": "Nashrlar topilmadi",
+    "notFoundSearchDesc": "Qidiruv bo'yicha hech qanday nashr topilmadi.",
+    "noEditionsDesc": "Hozircha nashrlar mavjud emas.",
+    "detail": {
+      "fallbackTitle": "Nashr",
+      "publishedDate": "Chiqarilgan sana",
+      "volume": "Volume",
+      "number": "Son",
+      "relatedArticles": "Tegishli maqolalar",
+      "noArticlesDesc": "Bu nashrga biriktirilgan maqolalar mavjud emas.",
+      "notFoundDesc": "So'ralgan nashr mavjud emas yoki yuklashda xatolik yuz berdi."
+    }
+  },
+  "authors": {
+    "title": "Mualliflar",
+    "searchPlaceholder": "Muallif nomi bilan izlash...",
+    "totalCount": "Jami: {count} ta",
+    "columns": {
+      "fullName": "F.I.O",
+      "articles": "Maqolalar",
+      "rating": "Reyting",
+      "academicTitle": "Unvoni"
+    }
+  },
+  "notifications": {
+    "errorLoading": "Bildirishnomalarni yuklab bo'lmadi. Internet aloqasini tekshiring.",
+    "retry": "Qayta urinish",
+    "updating": "Yangilanmoqda",
+    "detailTitle": "Bildirishnoma",
+    "pageTitle": "Bildirishnomalar",
+    "comingSoon": "Tez orada",
+    "markAllAsRead": "Hammasini o'qilgan",
+    "clear": "Tozalash",
+    "unread": "O'qilmagan",
+    "details": "Tafsilotlar",
+    "new": "Yangi",
+    "emptyTitle": "Hech qanday bildirishnoma yo'q",
+    "emptyDesc": "Hozircha sizda bildirishnomalar mavjud emas. Yangi xabarlar kelganda shu yerda ko'rinadi.",
+    "loading": "Yuklanmoqda...",
+    "detailError": "Tafsilotni yuklab bo'lmadi.",
+    "notFound": "Bildirishnoma topilmadi.",
+    "goToApp": "Arizaga o'tish →",
+    "refresh": "Yangilash",
+    "refreshList": "Ro'yxatni yangilash",
+    "untilApi": "Server API qo'shilguncha",
+    "loadError": "Yuklashda xatolik yuz berdi.",
+    "emptyDescShort": "Yangi xabarlar shu yerda ko'rinadi",
+    "viewAll": "Barchasini ko'rish"
+  },
+  "dashboard": {
+    "articleCount": "Maqolalar soni",
+    "inProcessArticles": "Jarayondagi maqolalar",
+    "citationCount": "Iqtiboslar soni"
+  },
+  "personalInfo": {
+    "hIndex": "H-index",
+    "profilePicture": "Profil uchun rasm",
+    "profile": "Profil",
+    "cropImage": "Rasmni kesish",
+    "save": "Saqlash",
+    "cancel": "Bekor qilish",
+    "fileSizeLimit": "Fayl hajmi 2MB dan oshmasligi kerak.",
+    "acceptedFormats": "Qabul qilinadigan format:",
+    "loading": "Yuklanmoqda...",
+    "uploadImage": "Rasm yuklash"
+  },
+  "applications": {
+    "untitledArticle": "Nomsiz maqola",
+    "statusAlertTitle": "Texnik ekspertiza bosqichida jarayonda",
+    "statusAlertText1": "Sizning arizangiz hozirda ",
+    "statusAlertTechReview": "Texnik ekspertiza bosqichida",
+    "statusAlertText2": ". Ushbu jarayon odatda 3-5 ish kunini oladi. Agar jurnal ushbu muddat ichida arizangizni ko'rib chiqmasa ",
+    "statusAlertComplaint": "\"Shikoyat yuborish\"",
+    "statusAlertText3": " tugmasi orqali \"ariza tekshirilmagan\" sababli shikoyat yuborishingiz mumkin. Biz sizning murojaatingizni albatta ko'rib chiqamiz.",
+    "editApplication": "Arizani tahrirlash",
+    "appId": "Ariza ID",
+    "readGuide": "Qo'llanma o'qish",
+    "submitter": "Maqola yuboruvchi",
+    "coAuthors": "Hammualliflar",
+    "roiResult": "Roi natijasi",
+    "similarityWarning": "Sizning maqolangiz quyidagi maqolaga o'xshaydi",
+    "similarityPercent": "O'xshashlik foizi:",
+    "similarArticleRoi": "O'xshash maqola roi:",
+    "similarityTooHigh": "O'xshashlik juda yuqori, bu maqolani chop etib bo'lmaydi",
+    "sentDate": "Yuborilgan sana",
+    "acceptedDate": "Qabul qilingan sana",
+    "guide": "Qo'llanma"
+  },
+  "articleCreate": {
+    "enterScienceId": "Science ID ni kiriting",
+    "scienceIdError": "Science ID xato",
+    "isThisYourId": "Bu Science ID sizniki bo'lishi mumkin",
+    "authorAlreadyAdded": "Muallif allaqachon qo'shilgan",
+    "authorAddedSuccessfully": "Muallif muvaffaqiyatli qo'shildi",
+    "authorNotFound": "Muallif topilmadi",
+    "authorNotFoundRetry": "Muallif topilmadi, iltimos qayta urining",
+    "authorDeleted": "Muallif o'chirildi",
+    "scienceIdFormat": "Format: AAA-0000-0000 (3 ta harf, 4 ta raqam, 4 ta raqam)",
+    "addedAuthors": "Qo'shilgan mualliflar"
+  },
+  "applicant": {
+    "scienceId": "Science ID:",
+    "educationLevel": "Ta'lim daraja:",
+    "academicTitle": "Ilmiy unvoni:",
+    "organization": "Tashkilot",
+    "position": "Lavozim"
   }
 }

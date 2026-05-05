@@ -13,6 +13,7 @@ import { Skeleton } from "@/components/shared";
 import { useAppSelector } from "@/redux";
 import { getJournalId } from "@/redux/selectors/useJournalSelector";
 import { HeroContent } from "./hero/HeroContent";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface HomeProps {
   hero?: React.ReactNode;
@@ -20,6 +21,7 @@ interface HomeProps {
 
 const Home = ({ hero }: HomeProps) => {
   const journalId = useAppSelector(getJournalId);
+  const { t } = useTranslation();
   const { data: response, isLoading, isError } = useJournalDetail();
   const { data: studyFieldsRes } = useStudyFields(journalId || undefined);
   const journal = response?.data?.journal;
@@ -49,12 +51,12 @@ const Home = ({ hero }: HomeProps) => {
     return (
       <div className="bg-brand-foreground flex min-h-screen items-center justify-center">
         <div className="mx-4 rounded-lg bg-white p-8 text-center shadow-lg dark:bg-zinc-900">
-          <p className="mb-2 font-medium text-red-500">Ma&apos;lumot yuklashda xatolik yuz berdi</p>
+          <p className="mb-2 font-medium text-red-500">{t("error.loadError")}</p>
           <button
             onClick={() => window.location.reload()}
             className="text-brand font-medium hover:underline"
           >
-            Sahifani yangilash
+            {t("error.refreshPage")}
           </button>
         </div>
       </div>

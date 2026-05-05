@@ -47,7 +47,7 @@ export function SocialLinks() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={label}
-          className="flex items-center justify-center text-primary hover:text-primary/80 transition-colors"
+          className="flex items-center justify-center text-brand hover:text-brand/80 transition-colors"
         >
           <svg
             width={ICON_SIZE}

@@ -10,6 +10,7 @@ import { useNotificationListQuery, useNotificationUnreadCountQuery } from "@/lib
 import { useTranslation } from "@/contexts/TranslationContext";
 import { mapApiNotificationToUi } from "@/lib/notification/mapApiNotification";
 import type { Notification } from "@/types/notification-ui";
+import type { NotificationApiItem } from "@/types/notification-api";
 
 const PREVIEW_PAGE_SIZE = 6;
 
@@ -32,7 +33,7 @@ export function NotificationDropdown() {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const { locale } = useTranslation();
+  const { locale, t } = useTranslation();
 
   const { data: unreadEnvelope } = useNotificationUnreadCountQuery();
   const listQuery = useNotificationListQuery({ page: 1, page_size: PREVIEW_PAGE_SIZE });
@@ -40,7 +41,7 @@ export function NotificationDropdown() {
 
   const serverNotifications = useMemo((): Notification[] => {
     const items = listQuery.data?.items ?? [];
-    return items.map((item) => mapApiNotificationToUi(item, locale));
+    return items.map((item: NotificationApiItem) => mapApiNotificationToUi(item, locale));
   }, [listQuery.data?.items, locale]);
 
   const serverUnread = unreadEnvelope?.data?.count;
@@ -76,7 +77,7 @@ export function NotificationDropdown() {
           "group relative rounded-full p-2 text-zinc-600 transition-all hover:bg-zinc-100 active:scale-95 dark:text-zinc-400 dark:hover:bg-zinc-800",
           isOpen && "bg-zinc-100 ring-2 ring-zinc-200/80 dark:bg-zinc-800 dark:ring-zinc-700",
         )}
-        aria-label="Bildirishnomalar"
+        aria-label={t("notifications.pageTitle")}
         aria-expanded={isOpen}
       >
         <Bell
@@ -97,29 +98,29 @@ export function NotificationDropdown() {
         <div
           className="animate-in fade-in slide-in-from-top-2 absolute right-0 z-150 mt-2 w-[min(100vw-1.5rem,22rem)] origin-top-right overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-2xl ring-1 ring-black/5 duration-200 sm:w-96 md:w-104 dark:border-zinc-700 dark:bg-zinc-900 dark:ring-white/10"
           role="dialog"
-          aria-label="Bildirishnomalar ro'yxati"
+          aria-label={t("notifications.pageTitle")}
         >
           <div className="flex items-center justify-between border-b border-zinc-100 bg-linear-to-r from-zinc-50/90 to-white px-4 py-3 dark:border-zinc-800 dark:from-zinc-800/80 dark:to-zinc-900">
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-                Bildirishnomalar
+                {t("notifications.pageTitle")}
               </h3>
               <button
                 type="button"
                 onClick={() => void refetchList()}
                 className="rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-zinc-200/80 hover:text-zinc-700 dark:hover:bg-zinc-700 dark:hover:text-zinc-200"
-                title="Yangilash"
-                aria-label="Ro'yxatni yangilash"
+                title={t("notifications.refresh")}
+                aria-label={t("notifications.refreshList")}
               >
                 <RefreshCw size={14} className={cn(listQuery.isFetching && "animate-spin")} />
               </button>
             </div>
             <span
-              title="Server API qo‘shilguncha"
+              title={t("notifications.untilApi")}
               className="inline-flex cursor-not-allowed items-center gap-1 text-[11px] font-medium text-zinc-400 opacity-60"
             >
               <CheckCheck size={14} />
-              Hammasini o‘qilgan
+              {t("notifications.markAllAsRead")}
             </span>
           </div>
 
@@ -133,14 +134,14 @@ export function NotificationDropdown() {
             {!isLoading && isError && (
               <div className="px-4 py-10 text-center">
                 <p className="text-sm text-red-600 dark:text-red-400">
-                  Yuklashda xatolik yuz berdi.
+                  {t("notifications.loadError")}
                 </p>
                 <button
                   type="button"
                   onClick={() => void refetchList()}
                   className="text-primary mt-2 text-xs font-medium underline"
                 >
-                  Qayta urinish
+                  {t("notifications.retry")}
                 </button>
               </div>
             )}
@@ -197,10 +198,10 @@ export function NotificationDropdown() {
                   <Bell className="h-7 w-7 text-zinc-300 dark:text-zinc-600" />
                 </div>
                 <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
-                  Bildirishnomalar yo&apos;q
+                  {t("notifications.emptyTitle")}
                 </p>
                 <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-500">
-                  Yangi xabarlar shu yerda ko&apos;rinadi
+                  {t("notifications.emptyDescShort")}
                 </p>
               </div>
             )}
@@ -215,7 +216,7 @@ export function NotificationDropdown() {
                 router.push("/notifications");
               }}
             >
-              Barchasini ko&apos;rish
+              {t("notifications.viewAll")}
               <ArrowRight size={14} />
             </GradientButton>
           </div>

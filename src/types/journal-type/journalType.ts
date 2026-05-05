@@ -177,3 +177,26 @@ export interface JournalRatingStatsResponse {
     rating5: number;
   };
 }
+
+export interface ReviewerSubject {
+  code: string;
+  id: number;
+  name: LocalizedString;
+}
+
+export interface Reviewer {
+  ID: number;
+  id: number;
+  science_id: string;
+  full_name: string;
+  phone_number: string;
+  subjects: ReviewerSubject[];
+  photo?: string;
+}
+
+export interface ReviewerResponse {
+  status: number;
+  code: string | null;
+  message: string | null;
+  data: Reviewer[];
+}

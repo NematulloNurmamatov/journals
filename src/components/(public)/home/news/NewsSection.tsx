@@ -6,10 +6,13 @@ import { useNewsList } from "@/lib/api/hooks";
 import { useAppSelector } from "@/redux";
 import { getJournalId } from "@/redux/selectors/useJournalSelector";
 import { NewsListCard } from "../../news/NewsListCard";
+import { useTranslation } from "@/contexts/TranslationContext";
+import { News } from "@/types";
 
 const HOME_LIMIT = 4;
 
 export function NewsSection() {
+  const { t } = useTranslation();
   const journalId = useAppSelector(getJournalId);
   const { data, isLoading } = useNewsList(journalId || undefined, {
     page: 1,
@@ -23,8 +26,8 @@ export function NewsSection() {
   return (
     <section>
       <SectionHeader
-        title="Yangiliklar"
-        buttonText="Barcha yangiliklar"
+        title={t("news.title")}
+        buttonText={t("news.allNews")}
         rightIcon={<ArrowRightIcon size={20} />}
         href="/news"
       />
@@ -33,7 +36,7 @@ export function NewsSection() {
           ? Array.from({ length: HOME_LIMIT }).map((_, i) => (
               <Skeleton key={i} className="h-45 w-full" />
             ))
-          : items.map((item) => <NewsListCard key={item.id} item={item} />)}
+          : items.map((item: News) => <NewsListCard key={item.id} item={item} />)}
       </div>
     </section>
   );

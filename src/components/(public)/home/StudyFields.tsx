@@ -56,7 +56,7 @@ export function StudyFields({ studyFields }: StudyFieldsProps) {
         onCancel={() => setIsModalOpen(false)}
         footer={null}
         width={700}
-        destroyOnClose
+        destroyOnHidden
         centered
       >
         <div className="mt-4 max-h-[60vh] space-y-6 overflow-y-auto pr-2">

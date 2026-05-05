@@ -1,9 +1,11 @@
 "use client";
 
 import React from "react";
-import { CreditCard, X, type LucideIcon } from "lucide-react";
+import { X } from "lucide-react";
+import Image from "next/image";
 import { AlertBox, GradientButton } from "@/components/ui";
 import { cn } from "@/lib/utils";
+import paymeLogo from "@/assets/image/img/paymeuz_logo.svg";
 
 interface PaymentAlertProps {
   message: React.ReactNode;
@@ -16,7 +18,6 @@ interface PaymentAlertProps {
   paymentButton?: {
     label: string;
     onClick: () => void;
-    icon?: LucideIcon;
     loading?: boolean;
   }[];
   paymentAmount?: number;
@@ -97,23 +98,28 @@ const PaymentAlert: React.FC<PaymentAlertProps> = ({
         ) : null}
         {paymentButton && paymentButton.length > 0 ? (
           <div className="mt-3 flex flex-wrap gap-2">
-            {paymentButton.map((button, index) => {
-              const PayIcon = button.icon ?? CreditCard;
-              return (
-                <GradientButton
-                  key={`${button.label}-${index}`}
-                  type="button"
-                  variant="outline"
-                  onClick={button.onClick}
-                  disabled={button.loading}
-                  isLoading={button.loading}
-                  leftIcon={<PayIcon className="text-blue h-4 w-4 shrink-0" aria-hidden />}
-                  className="text-sm font-semibold"
-                >
-                  {button.label}
-                </GradientButton>
-              );
-            })}
+            {paymentButton.map((button, index) => (
+              <GradientButton
+                key={`${button.label}-${index}`}
+                type="button"
+                variant="outline"
+                onClick={button.onClick}
+                disabled={button.loading}
+                isLoading={button.loading}
+                leftIcon={
+                  <Image
+                    src={paymeLogo}
+                    alt="Payme"
+                    className="h-10 w-auto shrink-0"
+                    width={40}
+                    height={16}
+                  />
+                }
+                className="text-sm font-semibold"
+              >
+                {button.label}
+              </GradientButton>
+            ))}
           </div>
         ) : null}
       </div>

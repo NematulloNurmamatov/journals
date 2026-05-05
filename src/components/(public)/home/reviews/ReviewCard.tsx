@@ -40,7 +40,7 @@ export function ReviewCard({
 }: ReviewCardProps) {
   const { t } = useTranslation();
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const hasOverflow = text.length > 100;
+  const hasOverflow = text.length > 40;
 
   return (
     <article className="relative mb-3 sm:mb-4">

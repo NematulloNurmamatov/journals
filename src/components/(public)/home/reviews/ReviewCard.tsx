@@ -88,7 +88,7 @@ export function ReviewCard({
             </div>
           </div>
 
-          <p className="font-ibm-sans my-3 line-clamp-1 text-[14px] leading-5.5 font-normal tracking-normal text-zinc-500 sm:text-[16px] sm:leading-6.25 md:text-[18px] md:leading-7">
+          <p className="font-ibm-sans mt-2 mb-4 line-clamp-1 text-[14px] leading-5.5 font-normal tracking-normal text-zinc-500 sm:text-[16px] sm:leading-6.25 md:text-[18px] md:leading-7">
             {text}
           </p>
 
@@ -111,7 +111,7 @@ export function ReviewCard({
                 type="button"
                 onClick={onDelete}
                 disabled={isDeleting}
-                className="font-ibm-sans text-base font-normal text-red-400 underline transition-colors hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
+                className="font-ibm-sans text-sm font-normal text-red-400 underline transition-colors hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {isDeleting ? t("articles.reviews.deleting") : t("common.delete")}
               </button>

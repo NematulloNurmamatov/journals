@@ -249,7 +249,7 @@ export function ReviewsSection({ journal }: ReviewsSectionProps) {
         open={isDrawerOpen}
         onClose={() => setIsDrawerOpen(false)}
         placement="right"
-        width={576}
+        size={576}
         className="w-full sm:w-[576px]"
         title={
           <span className="text-white">

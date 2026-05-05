@@ -74,7 +74,13 @@ export const journalService = {
           urls.journalDetail(finalResponse.data.journal_id),
         );
         if (detailResponse.data?.data) {
-          finalResponse.data.journal = detailResponse.data.data;
+          finalResponse = {
+            ...finalResponse!,
+            data: {
+              ...finalResponse!.data,
+              journal: detailResponse.data.data,
+            },
+          };
 
           // Update cache with fresh journal details too
           cachedJournalResponse = { ...finalResponse };

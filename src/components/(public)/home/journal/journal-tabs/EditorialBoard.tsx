@@ -6,7 +6,7 @@ import { User as UserIcon, Copy, Check } from "lucide-react";
 import { JournalDetail, ChiefEditor, Reviewer } from "@/types";
 import { useChiefEditor, useSecretary, useReviewers } from "@/lib/api/hooks/useJournal";
 import { useTranslation } from "@/contexts/TranslationContext";
-import { FILE_URL } from "@/constants";
+import { buildFileUrl } from "@/utils";
 
 interface PersonCardProps {
   person: ChiefEditor | Reviewer;
@@ -26,7 +26,7 @@ function PersonCard({ person }: PersonCardProps) {
 
   // Use same URL logic as UserProfileDropdown
   const photo = person.photo;
-  const avatarUrl = photo ? (photo.startsWith("http") ? photo : FILE_URL + photo) : null;
+  const avatarUrl = buildFileUrl(photo);
 
   return (
     <div className="group flex items-center gap-4 py-3">

@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef } from "react";
 import { User, Camera, Loader2 } from "lucide-react";
-import { FILE_URL } from "@/constants";
+import { buildFileUrl } from "@/utils";
 import { GradientButton } from "@/components/ui";
 import ImgCrop from "antd-img-crop";
 import { Upload } from "antd";
@@ -28,12 +28,7 @@ export function ProfilePictureUpload({
     lastPhotoUrl.current = photoUrl;
   }
 
-  const avatarUrl =
-    photoUrl && !imgError
-      ? photoUrl.startsWith("http") || photoUrl.startsWith("blob:")
-        ? photoUrl
-        : FILE_URL + photoUrl
-      : null;
+  const avatarUrl = !imgError ? buildFileUrl(photoUrl) : null;
 
   const handleBeforeUpload = (file: any) => {
     if (onFileSelect) {

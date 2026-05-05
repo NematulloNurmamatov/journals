@@ -21,7 +21,7 @@ import {
 import { LogoutConfirmationModal } from "./LogoutConfirmationModal";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { useUserProfile } from "@/lib/api/hooks/useUser";
-import { FILE_URL } from "@/constants";
+import { buildFileUrl } from "@/utils";
 import Image from "next/image";
 
 interface UserProfileTriggerProps {
@@ -40,7 +40,7 @@ const UserProfileTrigger = ({
   isOpen = false,
 }: UserProfileTriggerProps) => {
   const [imgError, setImgError] = useState(false);
-  const avatarUrl = photo ? (photo.startsWith("http") ? photo : FILE_URL + photo) : null;
+  const avatarUrl = buildFileUrl(photo);
 
   return (
     <div className="group flex cursor-pointer items-center gap-3 py-1 pr-2 pl-3 text-left transition-colors">
@@ -90,7 +90,7 @@ export const UserProfileDropdown = () => {
   const fullName = userData?.full_name || "Foydalanuvchi";
   const scienceId = userData?.science_id || "";
   const photo = userData?.photo;
-  const avatarUrl = photo ? (photo.startsWith("http") ? photo : FILE_URL + photo) : null;
+  const avatarUrl = !imgError ? buildFileUrl(photo) : null;
 
   const handleLogoutClick = () => {
     setLogoutModalOpen(true);

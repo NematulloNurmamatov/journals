@@ -3,16 +3,17 @@
 import Image from "next/image";
 import { useState } from "react";
 import { User as UserIcon, Copy, Check } from "lucide-react";
-import { JournalDetail, ChiefEditor } from "@/types";
-import { useChiefEditor, useSecretary } from "@/lib/api/hooks/useJournal";
+import { JournalDetail, ChiefEditor, Reviewer } from "@/types";
+import { useChiefEditor, useSecretary, useReviewers } from "@/lib/api/hooks/useJournal";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { FILE_URL } from "@/constants";
 
 interface PersonCardProps {
-  person: ChiefEditor;
+  person: ChiefEditor | Reviewer;
 }
 
 function PersonCard({ person }: PersonCardProps) {
+  const { locale } = useTranslation();
   const [imgError, setImgError] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -61,6 +62,18 @@ function PersonCard({ person }: PersonCardProps) {
             )}
           </button>
         </div>
+        {"subjects" in person && person.subjects?.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {person.subjects.map((subject) => (
+              <span
+                key={subject.id}
+                className="bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
+              >
+                {subject.code} {subject.name[locale as keyof typeof subject.name]}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -76,11 +89,13 @@ export function EditorialBoard({ journal }: EditorialBoardProps) {
 
   const { data: chiefEditorData, isLoading: isChiefLoading } = useChiefEditor(journalId);
   const { data: secretaryData, isLoading: isSecretaryLoading } = useSecretary(journalId);
+  const { data: reviewersData, isLoading: isReviewersLoading } = useReviewers(journalId);
 
   const chiefEditor = chiefEditorData?.data || [];
   const secretary = secretaryData?.data || [];
+  const reviewers = reviewersData?.data || [];
 
-  if (isChiefLoading || isSecretaryLoading) {
+  if (isChiefLoading || isSecretaryLoading || isReviewersLoading) {
     return (
       <div className="bg-brand-foreground animate-pulse space-y-8 border border-zinc-100 p-4 sm:p-6 lg:p-8">
         <div className="mb-4 h-8 w-48 rounded bg-zinc-200" />
@@ -109,7 +124,7 @@ export function EditorialBoard({ journal }: EditorialBoardProps) {
       )}
 
       {secretary?.length > 0 && (
-        <section>
+        <section className={reviewers?.length > 0 ? "mb-10" : ""}>
           <h2 className="font-ibm-sans mb-4 text-[22px] font-semibold text-zinc-900 dark:text-zinc-100">
             {t("journal.editorial.secretary")}
           </h2>
@@ -119,7 +134,18 @@ export function EditorialBoard({ journal }: EditorialBoardProps) {
         </section>
       )}
 
-      {!chiefEditor && !secretary && (
+      {reviewers?.length > 0 && (
+        <section>
+          <h2 className="font-ibm-sans mb-4 text-[22px] font-semibold text-zinc-900 dark:text-zinc-100">
+            {t("journal.editorial.reviewers")}
+          </h2>
+          {reviewers.map((person: Reviewer) => (
+            <PersonCard key={person.id} person={person} />
+          ))}
+        </section>
+      )}
+
+      {!chiefEditor.length && !secretary.length && !reviewers.length && (
         <p className="py-10 text-center text-zinc-500">{t("common.noData")}</p>
       )}
     </div>

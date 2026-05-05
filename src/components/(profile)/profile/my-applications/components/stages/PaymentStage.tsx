@@ -15,7 +15,7 @@ export function PaymentStage({ applicationDetail }: PaymentStageProps) {
   const applicationId = applicationDetail?.number;
   const { mutate: payment, isPending } = usePaymentMutation();
 
-  const handleGuideClick = () => { };
+  const handleGuideClick = () => {};
 
   const handlePaymentClick = async () => {
     const redirectUrl = `${window.location.origin}/my-applications/${applicationDetail?.id}`;
@@ -79,10 +79,11 @@ export function PaymentStage({ applicationDetail }: PaymentStageProps) {
         ) : isPaymentPending ? (
           <PaymentAlert
             message="To'lov jarayonda"
-            description={`To'lov jarayonda ${applicationDetail?.journal?.publishing_price
+            description={`To'lov jarayonda ${
+              applicationDetail?.journal?.publishing_price
                 ? applicationDetail?.journal?.publishing_price / 100
                 : 0
-              } ${"UZS"}`}
+            } ${"UZS"}`}
             type="warning"
             paymentAmount={
               applicationDetail?.journal?.publishing_price

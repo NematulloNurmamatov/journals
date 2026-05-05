@@ -20,9 +20,9 @@ export function FinalStage({ applicationDetail }: FinalStageProps) {
     Number(applicationDetail?.id),
   );
 
-  const handleGuideClick = () => { };
+  const handleGuideClick = () => {};
 
-  const handleEditApplication = () => { };
+  const handleEditApplication = () => {};
 
   const finalStage = applicationDetail?.review_stages?.find((stage) => stage.stage === 40);
 

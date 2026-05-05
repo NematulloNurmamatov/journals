@@ -4,9 +4,7 @@ import { PaymentMethodEnum, PublishArticleBody } from "@/types";
 
 export const usePaymentMutation = () => {
   const mutation = useMutation({
-    mutationFn: async (
-      body: PublishArticleBody & { amount: number; redirect_url: string },
-    ) => {
+    mutationFn: async (body: PublishArticleBody & { amount: number; redirect_url: string }) => {
       const accountResponse = await paymentService.getUserAccount();
       const accountId = accountResponse?.data?.id;
 

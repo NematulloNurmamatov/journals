@@ -23,13 +23,8 @@ export const paymentService = {
     return response.data;
   },
 
-  invoiceCreate: async (
-    body: BillingInvoiceCreateBody,
-  ): Promise<BillingInvoiceCreateResponse> => {
-    const response = await apiClient.post<BillingInvoiceCreateResponse>(
-      urls.invoiceCreate,
-      body,
-    );
+  invoiceCreate: async (body: BillingInvoiceCreateBody): Promise<BillingInvoiceCreateResponse> => {
+    const response = await apiClient.post<BillingInvoiceCreateResponse>(urls.invoiceCreate, body);
     return response.data;
   },
 

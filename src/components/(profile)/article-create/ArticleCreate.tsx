@@ -1,12 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import {
-  useArticleCreate,
-  useStudyFields,
-  useUserProfile,
-  useMainAuthor,
-} from "@/lib/api";
+import { useArticleCreate, useStudyFields, useUserProfile, useMainAuthor } from "@/lib/api";
 import { useJournalById } from "@/lib/api/hooks/useJournal";
 import { articleCreateFormSchema } from "@/lib/validations";
 import { useForm } from "react-hook-form";

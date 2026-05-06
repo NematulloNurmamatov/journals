@@ -167,6 +167,7 @@ export function PersonalDetailsForm({ userData }: PersonalDetailsFormProps) {
                     onChange={(value) => {
                       field.onChange(formatOrcidId(String(value)));
                     }}
+                    disabled
                   />
                 )}
               />

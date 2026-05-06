@@ -3,6 +3,7 @@
 import { Alert } from "antd";
 import { FinalStageAlert } from "@/components/alert-component";
 import ApplicationInfoCard from "../ApplicationInfoCard";
+import { WaitingPdf, CheckedPdf, RejectedPdf } from "@/components/final-stage";
 import { useArticleRoiResultQuery } from "@/lib/api/hooks/useArticle";
 import { ApplicationDetailType, StageStatus } from "@/types/article-type/userApplicationType";
 import { fullDateTimeFormat } from "@/utils";
@@ -142,6 +143,10 @@ export function FinalStage({ applicationDetail }: FinalStageProps) {
           />
         )}
       </div>
+
+      {isFinalPending && <WaitingPdf />}
+      {isFinalCompleted && <CheckedPdf />}
+      {isFinalRejected && <RejectedPdf />}
     </div>
   );
 }

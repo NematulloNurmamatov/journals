@@ -5,6 +5,7 @@ import { ApplicationDetailType, StageStatus } from "@/types/article-type/userApp
 import { PlagiarismResults, SpellCheckResults } from "@/components/plagiarism-check";
 import { fullDateTimeFormat } from "@/utils";
 import { TechnicalReviewAlert } from "@/components/alert-component";
+import { Waiting, Accepted, Rejected } from "@/components/technical-stage";
 import { useParams, useRouter } from "next/navigation";
 
 interface TechnicalExpertStageProps {
@@ -60,6 +61,10 @@ export function TechnicalExpertStage({ applicationDetail }: TechnicalExpertStage
         onEditApplication={handleEditApplication}
         onComplaint={handleComplaint}
       />
+
+      {technicalStage?.status === StageStatus.Completed && <Accepted />}
+      {technicalStage?.status === StageStatus.Rejected && <Rejected />}
+      {technicalStage?.status === StageStatus.Pending && <Waiting />}
 
       {hasPlagiarismData && (
         <div className="space-y-4">

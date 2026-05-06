@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import ApplicationInfoCard from "../ApplicationInfoCard";
-// import { ReviewersTable } from '@/components/review-stage';
+import { ReviewPending, ReviewSuccess, ReviewRejected } from "@/components/review-stage";
 import { ApplicationDetailType, StageStatus } from "@/types/article-type/userApplicationType";
 import { fullDateTimeFormat } from "@/utils";
 import { ReviewAlert } from "@/components/alert-component";
@@ -52,14 +52,11 @@ export function ReviewStage({ applicationDetail }: ReviewStageProps) {
           status={reviewStage?.status as StageStatus}
           onEditApplication={handleEditApplication}
         />
-        {/* <ReviewersTable applicationId={applicationId} /> */}
-        {/* {reviewStage?.status === StageStatus.Rejected && (
-                    <ReviewersTable applicationId={applicationId} />
-                )}
-                {reviewStage?.status === StageStatus.Completed && (
-                    <ReviewersTable applicationId={applicationId} />
-                )} */}
       </div>
+
+      {reviewStage?.status === StageStatus.Pending && <ReviewPending />}
+      {reviewStage?.status === StageStatus.Completed && <ReviewSuccess />}
+      {reviewStage?.status === StageStatus.Rejected && <ReviewRejected />}
 
       <ResubmitPeerReviewModal
         open={isResubmitModalOpen}

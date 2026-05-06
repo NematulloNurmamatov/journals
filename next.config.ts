@@ -19,6 +19,11 @@ const nextConfig: NextConfig = {
         hostname: "dev-s3.ilmiy1.uz",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "storage.slib.uz",
+        pathname: "/**",
+      },
     ],
   },
 };

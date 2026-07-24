@@ -13,7 +13,7 @@ export function AboutSidebar() {
 
   return (
     <aside className="lg:w-64 lg:shrink-0">
-      <nav className="flex gap-1 overflow-x-auto border border-zinc-200 bg-white p-2 lg:sticky lg:top-24 lg:flex-col lg:overflow-visible">
+      <nav className="flex gap-1 overflow-x-auto border border-zinc-200 bg-white p-2 lg:sticky lg:top-42 lg:flex-col lg:overflow-visible">
         {items.map((item) => {
           const isActive = pathname.startsWith(item.href);
           return (

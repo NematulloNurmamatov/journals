@@ -1,12 +1,21 @@
 "use client";
 
 import { useTranslation } from "@/contexts/TranslationContext";
+import { useJournalDetail } from "@/lib/api/hooks/useJournal";
+import { EthicsPolicy } from "@/components/(public)/home/journal/journal-tabs/EthicsPolicy";
 
 export default function EthicsPolicyPage() {
   const { t } = useTranslation();
+  const { data: journalResponse } = useJournalDetail();
+  const journal = journalResponse?.data?.journal;
+
   return (
-    <h1 className="font-ibm-sans text-primary text-2xl font-semibold">
-      {t("header.nav.ethicsPolicy")}
-    </h1>
+    <section className="space-y-5">
+      <h1 className="font-ibm-sans text-primary text-2xl font-semibold">
+        {t("header.nav.ethicsPolicy")}
+      </h1>
+
+      <EthicsPolicy journal={journal} />
+    </section>
   );
 }

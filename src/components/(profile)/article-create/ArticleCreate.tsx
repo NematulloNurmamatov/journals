@@ -24,6 +24,7 @@ import {
 import { useRouter } from "next/navigation";
 import { ArticleSubmissionModal } from "@/components/modals";
 import { ArticleSubmissionForm } from "@/components/(profile)/article-create/ArticleSubmissionForm";
+import { PageLoading } from "@/components/shared";
 import { buildAffiliationIds } from "@/utils";
 
 interface ArticleCreateProps {
@@ -69,6 +70,16 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
 
   const isValidJournalId = !!journalId && !isNaN(Number(journalId));
 
+  /**
+   * Yuboruvchi (asosiy muallif) uchun ish joyi (tashkilot + lavozim) va
+   * author id mavjudligini tekshiradi. Bu bo'lmasa affiliation yaratib
+   * bo'lmaydi, shu sabab submit oldida to'xtatamiz.
+   */
+  const isSubmitterReadyForAffiliation = () => {
+    const job = mainAuthor?.data?.job;
+    return mainAuthorData?.data?.id != null && job?.organization_id != null && !!job?.position_name;
+  };
+
   const schema = articleCreateFormSchema;
 
   const form = useForm<z.infer<typeof schema>>({
@@ -112,6 +123,13 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
 
       if (journalDetail?.data && journalDetail.data.submission_access !== 10) {
         message.warning("Bu jurnalga hozircha maqola topshirish mumkin emas");
+        return;
+      }
+
+      if (!isSubmitterReadyForAffiliation()) {
+        message.warning(
+          "Ish joyi ma'lumotlari to'liq emas. Iltimos, tashkilot va lavozimni to'ldiring.",
+        );
         return;
       }
 
@@ -202,6 +220,14 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
     setIsSubmissionError(false);
     setSubmissionErrorMessage(undefined);
   };
+
+  // Journal detail hali yuklanayotgan bo'lsa formani ko'rsatmaymiz — aks
+  // holda submission_access tekshiruvi hali ma'lumot kelmagani uchun
+  // o'tkazib yuborilishi (race) va yopiq jurnalga tez submit qilish mumkin
+  // bo'lib qolishi mumkin edi.
+  if (isValidJournalId && isJournalDetailLoading) {
+    return <PageLoading />;
+  }
 
   return (
     <>

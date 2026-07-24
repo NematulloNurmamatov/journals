@@ -88,6 +88,16 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
 
   const isValidJournalId = !!journalId && !isNaN(Number(journalId));
 
+  /**
+   * Yuboruvchi (asosiy muallif) uchun ish joyi (tashkilot + lavozim) va
+   * author id mavjudligini tekshiradi. Bu bo'lmasa affiliation yaratib
+   * bo'lmaydi, shu sabab submit oldida to'xtatamiz.
+   */
+  const isSubmitterReadyForAffiliation = () => {
+    const job = mainAuthor?.data?.job;
+    return mainAuthorData?.data?.id != null && job?.organization_id != null && !!job?.position_name;
+  };
+
   const schema = articleEditFormSchema;
 
   const form = useForm<z.infer<typeof schema>>({
@@ -173,6 +183,13 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
 
       if (!isValidJournalId) {
         message.error("Journal mavjud emas");
+        return;
+      }
+
+      if (!isSubmitterReadyForAffiliation()) {
+        message.warning(
+          "Ish joyi ma'lumotlari to'liq emas. Iltimos, tashkilot va lavozimni to'ldiring.",
+        );
         return;
       }
 

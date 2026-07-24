@@ -19,6 +19,7 @@ export interface ResubmitApplicationType {
   annotation: LocalizedString;
   co_authors_count: number;
   co_authors_ids: number[];
+  article_author_affiliation_ids?: number[];
   doi: string | null;
   doi_clear: boolean;
   expert_conclusion_file: string | null;

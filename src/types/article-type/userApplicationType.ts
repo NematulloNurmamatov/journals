@@ -2,10 +2,11 @@ import { LocalizedString } from "@/types/common-type/commonType";
 import { Article, ArticleJournal } from "./articleType";
 
 export enum StageType {
+  Submission = 0,
   TechnicalReview = 10,
-  Review = 30,
-  Payment = 40,
-  Publish = 50,
+  Review = 20,
+  Payment = 30,
+  Final = 40,
 }
 
 export enum StageStatus {
@@ -170,6 +171,7 @@ export interface ReviewStage {
   previous_id: any;
   previous: any;
   anti_plag_result?: AntiPlagResult;
+  ai_detect_result?: AiDetectResult;
   spell_check_result?: SpellCheckResult;
   is_old: boolean;
   deadline: string;
@@ -197,6 +199,28 @@ export interface AntiPlagResult {
   created_at: any;
   _created_at: string;
   certificate: string;
+}
+
+export interface AiDetectResult {
+  ID: number;
+  id: number;
+  review_stage_id: number;
+  review_stage: any;
+  application_id: number;
+  application: any;
+  article_id: number;
+  article: any;
+  journal_id: number;
+  journal: any;
+  words_count: number;
+  status: number;
+  status_display: string;
+  human_percent: number;
+  warn_percent: number;
+  ai_percent: number;
+  report_url: string;
+  created_at: any;
+  _created_at: string;
 }
 
 export interface SpellCheckResult {
@@ -254,4 +278,32 @@ export enum AntiPlagStatus {
   ShortReportPreparing = 5, // Short report preparing
   FullReportPreparing = 6, // Full report preparing
   Ready = 7, // Ready
+}
+
+export enum PeerReviewStatus {
+  StatusPending = 1,
+  StatusAccepted = 2,
+  StatusResubmitted = 3,
+  StatusRejected = -2,
+  StatusDeadlineMissed = -1,
+  StatusReviewDeadlineExpired = -3,
+  StatusMinorRevision = 10,
+  StatusMajorRevision = 20,
+  StatusRecommended = 30,
+  StatusNotRecommended = -30,
+}
+
+export enum ReviewMethod {
+  BirTomonlamaAnonim = 1,
+  IkkiTomonlamaAnonim = 2,
+  UchTomonlamaAnonim = 3,
+  OchiqTaqriz = 4,
+}
+
+export enum Requirement {
+  LITERACY = "LITERACY",
+  ANTI_PLAGIARISM = "ANTI_PLAGIARISM",
+  EXPERT_CONCLUSION = "EXPERT_CONCLUSION",
+  PAYMENT = "PAYMENT",
+  DOI = "DOI",
 }

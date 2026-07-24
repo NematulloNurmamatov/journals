@@ -2,7 +2,12 @@
 
 import { useState } from "react";
 import ApplicationInfoCard from "../ApplicationInfoCard";
-import { ReviewPending, ReviewSuccess, ReviewRejected, ReviewersTable } from "@/components/review-stage";
+import {
+  ReviewPending,
+  ReviewSuccess,
+  ReviewRejected,
+  ReviewersTable,
+} from "@/components/review-stage";
 import { ApplicationDetailType, StageStatus } from "@/types/article-type/userApplicationType";
 import { fullDateTimeFormat } from "@/utils";
 import { ReviewAlert } from "@/components/alert-component";

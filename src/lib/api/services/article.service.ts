@@ -180,9 +180,7 @@ export const articleService = {
     return response.data;
   },
 
-  getPeerReviewerResults: async (
-    external_id: number,
-  ): Promise<GetPeerReviewerResultsResponse> => {
+  getPeerReviewerResults: async (external_id: number): Promise<GetPeerReviewerResultsResponse> => {
     const response = await apiClient.get<GetPeerReviewerResultsResponse>(
       url.getPeerReviewerResults(external_id),
     );

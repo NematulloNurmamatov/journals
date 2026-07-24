@@ -46,10 +46,12 @@ resubmit flows, stages, enums — mirrors `e-slib.uz` 1:1.
 ### 4.1 Peer-review (review-stage) detail — biggest gap
 
 **API** (`src/lib/api/services/article.service.ts`):
+
 - `getReviewersList(applicationId)` → `GET /article-application/{applicationId}/peer-review/submissions/list`
 - `getPeerReviewerResults(external_id)` → `GET /article-application/peer-review/reviews/{external_id}`
 
 **Hooks** (`src/lib/api/hooks/useArticle.ts`):
+
 - `useArticleReviewersList(applicationId)` → key `articleKeys.reviewersList(id)`
 - `useArticlePeerReviewerResults(external_id)` → key `articleKeys.peerReviewerResults(id)`
 
@@ -60,12 +62,14 @@ resubmit flows, stages, enums — mirrors `e-slib.uz` 1:1.
 `e-slib.uz/src/types/article-type/peerReviewType.ts`.
 
 **Enums:**
+
 - `PeerReviewStatus` = Pending=1, Accepted=2, Resubmitted=3, Rejected=-2,
   DeadlineMissed=-1, ReviewDeadlineExpired=-3, MinorRevision=10,
   MajorRevision=20, Recommended=30, NotRecommended=-30
 - `ReviewMethod` = 1 one-sided / 2 two-sided / 3 three-sided / 4 open
 
 **Components** — add to `src/components/review-stage/`:
+
 - `ReviewersTable.tsx` (antd Table: reviewer, sent date, deadline,
   `PeerReviewStatus` badge, "view" → drawer)
 - `ReviewerDrawer.tsx` (antd Drawer: method, reviewer, specialization, dates,
@@ -81,6 +85,7 @@ renders `ReviewersTable` below (as in `e-slib.uz`).
 
 `src/components/(profile)/article-create/ArticleSubmissionForm.tsx` +
 `ArticleCreate.tsx` + `src/lib/validations/articleCreate.ts`:
+
 - Annotation `maxLength` 1500 → **1800**.
 - **Affiliation logic** → adopt `e-slib.uz` `buildAffiliationIds`: for the main
   author **and** every co-author, reuse an existing affiliation id when
@@ -122,7 +127,7 @@ updated to match `e-slib.uz` (adds optional `article_author_affiliation_ids`,
 - Fix `StageType` in `userApplicationType.ts`: `10/30/40/50` → **`10/20/30/40`**
   (technical/review/payment/final); move runtime literals onto the enum.
 - Add `Requirement` enum (`LITERACY | ANTI_PLAGIARISM | EXPERT_CONCLUSION |
-  PAYMENT | DOI`) used to gate the expert-conclusion file requirement on edit.
+PAYMENT | DOI`) used to gate the expert-conclusion file requirement on edit.
 
 ### 4.6 Payment / final stages
 
@@ -145,6 +150,7 @@ table, reviewer drawer, AI-detect, resubmit modal).
 ## 6. Verification
 
 No test suite exists in either project. Verification via:
+
 - `npm run build` (TypeScript + Next build passes)
 - `npm run lint`
 - Manual dev-server walkthrough: article-create → my-application detail → each

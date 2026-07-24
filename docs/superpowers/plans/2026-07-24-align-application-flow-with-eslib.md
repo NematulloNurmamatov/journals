@@ -28,12 +28,14 @@
 ## Task 1: Types & enums foundation
 
 **Files:**
+
 - Create: `src/types/article-type/peerReviewType.ts`
 - Modify: `src/types/article-type/userApplicationType.ts`
 - Modify: `src/types/article-type/articleCreateType.ts`
 - Modify: `src/types/article-type/index.ts` (add peerReviewType barrel export)
 
 **Interfaces produced (consumed by later tasks):**
+
 - `GetReviewersListResponse`, `ReviewerResult`, `Reviewer`, `Subject`, `GetPeerReviewerResultsResponse`, `PeerReviewerResultsReview`, `Review2` (peerReviewType.ts)
 - `PeerReviewStatus`, `ReviewMethod`, `Requirement` enums (userApplicationType.ts)
 - `AiDetectResult` type + `ai_detect_result?` on `ReviewStage`
@@ -250,7 +252,9 @@ export interface ResubmitApplicationType {
 ```bash
 cd /Users/mymac/Desktop/journals && npm run build
 ```
+
 Expected: `Compiled successfully`, TypeScript passes.
+
 ```bash
 git add src/types/article-type/ && git commit -m "feat(types): peer-review + ai-detect types, workflow enums, fix StageType"
 ```
@@ -260,9 +264,11 @@ git add src/types/article-type/ && git commit -m "feat(types): peer-review + ai-
 ## Task 2: API service methods (reviewers list + peer-review results)
 
 **Files:**
+
 - Modify: `src/lib/api/services/article.service.ts`
 
 **Interfaces:**
+
 - Consumes: `GetReviewersListResponse`, `GetPeerReviewerResultsResponse` (Task 1)
 - Produces: `articleService.getReviewersList(applicationId)`, `articleService.getPeerReviewerResults(external_id)`
 
@@ -294,6 +300,7 @@ git add src/types/article-type/ && git commit -m "feat(types): peer-review + ai-
     return response.data;
   },
 ```
+
 Add to the import block from `@/types`: `GetReviewersListResponse, GetPeerReviewerResultsResponse`.
 
 - [ ] **Step 3: Verify build & commit**
@@ -301,7 +308,9 @@ Add to the import block from `@/types`: `GetReviewersListResponse, GetPeerReview
 ```bash
 cd /Users/mymac/Desktop/journals && npm run build
 ```
+
 Expected: passes.
+
 ```bash
 git add src/lib/api/services/article.service.ts && git commit -m "feat(api): getReviewersList + getPeerReviewerResults service methods"
 ```
@@ -311,9 +320,11 @@ git add src/lib/api/services/article.service.ts && git commit -m "feat(api): get
 ## Task 3: React Query hooks + query keys
 
 **Files:**
+
 - Modify: `src/lib/api/hooks/useArticle.ts`
 
 **Interfaces:**
+
 - Consumes: `articleService.getReviewersList`, `getPeerReviewerResults` (Task 2)
 - Produces: `articleKeys.reviewersList(id)`, `articleKeys.peerReviewerResults(id)`, `useArticleReviewersList(applicationId)`, `useArticlePeerReviewerResults(external_id)`
 
@@ -351,6 +362,7 @@ export const useArticlePeerReviewerResults = (externalId: number) => {
 ```bash
 cd /Users/mymac/Desktop/journals && npm run build
 ```
+
 ```bash
 git add src/lib/api/hooks/useArticle.ts && git commit -m "feat(hooks): reviewers list + peer-reviewer results query hooks"
 ```
@@ -360,6 +372,7 @@ git add src/lib/api/hooks/useArticle.ts && git commit -m "feat(hooks): reviewers
 ## Task 4: Peer-review presentational components
 
 **Files:**
+
 - Create: `src/components/review-stage/PeerReviewStatus.tsx`
 - Create: `src/components/review-stage/TimerDisplay.tsx`
 - Create: `src/components/review-stage/StatusAlert.tsx`
@@ -369,6 +382,7 @@ git add src/lib/api/hooks/useArticle.ts && git commit -m "feat(hooks): reviewers
 - Modify: `src/components/review-stage/index.ts`
 
 **Interfaces:**
+
 - Consumes: Task 1 types + enums, Task 3 hook `useArticlePeerReviewerResults`.
 - Produces: `ReviewersTable` (props `{ applicationId: number }`), and the supporting components it composes.
 
@@ -393,7 +407,9 @@ Port each component from its `e-slib.uz/src/components/review-stage/<same-name>.
 ```bash
 cd /Users/mymac/Desktop/journals && npm run build
 ```
+
 Expected: passes (components compile even though not yet rendered).
+
 ```bash
 git add src/components/review-stage/ && git commit -m "feat(review-stage): reviewers table, reviewer drawer, review response, status, timer"
 ```
@@ -403,19 +419,27 @@ git add src/components/review-stage/ && git commit -m "feat(review-stage): revie
 ## Task 5: Wire `ReviewersTable` into `ReviewStage`
 
 **Files:**
+
 - Modify: `src/components/(profile)/profile/my-applications/components/stages/ReviewStage.tsx`
 
 **Interfaces:**
+
 - Consumes: `ReviewersTable` (Task 4), existing `applicationDetail.id`.
 
 - [ ] **Step 1: Import `ReviewersTable`** from `@/components/review-stage` and render it always (below the existing status bodies, matching e-slib's `ReviewStage`):
 
 ```tsx
-      {reviewStage?.status === StageStatus.Pending && <ReviewPending />}
-      {reviewStage?.status === StageStatus.Completed && <ReviewSuccess />}
-      {reviewStage?.status === StageStatus.Rejected && <ReviewRejected />}
+{
+  reviewStage?.status === StageStatus.Pending && <ReviewPending />;
+}
+{
+  reviewStage?.status === StageStatus.Completed && <ReviewSuccess />;
+}
+{
+  reviewStage?.status === StageStatus.Rejected && <ReviewRejected />;
+}
 
-      <ReviewersTable applicationId={applicationDetail.id} />
+<ReviewersTable applicationId={applicationDetail.id} />;
 ```
 
 - [ ] **Step 2: Verify build & commit**
@@ -423,6 +447,7 @@ git add src/components/review-stage/ && git commit -m "feat(review-stage): revie
 ```bash
 cd /Users/mymac/Desktop/journals && npm run build
 ```
+
 ```bash
 git add "src/components/(profile)/profile/my-applications/components/stages/ReviewStage.tsx" && git commit -m "feat(review-stage): render reviewers table in review stage"
 ```
@@ -432,11 +457,13 @@ git add "src/components/(profile)/profile/my-applications/components/stages/Revi
 ## Task 6: AI-detect results component + wire into technical stage
 
 **Files:**
+
 - Create: `src/components/plagiarism-check/AiDetectResults.tsx`
 - Modify: `src/components/plagiarism-check/index.ts`
 - Modify: `src/components/(profile)/profile/my-applications/components/stages/TechnicalExpertStage.tsx`
 
 **Interfaces:**
+
 - Consumes: `AiDetectResult` (Task 1).
 - Produces: `AiDetectResults` (props `{ aiDetectResult: AiDetectResult }`).
 
@@ -447,16 +474,21 @@ git add "src/components/(profile)/profile/my-applications/components/stages/Revi
 - [ ] **Step 3: In `TechnicalExpertStage.tsx`**, derive and render it:
 
 ```tsx
-  const aiDetectResult = technicalStage?.ai_detect_result;
+const aiDetectResult = technicalStage?.ai_detect_result;
 ```
+
 and after the `PlagiarismResults` block:
+
 ```tsx
-      {aiDetectResult && (
-        <div className="space-y-4">
-          <AiDetectResults aiDetectResult={aiDetectResult} />
-        </div>
-      )}
+{
+  aiDetectResult && (
+    <div className="space-y-4">
+      <AiDetectResults aiDetectResult={aiDetectResult} />
+    </div>
+  );
+}
 ```
+
 Add `AiDetectResults` to the `@/components/plagiarism-check` import.
 
 - [ ] **Step 4: Verify build & commit**
@@ -464,6 +496,7 @@ Add `AiDetectResults` to the `@/components/plagiarism-check` import.
 ```bash
 cd /Users/mymac/Desktop/journals && npm run build
 ```
+
 ```bash
 git add src/components/plagiarism-check/ "src/components/(profile)/profile/my-applications/components/stages/TechnicalExpertStage.tsx" && git commit -m "feat(technical-stage): AI-detect results"
 ```
@@ -473,14 +506,16 @@ git add src/components/plagiarism-check/ "src/components/(profile)/profile/my-ap
 ## Task 7: Quick technical resubmit modal (file-only)
 
 **Files:**
+
 - Create: `src/components/modals/ResubmitApplicationModal.tsx`
 - Modify: `src/components/modals/index.ts`
 
 **Interfaces:**
+
 - Consumes: `useArticleUpdate` (existing, `@/lib/api/hooks/useArticle`), `ApplicationDetailType`, `ResubmitApplicationType` (Task 1).
 - Produces: `ResubmitApplicationModal` (props `{ open, onClose, applicationDetail, onSuccess? }`).
 
-- [ ] **Step 1: Create `ResubmitApplicationModal.tsx`** — port e-slib `modals/ResubmitApplicationModal.tsx`, adapted: use journals' `useArticleUpdate()` mutation (it already targets `resubmit-for-technical-review/{id}` and invalidates caches) instead of e-slib's `useArticleApplicationResubmitMutate`; call it as `updateArticle({ applicationId: applicationDetail.id, body: resubmitData })` matching journals' `useArticleUpdate` signature; use `import { message } from "antd"` static; hardcoded Uzbek strings; `"use client";`. Build `resubmitData: ResubmitApplicationType` from `applicationDetail.article` exactly as in e-slib (annotation, co_authors_count, co_authors_ids from `article.co_authors.map(a => a.id)`, doi/doi_clear, expert_conclusion_file/_clear, file = new upload, language_id, name, study_fields_ids). Omit `article_author_affiliation_ids` (leave affiliations untouched).
+- [ ] **Step 1: Create `ResubmitApplicationModal.tsx`** — port e-slib `modals/ResubmitApplicationModal.tsx`, adapted: use journals' `useArticleUpdate()` mutation (it already targets `resubmit-for-technical-review/{id}` and invalidates caches) instead of e-slib's `useArticleApplicationResubmitMutate`; call it as `updateArticle({ applicationId: applicationDetail.id, body: resubmitData })` matching journals' `useArticleUpdate` signature; use `import { message } from "antd"` static; hardcoded Uzbek strings; `"use client";`. Build `resubmitData: ResubmitApplicationType` from `applicationDetail.article` exactly as in e-slib (annotation, co_authors_count, co_authors_ids from `article.co_authors.map(a => a.id)`, doi/doi_clear, expert_conclusion_file/\_clear, file = new upload, language_id, name, study_fields_ids). Omit `article_author_affiliation_ids` (leave affiliations untouched).
 
   > Verify `useArticleUpdate`'s exact call signature in `useArticle.ts` before wiring and match it.
 
@@ -491,6 +526,7 @@ git add src/components/plagiarism-check/ "src/components/(profile)/profile/my-ap
 ```bash
 cd /Users/mymac/Desktop/journals && npm run build
 ```
+
 ```bash
 git add src/components/modals/ && git commit -m "feat(modals): quick file-only technical resubmit modal"
 ```
@@ -500,12 +536,14 @@ git add src/components/modals/ && git commit -m "feat(modals): quick file-only t
 ## Task 8: Application-create form alignment
 
 **Files:**
+
 - Modify: `src/components/(profile)/article-create/ArticleSubmissionForm.tsx` (annotation maxLength)
 - Modify: `src/components/(profile)/article-create/ArticleCreate.tsx` (affiliation logic + submission_access guard)
 - Modify: `src/components/(profile)/article-create/ArticleEdit.tsx` (affiliation ids in resubmit payload)
 - Modify: `src/lib/validations/articleCreate.ts` (annotation max 1800)
 
 **Interfaces:**
+
 - Consumes: existing `useAuthor` affiliation-create hook/service, `useJournalById`.
 
 - [ ] **Step 1: Annotation maxLength 1500 → 1800** in `ArticleSubmissionForm.tsx` (FormTextarea `maxLength` for the three annotation fields) and in `articleCreate.ts` Zod schema if a max is enforced there.
@@ -523,6 +561,7 @@ git add src/components/modals/ && git commit -m "feat(modals): quick file-only t
 ```bash
 cd /Users/mymac/Desktop/journals && npm run build
 ```
+
 ```bash
 git add "src/components/(profile)/article-create/" src/lib/validations/articleCreate.ts && git commit -m "feat(article-create): align annotation length, affiliation logic, submission_access guard, resubmit affiliations"
 ```
@@ -534,21 +573,27 @@ git add "src/components/(profile)/article-create/" src/lib/validations/articleCr
 **Files:** none (verification only)
 
 - [ ] **Step 1: Full build**
+
 ```bash
 cd /Users/mymac/Desktop/journals && npm run build
 ```
+
 Expected: `Compiled successfully`, TypeScript passes, all routes listed.
 
 - [ ] **Step 2: Lint**
+
 ```bash
 cd /Users/mymac/Desktop/journals && npm run lint
 ```
+
 Expected: no errors (warnings acceptable if pre-existing).
 
 - [ ] **Step 3: Manual dev-server walkthrough** (report results, do not auto-pass):
+
 ```bash
 cd /Users/mymac/Desktop/journals && npm run dev
 ```
+
 Check: article-create submits (affiliations created, submission_access respected) → my-application detail → technical stage shows plagiarism + AI-detect → review stage shows reviewers table + drawer + reviewer results → payment/final stages render → all three resubmit flows (technical edit route, technical quick modal, peer-review modal) open and submit.
 
 - [ ] **Step 4: Final commit if any fixups** and report done.

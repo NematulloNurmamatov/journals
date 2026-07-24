@@ -2,7 +2,11 @@
 
 import ApplicationInfoCard from "../ApplicationInfoCard";
 import { ApplicationDetailType, StageStatus } from "@/types/article-type/userApplicationType";
-import { PlagiarismResults, SpellCheckResults, AiDetectResults } from "@/components/plagiarism-check";
+import {
+  PlagiarismResults,
+  SpellCheckResults,
+  AiDetectResults,
+} from "@/components/plagiarism-check";
 import { fullDateTimeFormat } from "@/utils";
 import { TechnicalReviewAlert } from "@/components/alert-component";
 import { Waiting, Accepted, Rejected } from "@/components/technical-stage";

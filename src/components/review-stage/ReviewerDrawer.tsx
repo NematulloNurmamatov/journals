@@ -163,9 +163,7 @@ export const ReviewerDrawer: React.FC<ReviewerDrawerProps> = ({ open, onClose, r
                 </div>
                 <div className="h-10 w-px bg-[#2C3E50] opacity-20 md:h-12"></div>
                 <div>
-                  <h3 className="text-xs leading-5 font-medium text-black sm:text-base">
-                    MUDDATI
-                  </h3>
+                  <h3 className="text-xs leading-5 font-medium text-black sm:text-base">MUDDATI</h3>
                   <p className="text-xs leading-5 font-normal text-[#292D39] sm:text-base">
                     {reviewerData?.deadline ? fullDateTimeFormat(reviewerData.deadline) : "-"}
                   </p>

@@ -16,6 +16,8 @@ import {
   ArticleCommentCreatePayload,
   ArticleStatisticByYearResponse,
   ArticleStatisticByYearRangeResponse,
+  GetReviewersListResponse,
+  GetPeerReviewerResultsResponse,
 } from "@/types";
 
 const url = {
@@ -38,6 +40,10 @@ const url = {
   authorArticles: (scienceId: string) => `/articles/author/${scienceId}`,
   articleStatisticByYear: (year: number) => `/user/article/statistic/by-year/${year}`,
   articleStatisticByYearRange: "/user/article/statistic/by-year-range",
+  getReviewersList: (applicationId: number) =>
+    `/article-application/${applicationId}/peer-review/submissions/list`,
+  getPeerReviewerResults: (external_id: number) =>
+    `/article-application/peer-review/reviews/${external_id}`,
 };
 
 export const articleService = {
@@ -163,6 +169,22 @@ export const articleService = {
     const response = await apiClient.get<ArticleStatisticByYearRangeResponse>(
       url.articleStatisticByYearRange,
       { params },
+    );
+    return response.data;
+  },
+
+  getReviewersList: async (applicationId: number): Promise<GetReviewersListResponse> => {
+    const response = await apiClient.get<GetReviewersListResponse>(
+      url.getReviewersList(applicationId),
+    );
+    return response.data;
+  },
+
+  getPeerReviewerResults: async (
+    external_id: number,
+  ): Promise<GetPeerReviewerResultsResponse> => {
+    const response = await apiClient.get<GetPeerReviewerResultsResponse>(
+      url.getPeerReviewerResults(external_id),
     );
     return response.data;
   },

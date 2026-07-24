@@ -90,6 +90,10 @@
   "header": {
     "nav": {
       "home": "Главная",
+      "aboutJournal": "О журнале",
+      "editorialBoard": "Члены редколлегии",
+      "authorGuide": "Руководство для авторов",
+      "ethicsPolicy": "Политика этики",
       "articles": "Статьи",
       "editions": "Издания",
       "authors": "Авторы",

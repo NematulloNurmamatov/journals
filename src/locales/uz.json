@@ -90,6 +90,10 @@
   "header": {
     "nav": {
       "home": "Bosh sahifa",
+      "aboutJournal": "Jurnal haqida",
+      "editorialBoard": "Tahriryat a'zolari",
+      "authorGuide": "Muallif uchun qo'llanma",
+      "ethicsPolicy": "Etika siyosati",
       "articles": "Maqolalar",
       "editions": "Nashrlar",
       "authors": "Mualliflar",

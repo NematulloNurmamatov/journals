@@ -90,6 +90,10 @@
   "header": {
     "nav": {
       "home": "Home",
+      "aboutJournal": "About the journal",
+      "editorialBoard": "Editorial board",
+      "authorGuide": "Author guidelines",
+      "ethicsPolicy": "Ethics policy",
       "articles": "Articles",
       "editions": "Editions",
       "authors": "Authors",

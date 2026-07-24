@@ -571,5 +571,21 @@
     "academicTitle": "Academic title:",
     "organization": "Organization",
     "position": "Position"
+  },
+  "components": {
+    "forms": {
+      "article-validation": {
+        "journal-id-number": "Journal could not be determined",
+        "select-at-least-one-field": "Select at least one field of study",
+        "language-id-number": "Select a language",
+        "article-name-min-length": "Article title is required",
+        "keyword-min-length": "Keyword cannot be empty",
+        "add-at-least-one-keyword": "Add at least one keyword",
+        "annotation-min-length": "Annotation is required",
+        "file-required": "Please upload the article file",
+        "reference-min-length": "Reference cannot be empty",
+        "add-at-least-one-reference": "Add at least one reference"
+      }
+    }
   }
 }

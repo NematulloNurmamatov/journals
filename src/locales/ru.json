@@ -571,5 +571,21 @@
     "academicTitle": "Ученое звание:",
     "organization": "Организация",
     "position": "Должность"
+  },
+  "components": {
+    "forms": {
+      "article-validation": {
+        "journal-id-number": "Журнал не определен",
+        "select-at-least-one-field": "Выберите хотя бы одно направление",
+        "language-id-number": "Выберите язык",
+        "article-name-min-length": "Название статьи обязательно для заполнения",
+        "keyword-min-length": "Ключевое слово не должно быть пустым",
+        "add-at-least-one-keyword": "Добавьте хотя бы одно ключевое слово",
+        "annotation-min-length": "Аннотация обязательна для заполнения",
+        "file-required": "Загрузите файл статьи",
+        "reference-min-length": "Источник литературы не должен быть пустым",
+        "add-at-least-one-reference": "Добавьте хотя бы один источник литературы"
+      }
+    }
   }
 }

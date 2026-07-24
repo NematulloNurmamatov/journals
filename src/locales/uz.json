@@ -571,5 +571,21 @@
     "academicTitle": "Ilmiy unvoni:",
     "organization": "Tashkilot",
     "position": "Lavozim"
+  },
+  "components": {
+    "forms": {
+      "article-validation": {
+        "journal-id-number": "Jurnal aniqlanmadi",
+        "select-at-least-one-field": "Kamida bitta fan yo'nalishini tanlang",
+        "language-id-number": "Tilni tanlang",
+        "article-name-min-length": "Maqola nomi kiritilishi shart",
+        "keyword-min-length": "Kalit so'z bo'sh bo'lishi mumkin emas",
+        "add-at-least-one-keyword": "Kamida bitta kalit so'z qo'shing",
+        "annotation-min-length": "Annotatsiya kiritilishi shart",
+        "file-required": "Maqola faylini yuklang",
+        "reference-min-length": "Adabiyot manbasi bo'sh bo'lishi mumkin emas",
+        "add-at-least-one-reference": "Kamida bitta adabiyot qo'shing"
+      }
+    }
   }
 }

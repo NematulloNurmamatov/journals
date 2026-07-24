@@ -271,7 +271,7 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                     onChange={field.onChange}
                     required
                     rows={4}
-                    maxLength={1500}
+                    maxLength={1800}
                   />
                 )}
               />
@@ -286,7 +286,7 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                     onChange={field.onChange}
                     required
                     rows={4}
-                    maxLength={1500}
+                    maxLength={1800}
                   />
                 )}
               />
@@ -301,7 +301,7 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                     onChange={field.onChange}
                     required
                     rows={4}
-                    maxLength={1500}
+                    maxLength={1800}
                   />
                 )}
               />

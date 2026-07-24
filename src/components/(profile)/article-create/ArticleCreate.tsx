@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useArticleCreate, useStudyFields, useUserProfile, useMainAuthor } from "@/lib/api";
+import {
+  useArticleCreate,
+  useStudyFields,
+  useUserProfile,
+  useMainAuthor,
+  useAuthorAffiliationMutate,
+} from "@/lib/api";
 import { useJournalById } from "@/lib/api/hooks/useJournal";
 import { articleCreateFormSchema } from "@/lib/validations";
 import { useForm } from "react-hook-form";
@@ -18,6 +24,7 @@ import {
 import { useRouter } from "next/navigation";
 import { ArticleSubmissionModal } from "@/components/modals";
 import { ArticleSubmissionForm } from "@/components/(profile)/article-create/ArticleSubmissionForm";
+import { buildAffiliationIds } from "@/utils";
 
 interface ArticleCreateProps {
   id: number;
@@ -45,6 +52,7 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
   const { data: mainAuthorData } = useMainAuthor(mainAuthor?.data?.science_id || "");
   const addedAuthors = useAppSelector(getSelectedAuthors());
   const { mutate: createArticle, isPending: isCreatingArticle } = useArticleCreate();
+  const { mutateAsync: createAffiliationAsync } = useAuthorAffiliationMutate();
   const dispatch = useAppDispatch();
 
   useEffect(() => {
@@ -57,6 +65,7 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
   const [submissionErrorMessage, setSubmissionErrorMessage] = useState<string | undefined>(
     undefined,
   );
+  const [isPreparingAffiliations, setIsPreparingAffiliations] = useState(false);
 
   const isValidJournalId = !!journalId && !isNaN(Number(journalId));
 
@@ -101,15 +110,36 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
         return;
       }
 
+      if (journalDetail?.data && journalDetail.data.submission_access !== 10) {
+        message.warning("Bu jurnalga hozircha maqola topshirish mumkin emas");
+        return;
+      }
+
       const coAuthorIds = addedAuthors.map((author) => author.id);
 
-      const coAuthorsAffiliationIds = addedAuthors
-        .filter((author) => author.id && author.organization_entered_manually === true)
-        .map((author) => author.affiliation_id as number);
+      setIsSubmissionModalOpen(true);
+      setIsSubmissionSuccess(false);
+      setIsSubmissionError(false);
+      setSubmissionErrorMessage(undefined);
 
-      const allAffiliationIds = coAuthorsAffiliationIds.filter(
-        (id) => id !== null && id !== undefined,
-      ) as number[];
+      // Asosiy muallif va barcha hammuallif uchun article-author-affiliation
+      // id larini quramiz: ish joyi o'zgarmagan bo'lsa mavjud id qayta
+      // ishlatiladi, aks holda yangisi yaratiladi.
+      setIsPreparingAffiliations(true);
+      let allAffiliationIds: number[];
+      try {
+        allAffiliationIds = await buildAffiliationIds(
+          {
+            id: mainAuthorData?.data?.id,
+            organization_id: mainAuthor?.data?.job?.organization_id,
+            position_name: mainAuthor?.data?.job?.position_name,
+          },
+          addedAuthors,
+          createAffiliationAsync,
+        );
+      } finally {
+        setIsPreparingAffiliations(false);
+      }
 
       const submissionPayload = {
         language_id: data.language_id,
@@ -128,11 +158,6 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
         doi: null,
         references: data.references.filter((ref) => ref && ref.trim() !== ""),
       };
-
-      setIsSubmissionModalOpen(true);
-      setIsSubmissionSuccess(false);
-      setIsSubmissionError(false);
-      setSubmissionErrorMessage(undefined);
 
       createArticle(
         {
@@ -192,15 +217,23 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
         mainAuthorData={mainAuthorData}
         onSubmit={onSubmit}
         onInvalid={handleFormError}
-        isSubmitting={isCreatingArticle}
+        isSubmitting={isCreatingArticle || isPreparingAffiliations}
         submitLabel="Maqola topshirish"
         title="Maqola topshirish"
       />
       <ArticleSubmissionModal
         open={
-          isCreatingArticle || isSubmissionModalOpen || isSubmissionSuccess || isSubmissionError
+          isCreatingArticle ||
+          isPreparingAffiliations ||
+          isSubmissionModalOpen ||
+          isSubmissionSuccess ||
+          isSubmissionError
         }
-        isLoading={isCreatingArticle && !isSubmissionSuccess && !isSubmissionError}
+        isLoading={
+          (isCreatingArticle || isPreparingAffiliations) &&
+          !isSubmissionSuccess &&
+          !isSubmissionError
+        }
         isSuccess={isSubmissionSuccess}
         isError={isSubmissionError}
         errorMessage={submissionErrorMessage}

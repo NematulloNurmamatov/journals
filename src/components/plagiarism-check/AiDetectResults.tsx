@@ -135,7 +135,11 @@ const AiDetectResults: React.FC<AiDetectResultsProps> = ({ aiDetectResult }) => 
 
       {isFailed && (
         <AlertBox title="Xatolik" variant="error" className="mb-6">
-          <p>Detector tekshiruvi muvafaqqiyatsiz yakunlandi. Iltimos, keyinroq qayta urinib ko'ring.</p>
+          <p>
+            {
+              "Detector tekshiruvi muvafaqqiyatsiz yakunlandi. Iltimos, keyinroq qayta urinib ko'ring."
+            }
+          </p>
         </AlertBox>
       )}
 

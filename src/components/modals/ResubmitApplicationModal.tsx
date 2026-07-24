@@ -65,8 +65,13 @@ const ResubmitApplicationModal: React.FC<ResubmitApplicationModalProps> = ({
       return;
     }
 
+    if (!article.name || !article.annotation) {
+      message.error("Maqola ma'lumotlari to'liq emas");
+      return;
+    }
+
     const resubmitData: ResubmitApplicationType = {
-      annotation: article.annotation as ResubmitApplicationType["annotation"],
+      annotation: article.annotation,
       co_authors_count: article.co_authors_count,
       co_authors_ids: article.co_authors?.map((author) => author.id) ?? [],
       doi: article.doi ?? null,
@@ -75,7 +80,7 @@ const ResubmitApplicationModal: React.FC<ResubmitApplicationModalProps> = ({
       expert_conclusion_file_clear: !article.expert_conclusion_file,
       file: fileUrl,
       language_id: article.language_id,
-      name: article.name as ResubmitApplicationType["name"],
+      name: article.name,
       study_fields_ids: article.study_fields?.map((field) => field.id) ?? [],
     };
 

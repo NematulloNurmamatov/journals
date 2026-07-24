@@ -2,7 +2,11 @@
 
 import ApplicationInfoCard from "../ApplicationInfoCard";
 import { ApplicationDetailType, StageStatus } from "@/types/article-type/userApplicationType";
-import { PlagiarismResults, SpellCheckResults } from "@/components/plagiarism-check";
+import {
+  PlagiarismResults,
+  SpellCheckResults,
+  AiDetectResults,
+} from "@/components/plagiarism-check";
 import { fullDateTimeFormat } from "@/utils";
 import { TechnicalReviewAlert } from "@/components/alert-component";
 import { Waiting, Accepted, Rejected } from "@/components/technical-stage";
@@ -29,6 +33,7 @@ export function TechnicalExpertStage({ applicationDetail }: TechnicalExpertStage
   );
 
   const antiPlagResult = technicalStage?.anti_plag_result;
+  const aiDetectResult = technicalStage?.ai_detect_result;
   const spellCheckResults =
     applicationDetail?.review_stages
       ?.filter((stage) => stage.spell_check_result)
@@ -69,6 +74,12 @@ export function TechnicalExpertStage({ applicationDetail }: TechnicalExpertStage
       {hasPlagiarismData && (
         <div className="space-y-4">
           <PlagiarismResults antiPlagResult={antiPlagResult} />
+        </div>
+      )}
+
+      {aiDetectResult && (
+        <div className="space-y-4">
+          <AiDetectResults aiDetectResult={aiDetectResult} />
         </div>
       )}
 

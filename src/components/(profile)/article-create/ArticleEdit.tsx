@@ -8,6 +8,7 @@ import {
   useStudyFields,
   useUserProfile,
   useMainAuthor,
+  useAuthorAffiliationMutate,
 } from "@/lib/api";
 import { articleEditFormSchema } from "@/lib/validations";
 import { useForm } from "react-hook-form";
@@ -27,6 +28,7 @@ import { ArticleSubmissionForm } from "@/components/(profile)/article-create/Art
 import { Skeleton } from "@/components/shared";
 import type { Article } from "@/types/article-type/articleType";
 import type { ResubmitApplicationType } from "@/types";
+import { buildAffiliationIds } from "@/utils";
 
 type AppAuthor = Article["co_authors"] extends (infer A)[] | null ? A : never;
 
@@ -73,6 +75,7 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
   const { data: mainAuthorData } = useMainAuthor(mainAuthor?.data?.science_id || "");
   const addedAuthors = useAppSelector(getSelectedAuthors());
   const { mutate: updateArticle, isPending: isUpdating } = useArticleUpdate();
+  const { mutateAsync: createAffiliationAsync } = useAuthorAffiliationMutate();
   const dispatch = useAppDispatch();
 
   const [isSubmissionModalOpen, setIsSubmissionModalOpen] = useState(false);
@@ -81,8 +84,19 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
   const [submissionErrorMessage, setSubmissionErrorMessage] = useState<string | undefined>(
     undefined,
   );
+  const [isPreparingAffiliations, setIsPreparingAffiliations] = useState(false);
 
   const isValidJournalId = !!journalId && !isNaN(Number(journalId));
+
+  /**
+   * Yuboruvchi (asosiy muallif) uchun ish joyi (tashkilot + lavozim) va
+   * author id mavjudligini tekshiradi. Bu bo'lmasa affiliation yaratib
+   * bo'lmaydi, shu sabab submit oldida to'xtatamiz.
+   */
+  const isSubmitterReadyForAffiliation = () => {
+    const job = mainAuthor?.data?.job;
+    return mainAuthorData?.data?.id != null && job?.organization_id != null && !!job?.position_name;
+  };
 
   const schema = articleEditFormSchema;
 
@@ -172,6 +186,13 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
         return;
       }
 
+      if (!isSubmitterReadyForAffiliation()) {
+        message.warning(
+          "Ish joyi ma'lumotlari to'liq emas. Iltimos, tashkilot va lavozimni to'ldiring.",
+        );
+        return;
+      }
+
       const contentFile =
         (data.file && data.file.trim() !== "" ? data.file : null) ||
         (data.existingContentFile && data.existingContentFile.trim() !== ""
@@ -201,10 +222,36 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
       const rawDoi = application?.article?.doi;
       const doi = typeof rawDoi === "string" && rawDoi.trim() !== "" ? rawDoi : null;
 
+      setIsSubmissionModalOpen(true);
+      setIsSubmissionSuccess(false);
+      setIsSubmissionError(false);
+      setSubmissionErrorMessage(undefined);
+
+      // Resubmit'da ham asosiy muallif va barcha hammuallif uchun
+      // article-author-affiliation id larini quramiz (bir xil buildAffiliationIds
+      // logikasi bilan) — shu bilan affiliation'lar texnik qayta yuborishda ham
+      // saqlanib qoladi.
+      setIsPreparingAffiliations(true);
+      let allAffiliationIds: number[];
+      try {
+        allAffiliationIds = await buildAffiliationIds(
+          {
+            id: mainAuthorData?.data?.id,
+            organization_id: mainAuthor?.data?.job?.organization_id,
+            position_name: mainAuthor?.data?.job?.position_name,
+          },
+          addedAuthors,
+          createAffiliationAsync,
+        );
+      } finally {
+        setIsPreparingAffiliations(false);
+      }
+
       const submissionPayload: ResubmitApplicationType = {
         annotation: data.annotation,
         co_authors_count: addedAuthors.length + 1,
         co_authors_ids: [mainAuthorData?.data?.id as number, ...coAuthorIds],
+        article_author_affiliation_ids: allAffiliationIds,
         doi,
         doi_clear: false,
         expert_conclusion_file,
@@ -214,11 +261,6 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
         name: data.name,
         study_fields_ids: data.study_fields_ids,
       };
-
-      setIsSubmissionModalOpen(true);
-      setIsSubmissionSuccess(false);
-      setIsSubmissionError(false);
-      setSubmissionErrorMessage(undefined);
 
       updateArticle(
         { body: submissionPayload, applicationId },
@@ -294,7 +336,7 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
         mainAuthorData={mainAuthorData}
         onSubmit={onSubmit}
         onInvalid={handleFormError}
-        isSubmitting={isUpdating}
+        isSubmitting={isUpdating || isPreparingAffiliations}
         submitLabel="O'zgarishlarni saqlash"
         title="Maqolani tahrirlash"
         articleIdForPresignedPreview={article.id}
@@ -302,8 +344,16 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
 
       <ArticleSubmissionModal
         variant="edit"
-        open={isUpdating || isSubmissionModalOpen || isSubmissionSuccess || isSubmissionError}
-        isLoading={isUpdating && !isSubmissionSuccess && !isSubmissionError}
+        open={
+          isUpdating ||
+          isPreparingAffiliations ||
+          isSubmissionModalOpen ||
+          isSubmissionSuccess ||
+          isSubmissionError
+        }
+        isLoading={
+          (isUpdating || isPreparingAffiliations) && !isSubmissionSuccess && !isSubmissionError
+        }
         isSuccess={isSubmissionSuccess}
         isError={isSubmissionError}
         errorMessage={submissionErrorMessage}

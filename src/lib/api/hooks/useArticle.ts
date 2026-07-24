@@ -36,6 +36,10 @@ export const articleKeys = {
   statisticByYear: (year: number) => [...articleKeys.all, "statisticByYear", year] as const,
   statisticByYearRange: (from: number, to: number) =>
     [...articleKeys.all, "statisticByYearRange", from, to] as const,
+  reviewersList: (applicationId: number) =>
+    [...articleKeys.all, "reviewersList", applicationId] as const,
+  peerReviewerResults: (externalId: number) =>
+    [...articleKeys.all, "peerReviewerResults", externalId] as const,
 };
 
 export const useMyApplications = (params?: {
@@ -209,5 +213,21 @@ export const useArticleStatisticByYearRange = (params: { from: number; to: numbe
     queryKey: articleKeys.statisticByYearRange(params.from, params.to),
     queryFn: () => articleService.getArticleStatisticByYearRange(params),
     enabled: !!params.from && !!params.to,
+  });
+};
+
+export const useArticleReviewersList = (applicationId: number) => {
+  return useQuery({
+    queryKey: articleKeys.reviewersList(applicationId),
+    queryFn: () => articleService.getReviewersList(applicationId),
+    enabled: !!applicationId && applicationId > 0,
+  });
+};
+
+export const useArticlePeerReviewerResults = (externalId: number) => {
+  return useQuery({
+    queryKey: articleKeys.peerReviewerResults(externalId),
+    queryFn: () => articleService.getPeerReviewerResults(externalId),
+    enabled: !!externalId && externalId > 0,
   });
 };

@@ -328,11 +328,6 @@
       "editorial": "Editorial Board",
       "ethics": "Ethical Policy",
       "manuscript_rules_title": "Rules for Submitting Article Manuscript"
-    },
-    "editorial": {
-      "chiefEditor": "Editor-in-chief",
-      "secretary": "Responsible secretary",
-      "reviewers": "Editorial Board Members"
     }
   },
   "articles": {

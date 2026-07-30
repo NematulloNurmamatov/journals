@@ -328,11 +328,6 @@
       "editorial": "Редакция",
       "ethics": "Этическая политика",
       "manuscript_rules_title": "Правила подачи рукописи статьи"
-    },
-    "editorial": {
-      "chiefEditor": "Главный редактор",
-      "secretary": "Ответственный секретарь",
-      "reviewers": "Члены редакционной коллегии"
     }
   },
   "articles": {

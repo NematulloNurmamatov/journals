@@ -3,30 +3,27 @@
 import Image from "next/image";
 import { useState } from "react";
 import { User as UserIcon, Copy, Check } from "lucide-react";
-import { JournalDetail, ChiefEditor, Reviewer } from "@/types";
-import { useChiefEditor, useSecretary, useReviewers } from "@/lib/api/hooks/useJournal";
+import { JournalDetail, EditorialBoardMember } from "@/types";
+import { useEditorialBoard } from "@/lib/api/hooks/useJournal";
 import { useTranslation } from "@/contexts/TranslationContext";
 import { buildFileUrl } from "@/utils";
 
-interface PersonCardProps {
-  person: ChiefEditor | Reviewer;
+interface EditorialStaffCardProps {
+  person: EditorialBoardMember;
 }
 
-function PersonCard({ person }: PersonCardProps) {
-  const { locale } = useTranslation();
+function EditorialStaffCard({ person }: EditorialStaffCardProps) {
   const [imgError, setImgError] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const handleCopy = (e: React.MouseEvent) => {
     e.stopPropagation();
-    navigator.clipboard.writeText(person.science_id);
+    navigator.clipboard.writeText(person.science_id ?? "");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Use same URL logic as UserProfileDropdown
-  const photo = person.photo;
-  const avatarUrl = buildFileUrl(photo);
+  const avatarUrl = buildFileUrl(person.photo);
 
   return (
     <div className="group flex items-center gap-4 py-3">
@@ -47,32 +44,27 @@ function PersonCard({ person }: PersonCardProps) {
         <h3 className="font-ibm-sans text-[17px] leading-tight font-semibold text-zinc-900">
           {person.full_name}
         </h3>
-        <div className="font-ibm-sans mt-1 flex items-center gap-1.5 text-sm text-zinc-500">
-          <span>ScienceID:</span>
-          <span className="text-primary font-medium">{person.science_id}</span>
-          <button
-            onClick={handleCopy}
-            className="hover:text-primary transition-colors focus:outline-none"
-            title="Copy ScienceID"
-          >
-            {copied ? (
-              <Check size={14} className="text-emerald-500" />
-            ) : (
-              <Copy size={14} className="text-zinc-400 hover:text-zinc-600" />
-            )}
-          </button>
-        </div>
-        {"subjects" in person && person.subjects?.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {person.subjects.map((subject) => (
-              <span
-                key={subject.id}
-                className="bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
-              >
-                {subject.code} {subject.name[locale as keyof typeof subject.name]}
-              </span>
-            ))}
+        {person.science_id && (
+          <div className="font-ibm-sans mt-1 flex items-center gap-1.5 text-sm text-zinc-500">
+            <span>ScienceID:</span>
+            <span className="text-primary font-medium">{person.science_id}</span>
+            <button
+              onClick={handleCopy}
+              className="hover:text-primary transition-colors focus:outline-none"
+              title="Copy ScienceID"
+            >
+              {copied ? (
+                <Check size={14} className="text-emerald-500" />
+              ) : (
+                <Copy size={14} className="text-zinc-400 hover:text-zinc-600" />
+              )}
+            </button>
           </div>
+        )}
+        {(person.workplace || person.position) && (
+          <p className="font-ibm-sans mt-1 text-sm text-zinc-500">
+            {[person.workplace, person.position].filter(Boolean).join(", ")}
+          </p>
         )}
       </div>
     </div>
@@ -87,15 +79,26 @@ export function EditorialBoard({ journal }: EditorialBoardProps) {
   const { t } = useTranslation();
   const journalId = journal?.id;
 
-  const { data: chiefEditorData, isLoading: isChiefLoading } = useChiefEditor(journalId);
-  const { data: secretaryData, isLoading: isSecretaryLoading } = useSecretary(journalId);
-  const { data: reviewersData, isLoading: isReviewersLoading } = useReviewers(journalId);
+  const { data: editorialBoardData, isLoading: isEditorialBoardLoading } =
+    useEditorialBoard(journalId);
 
-  const chiefEditor = chiefEditorData?.data || [];
-  const secretary = secretaryData?.data || [];
-  const reviewers = reviewersData?.data || [];
+  const editorialStaff = editorialBoardData?.data?.items || [];
 
-  if (isChiefLoading || isSecretaryLoading || isReviewersLoading) {
+  const editorialStaffByRole = editorialStaff.reduce<Map<string, EditorialBoardMember[]>>(
+    (groups, person) => {
+      const roleTitle = person.role_title || "";
+      const existing = groups.get(roleTitle);
+      if (existing) {
+        existing.push(person);
+      } else {
+        groups.set(roleTitle, [person]);
+      }
+      return groups;
+    },
+    new Map(),
+  );
+
+  if (isEditorialBoardLoading) {
     return (
       <div className="bg-brand-foreground animate-pulse space-y-8 border border-zinc-100 p-4 sm:p-6 lg:p-8">
         <div className="mb-4 h-8 w-48 rounded bg-zinc-200" />
@@ -112,40 +115,21 @@ export function EditorialBoard({ journal }: EditorialBoardProps) {
 
   return (
     <div className="bg-brand-foreground border border-zinc-100 p-4 sm:p-6 lg:p-8 dark:border-zinc-800 dark:bg-zinc-900">
-      {chiefEditor?.length > 0 && (
-        <section className="mb-10">
-          <h2 className="font-ibm-sans mb-4 text-[22px] font-semibold text-zinc-900 dark:text-zinc-100">
-            {t("journal.editorial.chiefEditor")}
+      {Array.from(editorialStaffByRole.entries()).map(([roleTitle, members], index) => (
+        <section
+          key={roleTitle || `role-${index}`}
+          className={index < editorialStaffByRole.size - 1 ? "mb-10" : ""}
+        >
+          <h2 className="font-ibm-sans mb-2 text-[22px] font-semibold">
+            {roleTitle.charAt(0).toUpperCase() + roleTitle.slice(1).toLowerCase()}
           </h2>
-          {chiefEditor.map((person: ChiefEditor) => (
-            <PersonCard key={person.id} person={person} />
+          {members.map((person) => (
+            <EditorialStaffCard key={person.id} person={person} />
           ))}
         </section>
-      )}
+      ))}
 
-      {secretary?.length > 0 && (
-        <section className={reviewers?.length > 0 ? "mb-10" : ""}>
-          <h2 className="font-ibm-sans mb-4 text-[22px] font-semibold text-zinc-900 dark:text-zinc-100">
-            {t("journal.editorial.secretary")}
-          </h2>
-          {secretary.map((person: ChiefEditor) => (
-            <PersonCard key={person.id} person={person} />
-          ))}
-        </section>
-      )}
-
-      {reviewers?.length > 0 && (
-        <section>
-          <h2 className="font-ibm-sans mb-4 text-[22px] font-semibold text-zinc-900 dark:text-zinc-100">
-            {t("journal.editorial.reviewers")}
-          </h2>
-          {reviewers.map((person: Reviewer) => (
-            <PersonCard key={person.id} person={person} />
-          ))}
-        </section>
-      )}
-
-      {!chiefEditor.length && !secretary.length && !reviewers.length && (
+      {!editorialStaff.length && (
         <p className="py-10 text-center text-zinc-500">{t("common.noData")}</p>
       )}
     </div>

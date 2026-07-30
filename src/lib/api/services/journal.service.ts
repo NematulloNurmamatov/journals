@@ -8,6 +8,7 @@ import {
   JournalRatingCreatePayload,
   JournalRatingStatsResponse,
   ReviewerResponse,
+  EditorialBoardListResponse,
 } from "@/types";
 
 const urls = {
@@ -20,6 +21,7 @@ const urls = {
   createJournalRating: "/journal-rating/create",
   deleteJournalRating: (id: number) => `/journal-rating/${id}`,
   reviewers: (id: number | string) => `/journal/${id}/reviewers`,
+  editorialBoard: (id: number | string) => `/journal-editorial/${id}/list`,
 };
 
 let cachedJournalResponse: JournalDetailResponse | null = null;
@@ -137,6 +139,16 @@ export const journalService = {
 
   getJournalById: async (id: number | string): Promise<{ data: JournalDetail }> => {
     const response = await apiClient.get<{ data: JournalDetail }>(urls.journalDetail(id));
+    return response.data;
+  },
+
+  getEditorialBoard: async (
+    id: number | string,
+    params?: { page?: number; page_size?: number },
+  ): Promise<EditorialBoardListResponse> => {
+    const response = await apiClient.get<EditorialBoardListResponse>(urls.editorialBoard(id), {
+      params,
+    });
     return response.data;
   },
 };

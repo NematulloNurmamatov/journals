@@ -205,3 +205,24 @@ export interface ReviewerResponse {
   message: string | null;
   data: Reviewer[];
 }
+
+export interface EditorialBoardMember {
+  id: number;
+  journal_id: number;
+  full_name: string;
+  role_title: string;
+  photo?: string;
+  science_id?: string;
+  workplace?: string;
+  position?: string;
+}
+
+export interface EditorialBoardListResponse {
+  status: number;
+  data: {
+    page: number;
+    size: number;
+    total: number;
+    items: EditorialBoardMember[];
+  };
+}

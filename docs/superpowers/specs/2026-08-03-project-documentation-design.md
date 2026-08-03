@@ -94,7 +94,8 @@ These were confirmed by reading the repository and are the factual base for the 
 - Hooks re-exported with `export *` from `src/lib/api/hooks/index.ts`.
 - Commits follow Conventional Commits (`feat(scope):`, `fix(scope):`, `docs:`, `style:`, `refactor:`), with some bare `update` commits in history.
 - Prettier: `printWidth 100`, double quotes, semicolons, trailing commas `all`, `prettier-plugin-tailwindcss`.
-- Husky `pre-commit` runs `npm run format` then `npm run build`.
+- Husky `pre-commit` contains `npm run format` then `npm run build`, but see the rough edges below —
+  it does not currently run.
 - ESLint: `next/core-web-vitals` + `next/typescript`; `@typescript-eslint/no-explicit-any` is **off**,
   `no-unused-vars` is **error**.
 
@@ -125,6 +126,8 @@ The Dockerfile forwards only `NEXT_PUBLIC_FILE_URL`, `NEXT_PUBLIC_API_URL`,
 - No test suite and no test tooling in `package.json`.
 - GitLab CI files are stored as `.gitlab/*.yml.txt` (inactive `.txt` extension).
 - No `.env.example` in the repository.
+- `.husky/pre-commit` is tracked with file mode `100644`, so git skips it as non-executable. The
+  format + build gate it describes runs for nobody. Verified with `git ls-files -s .husky/pre-commit`.
 - Root layout hardcodes `lang="uz"` while the app supports uz/ru/en.
 
 ## Constraints

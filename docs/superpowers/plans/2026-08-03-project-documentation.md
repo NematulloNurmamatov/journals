@@ -97,7 +97,7 @@ The file must contain these sections in this order. Target 250–350 lines.
    npm run dev
    ```
    State that a `.env.local` with `NEXT_PUBLIC_API_URL` is required, and that without it `src/lib/api/client.ts` falls back to `http://localhost:8080/api`.
-5. **`## Commands`** — table `Command | What it does | When to use`. Rows for `npm run dev`, `npm run build`, `npm start`, `npm run lint`, `npm run format`, `npm run format:check`. Add a note that `.husky/pre-commit` runs `npm run format` then `npm run build`, so **every commit triggers a full production build** — this is slow and will fail the commit on any type error.
+5. **`## Commands`** — table `Command | What it does | When to use`. Rows for `npm run dev`, `npm run build`, `npm start`, `npm run lint`, `npm run format`, `npm run format:check`. Add a note about the pre-commit hook, stating the **verified** situation: `.husky/pre-commit` contains `npm run format` and `npm run build`, but the file is committed with mode `100644` (not executable), so **git skips it and it currently runs for nobody**. Verify with `git ls-files -s .husky/pre-commit` before writing this. Consequence for the agent: formatting and type-checking are **not** enforced automatically — run `npm run lint` and `npm run build` manually. Add `❓ NEEDS CONFIRMATION: should the hook be made executable (`git update-index --chmod=+x .husky/pre-commit`), or is it intentionally disabled?`
 6. **`## Folder map`** — fenced tree of `src/` two levels deep, one-line comment per directory.
 7. **`## Where to change what`** — table `I want to change… | Go to…` with at least these rows:
    | Change | Location |
@@ -392,7 +392,7 @@ Report both counts honestly — the codebase mixes PascalCase (`Header.tsx`) and
 
 Sections, target 150–250 lines:
 
-1. **`## Formatting`** — the exact `.prettierrc` settings in a table, that `prettier-plugin-tailwindcss` sorts class names automatically, and that `npm run format` runs in the pre-commit hook.
+1. **`## Formatting`** — the exact `.prettierrc` settings in a table, that `prettier-plugin-tailwindcss` sorts class names automatically, and that `npm run format` must be run manually because the pre-commit hook is not executable (see `CLAUDE.md`).
 2. **`## Linting`** — `eslint-config-next` core-web-vitals + typescript. Call out the two deliberate relaxations with their consequence: `@typescript-eslint/no-explicit-any: "off"` means `any` is not flagged, and `react-hooks/set-state-in-effect: "off"` permits a pattern React normally warns about. State that `@typescript-eslint/no-unused-vars` is `"error"`.
 3. **`## TypeScript rules`** — `strict`, `noUnusedLocals`, `noUnusedParameters`, `isolatedModules`, `moduleResolution: "bundler"`, target ES2017, alias `@/*`. Add the honest note that 81 `any` occurrences exist today and the direction of travel is to type new code properly.
 4. **`## File and symbol naming`** — the measured split from Step 2, plus: components PascalCase in `.tsx`; hooks `use<Domain>.ts`; services `<domain>.service.ts`; types grouped by domain folder; every folder carries an `index.ts` barrel.
@@ -458,7 +458,7 @@ Sections, target 120–180 lines:
 9. **`## Scripts`** — table of the six npm scripts.
 10. **`## Project structure`** — six-to-ten-line summary tree of `src/`; link to `CLAUDE.md` for the full map.
 11. **`## Deployment`** — the Docker build/run commands with `--build-arg` placeholders (names only), the compose command, and a note that `output: "standalone"` in `next.config.ts` is what makes the runner stage work. Mention the GitLab CI files and that they currently carry a `.txt` extension.
-12. **`## Contributing`** — Conventional Commits, and that the pre-commit hook runs format + build.
+12. **`## Contributing`** — Conventional Commits, and that contributors must run `npm run format` and `npm run build` themselves: a Husky pre-commit hook exists but is not executable, so it does not run.
 13. **`## Documentation`** — table linking every doc file with a one-line description of who it is for.
 14. **`## License`** — `❓ NEEDS CONFIRMATION: no license file is present; `package.json` marks the project `"private": true`.`
 15. Freshness footer. Trigger: *"setup steps, scripts, or the deployment process change."*
@@ -515,7 +515,7 @@ Sections, target 120–180 lines:
    - *Ask first*: `src/lib/api/client.ts`, `src/providers/index.tsx`, `src/app/layout.tsx`, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `.prettierrc`, `Dockerfile`, `docker-compose.yml`, `.gitlab/*`, `.husky/*`, `package.json`.
    - *Never*: `.env*`, `package-lock.json` by hand, `node_modules/`, `.next/`.
 6. **`## Splitting large tasks`** — split at the layer boundary (types → service → hook → component → route), one commit per layer, each independently buildable.
-7. **`## Commits`** — Conventional Commits with the real scope list from Step 1; imperative mood; note that the pre-commit hook runs `npm run format` **and a full `npm run build`**, so commits are slow and will be rejected on a type error. Never use `--no-verify` without asking.
+7. **`## Commits`** — Conventional Commits with the real scope list from Step 1; imperative mood. State the verified hook situation: `.husky/pre-commit` would run `npm run format` and `npm run build`, but it is committed non-executable and git skips it — **nothing is enforced at commit time**. The agent must therefore run `npm run lint` and `npm run build` itself before every commit. If the hook is ever made executable, commits become slow and fail on any type error; do not use `--no-verify` to get around that without asking.
 8. **`## Context economy`** — the barrel files that answer most questions without reading every file: `src/lib/api/services/index.ts`, `src/lib/api/hooks/index.ts`, `src/types/index.ts`, `src/components/*/index.ts`, `src/utils/index.ts`. Skip `package-lock.json`, `src/locales/*.json` (read one key, not the file), `public/`.
 9. **`## When to stop and ask`** — bullets: a change would touch a restricted file; the requirement conflicts with a documented convention; a fix requires adding a dependency; a translation key would be added to fewer than three locale files; the task implies deleting user-facing functionality.
 10. **`## Reporting`** — state what was changed, what was verified and how, and what was not verified. No success claim without a command and its output.
@@ -558,7 +558,7 @@ Follow the chain: route file → hook call → service function → `apiClient` 
 Each lesson uses the same four-part shape: **Goal → Explanation → Real code from this repo (with path) → Exercise**. Target 350–500 lines total.
 
 1. **`## Lesson 1 — What this product does`** — the user journey: a visitor browses articles/editions/news → registers → submits an article → the submission moves through payment, technical check, peer review, and final stages → publication. Map each stage to its directory under `src/components/`. Exercise: open the running app and list which routes are reachable without logging in.
-2. **`## Lesson 2 — Running it locally`** — clone, `npm install`, create `.env.local` (names only, link to `README.md`), `npm run dev`. Include the two most likely first failures: a missing `NEXT_PUBLIC_API_URL` silently falls back to `localhost:8080`, and the pre-commit hook running a full build makes the first commit slow. Exercise: start the app and load the home page.
+2. **`## Lesson 2 — Running it locally`** — clone, `npm install`, create `.env.local` (names only, link to `README.md`), `npm run dev`. Include the two most likely first surprises: a missing `NEXT_PUBLIC_API_URL` silently falls back to `localhost:8080` (so the app loads but every request fails), and nothing checks your code at commit time because the Husky hook is not executable — run `npm run lint` and `npm run build` yourself. Exercise: start the app and load the home page.
 3. **`## Lesson 3 — Folder structure and why`** — walk `src/` directory by directory, explaining the responsibility of each. Link to `docs/ARCHITECTURE.md` for the layer diagram. Exercise: given three change requests (change a button colour, add a filter to the article list, add a new API call), name the file each starts in.
 4. **`## Lesson 4 — One page end to end`** — the traced slice from Step 1, in order, with a real snippet at each hop and its path: the route file, the hook, the service, `apiClient`, the response type. Explain what React Query does between the hook and the component. Exercise: trace the news detail page (`src/app/(public)/news/[id]/page.tsx`) the same way and write down its five hops.
 5. **`## Lesson 5 — Writing a component`** — take one real component from `src/components/shared/` and rebuild it step by step: typed props, `cn()` for classes, translation keys instead of literals, barrel export. Link to `docs/COMPONENTS.md` and `docs/STYLEGUIDE.md`. Exercise: add a variant to an existing `ui/` component using `class-variance-authority` and use it on one page.

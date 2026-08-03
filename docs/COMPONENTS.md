@@ -164,7 +164,13 @@ Spreads `React.ComponentProps<"button">`.
 
 ```tsx
 // src/components/forms/formField/FormDate.tsx
-<Calendar mode="single" selected={date} onSelect={onChange} initialFocus />
+<Calendar
+  mode="single"
+  selected={date}
+  onSelect={onChange}
+  disabled={(date) => date < new Date("1900-01-01")}
+  initialFocus
+/>
 ```
 
 ### dialog
@@ -208,9 +214,10 @@ Spreads `React.ComponentProps<"button">`.
 `FormMessage`, `useFormField`. `FormMessage` runs the error message through `useTranslation()`
 before rendering — resolver error strings must be translation keys.
 
-| Prop        | Type                                   | Required | Description                              |
-| ----------- | -------------------------------------- | -------- | ---------------------------------------- |
-| `FormField` | `ControllerProps<TFieldValues, TName>` | Yes      | Same as `react-hook-form`'s `Controller` |
+| Prop        | Type                                   | Required | Description                                                                                                                                                                                             |
+| ----------- | -------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FormField` | `ControllerProps<TFieldValues, TName>` | Yes      | Same as `react-hook-form`'s `Controller`                                                                                                                                                                |
+| ...         | native/Radix element props             | No       | `FormItem`/`FormDescription`/`FormMessage` spread `React.ComponentProps<"div" \| "p">` (incl. `className`); `FormLabel` spreads Radix `Label.Root` props; `FormControl` spreads Radix `Slot.Root` props |
 
 ```tsx
 // src/components/(profile)/article-create/ArticleSubmissionForm.tsx
@@ -263,10 +270,11 @@ no custom props.
 `ui/select.tsx` — shadcn `Select` family wrapping Radix `Select` (`SelectTrigger`,
 `SelectContent`, `SelectItem`, …).
 
-| Prop                     | Type                         | Required | Description      |
-| ------------------------ | ---------------------------- | -------- | ---------------- |
-| `SelectTrigger.size`     | `"sm" \| "default"`          | No       | Trigger height   |
-| `SelectContent.position` | `"item-aligned" \| "popper"` | No       | Positioning mode |
+| Prop                     | Type                           | Required | Description                                 |
+| ------------------------ | ------------------------------ | -------- | ------------------------------------------- |
+| `SelectTrigger.size`     | `"sm" \| "default"`            | No       | Trigger height                              |
+| `SelectContent.position` | `"item-aligned" \| "popper"`   | No       | Positioning mode (default `"item-aligned"`) |
+| `SelectContent.align`    | `"start" \| "center" \| "end"` | No       | Default `"center"`                          |
 
 No call site found in `src/` — `forms/formField/FormSelect.tsx` uses antd's `Select` instead (see
 [Two component families](#two-component-families)).
@@ -355,12 +363,13 @@ client-side with `docx-preview`.
 `shared/Pagination.tsx` — wraps antd's `Pagination` with translated prev/next labels and custom
 chevrons (styling in the co-located `Pagination.css`).
 
-| Prop                  | Type                       | Required | Description        |
-| --------------------- | -------------------------- | -------- | ------------------ |
-| `total`               | `number`                   | Yes      | Total items        |
-| `current`, `pageSize` | `number`                   | No       | Defaults `1`, `10` |
-| `onChange`            | `(page, pageSize) => void` | No       | Page/size change   |
-| `showSizeChanger`     | `boolean`                  | No       | Default `false`    |
+| Prop                  | Type                       | Required | Description                        |
+| --------------------- | -------------------------- | -------- | ---------------------------------- |
+| `total`               | `number`                   | Yes      | Total items                        |
+| `current`, `pageSize` | `number`                   | No       | Defaults `1`, `10`                 |
+| `onChange`            | `(page, pageSize) => void` | No       | Page/size change                   |
+| `showSizeChanger`     | `boolean`                  | No       | Default `false`                    |
+| `className`           | `string`                   | No       | Extra class on the wrapper `<div>` |
 
 ```tsx
 // src/components/table/TableComponent.tsx
@@ -396,12 +405,13 @@ button; mounted once, app-wide, in `src/providers/index.tsx`.
 `shared/EmptyState.tsx` — centered "no data" placeholder with icon, title, description, and
 optional action; used inside `TableComponent` and on list pages directly.
 
-| Prop                   | Type                   | Required | Description               |
-| ---------------------- | ---------------------- | -------- | ------------------------- |
-| `title`, `description` | `string`               | No       | Heading / supporting text |
-| `icon`                 | `React.ReactNode`      | No       | Replaces the default icon |
-| `action`               | `React.ReactNode`      | No       | e.g. a retry button       |
-| `size`                 | `"sm" \| "md" \| "lg"` | No       | Default `"md"`            |
+| Prop                   | Type                   | Required | Description                    |
+| ---------------------- | ---------------------- | -------- | ------------------------------ |
+| `title`, `description` | `string`               | No       | Heading / supporting text      |
+| `icon`                 | `React.ReactNode`      | No       | Replaces the default icon      |
+| `action`               | `React.ReactNode`      | No       | e.g. a retry button            |
+| `size`                 | `"sm" \| "md" \| "lg"` | No       | Default `"md"`                 |
+| `className`            | `string`               | No       | Extra classes on the container |
 
 ```tsx
 // src/components/table/TableComponent.tsx
@@ -413,10 +423,11 @@ optional action; used inside `TableComponent` and on list pages directly.
 `shared/StatusBadge.tsx` — two-part badge: workflow stage name (10/20/30/40) next to a colored,
 optionally pulsing status dot (`StageStatus.Pending`/`Completed`/`Rejected`).
 
-| Prop     | Type     | Required | Description                        |
-| -------- | -------- | -------- | ---------------------------------- |
-| `stage`  | `number` | Yes      | Stage code (10/20/30/40)           |
-| `status` | `number` | Yes      | `StageStatus` value from `@/types` |
+| Prop        | Type     | Required | Description                        |
+| ----------- | -------- | -------- | ---------------------------------- |
+| `stage`     | `number` | Yes      | Stage code (10/20/30/40)           |
+| `status`    | `number` | Yes      | `StageStatus` value from `@/types` |
+| `className` | `string` | No       | Extra classes                      |
 
 ```tsx
 // src/components/(profile)/profile/my-applications/components/columns.tsx
@@ -509,12 +520,14 @@ ORCID, …) plus a fixed SLIB.UZ entry, matched from Redux journal state. Takes 
 `shared/ImagePreview.tsx` — wraps antd's `Image` with a loading/error fallback and a base-URL
 prefixer (`buildFileUrl`).
 
-| Prop              | Type                       | Required | Description                                        |
-| ----------------- | -------------------------- | -------- | -------------------------------------------------- |
-| `src`, `alt`      | `string \| null`, `string` | No       | Image path / alt text                              |
-| `width`, `height` | `string \| number`         | No       | Default `"100%"`                                   |
-| `fallback`        | `React.ReactNode`          | No       | Replaces the default placeholder                   |
-| `prependBaseUrl`  | `boolean`                  | No       | Runs `src` through `buildFileUrl` (default `true`) |
+| Prop                         | Type                       | Required | Description                                        |
+| ---------------------------- | -------------------------- | -------- | -------------------------------------------------- |
+| `src`, `alt`                 | `string \| null`, `string` | No       | Image path / alt text                              |
+| `className`, `rootClassName` | `string`                   | No       | Classes on the image / on its root wrapper         |
+| `width`, `height`            | `string \| number`         | No       | Default `"100%"`                                   |
+| `iconSize`                   | `number`                   | No       | Size of the expand-preview icon                    |
+| `fallback`                   | `React.ReactNode`          | No       | Replaces the default placeholder                   |
+| `prependBaseUrl`             | `boolean`                  | No       | Runs `src` through `buildFileUrl` (default `true`) |
 
 ### LogoutConfirmationModal
 

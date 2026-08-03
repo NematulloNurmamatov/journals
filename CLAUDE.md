@@ -197,9 +197,12 @@ src/
   refresh/anonymous-token logic in `src/lib/api/client.ts` is bypassed.
 - **Do not hardcode user-facing strings** — use the translation context; missing keys in one
   locale cause silent gaps for that language.
-- **Do not add new `: any`.** 60 occurrences already exist in `src/` (verified with
-  `grep -rn ": any" src | wc -l`), and `@typescript-eslint/no-explicit-any` is set to `"off"` in
-  `eslint.config.mjs`, so the linter will **not** catch new ones.
+- **Do not add new `: any` type annotations or `as any` casts.** 60 `: any` annotations plus 21
+  `as any` casts already exist in `src/` — 81 explicit-any escapes in total (verified with
+  `grep -rn ": any" src | wc -l` → 60, and `grep -rn "as any" src | wc -l` → 21).
+  `@typescript-eslint/no-explicit-any` is set to `"off"` in `eslint.config.mjs`, so the linter
+  will **not** catch new ones of either form. `as any` is the more dangerous of the two, since it
+  overrides an existing type instead of merely annotating an untyped value.
 - **Do not commit `.env*`** — ignored by `.gitignore` (`.env*` entry).
 - **Do not edit the interceptor logic in `src/lib/api/client.ts`** without explicit approval.
 - **Do not leave unused variables or parameters** — `noUnusedLocals`/`noUnusedParameters` in
@@ -237,7 +240,7 @@ src/
 | `NEXT_PUBLIC_BILLING_URL`              | Base URL for the payment/billing service               | `src/lib/api/services/payment.service.ts`                                                                  |
 | `NEXT_PUBLIC_FILE_URL`                 | Base URL for file/asset storage                        | `src/constants/envUrl.ts`                                                                                  |
 | `NEXT_PUBLIC_NOTIFICATION_FCM_SEGMENT` | Firebase Cloud Messaging segment identifier            | `src/lib/firebase/config.ts`                                                                               |
-| `NEXT_PUBLIC_REDIRECT_URL`             | Redirect target URL used by the journal flow           | `src/constants/envUrl.ts`, `src/lib/api/services/journal.service.ts`                                       |
+| `NEXT_PUBLIC_REDIRECT_URL`             | Redirect target URL used by the journal flow           | `src/constants/envUrl.ts` (exported as `REDIRECT_URL_JOURNAL`; no consumers found elsewhere in `src/`)     |
 | `NODE_ENV`                             | Standard Node environment flag (dev/production checks) | `src/app/api/auth/cookies.ts`, `src/providers/QueryProvider.tsx`, `src/lib/api/queryClient.ts`, and others |
 
 Names only — no values are recorded here or should ever be committed. `Dockerfile` forwards only

@@ -14,10 +14,12 @@ checks to the backend and manage httpOnly cookies — the only server-side code 
 the route segments themselves.
 
 Data access is layered: components call hooks (mostly `@tanstack/react-query`'s `useQuery` /
-`useMutation`), hooks call service functions under `src/lib/api/`, and every service function goes
-through a single shared Axios instance (`apiClient`) exported from `src/lib/api/client.ts`. There
-is no direct `fetch`/`axios` usage from components — the single client centralizes the
-`Authorization` header, the anonymous-token header, and 401-driven token refresh.
+`useMutation`), hooks call service functions under `src/lib/api/services/`, and every service call
+goes through a single shared Axios instance (`apiClient`, `src/lib/api/client.ts`), which
+centralizes the `Authorization` header, the anonymous-token header, and 401-driven token refresh.
+No component calls the backend API directly — the one exception is a raw `fetch` in
+`src/components/shared/FilePreviewModal.tsx:156` that streams a `.docx` blob for in-browser
+preview, not a backend call, so it has no reason to go through `apiClient`.
 
 Client-side state is split by concern rather than centralized in one store. Server-derived data
 (journal lists, article details, applications) lives in the React Query cache. Cross-cutting UI/
@@ -35,7 +37,7 @@ journal config and the "assign author" flow (`src/redux/reducers/`). See
 | Page component    | `src/app/**/page.tsx`                                                                | Composes feature components for one URL                                     | Feature component(s) |
 | Feature component | `src/components/(public)/…`, `src/components/(profile)/…`, `src/components/*-stage/` | Domain-specific UI (a form, a table, a stage screen)                        | Hook(s)              |
 | Hook              | `src/lib/api/hooks/`                                                                 | Wraps a service call in `useQuery`/`useMutation`, exposes cache-aware state | Service              |
-| Service           | `src/lib/api/` (per-domain files)                                                    | Builds the request shape, calls `apiClient`, types the response             | `apiClient`          |
+| Service           | `src/lib/api/services/` (per-domain files)                                           | Builds the request shape, calls `apiClient`, types the response             | `apiClient`          |
 | `apiClient`       | `src/lib/api/client.ts`                                                              | Single Axios instance: base URL, headers, token attach, 401 refresh         | Backend              |
 | Backend           | external, `NEXT_PUBLIC_API_URL`                                                      | REST API                                                                    | —                    |
 
@@ -59,8 +61,8 @@ graph TD
   G --> J[children]
 ```
 
-- **Redux `Provider`** sits outermost because the store (`src/redux/index.ts`) holds no
-  dependency on React Query, auth, or translation state — everything else can assume it exists.
+- **Redux `Provider`** sits outermost because the store (defined in `src/redux/reduxStorage.ts:7-13`,
+  re-exported via `src/redux/index.ts`) has no dependency on React Query, auth, or translation state.
 - **`QueryProvider`** (`src/providers/QueryProvider.tsx:12-22`) wraps the shared `queryClient`
   singleton from `src/lib/api/queryClient.ts` in `useState` so it survives re-renders but is
   created once per client.
@@ -148,19 +150,18 @@ sequenceDiagram
 
 Key details, all from `src/lib/api/client.ts`:
 
-- Requests to `/auth/refresh-token` are excluded from this handling entirely (line 77) — a 401
-  from the refresh endpoint itself is rejected immediately, not retried, to avoid an infinite loop.
-- `originalRequest._retry` (line 82, 98) prevents retrying the same request more than once.
+- Requests to `/auth/refresh-token` are excluded from this handling entirely (line 77), and
+  `originalRequest._retry` (line 82, 98) prevents retrying the same request more than once — both
+  guard against an infinite refresh loop.
 - While a refresh is in flight, concurrent 401s are queued in `failedQueue` (lines 49-61, 83-96)
-  and resolved together once `processQueue` runs, rather than triggering parallel refresh calls —
-  this is the single-flight guard, keyed on the module-level `isRefreshing` boolean.
+  and resolved together once `processQueue` runs — a single-flight guard keyed on the module-level
+  `isRefreshing` boolean, not one refresh call per failed request.
 - `TokenService.refreshFromCookie()` (`src/utils/storage.ts:70-135`) first tries the Next.js proxy
-  route `/api/auth/refresh` (which reads the httpOnly `refresh_token` cookie server-side), and
-  falls back to calling the backend refresh endpoint directly with the in-memory refresh token if
-  the proxy attempt fails.
-- On failure, `TokenService.clearTokens()` clears the in-memory tokens and also calls
-  `/api/auth/logout` to clear the httpOnly cookies (`src/utils/storage.ts:53-60`), and the browser
-  is redirected to `/` (`src/lib/api/client.ts:117-119`, `126-128`) unless already there.
+  route `/api/auth/refresh` (httpOnly `refresh_token` cookie, server-side), then falls back to the
+  backend refresh endpoint directly with the in-memory refresh token.
+- On failure, `TokenService.clearTokens()` clears in-memory tokens and calls `/api/auth/logout` to
+  clear the httpOnly cookies (`src/utils/storage.ts:53-60`); the browser is redirected to `/`
+  (`src/lib/api/client.ts:117-119`, `126-128`) unless already there.
 
 ## Route groups
 
@@ -201,6 +202,10 @@ src/app/
   without adding an `/about/` URL prefix.
 - **`(profile)`** is a route group for pages that require `AuthContext.isAuthenticated`:
   submitting an article, tracking applications, notifications, and the profile section.
+- **`auth/callback`** (`src/app/auth/callback/page.tsx:26-42`) is a leftover OAuth callback route:
+  it reads a `code` query param, but the OAuth login call is commented out and the handler now just
+  redirects to `/` unconditionally — its own comment says the app moved to phone+OTP login and the
+  OAuth callback is no longer used.
 
 ## State management split
 
@@ -242,11 +247,11 @@ graph LR
   D --> E[final-stage]
 ```
 
-- `technical-review` renders `TechnicalExpertStage`, which embeds
-  `PlagiarismResults` from `src/components/plagiarism-check/` alongside `Waiting`, `Accepted`,
-  `Rejected` from `src/components/technical-stage/`
-  (`src/components/(profile)/profile/my-applications/MyApplicationDetail.tsx:5-12`) — plagiarism
-  checking is part of the technical-review stage, not a separate pipeline step.
+- `technical-review` renders `TechnicalExpertStage`
+  (`src/components/(profile)/profile/my-applications/components/stages/TechnicalExpertStage.tsx:5-12`),
+  which embeds `PlagiarismResults` from `src/components/plagiarism-check/` alongside `Waiting`,
+  `Accepted`, `Rejected` from `src/components/technical-stage/` — plagiarism checking is part of
+  the technical-review stage, not a separate pipeline step.
 - `review-stage` renders components from `src/components/review-stage/`.
 - `payment-stage` renders components from `src/components/payment-stage/`.
 - `final-stage` renders components from `src/components/final-stage/`.
@@ -262,10 +267,9 @@ Per-stage status is a separate numeric field (`StageStatus`: `Pending = 0`, `Com
 `TranslationProvider` (`src/contexts/TranslationContext.tsx:72-126`) statically imports all three
 locale files — `src/locales/uz.json`, `src/locales/ru.json`, `src/locales/en.json` — into a single
 `translations` record keyed by `Locale` (line 19-23), rather than lazy-loading per locale. The
-active locale defaults to `defaultLocale` on first render (to match server output), then is synced
-from `localStorage` after hydration, and is persisted both to `localStorage` and to a `locale`
-cookie on change (`document.cookie = \`locale=${newLocale};path=/;max-age=31536000;SameSite=Lax\``,
-line 102). Lookups go through `getNestedValue`, which walks a dotted key path and falls back to
+active locale defaults to `defaultLocale` on first render to match server output, then syncs from
+`localStorage` after hydration and persists to both `localStorage` and a `locale` cookie on change
+(line 102). Lookups go through `getNestedValue`, which walks a dotted key path and falls back to
 returning the key itself if nothing matches (lines 38-51).
 
 All three locale files are 586 lines and must stay in sync — the `translations` record assumes all
@@ -283,16 +287,12 @@ Push notifications use Firebase Cloud Messaging. `FirebaseNotificationRoot`
 (`src/components/system/FirebaseNotificationRoot.tsx`) is mounted once inside the provider tree
 (inside `ErrorBoundary`, see [Provider hierarchy](#provider-hierarchy)) and calls
 `useFirebaseNotification(isAuthenticated)` from `src/lib/api/hooks/useNotification.ts:76`, gating
-FCM registration on the current `AuthContext.isAuthenticated` value.
+FCM registration on `AuthContext.isAuthenticated`.
 
-The FCM hooks live under `src/lib/api/hooks/firebase/`:
-
-- `useServiceWorkerRegistration.ts` exports `registerAndWaitForServiceWorker`, which registers
-  `/firebase-messaging-sw.js` and waits for it to install and activate.
-- `useFcmToken.ts` and `useFirebaseMessaging.ts` build on that registration to obtain and manage
-  the FCM token.
-
-`src/lib/api/hooks/firebase/index.ts` re-exports these for consumption elsewhere.
+The FCM hooks live under `src/lib/api/hooks/firebase/` and are re-exported from its `index.ts`:
+`useServiceWorkerRegistration.ts` exports `registerAndWaitForServiceWorker`, the hook that
+registers `/firebase-messaging-sw.js` and waits for it to install and activate; `useFcmToken.ts`
+and `useFirebaseMessaging.ts` build on that registration to obtain and manage the FCM token.
 
 ---
 

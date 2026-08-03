@@ -44,7 +44,7 @@ Every task's requirements implicitly include this section.
 | `docs/COMPONENTS.md` | Catalog of reusable components in `src/components/ui/` and `src/components/shared/` |
 | `docs/STYLEGUIDE.md` | Naming, TypeScript rules, Prettier/ESLint config, Tailwind v4 + antd boundary, design tokens |
 
-**Task order matters.** `CLAUDE.md` (Task 1) establishes the facts other files link to. `docs/API.md` (Task 5) and `docs/COMPONENTS.md` (Task 6) must exist before `LESSON.md` (Task 8) cites them.
+**Task order matters.** `CLAUDE.md` (Task 1) establishes the facts other files link to. `docs/API.md` (Task 3) and `docs/COMPONENTS.md` (Task 4) must exist before `LESSON.md` (Task 8) cites them.
 
 ---
 

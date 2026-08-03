@@ -1,27 +1,27 @@
 # AGENTS.md
 
-Working protocol for agents operating on `slib-journal`. `CLAUDE.md` says **what the project
-is** — stack, folder map, conventions, prohibitions. This file says **how to work in it** — the
-task cycle, who may touch what, and when to stop and ask. If a rule here looks like it repeats a
-convention, it doesn't: it links to `CLAUDE.md` instead.
+Working protocol for agents operating on `slib-journal`. [CLAUDE.md](CLAUDE.md) says **what the
+project is** — stack, folder map, conventions, prohibitions. This file says **how to work in
+it** — the task cycle, who may touch what, and when to stop and ask. If a rule here looks like it
+repeats a convention, it doesn't: it links to [CLAUDE.md](CLAUDE.md) instead.
 
 ## Read first
 
-1. `CLAUDE.md` — tech stack, folder map, conventions, "Do not" list.
+1. [CLAUDE.md](CLAUDE.md) — tech stack, folder map, conventions, "Do not" list.
 2. This file.
 
 Do not start implementation work having read only one of the two.
 
 ## Roles
 
-| Role        | Does                                                                    | Does not                                           |
-| ----------- | ----------------------------------------------------------------------- | -------------------------------------------------- |
-| Planner     | Reads the task, proposes a plan, lists files to touch                   | Write or commit code                               |
-| Implementer | Implements the approved plan, runs `npm run lint` and `npm run build`   | Skip verification or expand scope silently         |
-| Reviewer    | Reads the diff, checks it against `CLAUDE.md` conventions and this file | Approve changes to restricted files without asking |
+| Role        | Does                                                                               | Does not                                           |
+| ----------- | ---------------------------------------------------------------------------------- | -------------------------------------------------- |
+| Planner     | Reads the task, proposes a plan, lists files to touch                              | Write or commit code                               |
+| Implementer | Implements the approved plan, runs `npm run lint` and `npm run build`              | Skip verification or expand scope silently         |
+| Reviewer    | Reads the diff, checks it against [CLAUDE.md](CLAUDE.md) conventions and this file | Approve changes to restricted files without asking |
 
-There is no tester role: the project has no automated test suite (see `CLAUDE.md`, "What this
-project is").
+There is no tester role: the project has no automated test suite (see [CLAUDE.md](CLAUDE.md),
+"What this project is").
 
 ## Task cycle
 
@@ -100,13 +100,10 @@ use in this repository's history (`git log --oneline`): `article-create`, `revie
 `technical-stage`, `modals`, `plagiarism-check`, `hooks`, `api`, `types`. A handful of bare
 `update` commits also exist in history — they are not the convention to follow.
 
-**The pre-commit hook does not run.** `.husky/pre-commit` contains `npm run format` and
-`npm run build`, but it is tracked with mode `100644` (verified with
-`git ls-files -s .husky/pre-commit`), and git skips non-executable hook files. Nothing is
-enforced at commit time. Because of this, run `npm run lint` and `npm run build` yourself before
-every commit — do not rely on the hook. If the hook is ever made executable, commits become slow
-and will fail on any type error; do not reach for `--no-verify` to work around that without
-asking first.
+See [CLAUDE.md](CLAUDE.md#commands) for why the pre-commit hook currently enforces nothing — do
+not rely on it, and run `npm run lint` and `npm run build` yourself before every commit. If the
+hook is ever made executable, commits become slow and will fail on any type error; do not reach
+for `--no-verify` to work around that without asking first.
 
 ## Context economy
 
@@ -126,7 +123,7 @@ you need with a targeted search, not the whole file.
 ## When to stop and ask
 
 - A change would touch a file in the "ask first" or "never" tables above.
-- The requirement conflicts with a documented convention in `CLAUDE.md`.
+- The requirement conflicts with a documented convention in [CLAUDE.md](CLAUDE.md).
 - A fix requires adding a new dependency.
 - A translation key would be added to fewer than all three files in `src/locales/`.
 - The task implies deleting user-facing functionality.

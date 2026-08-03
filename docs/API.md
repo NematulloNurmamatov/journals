@@ -17,12 +17,12 @@ The shared Axios instance is created in `src/lib/api/client.ts:13-19`:
 
 Two other base URLs exist outside `apiClient`'s default:
 
-- `NEXT_PUBLIC_BILLING_URL` — a dedicated billing host used by `payment.service.ts`. See
-  [`payment`](#payment) below for how it falls back to `NEXT_PUBLIC_API_URL` when unset.
+- `NEXT_PUBLIC_BILLING_URL` — a dedicated billing host used by `payment.service.ts`. Read directly
+  as `process.env.NEXT_PUBLIC_BILLING_URL` inside `getBillingBaseUri()` (`payment.service.ts:10`),
+  not via `envUrl.ts`. See [`payment`](#payment) below for how it falls back to
+  `NEXT_PUBLIC_API_URL` when unset.
 - `NEXT_PUBLIC_FILE_URL` — not an API base at all; it prefixes stored file paths into displayable
-  URLs. See [File uploads](#file-uploads).
-
-Both are read in `src/constants/envUrl.ts:1-8` alongside `NEXT_PUBLIC_API_URL`.
+  URLs. Read as `FILE_URL` in `src/constants/envUrl.ts:5`. See [File uploads](#file-uploads).
 
 ## Authentication
 
@@ -60,7 +60,7 @@ write — see `src/app/api/auth/cookies.ts` for the shared `setAuthCookies` / `g
 
 | Route               | Method | Purpose                                                                                                                                             |
 | ------------------- | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/api/auth/login`   | POST   | Proxies to backend `/auth-v2/login`; on success, sets access + refresh httpOnly cookies (`src/app/api/auth/login/route.ts:7-33`).                   |
+| `/api/auth/login`   | POST   | Proxies to backend `/auth-v2/login`; on success, sets access + refresh httpOnly cookies (`src/app/api/auth/login/route.ts:7-32`).                   |
 | `/api/auth/logout`  | POST   | Clears the httpOnly auth cookies (`src/app/api/auth/logout/route.ts:4-7`).                                                                          |
 | `/api/auth/refresh` | GET    | Reads the refresh cookie, calls backend `/auth/refresh-token`, and re-sets cookies with the new tokens (`src/app/api/auth/refresh/route.ts:20-46`). |
 | `/api/auth/session` | GET    | Returns whether the httpOnly cookies indicate an authenticated session, plus their raw values (`src/app/api/auth/session/route.ts:4-11`).           |
@@ -71,9 +71,7 @@ Every table row below has a one-to-one correspondence with an `apiClient.<method
 in the cited service file — see [Adding an endpoint](#adding-an-endpoint) for the convention new
 calls should follow. Dynamic segments built from a template literal are written as `{param}`.
 
-### auth
-
-Source: `src/lib/api/services/auth.service.ts`.
+### auth (`auth.service.ts`)
 
 | Method | Path                          | Service function       | Source               |
 | ------ | ----------------------------- | ---------------------- | -------------------- |
@@ -86,9 +84,7 @@ Source: `src/lib/api/services/auth.service.ts`.
 directly instead of `apiClient`, so the request never reaches this file's endpoint grep. It is
 already covered by the `/api/auth/login` row in [Next.js route handlers](#nextjs-route-handlers).
 
-### journal
-
-Source: `src/lib/api/services/journal.service.ts`.
+### journal (`journal.service.ts`)
 
 | Method | Path                                | Service function                 | Source                   |
 | ------ | ----------------------------------- | -------------------------------- | ------------------------ |
@@ -109,9 +105,7 @@ the returned `journal_id`), so it contributes two rows above, not one. `getJourn
 same `/journal/detail/{id}` path as `getJournalDetail`'s second call but is a distinct exported
 function used elsewhere.
 
-### edition
-
-Source: `src/lib/api/services/edition.service.ts`.
+### edition (`edition.service.ts`)
 
 | Method | Path                                | Service function     | Source                  |
 | ------ | ----------------------------------- | -------------------- | ----------------------- |
@@ -120,18 +114,16 @@ Source: `src/lib/api/services/edition.service.ts`.
 | GET    | `/edition/{id}/detail`              | `getEditionDetail`   | `edition.service.ts:38` |
 | GET    | `/edition/articles`                 | `getEditionArticles` | `edition.service.ts:42` |
 
-### news
-
-Source: `src/lib/api/services/news.service.ts`.
+### news (`news.service.ts`)
 
 | Method | Path                             | Service function | Source               |
 | ------ | -------------------------------- | ---------------- | -------------------- |
 | GET    | `/journal-news/{journalId}/list` | `getNewsList`    | `news.service.ts:11` |
 | GET    | `/journal-news/{id}/detail`      | `getNewsDetail`  | `news.service.ts:17` |
 
-### article
+### article (`article.service.ts`)
 
-Source: `src/lib/api/services/article.service.ts`. The largest service file — 20 endpoints.
+The largest service file — 20 endpoints.
 
 | Method | Path                                                                | Service function                 | Source                   |
 | ------ | ------------------------------------------------------------------- | -------------------------------- | ------------------------ |
@@ -156,9 +148,7 @@ Source: `src/lib/api/services/article.service.ts`. The largest service file — 
 | GET    | `/article-application/{applicationId}/peer-review/submissions/list` | `getReviewersList`               | `article.service.ts:177` |
 | GET    | `/article-application/peer-review/reviews/{external_id}`            | `getPeerReviewerResults`         | `article.service.ts:184` |
 
-### author
-
-Source: `src/lib/api/services/author.service.ts`.
+### author (`author.service.ts`)
 
 | Method | Path                                 | Service function          | Source                 |
 | ------ | ------------------------------------ | ------------------------- | ---------------------- |
@@ -166,35 +156,28 @@ Source: `src/lib/api/services/author.service.ts`.
 | POST   | `/article-author-affiliation/create` | `createAuthorAffiliation` | `author.service.ts:29` |
 | GET    | `/author/find-by-id/{science_id}`    | `searchAuthor`            | `author.service.ts:37` |
 
-### studyfield
-
-Source: `src/lib/api/services/studyfield.service.ts`.
+### studyfield (`studyfield.service.ts`)
 
 | Method | Path               | Service function | Source                     |
 | ------ | ------------------ | ---------------- | -------------------------- |
 | GET    | `/studyfield/list` | `getStudyFields` | `studyfield.service.ts:10` |
 
-### language
-
-Source: `src/lib/api/services/language.service.ts`.
+### language (`language.service.ts`)
 
 | Method | Path             | Service function | Source                   |
 | ------ | ---------------- | ---------------- | ------------------------ |
 | GET    | `/language/list` | `getLanguages`   | `language.service.ts:10` |
 
-### user
-
-Source: `src/lib/api/services/user.service.ts`.
+### user (`user.service.ts`)
 
 | Method | Path                   | Service function | Source               |
 | ------ | ---------------------- | ---------------- | -------------------- |
 | GET    | `/user/profile`        | `getProfile`     | `user.service.ts:11` |
 | PATCH  | `/user/profile/update` | `updateProfile`  | `user.service.ts:16` |
 
-### fileupload
+### fileupload (`fileupload.service.ts`)
 
-Source: `src/lib/api/services/fileupload.service.ts`. See [File uploads](#file-uploads) for the
-full presigned-URL flow.
+See [File uploads](#file-uploads) for the full presigned-URL flow.
 
 | Method | Path                        | Service function | Source                     |
 | ------ | --------------------------- | ---------------- | -------------------------- |
@@ -205,17 +188,13 @@ full presigned-URL flow.
 `apiClient` entirely (no base URL, no `Authorization`/`x-anonymous-token` headers — the presigned
 URL itself carries the authorization).
 
-### research-metric
-
-Source: `src/lib/api/services/research-metric.service.ts`.
+### research-metric (`research-metric.service.ts`)
 
 | Method | Path                                | Service function | Source                          |
 | ------ | ----------------------------------- | ---------------- | ------------------------------- |
 | POST   | `/research-metric/create-or-update` | `createOrUpdate` | `research-metric.service.ts:13` |
 
-### notification
-
-Source: `src/lib/api/services/notification.service.ts`.
+### notification (`notification.service.ts`)
 
 | Method | Path                                 | Service function | Source                       |
 | ------ | ------------------------------------ | ---------------- | ---------------------------- |
@@ -225,11 +204,11 @@ Source: `src/lib/api/services/notification.service.ts`.
 | GET    | `/notification/my/list`              | `getList`        | `notification.service.ts:32` |
 | GET    | `/notification/my/detail/{id}`       | `getDetail`      | `notification.service.ts:50` |
 
-### payment
+### payment (`payment.service.ts`)
 
-Source: `src/lib/api/services/payment.service.ts`. Uses the same `apiClient` instance as every
-other service (imported from `../client`, `payment.service.ts:1`) — there is no separate Axios
-instance — but each call passes an **absolute URL** built by `getBillingBaseUri()`
+Uses the same `apiClient` instance as every other service (imported from `../client`,
+`payment.service.ts:1`) — there is no separate Axios instance — but each call passes an
+**absolute URL** built by `getBillingBaseUri()`
 (`payment.service.ts:9-17`), so Axios ignores `apiClient`'s configured `baseURL` for these three
 requests while the request interceptor (token attach) still runs.
 
@@ -244,9 +223,7 @@ requests while the request interceptor (token attach) still runs.
 
 `publishArticle` sends an `Idempotency-Key` header alongside the body (`payment.service.ts:38-40`).
 
-### organization
-
-Source: `src/lib/api/services/organization.service.ts`.
+### organization (`organization.service.ts`)
 
 ⚠️ **`organizationService` is not exported from `src/lib/api/services/index.ts`.** All 13 other
 services are re-exported from that barrel; `organization.service.ts` is missing from it. Code that
@@ -316,7 +293,10 @@ Before/after example, using the `studyfield` service and hook end to end:
 export const studyFieldService = {
   getStudyFields: async (journalId?: number, search?: string): Promise<StudyFieldListResponse> => {
     const response = await apiClient.get<StudyFieldListResponse>(urls.list, {
-      params: { journal_id: journalId, search },
+      params: {
+        journal_id: journalId,
+        search,
+      },
     });
     return response.data;
   },

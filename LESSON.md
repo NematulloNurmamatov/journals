@@ -38,16 +38,19 @@ export enum StageType {
 }
 ```
 
-So the real order is: **Submission → Technical review → Review → Payment → Final.** Each stage
-after Submission renders from its own component directory:
+So the real order is: **Submission → Technical review → Review → Payment → Final.** All five are
+switch cases in `MyApplicationDetail`
+(`src/components/(profile)/profile/my-applications/MyApplicationDetail.tsx:21-54`); four of the
+five then delegate to a dedicated top-level directory under `src/components/`, but Submission does
+not — its stage component lives next to the other four, one level down:
 
-| Stage            | Renders from                                                                                        |
-| ---------------- | --------------------------------------------------------------------------------------------------- |
-| Submission       | `application-info` step in `src/components/(profile)/article-create/`                               |
-| Technical review | `src/components/technical-stage/` (plus plagiarism results from `src/components/plagiarism-check/`) |
-| Review           | `src/components/review-stage/`                                                                      |
-| Payment          | `src/components/payment-stage/`                                                                     |
-| Final            | `src/components/final-stage/`                                                                       |
+| Stage            | Renders from                                                                                                                                                                                                                    |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Submission       | `ApplicationInfoStage`, `src/components/(profile)/profile/my-applications/components/stages/ApplicationInfoStage.tsx` (composes sibling components from `.../my-applications/components/`, not a dedicated top-level directory) |
+| Technical review | `src/components/technical-stage/` (plus plagiarism results from `src/components/plagiarism-check/`)                                                                                                                             |
+| Review           | `src/components/review-stage/`                                                                                                                                                                                                  |
+| Payment          | `src/components/payment-stage/`                                                                                                                                                                                                 |
+| Final            | `src/components/final-stage/`                                                                                                                                                                                                   |
 
 Do not redraw this — the full flow, including the `MyApplicationDetail` switch statement that
 picks which stage component to render, is already diagrammed in
@@ -183,12 +186,14 @@ export default async function ArticlePage() {
 **Hop 2 — the client component calls the hook.** `ArticleDetail` reads the `id` from the URL with
 Next's `useParams`, then hands it straight to a hook:
 
-```tsx
-// src/components/(public)/articles/ArticleDetail.tsx:25-28
-const { id } = useParams();
-const { locale, t } = useTranslation();
-const { data: response, isLoading, error } = useArticleDetail(id as string);
-const article = response?.data;
+```text
+// src/components/(public)/articles/ArticleDetail.tsx:25-28 (original 2-space indentation kept —
+// this is inside the ArticleDetail component's function body, not top-level; fenced as text so
+// the formatter doesn't re-indent it to look like a top-level statement)
+  const { id } = useParams();
+  const { locale, t } = useTranslation();
+  const { data: response, isLoading, error } = useArticleDetail(id as string);
+  const article = response?.data;
 ```
 
 **Hop 3 — the hook wraps `useQuery`.** `useArticleDetail` builds a query key and points React
@@ -208,13 +213,16 @@ export const useArticleDetail = (id: string | number) => {
 The query key comes from a shared key-builder object at the top of the same file:
 
 ```ts
-// src/lib/api/hooks/useArticle.ts:10-15
+// src/lib/api/hooks/useArticle.ts:10-15,43 (trimmed — myApplications through
+// peerReviewerResults, lines 16-42, eleven more key-builders, omitted; the real object closes
+// at line 43)
 export const articleKeys = {
   all: ["articles"] as const,
   lists: () => [...articleKeys.all, "list"] as const,
   list: (params?: ArticleListParams) => [...articleKeys.lists(), params] as const,
   details: () => [...articleKeys.all, "detail"] as const,
   detail: (id: string | number) => [...articleKeys.details(), id] as const,
+  // ...
 };
 ```
 
@@ -222,11 +230,12 @@ export const articleKeys = {
 `apiClient`:
 
 ```ts
-// src/lib/api/services/article.service.ts:75-78
-getArticleDetail: async (id: string | number): Promise<ArticleDetailResponse> => {
-  const response = await apiClient.get<ArticleDetailResponse>(url.detail(id));
-  return response.data;
-},
+// src/lib/api/services/article.service.ts:75-78 (original 2-space indentation kept — this is a
+// member of the `articleService` object literal, not a top-level statement)
+  getArticleDetail: async (id: string | number): Promise<ArticleDetailResponse> => {
+    const response = await apiClient.get<ArticleDetailResponse>(url.detail(id));
+    return response.data;
+  },
 ```
 
 **Hop 5 — `apiClient` is one shared Axios instance**, created once with the base URL from Lesson 2
@@ -528,11 +537,13 @@ values anywhere in your diff.
 both fields and the page already fetches the full `Article` object. Add the rating count next to
 the existing star rating.
 
-```ts
-// src/types/article-type/articleType.ts:82-84 (inside the Article interface)
-rating_count: number;
-rating_sum: number;
-rating_avg: number;
+```text
+// src/types/article-type/articleType.ts:82-84 (original 2-space indentation kept — this is
+// inside the Article interface, not top-level; fenced as text so the formatter doesn't
+// re-indent it to look like top-level statements)
+  rating_count: number;
+  rating_sum: number;
+  rating_avg: number;
 ```
 
 The data is already there — `GET /articles/detail/{id}` (documented in

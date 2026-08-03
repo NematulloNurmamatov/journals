@@ -92,7 +92,8 @@ Other observed conventions:
 
 ## Component template
 
-`src/components/ui/AlertBox.tsx` (66 lines, unedited) is a representative small component:
+`src/components/ui/AlertBox.tsx` (66 lines) is a representative small component, shown here in
+full and unedited:
 
 ```tsx
 "use client";
@@ -114,7 +115,21 @@ export const AlertBox = ({ children, title, variant = "warning", className }: Al
       iconColor: "text-[#F1C21B]",
       icon: Info,
     },
-    // ...error, info, success omitted for brevity, see source
+    error: {
+      container: "bg-red-50 border-l-4 border-red-500",
+      iconColor: "text-red-500",
+      icon: AlertCircle,
+    },
+    info: {
+      container: "bg-blue-50 border-l-4 border-blue-500",
+      iconColor: "text-blue-500",
+      icon: Info,
+    },
+    success: {
+      container: "bg-green-50 border-l-4 border-green-500",
+      iconColor: "text-green-500",
+      icon: CheckCircle,
+    },
   };
 
   const currentVariant = variantStyles[variant];
@@ -127,7 +142,23 @@ export const AlertBox = ({ children, title, variant = "warning", className }: Al
       <IconComponent
         className={cn("mt-0.5 h-4 w-4 shrink-0 md:h-8 md:w-8", currentVariant.iconColor)}
       />
-      <div className="w-full space-y-1 text-sm">{/* title + children */}</div>
+      <div className="w-full space-y-1 text-sm">
+        {title && (
+          <p
+            className={cn(
+              "text-lg font-semibold md:text-xl",
+              variant === "warning" ? "text-brand" : "text-inherit",
+            )}
+          >
+            {title}
+          </p>
+        )}
+        <div
+          className={cn(variant === "warning" ? "text-brand" : "text-zinc-700 dark:text-zinc-300")}
+        >
+          {children}
+        </div>
+      </div>
     </div>
   );
 };
@@ -143,6 +174,11 @@ Annotated shape:
 - `cn()` from `@/utils` (re-exported from `src/utils/cn.ts`) merges static Tailwind classes with a
   conditional/variant class and an optional `className` prop passed in by the caller — used
   instead of template-literal string concatenation.
+- Variant-conditional Tailwind classes inside the JSX (`variant === "warning" ? "text-brand" :
+"text-inherit"`, and similarly for the body text) apply per-variant text styling on top of the
+  per-variant `container`/`iconColor` picked from `variantStyles` — this ternary-inside-`cn()`
+  pattern recurs across the codebase wherever a small state/variant needs to drive styling without
+  a separate `cva()` definition.
 - Exported as a named `const`, then re-exported from `src/components/ui/index.ts`
   (`export { AlertBox } from "./AlertBox"`) — the barrel is the import surface for callers.
 
@@ -157,8 +193,10 @@ Tailwind v4 is wired through `@tailwindcss/postcss` in `postcss.config.mjs` — 
   classes are conditional or a `className` prop is merged with internal classes.
 - **`class-variance-authority` (cva)** defines variant/size class maps for primitives —
   `src/components/ui/button.tsx` and `src/components/ui/badge.tsx` both build their `variant`/
-  `size` props with `cva(...)`, and export the generated `VariantProps` type alongside the
-  component.
+  `size` props with `cva(...)` and export the generated function alongside the component
+  (`export { Button, buttonVariants }`; `export { Badge, badgeVariants }`). `VariantProps<typeof
+buttonVariants>` from `class-variance-authority` is used inline in each component's prop type —
+  it is not re-exported, so import it fresh from `class-variance-authority` if a consumer needs it.
 
 ## Design tokens
 
@@ -200,7 +238,10 @@ Fonts (`src/app/layout.tsx`, lines 7–33), all loaded via `next/font/google`:
 Geist/Geist Mono are wired as the Tailwind `--font-sans`/`--font-mono` defaults
 (`globals.css` lines 20–21), so they apply to body text unless overridden. IBM Plex is opt-in via
 the `.font-ibm-sans` / `.font-ibm-sans-condensed` / `.font-ibm-mono` utility classes
-(`globals.css` lines 154–164), used for the navbar per the code comment there.
+(`globals.css` lines 154–164). The code comment there reads `/* Navbar: IBM Plex fonts */`, but
+usage is broader in practice: 47 files under `src/` reference one of the three classes
+(`grep -rlE 'font-ibm-sans|font-ibm-mono' src --include="*.tsx" --include="*.ts" | wc -l`),
+spanning headers, hero sections, cards, and modals, not just the navbar.
 
 ## Ant Design and shadcn/ui together
 

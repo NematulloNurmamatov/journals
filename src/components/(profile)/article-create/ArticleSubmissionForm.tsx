@@ -219,7 +219,7 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                 render={({ field }) => (
                   <FormItem className="w-full">
                     <FormLabel className="mb-2 block text-lg font-medium text-black">
-                      Muallif qo'shish
+                      Muallif qo&apos;shish
                     </FormLabel>
                     <FormControl>
                       <AddedAuthorField

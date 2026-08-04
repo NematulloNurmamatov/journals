@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import { useTranslation } from "@/contexts/TranslationContext";
 
 export default function GlobalError({
@@ -46,12 +47,12 @@ export default function GlobalError({
         >
           {t("error.retry")}
         </button>
-        <a
+        <Link
           href="/"
           className="rounded-lg border border-zinc-300 bg-white px-5 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
         >
           {t("error.goHome")}
-        </a>
+        </Link>
       </div>
     </div>
   );

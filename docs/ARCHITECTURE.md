@@ -235,9 +235,11 @@ src/app/
   is `TokenService.isAuthenticated()`, checked directly in both `(profile)/layout.tsx:12` and
   `(profile)/profile/layout.tsx:12` — `AuthContext` is also read in both layouts, but only for its
   `isLoading` flag (to avoid a false redirect before the auth check resolves), not for
-  `isAuthenticated`. (`FirebaseNotificationRoot`, described under
-  [Notifications](#notifications), is the one place that does gate on
-  `AuthContext.isAuthenticated`.)
+  `isAuthenticated`. `AuthContext.isAuthenticated` itself has six consumers elsewhere in `src/`
+  (`grep -rn "isAuthenticated" src`): `FirebaseNotificationRoot` (gates FCM registration, see
+  [Notifications](#notifications)), `SubmitArticleButton`, `HeaderTopBar`, `HeaderMainNav`,
+  `ReviewsSection`, and `ArticleReviewsSection` (the last four gate nav/review UI, prompting login
+  rather than redirecting).
 - **`auth/callback`** (`src/app/auth/callback/page.tsx:14-46`) is a leftover OAuth callback route:
   it reads a `code` query param, and the OAuth login call is commented out. When `code` is absent,
   the effect returns early (line 19) — its own fallback redirect is itself commented out (line 17)
@@ -251,10 +253,25 @@ src/app/
 codebase). It runs before `/profile/:path*`, `/article-create/:path*`, `/my-applications/:path*`,
 and `/notifications/:path*` (its `config.matcher`), reads the `access_token` and `refresh_token`
 cookies directly off the request, and redirects to `/` when **both** are absent. If either cookie
-is present, the request proceeds — the deeper, client-side check in the `(profile)` layouts (see
-above) is what actually gates rendering once a token exists but turns out to be invalid or
-expired. `src/proxy.ts` is a coarse, cookie-presence-only gate that runs at the edge, before any
-React code executes.
+is present, the request proceeds. Despite the "middleware" naming convention, this does **not**
+run on the Edge runtime: Next.js 16 forces `runtime: 'nodejs'` for any file matching the Proxy
+convention (`node_modules/next/dist/build/index.js:1531`; the framework's own message, in
+`node_modules/next/dist/build/analysis/get-page-static-info.js:552`, is "Proxy always runs on
+Node.js runtime") — `src/proxy.ts` exports no `runtime` and `next.config.ts` sets none, so it gets
+that default.
+
+Neither this proxy nor the `(profile)` layouts' `TokenService.isAuthenticated()` check (see
+[Route groups](#route-groups) above) validates the token itself — `isAuthenticated()` is
+`return !!memoryAccessToken` (`src/utils/storage.ts:62-64`), a presence check on an in-memory
+variable, with no expiry or signature check, same as the proxy's cookie-presence check. The two
+checks also read different stores: the proxy reads request cookies directly; the layouts read an
+in-module variable that starts `null` on every fresh page load. They're kept in sync by
+`AuthProvider`'s mount-time effect (`src/contexts/AuthContext.tsx:33-54`), which calls
+`GET /api/auth/session` — the same httpOnly cookies the proxy checks, read server-side — and
+populates the in-memory token via `TokenService.setTokens()` before the layouts stop showing their
+loading state (that's the reason for the `AuthContext.isLoading` wait mentioned above: without it,
+a real session would show a false-negative redirect during the brief window before this restore
+completes).
 
 ## State management split
 

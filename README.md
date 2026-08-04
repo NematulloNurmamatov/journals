@@ -128,7 +128,8 @@ src/
 ├── locales/       # uz/ru/en translation JSON
 ├── providers/     # App-wide provider composition
 ├── redux/         # Redux Toolkit store
-├── types/         # Shared TypeScript types, one folder per domain
+├── types/         # Shared TypeScript types, one folder per domain (see CLAUDE.md for the
+│                  # notification-files exception)
 └── utils/         # Utility functions (cn, storage, TokenService, ...)
 ```
 
@@ -169,8 +170,9 @@ Use [Conventional Commits](https://www.conventionalcommits.org/) for commit mess
 pre-commit hook (installed via `npm install`'s `"prepare": "husky"` script) already runs
 `npm run format` then `npm run build` on every commit — see [CLAUDE.md](CLAUDE.md#commands) for
 how husky wires this up and why the tracked file's own permission bits don't matter. That means
-commits are slow and will fail on any type error; there is nothing extra to run yourself unless
-you want a faster preview (`npm run lint` / `npm run format:check`) before committing.
+commits are slow and will fail on any type error. **`npm run lint` is not part of that hook, and
+`next build` runs no lint step of its own** — ESLint is not enforced by anything automatic in this
+repository, so run `npm run lint` yourself before committing.
 
 ## Documentation
 

@@ -53,10 +53,13 @@ on every format run — do not hand-sort them.
 `./src/*`. `npm run build` runs the type checker over the whole app, so an unused local/parameter
 or a type error fails the build, not just the linter.
 
-81 explicit-`any` escapes exist in `src/` today: 60 `: any` annotations plus 21 `as any` casts
-(same count [../CLAUDE.md](../CLAUDE.md) Do-not section uses). Since
-`@typescript-eslint/no-explicit-any` is off, nothing catches new ones automatically — the
-direction of travel is to type new code properly rather than add to the total.
+`grep -rn ": any" src | wc -l` → 60 and `grep -rn "as any" src | wc -l` → 21 already exist in
+`src/` — 81 matching _lines_ (some lines carry more than one occurrence:
+`grep -rno ": any" src | wc -l` → 63 actual occurrences, plus 21 for `as any` since none of those
+lines repeat it, for 84 explicit-any escapes in total — same counts
+[../CLAUDE.md](../CLAUDE.md) Do-not section uses). Since `@typescript-eslint/no-explicit-any` is
+off, nothing catches new ones automatically — the direction of travel is to type new code properly
+rather than add to the total.
 
 ## File and symbol naming
 

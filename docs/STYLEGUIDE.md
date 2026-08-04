@@ -28,9 +28,9 @@ on every format run — do not hand-sort them.
 `.prettierignore` excludes `.next`, `node_modules`, `out`, `build`, `public`, `*.min.js`,
 `coverage`, and `.env*`.
 
-**`npm run format` must be run manually.** The pre-commit hook does not currently run anything —
-see [../CLAUDE.md](../CLAUDE.md#commands) for why. Run `npm run format` (or
-`npm run format:check` in CI) before committing.
+**The pre-commit hook already runs `npm run format` (then `npm run build`) on every commit** — see
+[../CLAUDE.md](../CLAUDE.md#commands) for how husky wires this up. Run `npm run format` (or
+`npm run format:check` in CI) yourself beforehand for a faster feedback loop.
 
 ## Linting
 
@@ -84,7 +84,9 @@ Other observed conventions:
   folder's `index.ts`.
 - **Services:** `<domain>.service.ts` in `src/lib/api/services/`, exported as a camelCase object
   (`articleService`, `authService`) from that folder's `index.ts`.
-- **Types:** grouped by domain folder under `src/types/<domain>/`.
+- **Types:** grouped by domain folder under `src/types/<domain>/`, except `notification-api.ts`,
+  `notification-type.ts`, and `notification-ui.ts`, which are loose files directly under
+  `src/types/`, imported by direct path.
 - **Barrels:** every folder under `src/lib/api/services/`, `src/lib/api/hooks/`,
   `src/components/ui/`, and `src/components/shared/` carries an `index.ts` re-export.
 
@@ -243,7 +245,7 @@ spanning headers, hero sections, cards, and modals, not just the navbar.
 
 ## Ant Design and shadcn/ui together
 
-Both libraries are in active use at comparable scale: [COMPONENTS.md](COMPONENTS.md) counts 44
+Both libraries are in active use at comparable scale: [COMPONENTS.md](COMPONENTS.md) counts 45
 files importing from `"antd"` and 57 importing from `@/components/ui`. Neither is being phased
 out in the code as it stands today — `forms/formField/FormInput.tsx` and `FormSelect.tsx` wrap
 antd's `Input`/`Select` rather than the shadcn equivalents in `src/components/ui/`, while

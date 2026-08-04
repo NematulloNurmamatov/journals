@@ -68,6 +68,7 @@ neither and the change is unverified beyond compiling.
 | `src/lib/api/client.ts`   |
 | `src/providers/index.tsx` |
 | `src/app/layout.tsx`      |
+| `src/proxy.ts`            |
 | `next.config.ts`          |
 | `tsconfig.json`           |
 | `eslint.config.mjs`       |
@@ -100,10 +101,11 @@ use in this repository's history (`git log --oneline`): `article-create`, `revie
 `technical-stage`, `modals`, `plagiarism-check`, `hooks`, `api`, `types`. A handful of bare
 `update` commits also exist in history — they are not the convention to follow.
 
-See [CLAUDE.md](CLAUDE.md#commands) for why the pre-commit hook currently enforces nothing — do
-not rely on it, and run `npm run lint` and `npm run build` yourself before every commit. If the
-hook is ever made executable, commits become slow and will fail on any type error; do not reach
-for `--no-verify` to work around that without asking first.
+See [CLAUDE.md](CLAUDE.md#commands) for how the pre-commit hook is wired up — it already runs
+`npm run format` then a full `npm run build` on every commit, so commits are slow and will fail on
+any type error. Run `npm run lint` and `npm run build` yourself beforehand anyway, for a faster
+feedback loop while iterating. Do not reach for `--no-verify` to skip the hook without asking
+first.
 
 ## Context economy
 

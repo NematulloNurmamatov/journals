@@ -99,9 +99,13 @@ Two surprises to expect:
    If the home page loads but every list stays empty or every request errors, this is the first
    thing to check.
 
-2. **Nothing checks your code when you commit.** `.husky/pre-commit` contains `npm run format` and
-   `npm run build`, but the file is tracked with mode `100644` — not executable — so Git never runs
-   it (verified with `git ls-files -s .husky/pre-commit`). Run the checks yourself:
+2. **Every commit already runs `npm run format` and a full `npm run build` for you.**
+   `package.json`'s `"prepare": "husky"` script installs a git hook on `npm install`; the tracked
+   `.husky/pre-commit` file's mode `100644` (verified with `git ls-files -s .husky/pre-commit`)
+   does not disable it — husky invokes the file with `sh -e` regardless of its permission bits. The
+   surprise is the opposite of what you might expect: commits are slow, and any type error blocks
+   the commit outright. You can still run the checks yourself for a faster feedback loop while
+   iterating:
 
    ```bash
    npm run lint
@@ -136,7 +140,9 @@ that is the fallback from point 1 above, in action.
   `services/` (one file per backend domain, raw `apiClient` calls), `hooks/` (React Query wrappers
   around the services), and `queryClient.ts` (cache defaults).
 - **`types/`** — one folder per domain (`article-type/`, `journal-type/`, …), each with an
-  `index.ts` barrel.
+  `index.ts` barrel. Exception: `notification-api.ts`, `notification-type.ts`, and
+  `notification-ui.ts` are loose files directly under `src/types/`, imported by direct path
+  (e.g. `@/types/notification-ui`) rather than through a domain folder.
 - **`contexts/`** — three React Contexts: `AuthContext`, `ThemeContext`, `TranslationContext`.
 - **`redux/`** — two Redux Toolkit slices (`reducers/journal.ts`, `reducers/assignAuthor.ts`), the
   store in `reduxStorage.ts`, both re-exported from `index.ts`.

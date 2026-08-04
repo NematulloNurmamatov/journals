@@ -19,7 +19,7 @@ Two other base URLs exist outside `apiClient`'s default:
 
 - `NEXT_PUBLIC_BILLING_URL` — a dedicated billing host used by `payment.service.ts`. Read directly
   as `process.env.NEXT_PUBLIC_BILLING_URL` inside `getBillingBaseUri()` (`payment.service.ts:10`),
-  not via `envUrl.ts`. See [`payment`](#payment) below for how it falls back to
+  not via `envUrl.ts`. See [`payment`](#payment-paymentservicets) below for how it falls back to
   `NEXT_PUBLIC_API_URL` when unset.
 - `NEXT_PUBLIC_FILE_URL` — not an API base at all; it prefixes stored file paths into displayable
   URLs. Read as `FILE_URL` in `src/constants/envUrl.ts:5`. See [File uploads](#file-uploads).

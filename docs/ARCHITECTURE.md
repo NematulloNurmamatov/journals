@@ -10,8 +10,10 @@ auth-refresh flows, route groups, state placement, the article workflow, i18n, a
 under `src/app/`: `(public)` for anonymous readers browsing journals, articles, editions, and news,
 and `(profile)` for authenticated authors and staff managing submissions. A third top-level folder,
 `src/app/api/auth/`, holds Next.js Route Handlers that proxy login, refresh, logout, and session
-checks to the backend and manage httpOnly cookies — the only server-side code in the app besides
-the route segments themselves.
+checks to the backend and manage httpOnly cookies. The other piece of server-side code in the app
+is `src/proxy.ts` (Next.js 16's renamed middleware — there is no `middleware.ts`), which gates
+`/profile`, `/article-create`, `/my-applications`, and `/notifications`; see
+[Route protection](#route-protection) below.
 
 Data access is layered: components call hooks (mostly `@tanstack/react-query`'s `useQuery` /
 `useMutation`), hooks call service functions under `src/lib/api/services/`, and every service call
@@ -79,6 +81,33 @@ graph TD
   render error in `children` doesn't take down the providers above it.
 - **`FirebaseNotificationRoot`** and **`DynamicTitle`** are renderless singletons placed as
   siblings of `children` — they mount once per app, not per route.
+
+## Error handling and loading states
+
+`ErrorBoundary` (above) is the component-level story — it catches render errors thrown by React
+components in the tree below it. The App Router also has its own, separate, file-based convention
+for the same problem, layered on top rather than replacing it:
+
+- **`src/app/loading.tsx`** — a route-level loading UI shown automatically while a route segment
+  (and any async work it triggers) is still resolving; no props, no error handling, purely a
+  loading state.
+- **`src/app/error.tsx`**, **`src/app/(public)/error.tsx`**, **`src/app/(profile)/error.tsx`** —
+  Next.js error boundaries scoped to a segment. Each is a client component receiving `error` and a
+  `reset()` callback, logs the error via `console.error`, and renders a localized retry/home UI
+  through `useTranslation()`. The `(public)` and `(profile)` variants are near-identical in markup
+  but scope their fallback to that route group rather than the whole app; `(profile)/error.tsx`'s
+  "go back" link points at `/profile` instead of `/`.
+- **`src/app/global-error.tsx`** — the outermost fallback, used only when an error escapes the root
+  layout itself. Per the Next.js convention it must render its own `<html>`/`<body>` (it does,
+  hardcoding `lang="uz"`) and cannot use the app's providers or `useTranslation()` — its copy is
+  inline, untranslated Uzbek strings, not translation keys.
+
+These file-based boundaries and the component-level `ErrorBoundary` are complementary, not
+redundant: `ErrorBoundary` catches errors during a route's own render (e.g. a bug in a nested
+component), while `error.tsx`/`global-error.tsx` are Next.js's mechanism for catching errors in
+the route's data-loading and rendering lifecycle that React's own boundary model doesn't cover
+(e.g. errors during streaming or in Server Components), and `global-error.tsx` is the only one of
+the two mechanisms that survives a crash in the root layout.
 
 ## Request flow
 
@@ -184,6 +213,7 @@ src/app/
 │   ├── article-create/
 │   ├── my-applications/
 │   │   └── [id]/
+│   │       └── edit/
 │   ├── notifications/
 │   └── profile/
 │       ├── my-applications/
@@ -200,23 +230,42 @@ src/app/
 - **`(about)`** is a route group nested inside `(public)` purely to share a layout/section for
   static informational pages — `about`, `author-guidelines`, `editorial-board`, `ethics-policy` —
   without adding an `/about/` URL prefix.
-- **`(profile)`** is a route group for pages that require `AuthContext.isAuthenticated`:
-  submitting an article, tracking applications, notifications, and the profile section.
-- **`auth/callback`** (`src/app/auth/callback/page.tsx:26-42`) is a leftover OAuth callback route:
-  it reads a `code` query param, but the OAuth login call is commented out and the handler now just
-  redirects to `/` unconditionally — its own comment says the app moved to phone+OTP login and the
-  OAuth callback is no longer used.
+- **`(profile)`** is a route group for pages that require an authenticated session:
+  submitting an article, tracking applications, notifications, and the profile section. The gate
+  is `TokenService.isAuthenticated()`, checked directly in both `(profile)/layout.tsx:12` and
+  `(profile)/profile/layout.tsx:12` — `AuthContext` is also read in both layouts, but only for its
+  `isLoading` flag (to avoid a false redirect before the auth check resolves), not for
+  `isAuthenticated`. (`FirebaseNotificationRoot`, described under
+  [Notifications](#notifications), is the one place that does gate on
+  `AuthContext.isAuthenticated`.)
+- **`auth/callback`** (`src/app/auth/callback/page.tsx:14-46`) is a leftover OAuth callback route:
+  it reads a `code` query param, and the OAuth login call is commented out. When `code` is absent,
+  the effect returns early (line 19) — its own fallback redirect is itself commented out (line 17)
+  — so nothing navigates and the user is left on the loading spinner. Only when `code` is present
+  does the handler run and unconditionally `router.push("/")` (line 42); its own comment says the
+  app moved to phone+OTP login and the OAuth callback is no longer used.
+
+## Route protection
+
+`src/proxy.ts` is Next.js 16's renamed middleware convention (there is no `middleware.ts` in this
+codebase). It runs before `/profile/:path*`, `/article-create/:path*`, `/my-applications/:path*`,
+and `/notifications/:path*` (its `config.matcher`), reads the `access_token` and `refresh_token`
+cookies directly off the request, and redirects to `/` when **both** are absent. If either cookie
+is present, the request proceeds — the deeper, client-side check in the `(profile)` layouts (see
+above) is what actually gates rendering once a token exists but turns out to be invalid or
+expired. `src/proxy.ts` is a coarse, cookie-presence-only gate that runs at the edge, before any
+React code executes.
 
 ## State management split
 
-| Concern                                              | Where it lives                                                     | Why                                                                                                                                                                                          |
-| ---------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Server data (journals, articles, applications, etc.) | React Query cache (`src/lib/api/queryClient.ts`)                   | Caching, dedupe, and background refetch are React Query's job. `staleTime` 5 min, `gcTime` 30 min, `retry` 3, `refetchOnWindowFocus` only in production (`src/lib/api/queryClient.ts:3-20`). |
-| Auth session (`isAuthenticated`, login modal)        | `AuthContext` (`src/contexts/AuthContext.tsx`)                     | Needed by many unrelated components (nav, guards, `FirebaseNotificationRoot`) without prop drilling.                                                                                         |
-| Active language and translation strings              | `TranslationContext` (`src/contexts/TranslationContext.tsx`)       | Read by nearly every component tree; persisted to `localStorage` and a `locale` cookie.                                                                                                      |
-| Brand primary color                                  | `ThemeContext` (`src/contexts/ThemeContext.tsx`)                   | A single CSS custom property (`--primary`), applied on mount and on change; persisted to `localStorage`.                                                                                     |
-| Journal config working state                         | Redux `journalReducer` (`src/redux/reducers/journal.ts`)           | Holds a `JournalConfig` plus `journalId` set once and read across the journal-scoped flows.                                                                                                  |
-| Assign-author working state                          | Redux `assignAuthorReducer` (`src/redux/reducers/assignAuthor.ts`) | Multi-step author-selection UI needs an array of selected authors shared across steps.                                                                                                       |
+| Concern                                              | Where it lives                                                     | Why                                                                                                                                                                                                                         |
+| ---------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Server data (journals, articles, applications, etc.) | React Query cache (`src/lib/api/queryClient.ts`)                   | Caching, dedupe, and background refetch are React Query's job. Queries: `staleTime` 5 min, `gcTime` 30 min, `retry` 3, `refetchOnWindowFocus` only in production; mutations: `retry` 1 (`src/lib/api/queryClient.ts:3-20`). |
+| Auth session (`isAuthenticated`, login modal)        | `AuthContext` (`src/contexts/AuthContext.tsx`)                     | Needed by many unrelated components (nav, guards, `FirebaseNotificationRoot`) without prop drilling.                                                                                                                        |
+| Active language and translation strings              | `TranslationContext` (`src/contexts/TranslationContext.tsx`)       | Read by nearly every component tree; persisted to `localStorage` and a `locale` cookie.                                                                                                                                     |
+| Brand primary color                                  | `ThemeContext` (`src/contexts/ThemeContext.tsx`)                   | A single CSS custom property (`--primary`), applied on mount and on change; persisted to `localStorage`.                                                                                                                    |
+| Journal config working state                         | Redux `journalReducer` (`src/redux/reducers/journal.ts`)           | Holds a `JournalConfig` plus `journalId` set once and read across the journal-scoped flows.                                                                                                                                 |
+| Assign-author working state                          | Redux `assignAuthorReducer` (`src/redux/reducers/assignAuthor.ts`) | Multi-step author-selection UI needs an array of selected authors shared across steps.                                                                                                                                      |
 
 ## Article workflow
 

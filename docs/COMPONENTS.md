@@ -31,7 +31,9 @@ hand-written additions in the same folder (`AlertBox`, `CustomInput`, `GradientB
 **`src/components/shared/`** holds app-specific composites with no shadcn origin — upload,
 pagination, notification dropdowns — built on Tailwind, Radix, or Ant Design directly.
 
-**Ant Design coexists at comparable scale**: 44 files import from `"antd"`, 57 from
+**Ant Design coexists at comparable scale**: 45 files import from `"antd"` (`grep -rl 'from "antd"'
+src | wc -l`; a `.tsx`-only filter gives 44 — `grep -rl 'from "antd"' src --include="*.tsx" | wc -l`
+— and misses `src/utils/notificationManager.ts`, the one `.ts` import site), 57 from
 `@/components/ui`. Concretely, `forms/formField/FormInput.tsx` and `FormSelect.tsx` — the fields
 used across article submission — wrap antd's `Input`/`Select`, not `ui/input.tsx` or
 `ui/select.tsx`. The shadcn `Select`, `ui/badge.tsx`, and `ui/CustomInput.tsx` have **zero** call
@@ -631,8 +633,8 @@ Two caveats visible in the code:
 - [ ] Type the props explicitly (an interface or type alias, not inline `any`).
 - [ ] Use `cn()` (from `@/utils` or `@/lib/utils`) for class merging.
 - [ ] Export the component from the folder's `index.ts`.
-- [ ] Add translation keys for any user-facing text — see [STYLEGUIDE.md](STYLEGUIDE.md) once it
-      exists for the project's i18n conventions.
+- [ ] Add translation keys for any user-facing text — see [STYLEGUIDE.md](STYLEGUIDE.md) for the
+      project's i18n conventions.
 
 ---
 

@@ -57,15 +57,20 @@ Without it, `src/lib/api/client.ts` falls back to `http://localhost:8080/api`.
 | `npm run lint`         | Runs ESLint (`eslint`)            | Before committing                         |
 | `npm run format`       | Formats all files with Prettier   | Before committing                         |
 | `npm run format:check` | Checks formatting without writing | CI-style verification                     |
+| `prepare`              | Runs `husky` (installs git hooks) | Automatic, via `npm install`              |
 
-**Pre-commit hook is not active.** `.husky/pre-commit` contains `npm run format` and
-`npm run build`, but the file is committed with mode `100644` (not executable), verified with
-`git ls-files -s .husky/pre-commit`. Git skips non-executable hook files, so this hook currently
-runs for nobody. Consequence: formatting and type-checking are **not** enforced automatically —
-run `npm run lint` and `npm run build` manually before committing.
+**The pre-commit hook is active.** `package.json` has `"prepare": "husky"`, so `npm install` runs
+husky 9's install step, which points `core.hooksPath` at a generated `.husky/_/` directory and
+writes an executable shim there for every hook name. That shim (`.husky/_/pre-commit`) only checks
+that the tracked `.husky/pre-commit` file **exists**, then runs it with `sh -e` — the tracked
+file's own permission bits are never consulted, so its mode `100644` (verified with
+`git ls-files -s .husky/pre-commit`) does not disable it. Consequence: on any ordinary clone where
+`npm install` has completed, **every commit runs `npm run format` then a full `npm run build`** —
+formatting and the type-check ARE enforced automatically, and commits are correspondingly slow and
+will fail on any type error.
 
-❓ NEEDS CONFIRMATION: should the hook be made executable
-(`git update-index --chmod=+x .husky/pre-commit`), or is it intentionally disabled?
+❓ NEEDS CONFIRMATION: is running a full production build on every commit the intended tradeoff, or
+should the hook be scoped down (e.g. lint/format only, build left to CI)?
 
 ## Folder map
 
@@ -109,7 +114,7 @@ src/
 ├── redux/                 # Redux Toolkit store
 │   ├── reducers/
 │   └── selectors/
-├── types/                 # Shared TypeScript types, one folder per domain
+├── types/                 # Shared TypeScript types, one folder per domain (see exception below)
 │   ├── article-type/
 │   ├── auth-type/
 │   ├── author-type/
@@ -119,9 +124,20 @@ src/
 │   ├── journal-type/
 │   ├── news-type/
 │   ├── organization/
-│   └── user-type/
-└── utils/                 # Utility functions (cn, storage, TokenService, ...)
+│   ├── user-type/
+│   ├── notification-api.ts   # loose files, not a domain folder — see exception below
+│   ├── notification-type.ts
+│   └── notification-ui.ts
+├── utils/                 # Utility functions (cn, storage, TokenService, ...)
+└── proxy.ts               # Route guard (Next.js 16's renamed middleware; no middleware.ts
+                            # exists) — redirects unauthenticated visitors away from
+                            # /profile, /article-create, /my-applications, /notifications
 ```
+
+**Exception to "one folder per domain":** `notification-api.ts`, `notification-type.ts`, and
+`notification-ui.ts` live directly under `src/types/` as loose files, not inside a
+`notification-type/` domain folder, and are imported by direct path (e.g.
+`@/types/notification-ui`), not through a barrel.
 
 ## Where to change what
 
@@ -183,7 +199,9 @@ src/
 
 ## Adding a feature
 
-1. Add or extend types in `src/types/<domain>/`, export from that folder's `index.ts`.
+1. Add or extend types in `src/types/<domain>/`, export from that folder's `index.ts` (notification
+   types are the one exception — add to the relevant loose `src/types/notification-*.ts` file and
+   import it by direct path instead).
 2. Add the call to `src/lib/api/services/<domain>.service.ts` using `apiClient`.
 3. Export the service from `src/lib/api/services/index.ts`.
 4. Add a `useQuery`/`useMutation` hook in `src/lib/api/hooks/use<Domain>.ts`.
@@ -199,9 +217,10 @@ src/
   refresh/anonymous-token logic in `src/lib/api/client.ts` is bypassed.
 - **Do not hardcode user-facing strings** — use the translation context; missing keys in one
   locale cause silent gaps for that language.
-- **Do not add new `: any` type annotations or `as any` casts.** 60 `: any` annotations plus 21
-  `as any` casts already exist in `src/` — 81 explicit-any escapes in total (verified with
-  `grep -rn ": any" src | wc -l` → 60, and `grep -rn "as any" src | wc -l` → 21).
+- **Do not add new `: any` type annotations or `as any` casts.** `grep -rn ": any" src | wc -l` →
+  60 and `grep -rn "as any" src | wc -l` → 21 already exist in `src/` — 81 matching _lines_ (some
+  lines carry more than one occurrence: `grep -rno ": any" src | wc -l` → 63 actual occurrences,
+  plus 21 for `as any` since none of those lines repeat it, for 84 explicit-any escapes in total).
   `@typescript-eslint/no-explicit-any` is set to `"off"` in `eslint.config.mjs`, so the linter
   will **not** catch new ones of either form. `as any` is the more dangerous of the two, since it
   overrides an existing type instead of merely annotating an untyped value.
@@ -267,19 +286,18 @@ three of them as build args: `NEXT_PUBLIC_FILE_URL`, `NEXT_PUBLIC_API_URL`, and
 Consolidated from every `❓ NEEDS CONFIRMATION` marker across the eight-file documentation set;
 the in-place markers remain where they were found.
 
-- ❓ NEEDS CONFIRMATION: should `.husky/pre-commit` be made executable
-  (`git update-index --chmod=+x .husky/pre-commit`), or is it intentionally disabled?
-  (`CLAUDE.md`)
+- ❓ NEEDS CONFIRMATION: is running a full production build on every commit (what the active
+  pre-commit hook actually does — see "Commands" above) the intended tradeoff, or should the hook
+  be scoped down? (`CLAUDE.md`)
 - ❓ NEEDS CONFIRMATION: is the `.txt` extension on `.gitlab/main.yml.txt`,
   `.gitlab/.build.yml.txt`, and `.gitlab/.deploy.yml.txt` intentional (pipeline disabled) or an
   accident? (`CLAUDE.md`)
 - ❓ NEEDS CONFIRMATION: no license file is present; `package.json` marks the project
   `"private": true` — is that intentional, or is a license missing? (`README.md`)
-- ❓ NEEDS CONFIRMATION: `antd` and shadcn/ui (`@/components/ui`) coexist at comparable scale (44
-  vs. 57 import sites) with no sign either is being phased out — is there an agreed migration
-  direction between the two? (`docs/STYLEGUIDE.md`, `docs/COMPONENTS.md`)
-- ❓ NEEDS CONFIRMATION: which component library (`antd` or shadcn/ui) is preferred for new
-  components going forward? (`docs/COMPONENTS.md`)
+- ❓ NEEDS CONFIRMATION: `antd` and shadcn/ui (`@/components/ui`) coexist at comparable scale (45
+  vs. 57 files) with no sign either is being phased out — is there an agreed migration direction
+  between the two, and which library is preferred for new components going forward? (same
+  question, asked in both `docs/STYLEGUIDE.md` and `docs/COMPONENTS.md`)
 
 ## More documentation
 

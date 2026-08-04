@@ -2,8 +2,9 @@
 
 `slib-journal` is a Next.js App Router platform for submitting, reviewing, and publishing
 academic articles. It serves anonymous public readers browsing journals, articles, editions, and
-news, and authenticated authors/staff moving submissions through payment, technical, and review
-stages.
+news, and authenticated authors/staff moving submissions through a multi-stage submission pipeline
+(submission, technical review, review, payment, final — see
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the authoritative order).
 
 ## Features
 
@@ -66,8 +67,7 @@ NEXT_PUBLIC_NOTIFICATION_FCM_SEGMENT=
 - `NEXT_PUBLIC_REDIRECT_URL` — redirect target used by the journal flow.
 - `NEXT_PUBLIC_NOTIFICATION_FCM_SEGMENT` — Firebase Cloud Messaging segment identifier.
 
-The Notifications feature additionally reads a Firebase web config, gated by
-`isFirebaseConfigured()` in `src/lib/firebase/config.ts`:
+The Notifications feature additionally reads a Firebase web config in `src/lib/firebase/config.ts`:
 
 ```
 NEXT_PUBLIC_FIREBASE_API_KEY=
@@ -79,6 +79,16 @@ NEXT_PUBLIC_FIREBASE_APP_ID=
 NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID=
 NEXT_PUBLIC_FIREBASE_VAPID_KEY=
 ```
+
+`isFirebaseConfigured()` (`src/lib/firebase/config.ts`) gates on six of these eight —
+`apiKey`, `authDomain`, `projectId`, `messagingSenderId`, `appId`, and the VAPID key.
+`storageBucket` and `measurementId` are read into the config but do not gate anything.
+
+**The background service worker does not read these variables.** `public/firebase-messaging-sw.js`
+runs outside the Next.js bundle, so it cannot see `NEXT_PUBLIC_*` env vars — it hardcodes the same
+Firebase config as literals instead (see the file's own line-1 comment). Pointing the app at a
+different Firebase project via these env vars alone leaves background push notifications silently
+broken until `public/firebase-messaging-sw.js` is edited to match.
 
 `NODE_ENV` is also read (`src/app/api/auth/cookies.ts`, `src/lib/api/queryClient.ts`, and others)
 but is set automatically by the npm scripts and by Docker — do not set it in `.env.local`.
@@ -113,11 +123,13 @@ npm start
 src/
 ├── app/          # Next.js App Router: (public), (profile), api, auth
 ├── components/    # Route-scoped, feature, and shared UI components
+├── contexts/      # React Context providers (Auth, Translation, Theme)
 ├── lib/           # apiClient, services, hooks, Firebase, Zod validations
 ├── locales/       # uz/ru/en translation JSON
 ├── providers/     # App-wide provider composition
 ├── redux/         # Redux Toolkit store
-└── types/         # Shared TypeScript types, one folder per domain
+├── types/         # Shared TypeScript types, one folder per domain
+└── utils/         # Utility functions (cn, storage, TokenService, ...)
 ```
 
 See [CLAUDE.md](CLAUDE.md) for the full annotated folder map.
@@ -153,9 +165,12 @@ pipeline configuration.
 
 ## Contributing
 
-Use [Conventional Commits](https://www.conventionalcommits.org/) for commit messages. Run
-`npm run format` and `npm run build` yourself before committing: a Husky pre-commit hook exists at
-`.husky/pre-commit` but is tracked with mode `100644` (not executable), so Git does not run it.
+Use [Conventional Commits](https://www.conventionalcommits.org/) for commit messages. A Husky
+pre-commit hook (installed via `npm install`'s `"prepare": "husky"` script) already runs
+`npm run format` then `npm run build` on every commit — see [CLAUDE.md](CLAUDE.md#commands) for
+how husky wires this up and why the tracked file's own permission bits don't matter. That means
+commits are slow and will fail on any type error; there is nothing extra to run yourself unless
+you want a faster preview (`npm run lint` / `npm run format:check`) before committing.
 
 ## Documentation
 

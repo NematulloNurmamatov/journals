@@ -2,7 +2,7 @@
 
 Tunda bajarilgan ish: dokumentatsiya bazasi (8 fayl) + platforma auditi va tuzatishlar.
 
-**Branch:** `claude/loyiha-dokumentatsiya-brainstorm-438cc0` · **PR:** https://github.com/ilmiyuz/journals/pull/1 · **27 commit**
+**Branch:** `claude/loyiha-dokumentatsiya-brainstorm-438cc0` · **PR:** https://github.com/ilmiyuz/journals/pull/1 · **30 commit**
 
 Har bir fayl yozilgandan keyin mustaqil agent tomonidan tekshirildi, topilgan kamchiliklar tuzatildi
 va qayta tekshirildi. Kod o'zgarishlari `npm run lint` va `npm run build` bilan tasdiqlangan.

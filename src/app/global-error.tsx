@@ -71,6 +71,12 @@ export default function GlobalError({
             >
               Qayta urinish
             </button>
+            {/*
+              Deliberately a plain <a>, not next/link. global-error replaces the root layout
+              after the app shell itself has crashed, so the router may be unusable — a full
+              document reload is the reliable way out. Client-side navigation is not.
+            */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a
               href="/"
               style={{

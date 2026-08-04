@@ -46,6 +46,13 @@ export default function GlobalError({
         >
           {t("error.retry")}
         </button>
+        {/*
+          Deliberately a plain <a>, not next/link. Next only resets an error boundary when
+          the pathname changes (node_modules/next/dist/client/components/error-boundary.js);
+          if the error happened on "/", a client-side Link to "/" is a no-op click and the
+          user stays stuck on the error screen. A full document reload always recovers.
+        */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a
           href="/"
           className="rounded-lg border border-zinc-300 bg-white px-5 py-2.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"

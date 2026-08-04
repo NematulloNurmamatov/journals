@@ -49,7 +49,7 @@ export function ResearchMetrics({ userData }: ResearchMetricsProps) {
       });
       message.success(t("profile.personalInfo.updateSuccess"));
       setEditingMetric(null);
-    } catch (error) {
+    } catch {
       message.error(t("profile.personalInfo.updateError"));
     }
   };

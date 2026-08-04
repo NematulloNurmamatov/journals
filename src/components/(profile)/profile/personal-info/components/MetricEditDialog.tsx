@@ -53,13 +53,13 @@ export const MetricEditDialog = ({
               <h4 className="text-lg font-bold text-[#92400E]">{t("common.note")}</h4>
               <div className="space-y-2 text-[15px] leading-relaxed font-medium text-[#92400E]">
                 <p>
-                  Iltimos, {metric.label} profil sahifangizdagi H-index qiymatini to'g'ri kiriting.
-                  Ushbu ma'lumot sizning ilmiy faoliyatingiz reytingini shakllantirishda
-                  ishlatiladi.
+                  Iltimos, {metric.label} profil sahifangizdagi H-index qiymatini to&apos;g&apos;ri
+                  kiriting. Ushbu ma&apos;lumot sizning ilmiy faoliyatingiz reytingini
+                  shakllantirishda ishlatiladi.
                 </p>
                 <p>
                   Kiritilgan H-index {metric.label} dagi rasmiy profil bilan solishtirilganda mos
-                  bo'lishi kerak.
+                  bo&apos;lishi kerak.
                 </p>
               </div>
             </div>

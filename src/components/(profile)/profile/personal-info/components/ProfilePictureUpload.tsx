@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState } from "react";
 import { User, Camera, Loader2 } from "lucide-react";
 import { buildFileUrl } from "@/utils";
 import { GradientButton } from "@/components/ui";
@@ -21,11 +21,14 @@ export function ProfilePictureUpload({
 }: ProfilePictureUploadProps) {
   const { t } = useTranslation();
   const [imgError, setImgError] = useState(false);
-  const lastPhotoUrl = useRef(photoUrl);
+  // Reset the broken-image flag when a new photoUrl arrives. React's documented way to
+  // adjust state during render is to keep the previous prop in state, not in a ref —
+  // a ref written during render breaks under concurrent rendering.
+  const [lastPhotoUrl, setLastPhotoUrl] = useState(photoUrl);
 
-  if (lastPhotoUrl.current !== photoUrl) {
+  if (lastPhotoUrl !== photoUrl) {
+    setLastPhotoUrl(photoUrl);
     setImgError(false);
-    lastPhotoUrl.current = photoUrl;
   }
 
   const avatarUrl = !imgError ? buildFileUrl(photoUrl) : null;

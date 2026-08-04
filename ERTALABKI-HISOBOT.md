@@ -70,6 +70,25 @@ Avval `<a>` edi, men `<Link>` ga o'zgartirdim — bu **regressiya** bo'lib chiqd
 chegarasini faqat pathname o'zgarganda tiklaydi, shuning uchun xato `/` da yuz bergan bo'lsa,
 `<Link href="/">` bosilganda hech narsa bo'lmaydi. Qaytarildi, sababi kodda izohlab qo'yildi.
 
+### 🟠 Bosh sahifa HTML'i 494 KB edi — 67% kamaydi
+
+`herobanner.svg` ichida 333 KB base64 PNG bor edi. `HeroBanner` bu SVG'ni diskdan o'qib
+`dangerouslySetInnerHTML` bilan HTML ichiga qo'yadi, ya'ni o'sha 333 KB har bir bosh sahifa
+yuklanishida qayta yuborilgan — keshlanmagan holda, ustiga RSC oqimida yana bir marta.
+
+SVG'ni tashqi faylga chiqarib bo'lmaydi: u ikkita shaklni `var(--primary)` bilan bo'yaydi, ya'ni
+mavzu rangiga ergashadi — buni `<img>` yoki `background-image` qila olmaydi. Shuning uchun faqat
+raster naqsh ajratildi: `public/herobanner-pattern.png`. Endi brauzer uni alohida keshlaydi.
+
+|                  | Avval        | Keyin               |
+| ---------------- | ------------ | ------------------- |
+| Bosh sahifa HTML | 494 201 bayt | 161 066 bayt (−67%) |
+| RSC payload      | 471 949 bayt | 138 814 bayt (−71%) |
+| `herobanner.svg` | 458 115 bayt | 124 980 bayt        |
+
+Vizual tekshirildi: SVG dev server orqali o'zgarishdan oldin va keyin render qilindi, ikkala
+skrinshot bir xil; ajratilgan PNG 200 bilan yuklanadi.
+
 ### 🟢 Kichikroq tuzatishlar
 
 - `organizationService` 14 ta servisdan yagonasi bo'lib barrel'da yo'q edi — qo'shildi.
@@ -100,15 +119,15 @@ qilmaydi, hook esa faqat `format` + `build`. Shuning uchun 11 ta xato to'plangan
 `.husky/pre-commit` ga `npm run lint` qo'shish. Buni o'zim qilmadim — bu jamoaning ish oqimini
 o'zgartiradi.
 
-**Bosh sahifada 458 KB inline SVG.** `HeroBanner` `src/assets/image/herobanner.svg` ni diskdan
-o'qib HTML ichiga singdiradi. Bosh sahifa HTML'i 494 KB, shundan ~458 KB shu SVG. U alohida
-keshlanmaydi va har bir yuklashda qayta yuboriladi. Hozir ishlaydi (sahifa static), lekin bu
-sezilarli tezlik muammosi va agar sahifa dynamic bo'lib qolsa, Docker'da butunlay ishlamay qoladi
-(`src/` runner bosqichiga nusxalanmaydi).
-
-**`lang="uz"` qattiq kodlangan.** `src/app/layout.tsx:53` doim `uz` deydi, garchi ilova uz/ru/en
-qo'llab-quvvatlasa ham. Screen reader'lar va SEO uchun muhim. Tuzatish uchun til Server
-Component'da kerak, hozir esa u client context'da — bir qatorlik ish emas.
+**`lang="uz"` — men buni haddan tashqari kuchli aytgan edim.** Hisobotning birinchi nusxasida bu
+"screen reader'lar va SEO uchun muhim" deb yozilgan edi. Tekshirib ko'rdim: `TranslationContext`
+da hydration'dan keyin `document.documentElement.lang` ni yangilaydigan `useEffect` allaqachon bor,
+va u ishlaydi (brauzerda `locale=ru` bilan tekshirdim — `lang` `ru` ga o'zgardi). Ya'ni haqiqiy
+muammo ancha torroq: faqat **server render qilgan HTML** doim `uz` deydi. Bu JS ishlatmaydigan SEO
+crawler'lar uchun va hydration'gacha bo'lgan qisqa oraliq uchun ahamiyatli. To'liq tuzatish uchun
+`layout.tsx` da `cookies()` o'qish kerak, bu esa butun ilovani dynamic qilib, hozirgi static
+sahifalarni yo'qotadi — yoki `/uz/`, `/ru/` ko'rinishidagi route'larga o'tish kerak. Ikkalasi ham
+sizning qaroringiz, shuning uchun tegmadim.
 
 **Ikkita `cn()`.** `src/utils/cn.ts` va `src/lib/utils.ts` bir xil. 55 fayl birinchisidan, 17 fayl
 ikkinchisidan import qiladi. `components.json` shadcn'ni ikkinchisiga yo'naltirgan, ya'ni yangi

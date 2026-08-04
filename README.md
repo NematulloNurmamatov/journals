@@ -51,7 +51,8 @@ npm install
 ## Environment setup
 
 Create a `.env.local` file at the repository root (git-ignored — see `.gitignore`'s `.env*`
-entry). **No `.env.example` file exists in this repository**; obtain real values from the team.
+entry). Copy `.env.example` for the full list of names and where each is read; fill in real
+values from the team — the template holds names and comments only, never values.
 
 ```
 NEXT_PUBLIC_API_URL=
@@ -146,13 +147,26 @@ docker build \
   --build-arg NEXT_PUBLIC_FILE_URL \
   --build-arg NEXT_PUBLIC_API_URL \
   --build-arg NEXT_PUBLIC_REDIRECT_URL \
+  --build-arg NEXT_PUBLIC_BILLING_URL \
+  --build-arg NEXT_PUBLIC_NOTIFICATION_FCM_SEGMENT \
+  --build-arg NEXT_PUBLIC_FIREBASE_API_KEY \
+  --build-arg NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN \
+  --build-arg NEXT_PUBLIC_FIREBASE_PROJECT_ID \
+  --build-arg NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET \
+  --build-arg NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID \
+  --build-arg NEXT_PUBLIC_FIREBASE_APP_ID \
+  --build-arg NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID \
+  --build-arg NEXT_PUBLIC_FIREBASE_VAPID_KEY \
   -t slib-journal .
 ```
 
-Only these three variables are forwarded as build args; the rest are not baked into the image.
+All 13 `NEXT_PUBLIC_*` variables the app reads are forwarded as build args (`Dockerfile`); omitting
+any of them leaves it permanently undefined in the resulting image, with no runtime error.
 The container listens on `PORT=3000` / `HOSTNAME=0.0.0.0`.
 
-`docker-compose.yml` builds the same image, passing the same three build args from the host:
+`docker-compose.yml` builds the same image, passing the same 13 build args from the host (each via
+`${VAR}` substitution, read from a `.env` file in the compose project directory — see
+`.env.example`'s note on `.env` vs `.env.local`):
 
 ```bash
 docker compose up -d

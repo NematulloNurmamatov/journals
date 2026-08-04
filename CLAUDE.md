@@ -240,8 +240,6 @@ src/
   replayed on subsequent requests (`src/lib/api/client.ts`).
 - 401 refresh is single-flight, guarded by `isRefreshing` and a `failedQueue` array
   (`src/lib/api/client.ts`); a failed refresh clears tokens and hard-redirects to `/`.
-- `src/lib/api/services/organization.service.ts` is **not** exported from
-  `src/lib/api/services/index.ts` — import it by direct path.
 - `next.config.ts` allows images only from four hostnames (`api-journal.sciencelib.uz`,
   `journal.sciencelib.uz`, `dev-s3.ilmiy1.uz`, `storage.slib.uz`); a new image host must be added
   there.
@@ -272,14 +270,9 @@ src/
 | `NEXT_PUBLIC_REDIRECT_URL`                 | Redirect target URL used by the journal flow              | `src/constants/envUrl.ts` (exported as `REDIRECT_URL_JOURNAL`; no consumers found elsewhere in `src/`)     |
 | `NODE_ENV`                                 | Standard Node environment flag (dev/production checks)    | `src/app/api/auth/cookies.ts`, `src/providers/QueryProvider.tsx`, `src/lib/api/queryClient.ts`, and others |
 
-The eight `NEXT_PUBLIC_FIREBASE_*`/VAPID variables are read via `process.env[key]` with a
-string-literal key name inside `readEnv()` (`src/lib/firebase/config.ts`), not
-`process.env.NAME` — a plain `process\.env\.[A-Z_]*` grep will not find them; use
-`grep -rhoE "NEXT_PUBLIC_[A-Z_]+" src | sort -u` instead.
-
-Names only — no values are recorded here or should ever be committed. `Dockerfile` forwards only
-three of them as build args: `NEXT_PUBLIC_FILE_URL`, `NEXT_PUBLIC_API_URL`, and
-`NEXT_PUBLIC_REDIRECT_URL` (`Dockerfile`).
+Names only — no values are recorded here or should ever be committed. `Dockerfile` forwards all 13
+`NEXT_PUBLIC_*` variables as build args, and `docker-compose.yml` passes the same 13 through from
+the host (`Dockerfile`, `docker-compose.yml`).
 
 ## Open questions
 

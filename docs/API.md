@@ -225,10 +225,8 @@ requests while the request interceptor (token attach) still runs.
 
 ### organization (`organization.service.ts`)
 
-⚠️ **`organizationService` is not exported from `src/lib/api/services/index.ts`.** All 13 other
-services are re-exported from that barrel; `organization.service.ts` is missing from it. Code that
-needs this service must import it directly:
-`import { organizationService } from "@/lib/api/services/organization.service"`.
+`organizationService` is exported from `src/lib/api/services/index.ts` along with the other 13
+services — import it the normal way: `import { organizationService } from "@/lib/api/services"`.
 
 | Method | Path                 | Service function      | Source                       |
 | ------ | -------------------- | --------------------- | ---------------------------- |
@@ -278,8 +276,7 @@ Following the pattern used throughout `src/lib/api/services/` and `src/lib/api/h
    there) and export it from `src/types/index.ts`.
 2. Add the function to the relevant service object in `src/lib/api/services/<domain>.service.ts`,
    calling `apiClient.<method>(url, ...)` and returning `response.data`.
-3. Export the service from `src/lib/api/services/index.ts` (unless it's `organization.service.ts`
-   — see the warning above).
+3. Export the service from `src/lib/api/services/index.ts`.
 4. Wrap the service call in a hook in `src/lib/api/hooks/use<Domain>.ts`, using `useQuery` for
    reads or `useMutation` for writes.
 5. Export the hook from `src/lib/api/hooks/index.ts`.

@@ -21,28 +21,30 @@ Every task's requirements implicitly include this section.
 5. **Real examples only.** Every code block is copied or minimally trimmed from this repository. No `Hello World`, no invented APIs.
 6. **No duplication.** Follow the ownership map in the spec. If a fact is owned by another file, link to that file instead of restating it.
 7. **Freshness footer.** Every created file ends with:
+
    ```
    ---
 
    *Last updated: 2026-08-03*
    *Update this file when: <specific trigger for this file>*
    ```
+
 8. **Versions come only from `package.json`.** Never state a version from memory.
 9. **Formatting:** Prettier-clean. Tables, checklists, and Mermaid over long prose.
 10. **Do not modify source.** This plan creates Markdown only. If a source bug is found, document it under "known rough edges" — do not fix it here.
 
 ## File Structure
 
-| File | Responsibility |
-|---|---|
-| `CLAUDE.md` | Per-session agent briefing: stack, commands, folder map, conventions, feature workflow, prohibitions, pitfalls |
-| `AGENTS.md` | Agent working protocol: roles, task cycle, file permissions, commit rules, stop conditions |
-| `README.md` | Human entry point: what it is, requirements, install, env setup, run, deploy, doc links |
-| `LESSON.md` | Eight-lesson onboarding course with real code paths from this repo |
-| `docs/ARCHITECTURE.md` | Layers, provider hierarchy, data flow, auth flow, article workflow — with Mermaid |
-| `docs/API.md` | Base URL, auth scheme, endpoint inventory by service, Next route handlers, how to add an endpoint |
-| `docs/COMPONENTS.md` | Catalog of reusable components in `src/components/ui/` and `src/components/shared/` |
-| `docs/STYLEGUIDE.md` | Naming, TypeScript rules, Prettier/ESLint config, Tailwind v4 + antd boundary, design tokens |
+| File                   | Responsibility                                                                                                 |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `CLAUDE.md`            | Per-session agent briefing: stack, commands, folder map, conventions, feature workflow, prohibitions, pitfalls |
+| `AGENTS.md`            | Agent working protocol: roles, task cycle, file permissions, commit rules, stop conditions                     |
+| `README.md`            | Human entry point: what it is, requirements, install, env setup, run, deploy, doc links                        |
+| `LESSON.md`            | Eight-lesson onboarding course with real code paths from this repo                                             |
+| `docs/ARCHITECTURE.md` | Layers, provider hierarchy, data flow, auth flow, article workflow — with Mermaid                              |
+| `docs/API.md`          | Base URL, auth scheme, endpoint inventory by service, Next route handlers, how to add an endpoint              |
+| `docs/COMPONENTS.md`   | Catalog of reusable components in `src/components/ui/` and `src/components/shared/`                            |
+| `docs/STYLEGUIDE.md`   | Naming, TypeScript rules, Prettier/ESLint config, Tailwind v4 + antd boundary, design tokens                   |
 
 **Task order matters.** `CLAUDE.md` (Task 1) establishes the facts other files link to. `docs/API.md` (Task 3) and `docs/COMPONENTS.md` (Task 4) must exist before `LESSON.md` (Task 8) cites them.
 
@@ -51,35 +53,43 @@ Every task's requirements implicitly include this section.
 ### Task 1: `CLAUDE.md` — agent session briefing
 
 **Files:**
+
 - Create: `CLAUDE.md`
 - Read first: `package.json`, `tsconfig.json`, `next.config.ts`, `components.json`, `.prettierrc`, `eslint.config.mjs`, `.husky/pre-commit`, `.gitignore`, `src/lib/api/client.ts`, `src/providers/index.tsx`, `src/constants/envUrl.ts`
 
 **Interfaces:**
+
 - Consumes: nothing (first task).
 - Produces: the canonical stack table, command table, and folder map. Tasks 2–8 link here with `See [CLAUDE.md](CLAUDE.md)` instead of repeating them.
 
 - [ ] **Step 1: Read the configuration files**
 
 Run:
+
 ```bash
 cat package.json tsconfig.json next.config.ts components.json .prettierrc eslint.config.mjs .husky/pre-commit
 ```
+
 Record: exact dependency versions, the `paths` alias, `output: "standalone"`, the four allowed image hostnames, shadcn style/baseColor, Prettier settings, the two disabled ESLint rules, and the pre-commit command chain.
 
 - [ ] **Step 2: Confirm the folder map**
 
 Run:
+
 ```bash
 find src -maxdepth 2 -type d | sort
 ```
+
 Expected: `src/app`, `src/assets`, `src/components`, `src/constants`, `src/contexts`, `src/lib`, `src/locales`, `src/providers`, `src/redux`, `src/types`, `src/utils` plus their immediate children.
 
 - [ ] **Step 3: Confirm the environment variable names**
 
 Run:
+
 ```bash
 grep -rho "process\.env\.[A-Z_0-9]*" src | sort -u
 ```
+
 Expected exactly six: `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_BILLING_URL`, `NEXT_PUBLIC_FILE_URL`, `NEXT_PUBLIC_NOTIFICATION_FCM_SEGMENT`, `NEXT_PUBLIC_REDIRECT_URL`, `NODE_ENV`. If the output differs, document what the command actually returns.
 
 - [ ] **Step 4: Write `CLAUDE.md`**
@@ -149,22 +159,26 @@ The file must contain these sections in this order. Target 250–350 lines.
 12. **`## Environment variables`** — table `Name | Purpose | Where read`. **Names only, never values.** Note that the Dockerfile forwards only three of them as build args.
 13. **`## Open questions`** — collected `❓ NEEDS CONFIRMATION:` items.
 14. **`## More documentation`** — links to `README.md`, `AGENTS.md`, `LESSON.md`, `docs/ARCHITECTURE.md`, `docs/API.md`, `docs/COMPONENTS.md`, `docs/STYLEGUIDE.md`.
-15. Freshness footer per Global Constraint 7. Trigger: *"the stack, folder layout, or feature workflow changes."*
+15. Freshness footer per Global Constraint 7. Trigger: _"the stack, folder layout, or feature workflow changes."_
 
 - [ ] **Step 5: Verify every path mentioned in the file exists**
 
 Run:
+
 ```bash
 grep -oE '`(src|docs|public|\.husky|\.gitlab)/[A-Za-z0-9_./()\[\]-]+`' CLAUDE.md | tr -d '`' | sort -u | while read -r p; do [ -e "$p" ] || echo "MISSING: $p"; done
 ```
+
 Expected: no `MISSING:` lines. Fix any that appear.
 
 - [ ] **Step 6: Verify no secrets leaked**
 
 Run:
+
 ```bash
 grep -nE '(NEXT_PUBLIC_[A-Z_]+=|Bearer [A-Za-z0-9]|api[_-]?key|password|secret)' CLAUDE.md
 ```
+
 Expected: no line assigns a value to an environment variable and no credential appears. Prose mentions of the word "token" in describing the auth flow are fine.
 
 - [ ] **Step 7: Format and check length**
@@ -172,6 +186,7 @@ Expected: no line assigns a value to an environment variable and no credential a
 ```bash
 npx prettier --write CLAUDE.md && wc -l CLAUDE.md
 ```
+
 Expected: 250–350 lines. If over 400, cut prose — not facts.
 
 - [ ] **Step 8: Commit**
@@ -185,10 +200,12 @@ git add CLAUDE.md && git commit -m "docs: add CLAUDE.md agent session briefing"
 ### Task 2: `docs/ARCHITECTURE.md` — layers and flows
 
 **Files:**
+
 - Create: `docs/ARCHITECTURE.md`
 - Read first: `src/providers/index.tsx`, `src/providers/QueryProvider.tsx`, `src/app/layout.tsx`, `src/contexts/AuthContext.tsx`, `src/contexts/TranslationContext.tsx`, `src/contexts/ThemeContext.tsx`, `src/lib/api/client.ts`, `src/lib/api/queryClient.ts`, `src/redux/index.ts`, `src/app/api/auth/*/route.ts`
 
 **Interfaces:**
+
 - Consumes: the folder map from `CLAUDE.md` (link, do not repeat).
 - Produces: the four Mermaid diagrams. `LESSON.md` (Task 8) links to them rather than redrawing.
 
@@ -197,6 +214,7 @@ git add CLAUDE.md && git commit -m "docs: add CLAUDE.md agent session briefing"
 ```bash
 cat src/providers/index.tsx src/providers/QueryProvider.tsx src/redux/index.ts src/contexts/AuthContext.tsx
 ```
+
 Record the exact provider nesting order and what each context exposes.
 
 - [ ] **Step 2: Read the Next.js auth route handlers**
@@ -204,6 +222,7 @@ Record the exact provider nesting order and what each context exposes.
 ```bash
 cat src/app/api/auth/login/route.ts src/app/api/auth/refresh/route.ts src/app/api/auth/logout/route.ts src/app/api/auth/session/route.ts
 ```
+
 Record which cookie names are set, their flags, and what each handler returns. **Do not record any value.**
 
 - [ ] **Step 3: Write `docs/ARCHITECTURE.md`**
@@ -233,17 +252,18 @@ Sections, target 200–300 lines:
 8. **`## Article workflow`** — Mermaid `graph LR` of `payment-stage → technical-stage → review-stage → final-stage`, plus `plagiarism-check`, each node citing its directory under `src/components/`. If the code does not make the ordering explicit, mark it `❓ NEEDS CONFIRMATION`.
 9. **`## Internationalisation`** — how `TranslationContext` loads `src/locales/*.json`, that all three files carry 586 lines and must stay in sync, and that `src/app/layout.tsx` hardcodes `lang="uz"`.
 10. **`## Notifications`** — Firebase FCM via `src/lib/api/hooks/firebase/` and `src/components/system/FirebaseNotificationRoot.tsx`, with the service-worker registration hook named.
-11. Freshness footer. Trigger: *"a provider is added or reordered, a route group is added, or the auth flow changes."*
+11. Freshness footer. Trigger: _"a provider is added or reordered, a route group is added, or the auth flow changes."_
 
 - [ ] **Step 4: Verify the Mermaid diagrams parse**
 
-Read the file back and check every ```` ```mermaid ```` block: node ids are unique, every arrow references a declared node, and no label contains an unescaped `(` `)` `[` `]` or `"`. Fix any that do — Mermaid fails silently on these.
+Read the file back and check every ` ```mermaid ` block: node ids are unique, every arrow references a declared node, and no label contains an unescaped `(` `)` `[` `]` or `"`. Fix any that do — Mermaid fails silently on these.
 
 - [ ] **Step 5: Verify paths and secrets**
 
 ```bash
 grep -oE '`src/[A-Za-z0-9_./()\[\]-]+`' docs/ARCHITECTURE.md | tr -d '`' | sort -u | while read -r p; do [ -e "$p" ] || echo "MISSING: $p"; done
 ```
+
 Expected: no output. Then confirm by reading that no cookie value, token, or secret appears — cookie **names** are fine.
 
 - [ ] **Step 6: Format and commit**
@@ -257,10 +277,12 @@ npx prettier --write docs/ARCHITECTURE.md && git add docs/ARCHITECTURE.md && git
 ### Task 3: `docs/API.md` — backend integration reference
 
 **Files:**
+
 - Create: `docs/API.md`
 - Read first: all 14 files in `src/lib/api/services/`, `src/lib/api/client.ts`, `src/lib/api/services/index.ts`, `src/app/api/auth/*/route.ts`, `src/constants/envUrl.ts`
 
 **Interfaces:**
+
 - Consumes: the auth-flow description in `docs/ARCHITECTURE.md` (link, do not repeat the sequence diagram).
 - Produces: the endpoint inventory. `CLAUDE.md` and `LESSON.md` point here for endpoint questions.
 
@@ -269,6 +291,7 @@ npx prettier --write docs/ARCHITECTURE.md && git add docs/ARCHITECTURE.md && git
 ```bash
 grep -rnoE '"(/[A-Za-z0-9_\-/{}$:.]+)"' src/lib/api/services | sort -u
 ```
+
 This yields path + file + line. Keep the line numbers — they become the citations.
 
 - [ ] **Step 2: Determine the HTTP method for each endpoint**
@@ -276,6 +299,7 @@ This yields path + file + line. Keep the line numbers — they become the citati
 ```bash
 grep -rnE 'apiClient\.(get|post|put|patch|delete)' src/lib/api/services
 ```
+
 Pair each method with the path from Step 1. Where a path is built dynamically (template literal), document the template form, e.g. `/articles/{id}`.
 
 - [ ] **Step 3: Write `docs/API.md`**
@@ -289,13 +313,14 @@ Sections, target 200–300 lines:
 5. **`## File uploads`** — the presigned-URL flow via `/upload/presigned/put-url` from `fileupload.service.ts`, and how `src/utils/buildFileUrl.ts` composes display URLs from `NEXT_PUBLIC_FILE_URL`.
 6. **`## Error handling`** — what the response interceptor does, what reaches the caller, and the fact that non-401 errors are rejected unchanged. If no central error-code mapping exists in the code, say so plainly rather than inventing a table of codes.
 7. **`## Adding an endpoint`** — numbered steps: add the typed request/response in `src/types/<domain>/`; add the function to the service object; export the service from the barrel; wrap it in a hook; export the hook from the hooks barrel; add the query key. Include one real before/after snippet from an existing service.
-8. Freshness footer. Trigger: *"a service function is added, removed, or its path changes."*
+8. Freshness footer. Trigger: _"a service function is added, removed, or its path changes."_
 
 - [ ] **Step 4: Verify the endpoint count matches the source**
 
 ```bash
 grep -rcoE 'apiClient\.(get|post|put|patch|delete)' src/lib/api/services | sort
 ```
+
 Compare the per-file counts to the number of table rows written for that service. They must match. Every discrepancy is either a missing row or an over-count — resolve it by reading the file.
 
 - [ ] **Step 5: Verify no secrets and correct formatting**
@@ -303,6 +328,7 @@ Compare the per-file counts to the number of table rows written for that service
 ```bash
 grep -nE '(Bearer [A-Za-z0-9]{6,}|api[_-]?key\s*[:=]\s*["\x27][^"\x27]+|https://[a-z0-9.-]+\.uz/[^ )`]*token)' docs/API.md
 ```
+
 Expected: no output.
 
 - [ ] **Step 6: Format and commit**
@@ -316,10 +342,12 @@ npx prettier --write docs/API.md && git add docs/API.md && git commit -m "docs: 
 ### Task 4: `docs/COMPONENTS.md` — reusable component catalog
 
 **Files:**
+
 - Create: `docs/COMPONENTS.md`
 - Read first: every file in `src/components/ui/` (18) and `src/components/shared/` (24), plus `src/components/ui/index.ts` and `src/components/shared/index.ts`
 
 **Interfaces:**
+
 - Consumes: the styling rules from `docs/STYLEGUIDE.md` are **not** yet written — do not link forward to specifics; link only to the file.
 - Produces: component names and prop tables. `LESSON.md` (Task 8) cites these when teaching component authoring.
 
@@ -328,6 +356,7 @@ npx prettier --write docs/API.md && git add docs/API.md && git commit -m "docs: 
 ```bash
 ls src/components/ui src/components/shared
 ```
+
 Expected: 18 files under `ui/` (including `index.ts`) and 24 under `shared/` (including `index.ts` and `Pagination.css`). Exclude `index.ts` and `.css` from the catalog itself.
 
 - [ ] **Step 2: Extract each component's props**
@@ -344,7 +373,7 @@ Sections, target 250–350 lines:
 4. **`## Shared components`** — same structure for `src/components/shared/`. Prioritise depth on the ones with real logic: `FileUpload`, `FilePreviewModal`, `Pagination`, `ErrorBoundary`, `EmptyState`, `StatusBadge`, `LanguageSwitcher`, `NotificationDropdown`, `ThemeColorPicker`, `DatePicker`. The remainder get name, location, purpose, and props.
 5. **`## Import conventions`** — import from the barrel (`import { EmptyState } from "@/components/shared"`), showing a real import line from the codebase.
 6. **`## Adding a component`** — checklist: decide `ui/` vs `shared/`; match the existing file naming in that folder; type the props explicitly; use `cn()` for class merging; export from the folder's `index.ts`; add translation keys for any text.
-7. Freshness footer. Trigger: *"a component is added to or removed from `src/components/ui/` or `src/components/shared/`."*
+7. Freshness footer. Trigger: _"a component is added to or removed from `src/components/ui/` or `src/components/shared/`."_
 
 - [ ] **Step 4: Verify every catalogued component exists and every existing one is catalogued**
 
@@ -353,6 +382,7 @@ ls src/components/ui src/components/shared | grep -vE '^(index\.ts|.*\.css)$|:$|
 grep -oE '^### [A-Za-z]+' docs/COMPONENTS.md | sed 's/^### //' | sort -u > /tmp/slib-documented.txt
 diff /tmp/slib-actual.txt /tmp/slib-documented.txt
 ```
+
 Expected: no differences. Any line only in `actual` is a missing entry; any line only in `documented` is a component that does not exist — remove it.
 
 - [ ] **Step 5: Format and commit**
@@ -366,10 +396,12 @@ npx prettier --write docs/COMPONENTS.md && git add docs/COMPONENTS.md && git com
 ### Task 5: `docs/STYLEGUIDE.md` — code and visual style rules
 
 **Files:**
+
 - Create: `docs/STYLEGUIDE.md`
 - Read first: `.prettierrc`, `.prettierignore`, `eslint.config.mjs`, `tsconfig.json`, `components.json`, `src/app/globals.css`, `postcss.config.mjs`, `src/utils/cn.ts`, `src/app/layout.tsx`
 
 **Interfaces:**
+
 - Consumes: component naming facts from `docs/COMPONENTS.md`.
 - Produces: the style rules that `CLAUDE.md` summarises in ~10 lines. If Task 1's summary contradicts what is found here, fix `CLAUDE.md` in this task's commit.
 
@@ -378,6 +410,7 @@ npx prettier --write docs/COMPONENTS.md && git add docs/COMPONENTS.md && git com
 ```bash
 cat src/app/globals.css
 ```
+
 Record every CSS custom property: colour tokens, radius, and the font variables wired up in `src/app/layout.tsx` (`--font-geist-sans`, `--font-geist-mono`, `--font-ibm-plex-sans`, `--font-ibm-plex-sans-condensed`, `--font-ibm-plex-mono`). Record the dark-mode mechanism actually used.
 
 - [ ] **Step 2: Survey real file-naming practice**
@@ -386,6 +419,7 @@ Record every CSS custom property: colour tokens, radius, and the font variables 
 find src/components -name "*.tsx" | sed 's#.*/##' | grep -cE '^[A-Z]'
 find src/components -name "*.tsx" | sed 's#.*/##' | grep -cE '^[a-z]'
 ```
+
 Report both counts honestly — the codebase mixes PascalCase (`Header.tsx`) and kebab/lowercase (`button.tsx`, shadcn convention). Document the actual split and the rule that follows from it, rather than inventing a single rule the code does not follow.
 
 - [ ] **Step 3: Write `docs/STYLEGUIDE.md`**
@@ -401,7 +435,7 @@ Sections, target 150–250 lines:
 7. **`## Design tokens`** — table of the custom properties found in Step 1, with their role. Fonts table: family, CSS variable, weights loaded, from `src/app/layout.tsx`.
 8. **`## Ant Design and shadcn/ui together`** — state the observed reality: both are in use. Give the practical guidance that a single screen should not mix a shadcn and an antd version of the same control, and mark `❓ NEEDS CONFIRMATION: is there an agreed migration direction between the two?`
 9. **`## Accessibility minimums`** — only what is enforceable and true here: `eslint-plugin-jsx-a11y` ships with `next/core-web-vitals`; images go through `next/image` with the hostnames allowed in `next.config.ts`; interactive elements need accessible names. Do not claim an audit was performed.
-10. Freshness footer. Trigger: *"Prettier, ESLint, TypeScript, or Tailwind configuration changes, or a design token is added."*
+10. Freshness footer. Trigger: _"Prettier, ESLint, TypeScript, or Tailwind configuration changes, or a design token is added."_
 
 - [ ] **Step 4: Reconcile with `CLAUDE.md`**
 
@@ -418,10 +452,12 @@ npx prettier --write docs/STYLEGUIDE.md CLAUDE.md && git add docs/STYLEGUIDE.md 
 ### Task 6: `README.md` — human entry point
 
 **Files:**
+
 - Create: `README.md`
 - Read first: `package.json`, `Dockerfile`, `docker-compose.yml`, `.gitlab/main.yml.txt`, `.gitlab/.build.yml.txt`, `.gitlab/.deploy.yml.txt`, `next.config.ts`
 
 **Interfaces:**
+
 - Consumes: stack table and commands from `CLAUDE.md`; links to all other docs.
 - Produces: nothing other docs depend on.
 
@@ -430,6 +466,7 @@ npx prettier --write docs/STYLEGUIDE.md CLAUDE.md && git add docs/STYLEGUIDE.md 
 ```bash
 cat Dockerfile docker-compose.yml .gitlab/main.yml.txt .gitlab/.build.yml.txt .gitlab/.deploy.yml.txt
 ```
+
 Record: Node 20 Alpine, three-stage build (`deps` → `builder` → `runner`), the three build args forwarded, `PORT=3000`, `HOSTNAME=0.0.0.0`, `CMD ["node", "server.js"]`, and what the compose file maps. **Record no credential or registry secret.**
 
 - [ ] **Step 2: Write `README.md`**
@@ -460,14 +497,15 @@ Sections, target 120–180 lines:
 11. **`## Deployment`** — the Docker build/run commands with `--build-arg` placeholders (names only), the compose command, and a note that `output: "standalone"` in `next.config.ts` is what makes the runner stage work. Mention the GitLab CI files and that they currently carry a `.txt` extension.
 12. **`## Contributing`** — Conventional Commits, and that contributors must run `npm run format` and `npm run build` themselves: a Husky pre-commit hook exists but is not executable, so it does not run.
 13. **`## Documentation`** — table linking every doc file with a one-line description of who it is for.
-14. **`## License`** — `❓ NEEDS CONFIRMATION: no license file is present; `package.json` marks the project `"private": true`.`
-15. Freshness footer. Trigger: *"setup steps, scripts, or the deployment process change."*
+14. **`## License`** — `❓ NEEDS CONFIRMATION: no license file is present; `package.json`marks the project`"private": true`.`
+15. Freshness footer. Trigger: _"setup steps, scripts, or the deployment process change."_
 
 - [ ] **Step 3: Verify no secrets**
 
 ```bash
 grep -nE '=[^ \n]+' README.md | grep -E 'NEXT_PUBLIC_[A-Z_]+=.+'
 ```
+
 Expected: no output — every `NEXT_PUBLIC_*` line must end at the `=`.
 
 - [ ] **Step 4: Verify every documentation link resolves**
@@ -475,6 +513,7 @@ Expected: no output — every `NEXT_PUBLIC_*` line must end at the `=`.
 ```bash
 grep -oE '\]\(([A-Za-z0-9_./-]+\.md)\)' README.md | sed -E 's/^\]\((.*)\)$/\1/' | sort -u | while read -r f; do [ -f "$f" ] || echo "MISSING: $f"; done
 ```
+
 Expected: only `LESSON.md` and `AGENTS.md` may be missing at this point (they are Tasks 7 and 8). Re-run this check in Task 9.
 
 - [ ] **Step 5: Format and commit**
@@ -488,10 +527,12 @@ npx prettier --write README.md && git add README.md && git commit -m "docs: add 
 ### Task 7: `AGENTS.md` — agent working protocol
 
 **Files:**
+
 - Create: `AGENTS.md`
 - Read first: `CLAUDE.md` (just written), `.husky/pre-commit`, recent `git log`
 
 **Interfaces:**
+
 - Consumes: conventions and prohibitions from `CLAUDE.md` — reference them, do not restate them.
 - Produces: the working protocol. Nothing depends on it.
 
@@ -500,32 +541,34 @@ npx prettier --write README.md && git add README.md && git commit -m "docs: add 
 ```bash
 git log --oneline -40
 ```
+
 Record the scopes actually in use (`article-create`, `review-stage`, `technical-stage`, `modals`, `plagiarism-check`, `hooks`, `api`, `types`) and note honestly that a few bare `update` commits exist and are not the standard to follow.
 
 - [ ] **Step 2: Write `AGENTS.md`**
 
 Sections, target 120–180 lines:
 
-1. **`## Read first`** — `CLAUDE.md`, then this file. State that this file covers *how to work*, while `CLAUDE.md` covers *what the project is*.
+1. **`## Read first`** — `CLAUDE.md`, then this file. State that this file covers _how to work_, while `CLAUDE.md` covers _what the project is_.
 2. **`## Roles`** — table `Role | Does | Does not`: planner, implementer, reviewer. Note there is no tester role because no test suite exists.
 3. **`## Task cycle`** — numbered: read the relevant files → restate the task and the plan → get approval for anything touching more than three files or any file in the restricted list → implement → `npm run lint` → `npm run build` → report what was verified and what was not.
 4. **`## Verification without tests`** — the honest substitute: `npm run lint` and `npm run build` are the only automated gates. `npm run build` is the real type-check because `tsconfig.json` sets `noEmit`. Anything else must be verified by reading the code or running the app. Never claim a change works because it compiles.
 5. **`## File permissions`** — three tables:
-   - *Free to edit*: components, pages, hooks, services, types, locales, utils.
-   - *Ask first*: `src/lib/api/client.ts`, `src/providers/index.tsx`, `src/app/layout.tsx`, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `.prettierrc`, `Dockerfile`, `docker-compose.yml`, `.gitlab/*`, `.husky/*`, `package.json`.
-   - *Never*: `.env*`, `package-lock.json` by hand, `node_modules/`, `.next/`.
+   - _Free to edit_: components, pages, hooks, services, types, locales, utils.
+   - _Ask first_: `src/lib/api/client.ts`, `src/providers/index.tsx`, `src/app/layout.tsx`, `next.config.ts`, `tsconfig.json`, `eslint.config.mjs`, `.prettierrc`, `Dockerfile`, `docker-compose.yml`, `.gitlab/*`, `.husky/*`, `package.json`.
+   - _Never_: `.env*`, `package-lock.json` by hand, `node_modules/`, `.next/`.
 6. **`## Splitting large tasks`** — split at the layer boundary (types → service → hook → component → route), one commit per layer, each independently buildable.
 7. **`## Commits`** — Conventional Commits with the real scope list from Step 1; imperative mood. State the verified hook situation: `.husky/pre-commit` would run `npm run format` and `npm run build`, but it is committed non-executable and git skips it — **nothing is enforced at commit time**. The agent must therefore run `npm run lint` and `npm run build` itself before every commit. If the hook is ever made executable, commits become slow and fail on any type error; do not use `--no-verify` to get around that without asking.
 8. **`## Context economy`** — the barrel files that answer most questions without reading every file: `src/lib/api/services/index.ts`, `src/lib/api/hooks/index.ts`, `src/types/index.ts`, `src/components/*/index.ts`, `src/utils/index.ts`. Skip `package-lock.json`, `src/locales/*.json` (read one key, not the file), `public/`.
 9. **`## When to stop and ask`** — bullets: a change would touch a restricted file; the requirement conflicts with a documented convention; a fix requires adding a dependency; a translation key would be added to fewer than three locale files; the task implies deleting user-facing functionality.
 10. **`## Reporting`** — state what was changed, what was verified and how, and what was not verified. No success claim without a command and its output.
-11. Freshness footer. Trigger: *"the workflow, restricted-file list, or commit convention changes."*
+11. Freshness footer. Trigger: _"the workflow, restricted-file list, or commit convention changes."_
 
 - [ ] **Step 3: Verify the restricted-file list is accurate**
 
 ```bash
 for f in src/lib/api/client.ts src/providers/index.tsx src/app/layout.tsx next.config.ts tsconfig.json eslint.config.mjs .prettierrc Dockerfile docker-compose.yml .husky/pre-commit package.json; do [ -f "$f" ] || echo "MISSING: $f"; done
 ```
+
 Expected: no output.
 
 - [ ] **Step 4: Format and commit**
@@ -539,10 +582,12 @@ npx prettier --write AGENTS.md && git add AGENTS.md && git commit -m "docs: add 
 ### Task 8: `LESSON.md` — eight-lesson onboarding course
 
 **Files:**
+
 - Create: `LESSON.md`
 - Read first: `src/app/(public)/articles/page.tsx`, `src/app/(public)/articles/[id]/page.tsx`, `src/lib/api/hooks/useArticle.ts`, `src/lib/api/services/article.service.ts`, `src/types/article-type/`, one component from `src/components/shared/`, `src/contexts/TranslationContext.tsx`
 
 **Interfaces:**
+
 - Consumes: `CLAUDE.md` (stack, commands), `docs/ARCHITECTURE.md` (diagrams), `docs/API.md` (endpoints), `docs/COMPONENTS.md` (props), `docs/STYLEGUIDE.md` (rules). Link to all of them; restate nothing.
 - Produces: the onboarding path. Nothing depends on it.
 
@@ -551,6 +596,7 @@ npx prettier --write AGENTS.md && git add AGENTS.md && git commit -m "docs: add 
 ```bash
 cat "src/app/(public)/articles/[id]/page.tsx" src/lib/api/hooks/useArticle.ts src/lib/api/services/article.service.ts
 ```
+
 Follow the chain: route file → hook call → service function → `apiClient` call → response type. Record the real function names and the real type names. This slice is the backbone of Lesson 4.
 
 - [ ] **Step 2: Write `LESSON.md`**
@@ -574,7 +620,7 @@ Each lesson uses the same four-part shape: **Goal → Explanation → Real code 
    - [ ] `npm run lint` passes
    - [ ] `npm run build` passes
    - [ ] Commit message follows Conventional Commits
-9. Freshness footer. Trigger: *"the traced example path changes, or the onboarding steps change."*
+9. Freshness footer. Trigger: _"the traced example path changes, or the onboarding steps change."_
 
 - [ ] **Step 3: Verify every snippet matches the current source**
 
@@ -586,6 +632,7 @@ For each code block in `LESSON.md`, open the cited file and confirm the snippet 
 grep -oE '`src/[A-Za-z0-9_./()\[\]-]+`' LESSON.md | tr -d '`' | sort -u | while read -r p; do [ -e "$p" ] || echo "MISSING: $p"; done
 npx prettier --write LESSON.md
 ```
+
 Expected: no `MISSING:` lines.
 
 - [ ] **Step 5: Commit**
@@ -599,9 +646,11 @@ git add LESSON.md && git commit -m "docs: add LESSON.md onboarding course"
 ### Task 9: Cross-document verification
 
 **Files:**
+
 - Modify: any of the eight files that fail a check.
 
 **Interfaces:**
+
 - Consumes: all eight files.
 - Produces: the final report.
 
@@ -610,6 +659,7 @@ git add LESSON.md && git commit -m "docs: add LESSON.md onboarding course"
 ```bash
 grep -rhoE '\]\(([A-Za-z0-9_./-]+\.md)\)' CLAUDE.md AGENTS.md README.md LESSON.md docs/*.md | sed -E 's/^\]\((.*)\)$/\1/' | sort -u
 ```
+
 Check each result exists from the linking file's directory. Links inside `docs/*.md` pointing at root files need a `../` prefix — verify this specifically, it is the most common error.
 
 - [ ] **Step 2: Verify no file leaks a secret**
@@ -617,6 +667,7 @@ Check each result exists from the linking file's directory. Links inside `docs/*
 ```bash
 grep -rnE '(NEXT_PUBLIC_[A-Z_]+=[^ \n`]+|Bearer [A-Za-z0-9]{8,}|-----BEGIN)' CLAUDE.md AGENTS.md README.md LESSON.md docs/*.md
 ```
+
 Expected: no output. Any hit must be removed before proceeding.
 
 - [ ] **Step 3: Verify formatting is clean**
@@ -624,6 +675,7 @@ Expected: no output. Any hit must be removed before proceeding.
 ```bash
 npx prettier --check CLAUDE.md AGENTS.md README.md LESSON.md docs/*.md
 ```
+
 Expected: all files pass. Run `npx prettier --write` on any that do not, then re-check.
 
 - [ ] **Step 4: Collect every open question**
@@ -631,6 +683,7 @@ Expected: all files pass. Run `npx prettier --write` on any that do not, then re
 ```bash
 grep -rn "NEEDS CONFIRMATION" CLAUDE.md AGENTS.md README.md LESSON.md docs/*.md
 ```
+
 Consolidate the list into the `## Open questions` section of `CLAUDE.md` so there is one place to answer them, keeping the in-place markers where they are.
 
 - [ ] **Step 5: Verify the single-source-of-truth rule held**
@@ -644,6 +697,7 @@ git add -A && git commit -m "docs: cross-document verification and open-question
 ```
 
 Then produce a final report for the user containing:
+
 - A table of the eight created files with line counts (`wc -l`).
 - The consolidated `❓ NEEDS CONFIRMATION` list.
 - Top five improvement recommendations for the project, drawn only from what was actually observed while reading the code.
@@ -660,5 +714,5 @@ Then produce a final report for the user containing:
 
 ---
 
-*Last updated: 2026-08-03*
-*Update this plan when the documentation scope changes or a task's verification command stops matching the repository.*
+_Last updated: 2026-08-03_
+_Update this plan when the documentation scope changes or a task's verification command stops matching the repository._

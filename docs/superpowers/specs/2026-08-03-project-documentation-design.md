@@ -13,26 +13,26 @@ this repository from zero context:
 
 ## Decisions
 
-| Decision | Value | Rationale |
-|---|---|---|
-| Audience | AI agent context + new-developer onboarding | Chosen by the project owner; both were selected |
-| Language | English (all files) | Chosen by the project owner |
-| Scope | Core 8 files | Full 12-file set would force speculation in `DECISIONS.md` / `ROADMAP.md`; deferred |
-| Component catalog depth | Reusable components only (`components/ui/`, `components/shared/`) | 257 component files total; page-level components are not reusable API surface |
-| Source of truth | Every technical claim verified against a file before it is written | Prevents documentation drift from invention |
+| Decision                | Value                                                              | Rationale                                                                           |
+| ----------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| Audience                | AI agent context + new-developer onboarding                        | Chosen by the project owner; both were selected                                     |
+| Language                | English (all files)                                                | Chosen by the project owner                                                         |
+| Scope                   | Core 8 files                                                       | Full 12-file set would force speculation in `DECISIONS.md` / `ROADMAP.md`; deferred |
+| Component catalog depth | Reusable components only (`components/ui/`, `components/shared/`)  | 257 component files total; page-level components are not reusable API surface       |
+| Source of truth         | Every technical claim verified against a file before it is written | Prevents documentation drift from invention                                         |
 
 ## Deliverables
 
-| # | File | Primary audience | Target size |
-|---|---|---|---|
-| 1 | `CLAUDE.md` | AI agent | 250–350 lines |
-| 2 | `AGENTS.md` | AI agent | 120–180 lines |
-| 3 | `README.md` | Human (entry point) | 120–180 lines |
-| 4 | `LESSON.md` | New developer | 350–500 lines |
-| 5 | `docs/ARCHITECTURE.md` | Both | 200–300 lines |
-| 6 | `docs/API.md` | Both | 200–300 lines |
-| 7 | `docs/COMPONENTS.md` | Both | 250–350 lines |
-| 8 | `docs/STYLEGUIDE.md` | Both | 150–250 lines |
+| #   | File                   | Primary audience    | Target size   |
+| --- | ---------------------- | ------------------- | ------------- |
+| 1   | `CLAUDE.md`            | AI agent            | 250–350 lines |
+| 2   | `AGENTS.md`            | AI agent            | 120–180 lines |
+| 3   | `README.md`            | Human (entry point) | 120–180 lines |
+| 4   | `LESSON.md`            | New developer       | 350–500 lines |
+| 5   | `docs/ARCHITECTURE.md` | Both                | 200–300 lines |
+| 6   | `docs/API.md`          | Both                | 200–300 lines |
+| 7   | `docs/COMPONENTS.md`   | Both                | 250–350 lines |
+| 8   | `docs/STYLEGUIDE.md`   | Both                | 150–250 lines |
 
 Out of scope for this pass: `docs/TROUBLESHOOTING.md`, `docs/ROADMAP.md`,
 `docs/DECISIONS.md`, `CONTRIBUTING.md`.
@@ -41,15 +41,15 @@ Out of scope for this pass: `docs/TROUBLESHOOTING.md`, `docs/ROADMAP.md`,
 
 Each fact lives in exactly one file. Other files link to it instead of repeating it.
 
-| Fact | Owner file | Others |
-|---|---|---|
-| Tech stack versions | `CLAUDE.md` | link |
-| npm commands | `CLAUDE.md` | `README.md` repeats the install/run trio only (human entry point) |
-| Folder map | `CLAUDE.md` | `docs/ARCHITECTURE.md` expands on layer responsibilities |
-| Endpoint inventory | `docs/API.md` | `CLAUDE.md` points to it |
-| Component props | `docs/COMPONENTS.md` | `LESSON.md` cites examples |
-| Style rules | `docs/STYLEGUIDE.md` | `CLAUDE.md` carries a ~10-line summary |
-| Architecture diagrams | `docs/ARCHITECTURE.md` | link |
+| Fact                  | Owner file             | Others                                                            |
+| --------------------- | ---------------------- | ----------------------------------------------------------------- |
+| Tech stack versions   | `CLAUDE.md`            | link                                                              |
+| npm commands          | `CLAUDE.md`            | `README.md` repeats the install/run trio only (human entry point) |
+| Folder map            | `CLAUDE.md`            | `docs/ARCHITECTURE.md` expands on layer responsibilities          |
+| Endpoint inventory    | `docs/API.md`          | `CLAUDE.md` points to it                                          |
+| Component props       | `docs/COMPONENTS.md`   | `LESSON.md` cites examples                                        |
+| Style rules           | `docs/STYLEGUIDE.md`   | `CLAUDE.md` carries a ~10-line summary                            |
+| Architecture diagrams | `docs/ARCHITECTURE.md` | link                                                              |
 
 ## Verified Project Facts
 
@@ -57,21 +57,21 @@ These were confirmed by reading the repository and are the factual base for the 
 
 ### Stack
 
-| Layer | Technology | Version (from `package.json`) |
-|---|---|---|
-| Framework | Next.js App Router, `output: "standalone"` | 16.1.6 |
-| UI runtime | React / React DOM | 19.2.3 |
-| Language | TypeScript (`strict`, `noUnusedLocals`, `noUnusedParameters`) | ^5 |
-| Server state | `@tanstack/react-query` (+ devtools) | ^5.100.9 |
-| Client state | `@reduxjs/toolkit` + `react-redux` | ^2.11.2 / ^9.2.0 |
-| HTTP | `axios` | ^1.13.4 |
-| Component library | `antd` + `@ant-design/icons` | ^6.3.0 / ^6.1.0 |
-| Design system | shadcn/ui (`new-york`, base `neutral`, CSS variables) + `radix-ui` | ^1.4.3 |
-| Styling | Tailwind CSS v4 via `@tailwindcss/postcss`, `tw-animate-css` | ^4 |
-| Forms | `react-hook-form` + `zod` + `@hookform/resolvers` | ^7.71.1 / ^4.3.6 / ^5.2.2 |
-| Push | `firebase` (FCM) | ^11.10.0 |
-| Misc | `moment`, `query-string`, `docx-preview`, `nextjs-toploader`, `lucide-react`, `antd-img-crop` | — |
-| Tests | none present | — |
+| Layer             | Technology                                                                                    | Version (from `package.json`) |
+| ----------------- | --------------------------------------------------------------------------------------------- | ----------------------------- |
+| Framework         | Next.js App Router, `output: "standalone"`                                                    | 16.1.6                        |
+| UI runtime        | React / React DOM                                                                             | 19.2.3                        |
+| Language          | TypeScript (`strict`, `noUnusedLocals`, `noUnusedParameters`)                                 | ^5                            |
+| Server state      | `@tanstack/react-query` (+ devtools)                                                          | ^5.100.9                      |
+| Client state      | `@reduxjs/toolkit` + `react-redux`                                                            | ^2.11.2 / ^9.2.0              |
+| HTTP              | `axios`                                                                                       | ^1.13.4                       |
+| Component library | `antd` + `@ant-design/icons`                                                                  | ^6.3.0 / ^6.1.0               |
+| Design system     | shadcn/ui (`new-york`, base `neutral`, CSS variables) + `radix-ui`                            | ^1.4.3                        |
+| Styling           | Tailwind CSS v4 via `@tailwindcss/postcss`, `tw-animate-css`                                  | ^4                            |
+| Forms             | `react-hook-form` + `zod` + `@hookform/resolvers`                                             | ^7.71.1 / ^4.3.6 / ^5.2.2     |
+| Push              | `firebase` (FCM)                                                                              | ^11.10.0                      |
+| Misc              | `moment`, `query-string`, `docx-preview`, `nextjs-toploader`, `lucide-react`, `antd-img-crop` | —                             |
+| Tests             | none present                                                                                  | —                             |
 
 ### Structure
 
@@ -153,5 +153,5 @@ The Dockerfile forwards only `NEXT_PUBLIC_FILE_URL`, `NEXT_PUBLIC_API_URL`,
 
 ---
 
-*Last updated: 2026-08-03*
-*Update this spec when the documentation scope, audience, or language decision changes.*
+_Last updated: 2026-08-03_
+_Update this spec when the documentation scope, audience, or language decision changes._

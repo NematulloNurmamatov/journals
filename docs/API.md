@@ -287,7 +287,7 @@ Following the pattern used throughout `src/lib/api/services/` and `src/lib/api/h
 
 Before/after example, using the `studyfield` service and hook end to end:
 
-`src/lib/api/services/studyfield.service.ts` (service function, `:8-17`):
+`src/lib/api/services/studyfield.service.ts` (service function, `:8-18`):
 
 ```ts
 export const studyFieldService = {

@@ -28,11 +28,9 @@ on every format run — do not hand-sort them.
 `.prettierignore` excludes `.next`, `node_modules`, `out`, `build`, `public`, `*.min.js`,
 `coverage`, and `.env*`.
 
-**`npm run format` must be run manually.** `.husky/pre-commit` contains `npm run format` and
-`npm run build`, but the file is tracked with mode `100644` (not executable, verified with
-`git ls-files -s .husky/pre-commit`), so Git skips it and the hook runs for nobody — see
-[../CLAUDE.md](../CLAUDE.md) Conventions. Run `npm run format` (or `npm run format:check` in CI)
-before committing.
+**`npm run format` must be run manually.** The pre-commit hook does not currently run anything —
+see [../CLAUDE.md](../CLAUDE.md#commands) for why. Run `npm run format` (or
+`npm run format:check` in CI) before committing.
 
 ## Linting
 

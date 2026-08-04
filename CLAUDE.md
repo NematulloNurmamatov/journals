@@ -9,8 +9,10 @@ of repeating these facts.
 
 `slib-journal` is a scientific-journal platform for submitting, reviewing, and publishing
 academic articles. It serves two audiences: anonymous public readers browsing journals/articles,
-and authenticated authors and staff moving articles through payment, technical, and review
-stages. The project is in active development and currently has no automated test suite.
+and authenticated authors and staff moving articles through a multi-stage submission pipeline
+(submission, technical review, review, payment, final — see
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the authoritative order). The project is in
+active development and currently has no automated test suite.
 
 ## Tech stack
 
@@ -234,14 +236,27 @@ src/
 
 ## Environment variables
 
-| Name                                   | Purpose                                                | Where read                                                                                                 |
-| -------------------------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_API_URL`                  | Base URL for backend API calls                         | `src/lib/api/client.ts`, `src/constants/envUrl.ts`, and others                                             |
-| `NEXT_PUBLIC_BILLING_URL`              | Base URL for the payment/billing service               | `src/lib/api/services/payment.service.ts`                                                                  |
-| `NEXT_PUBLIC_FILE_URL`                 | Base URL for file/asset storage                        | `src/constants/envUrl.ts`                                                                                  |
-| `NEXT_PUBLIC_NOTIFICATION_FCM_SEGMENT` | Firebase Cloud Messaging segment identifier            | `src/lib/firebase/config.ts`                                                                               |
-| `NEXT_PUBLIC_REDIRECT_URL`             | Redirect target URL used by the journal flow           | `src/constants/envUrl.ts` (exported as `REDIRECT_URL_JOURNAL`; no consumers found elsewhere in `src/`)     |
-| `NODE_ENV`                             | Standard Node environment flag (dev/production checks) | `src/app/api/auth/cookies.ts`, `src/providers/QueryProvider.tsx`, `src/lib/api/queryClient.ts`, and others |
+| Name                                       | Purpose                                                   | Where read                                                                                                 |
+| ------------------------------------------ | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `NEXT_PUBLIC_API_URL`                      | Base URL for backend API calls                            | `src/lib/api/client.ts`, `src/constants/envUrl.ts`, and others                                             |
+| `NEXT_PUBLIC_BILLING_URL`                  | Base URL for the payment/billing service                  | `src/lib/api/services/payment.service.ts`                                                                  |
+| `NEXT_PUBLIC_FILE_URL`                     | Base URL for file/asset storage                           | `src/constants/envUrl.ts`                                                                                  |
+| `NEXT_PUBLIC_FIREBASE_API_KEY`             | Firebase web config: `apiKey`                             | `src/lib/firebase/config.ts` (`getFirebaseWebConfig()`)                                                    |
+| `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`         | Firebase web config: `authDomain`                         | `src/lib/firebase/config.ts` (`getFirebaseWebConfig()`)                                                    |
+| `NEXT_PUBLIC_FIREBASE_PROJECT_ID`          | Firebase web config: `projectId`                          | `src/lib/firebase/config.ts` (`getFirebaseWebConfig()`)                                                    |
+| `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`      | Firebase web config: `storageBucket`                      | `src/lib/firebase/config.ts` (`getFirebaseWebConfig()`)                                                    |
+| `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID` | Firebase web config: `messagingSenderId`                  | `src/lib/firebase/config.ts` (`getFirebaseWebConfig()`)                                                    |
+| `NEXT_PUBLIC_FIREBASE_APP_ID`              | Firebase web config: `appId`                              | `src/lib/firebase/config.ts` (`getFirebaseWebConfig()`)                                                    |
+| `NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID`      | Firebase web config: `measurementId`                      | `src/lib/firebase/config.ts` (`getFirebaseWebConfig()`)                                                    |
+| `NEXT_PUBLIC_FIREBASE_VAPID_KEY`           | Firebase Cloud Messaging VAPID key for push notifications | `src/lib/firebase/config.ts` (`getFirebaseVapidKey()`)                                                     |
+| `NEXT_PUBLIC_NOTIFICATION_FCM_SEGMENT`     | Firebase Cloud Messaging segment identifier               | `src/lib/firebase/config.ts` (`getNotificationFcmSegment()`)                                               |
+| `NEXT_PUBLIC_REDIRECT_URL`                 | Redirect target URL used by the journal flow              | `src/constants/envUrl.ts` (exported as `REDIRECT_URL_JOURNAL`; no consumers found elsewhere in `src/`)     |
+| `NODE_ENV`                                 | Standard Node environment flag (dev/production checks)    | `src/app/api/auth/cookies.ts`, `src/providers/QueryProvider.tsx`, `src/lib/api/queryClient.ts`, and others |
+
+The eight `NEXT_PUBLIC_FIREBASE_*`/VAPID variables are read via `process.env[key]` with a
+string-literal key name inside `readEnv()` (`src/lib/firebase/config.ts`), not
+`process.env.NAME` — a plain `process\.env\.[A-Z_]*` grep will not find them; use
+`grep -rhoE "NEXT_PUBLIC_[A-Z_]+" src | sort -u` instead.
 
 Names only — no values are recorded here or should ever be committed. `Dockerfile` forwards only
 three of them as build args: `NEXT_PUBLIC_FILE_URL`, `NEXT_PUBLIC_API_URL`, and
@@ -249,11 +264,22 @@ three of them as build args: `NEXT_PUBLIC_FILE_URL`, `NEXT_PUBLIC_API_URL`, and
 
 ## Open questions
 
+Consolidated from every `❓ NEEDS CONFIRMATION` marker across the eight-file documentation set;
+the in-place markers remain where they were found.
+
 - ❓ NEEDS CONFIRMATION: should `.husky/pre-commit` be made executable
   (`git update-index --chmod=+x .husky/pre-commit`), or is it intentionally disabled?
+  (`CLAUDE.md`)
 - ❓ NEEDS CONFIRMATION: is the `.txt` extension on `.gitlab/main.yml.txt`,
   `.gitlab/.build.yml.txt`, and `.gitlab/.deploy.yml.txt` intentional (pipeline disabled) or an
-  accident?
+  accident? (`CLAUDE.md`)
+- ❓ NEEDS CONFIRMATION: no license file is present; `package.json` marks the project
+  `"private": true` — is that intentional, or is a license missing? (`README.md`)
+- ❓ NEEDS CONFIRMATION: `antd` and shadcn/ui (`@/components/ui`) coexist at comparable scale (44
+  vs. 57 import sites) with no sign either is being phased out — is there an agreed migration
+  direction between the two? (`docs/STYLEGUIDE.md`, `docs/COMPONENTS.md`)
+- ❓ NEEDS CONFIRMATION: which component library (`antd` or shadcn/ui) is preferred for new
+  components going forward? (`docs/COMPONENTS.md`)
 
 ## More documentation
 

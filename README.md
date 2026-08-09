@@ -55,6 +55,7 @@ entry). Copy `.env.example` for the full list of names and where each is read; f
 values from the team — the template holds names and comments only, never values.
 
 ```
+NEXT_PUBLIC_JOURNAL_ID=
 NEXT_PUBLIC_API_URL=
 NEXT_PUBLIC_FILE_URL=
 NEXT_PUBLIC_BILLING_URL=
@@ -62,6 +63,9 @@ NEXT_PUBLIC_REDIRECT_URL=
 NEXT_PUBLIC_NOTIFICATION_FCM_SEGMENT=
 ```
 
+- `NEXT_PUBLIC_JOURNAL_ID` — which journal this deployment serves. Every journal-scoped
+  request uses it. Falls back to `91` when unset or unparseable, so a missing value does not
+  crash the app — it quietly serves the wrong journal. Set it explicitly per deployment.
 - `NEXT_PUBLIC_API_URL` — base URL for backend API calls.
 - `NEXT_PUBLIC_FILE_URL` — base URL for file/asset storage.
 - `NEXT_PUBLIC_BILLING_URL` — base URL for the payment/billing service.
@@ -144,6 +148,7 @@ The `Dockerfile` is a three-stage build (`deps` → `builder` → `runner`) on `
 
 ```bash
 docker build \
+  --build-arg NEXT_PUBLIC_JOURNAL_ID \
   --build-arg NEXT_PUBLIC_FILE_URL \
   --build-arg NEXT_PUBLIC_API_URL \
   --build-arg NEXT_PUBLIC_REDIRECT_URL \

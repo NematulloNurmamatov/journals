@@ -281,6 +281,11 @@
       "publishedDate": "Published date"
     }
   },
+  "subscriptionExpired": {
+    "title": "Journal subscription has expired",
+    "description": "This journal's site is temporarily unavailable. The page is hidden because its subscription plan has expired. The site will come back automatically once the subscription is renewed.",
+    "hostnameLabel": "Site address"
+  },
   "error": {
     "title": "An error occurred",
     "description": "An unexpected error occurred. Please try again.",

@@ -18,6 +18,7 @@ export interface AuthorListParams {
   science_id?: string;
   page?: number;
   page_size?: number;
+  journal_id?: number;
 }
 
 export interface AuthorListResponse {

@@ -21,6 +21,7 @@ export const useAuthorListQuery = (initialParams?: Partial<AuthorListParams>) =>
   const query = useQuery({
     queryKey: authorKeys.list(params),
     queryFn: () => authorService.getAuthors(params),
+    enabled: !!params.journal_id,
   });
 
   const resData = useMemo(() => query.data?.data?.items || [], [query.data]);
@@ -49,6 +50,10 @@ export const useAuthorListQuery = (initialParams?: Partial<AuthorListParams>) =>
     setParams((prev) => ({ ...prev, name: name, page: 1 }));
   }, []);
 
+  const setJournalId = useCallback((journal_id: number | undefined) => {
+    setParams((prev) => ({ ...prev, journal_id, page: 1 }));
+  }, []);
+
   return {
     ...query,
     resData,
@@ -56,6 +61,7 @@ export const useAuthorListQuery = (initialParams?: Partial<AuthorListParams>) =>
     setPage,
     setPageSize,
     setName,
+    setJournalId,
   };
 };
 

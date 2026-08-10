@@ -22,3 +22,4 @@ export * from "./SubmissionGuidelineModal";
 export * from "./SubmitArticleButton";
 export * from "./StatusBadge";
 export * from "./ErrorBoundary";
+export * from "./SubscriptionExpiredPage";

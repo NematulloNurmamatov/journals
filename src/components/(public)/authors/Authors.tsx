@@ -7,6 +7,8 @@ import { Search } from "lucide-react";
 import { useAuthorListQuery } from "@/lib/api/hooks";
 import { TableComponent } from "@/components/table";
 import { PageBanner, HeroTitle } from "@/components/shared";
+import { useAppSelector } from "@/redux";
+import { getJournalId } from "@/redux/selectors/useJournalSelector";
 import { useColumns } from "./components";
 
 const Authors = () => {
@@ -14,6 +16,7 @@ const Authors = () => {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const journalId = useAppSelector(getJournalId);
   const initialQuery = searchParams.get("q") ?? "";
   const initialPage = Math.max(1, Number(searchParams.get("page")) || 1);
   const [inputValue, setInputValue] = useState(initialQuery);
@@ -25,7 +28,17 @@ const Authors = () => {
     setPage,
     setPageSize,
     setName,
-  } = useAuthorListQuery({ page: initialPage, page_size: 10, name: initialQuery || undefined });
+    setJournalId,
+  } = useAuthorListQuery({
+    page: initialPage,
+    page_size: 10,
+    name: initialQuery || undefined,
+    journal_id: journalId || undefined,
+  });
+
+  useEffect(() => {
+    setJournalId(journalId || undefined);
+  }, [journalId, setJournalId]);
 
   useEffect(() => {
     setInputValue(initialQuery);

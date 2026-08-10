@@ -114,6 +114,13 @@ export interface JournalDetailResponse {
   data: JournalConfig;
 }
 
+export interface JournalConfigNotFoundResponse {
+  status: number;
+  code: 4004;
+  _code: "NOT_FOUND";
+  message: string;
+}
+
 export interface StudyFieldListResponse {
   status: number;
   code: string | null;

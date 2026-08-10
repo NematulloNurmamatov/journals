@@ -281,6 +281,11 @@
       "publishedDate": "Chop etilgan sana"
     }
   },
+  "subscriptionExpired": {
+    "title": "Jurnal obunasi muddati tugagan",
+    "description": "Ushbu jurnal sayti vaqtincha faol emas. Tarif paketi muddati tugagani sababli sahifa ko'rsatilmayapti. Obuna yangilangach, sayt qayta ishga tushadi.",
+    "hostnameLabel": "Sayt manzili"
+  },
   "error": {
     "title": "Xatolik yuz berdi",
     "description": "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",

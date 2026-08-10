@@ -2,6 +2,7 @@ import apiClient from "@/lib/api/client";
 import { GLOBAL_JOURNAL_ID } from "@/constants";
 import {
   JournalDetailResponse,
+  JournalConfigNotFoundResponse,
   JournalDetail,
   ChiefEditorResponse,
   JournalRatingListResponse,
@@ -10,6 +11,13 @@ import {
   ReviewerResponse,
   EditorialBoardListResponse,
 } from "@/types";
+
+export class JournalSubscriptionExpiredError extends Error {
+  constructor(public readonly hostname: string) {
+    super("Journal subscription expired");
+    this.name = "JournalSubscriptionExpiredError";
+  }
+}
 
 const urls = {
   journalConfig: "/journal-config",
@@ -30,43 +38,61 @@ export const journalService = {
   getJournalDetail: async (): Promise<JournalDetailResponse> => {
     let finalResponse: JournalDetailResponse | null = null;
 
-    // 1. Try to get config from memory or localStorage
-    if (cachedJournalResponse) {
-      finalResponse = { ...cachedJournalResponse };
-    } else if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("journal_config");
-      if (saved) {
-        try {
-          finalResponse = JSON.parse(saved);
-          cachedJournalResponse = { ...finalResponse! };
-        } catch (e) {
-          console.error("Failed to parse cached journal config", e);
-        }
+    const isNotProduction =
+      process.env.NODE_ENV !== "production" ||
+      (typeof window !== "undefined" &&
+        (window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1" ||
+          window.location.hostname.includes("ngrok-free.app")));
+
+    const origin = typeof window !== "undefined" ? window.location.origin : "";
+    const params = isNotProduction ? { journal_id: GLOBAL_JOURNAL_ID } : { website_url: origin };
+
+    try {
+      const response = await apiClient.get<JournalDetailResponse | JournalConfigNotFoundResponse>(
+        urls.journalConfig,
+        { params },
+      );
+      const rawResponse = response.data;
+
+      if ("code" in rawResponse && rawResponse.code === 4004) {
+        throw new JournalSubscriptionExpiredError(
+          typeof window !== "undefined" ? window.location.hostname : "",
+        );
       }
-    }
 
-    // 2. If no config, fetch it
-    if (!finalResponse) {
-      const isNotProduction =
-        process.env.NODE_ENV !== "production" ||
-        (typeof window !== "undefined" &&
-          (window.location.hostname === "localhost" ||
-            window.location.hostname === "127.0.0.1" ||
-            window.location.hostname.includes("ngrok-free.app")));
+      finalResponse = rawResponse as JournalDetailResponse;
 
-      const origin = typeof window !== "undefined" ? window.location.origin : "";
-      const params = isNotProduction ? { journal_id: GLOBAL_JOURNAL_ID } : { website_url: origin };
-
-      const response = await apiClient.get<JournalDetailResponse>(urls.journalConfig, { params });
-      finalResponse = response.data;
-
-      // Initial cache for config
       if (finalResponse?.data) {
         cachedJournalResponse = { ...finalResponse };
         if (typeof window !== "undefined") {
           localStorage.setItem("journal_config", JSON.stringify(finalResponse));
           localStorage.setItem("journal_id", String(finalResponse.data.journal_id));
         }
+      }
+    } catch (error) {
+      if (error instanceof JournalSubscriptionExpiredError) {
+        throw error;
+      }
+
+      // Network/other failure — fall back to a cached config if we have one,
+      // rather than leaving the user with nothing.
+      if (cachedJournalResponse) {
+        finalResponse = { ...cachedJournalResponse };
+      } else if (typeof window !== "undefined") {
+        const saved = localStorage.getItem("journal_config");
+        if (saved) {
+          try {
+            finalResponse = JSON.parse(saved);
+            cachedJournalResponse = { ...finalResponse! };
+          } catch (e) {
+            console.error("Failed to parse cached journal config", e);
+          }
+        }
+      }
+
+      if (!finalResponse) {
+        throw error;
       }
     }
 

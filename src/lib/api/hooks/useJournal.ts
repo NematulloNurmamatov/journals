@@ -15,7 +15,7 @@ import {
   getJournalConfigCreatedAt,
   getJournalConfigUpdatedAt,
 } from "@/redux/selectors/useJournalSelector";
-import { journalService } from "../services/journal.service";
+import { journalService, JournalSubscriptionExpiredError } from "../services/journal.service";
 
 export const journalKeys = {
   all: ["journal"] as const,
@@ -39,15 +39,24 @@ export function useJournalDetail() {
   const query = useQuery({
     queryKey: journalKeys.details(),
     queryFn: () => journalService.getJournalDetail(),
+    retry: (failureCount, error) =>
+      !(error instanceof JournalSubscriptionExpiredError) && failureCount < 3,
   });
 
   useEffect(() => {
-    if (query.data) {
+    if (query.data?.data) {
       dispatch(setJournalConfig(query.data.data));
     }
   }, [query.data, dispatch]);
 
-  return query;
+  const subscriptionExpiredError =
+    query.error instanceof JournalSubscriptionExpiredError ? query.error : undefined;
+
+  return {
+    ...query,
+    isSubscriptionExpired: !!subscriptionExpiredError,
+    subscriptionExpiredHostname: subscriptionExpiredError?.hostname,
+  };
 }
 
 export function useJournalConfig() {

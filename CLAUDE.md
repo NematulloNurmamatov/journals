@@ -45,7 +45,7 @@ npm run dev
 ```
 
 A `.env.local` file with `NEXT_PUBLIC_API_URL` is required for the app to talk to a real backend,
-and `NEXT_PUBLIC_JOURNAL_ID` decides which journal it serves.
+and `NEXT_PUBLIC_JOURNAL_ID` picks which journal to load while developing locally.
 Without it, `src/lib/api/client.ts` falls back to `http://localhost:8080/api`.
 
 ## Commands
@@ -256,7 +256,7 @@ src/
 
 | Name                                       | Purpose                                                   | Where read                                                                                                 |
 | ------------------------------------------ | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_JOURNAL_ID`                   | Which journal this deployment serves; falls back to `91`  | `src/constants/common.ts` (exported as `GLOBAL_JOURNAL_ID`)                                                |
+| `NEXT_PUBLIC_JOURNAL_ID`                   | Journal to load outside production; falls back to `91`    | `src/constants/common.ts` (exported as `GLOBAL_JOURNAL_ID`)                                                |
 | `NEXT_PUBLIC_API_URL`                      | Base URL for backend API calls                            | `src/lib/api/client.ts`, `src/constants/envUrl.ts`, and others                                             |
 | `NEXT_PUBLIC_BILLING_URL`                  | Base URL for the payment/billing service                  | `src/lib/api/services/payment.service.ts`                                                                  |
 | `NEXT_PUBLIC_FILE_URL`                     | Base URL for file/asset storage                           | `src/constants/envUrl.ts`                                                                                  |

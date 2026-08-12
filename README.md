@@ -63,9 +63,11 @@ NEXT_PUBLIC_REDIRECT_URL=
 NEXT_PUBLIC_NOTIFICATION_FCM_SEGMENT=
 ```
 
-- `NEXT_PUBLIC_JOURNAL_ID` — which journal this deployment serves. Every journal-scoped
-  request uses it. Falls back to `91` when unset or unparseable, so a missing value does not
-  crash the app — it quietly serves the wrong journal. Set it explicitly per deployment.
+- `NEXT_PUBLIC_JOURNAL_ID` — which journal to load during local and preview development.
+  `src/lib/api/services/journal.service.ts:41-49` sends `journal_id` only when
+  `NODE_ENV !== "production"` or the host is `localhost` / `127.0.0.1` / `*.ngrok-free.app`;
+  otherwise it sends `website_url`, so a production deployment picks its journal from the
+  domain it is served on, not from this value. Falls back to `91` when unset or unparseable.
 - `NEXT_PUBLIC_API_URL` — base URL for backend API calls.
 - `NEXT_PUBLIC_FILE_URL` — base URL for file/asset storage.
 - `NEXT_PUBLIC_BILLING_URL` — base URL for the payment/billing service.

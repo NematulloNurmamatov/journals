@@ -1,8 +1,12 @@
 export const PRICE_DIVISOR = 100;
 
 /**
- * Which journal this deployment serves. Each journal gets its own build, so the id
- * is supplied per-deployment through NEXT_PUBLIC_JOURNAL_ID rather than edited here.
+ * Which journal to request when the app cannot infer one from its own domain.
+ *
+ * Only consulted outside production: `journal.service.ts` sends `journal_id` when
+ * NODE_ENV !== "production" or the host is localhost / 127.0.0.1 / *.ngrok-free.app,
+ * and sends `website_url` otherwise. So this is the local- and preview-development
+ * knob; a real production deployment is resolved by the domain it is served from.
  *
  * The env read below is a literal `process.env.NEXT_PUBLIC_JOURNAL_ID` on purpose:
  * Next.js only inlines static member expressions into the client bundle. A computed

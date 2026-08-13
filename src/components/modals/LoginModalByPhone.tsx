@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { formatScienceIdUz, validateScienceIdUz } from "@/utils/scienceIdMask";
+import { formatFullNameInput } from "@/utils/formatters";
 import {
   useCheckPhoneNumberMutation,
   useSendOtpMutation,
@@ -342,7 +343,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
                 type="text"
                 value={fullName}
                 onChange={(e) => {
-                  setFullName(e.target.value.toUpperCase());
+                  setFullName(formatFullNameInput(e.target.value));
                   if (apiError) setApiError("");
                 }}
                 placeholder="FAMILIYA ISM OTASINING ISMI"

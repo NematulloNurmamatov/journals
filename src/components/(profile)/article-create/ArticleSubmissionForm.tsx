@@ -20,8 +20,9 @@ import { AuthorWorkplaceSection } from "@/components/profile/AuthorWorkplaceSect
 import AddedAuthorField from "@/components/(profile)/article-create/AddedAuthorField";
 import { FileUpload } from "@/components/shared";
 import { GradientButton } from "@/components/ui";
-import type { FieldValues, UseFormReturn } from "react-hook-form";
+import type { FieldValues, Path, UseFormReturn } from "react-hook-form";
 import type { LanguageListResponse, StudyFieldListResponse } from "@/types";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 type StudyFieldTreeItem = {
   title: string;
@@ -64,9 +65,14 @@ export function ArticleSubmissionForm<T extends FieldValues>({
   isSubmitting,
   submitLabel,
   title,
-  articleFileHelperText = "Maqola fayli formati: (.docx 20mb)",
+  articleFileHelperText,
   articleIdForPresignedPreview,
 }: ArticleSubmissionFormProps<T>) {
+  const { t, locale } = useTranslation();
+
+  // Standart qiymat destructuring'da tura olmaydi — `t` hali mavjud emas.
+  const articleFileHelper = articleFileHelperText ?? t("articleCreate.articleFileHelper");
+
   const existingContentFile =
     mode === "edit"
       ? (form.watch("existingContentFile" as never) as unknown as string | undefined)
@@ -91,8 +97,8 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                 name={"name.uz" as any}
                 render={({ field }) => (
                   <FormInput
-                    label="Maqola nomi (uzbek)"
-                    placeholder="Maqola nomi (uzbek)"
+                    label={t("articleCreate.articleNameUzbek")}
+                    placeholder={t("articleCreate.articleNameUzbek")}
                     value={field.value}
                     onChange={field.onChange}
                     required
@@ -105,8 +111,8 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                 name={"name.ru" as any}
                 render={({ field }) => (
                   <FormInput
-                    label="Maqola nomi (russian)"
-                    placeholder="Maqola nomi (russian)"
+                    label={t("articleCreate.articleNameRussian")}
+                    placeholder={t("articleCreate.articleNameRussian")}
                     value={field.value}
                     onChange={field.onChange}
                     required
@@ -119,8 +125,8 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                 name={"name.en" as any}
                 render={({ field }) => (
                   <FormInput
-                    label="Maqola nomi (english)"
-                    placeholder="Maqola nomi (english)"
+                    label={t("articleCreate.articleNameEnglish")}
+                    placeholder={t("articleCreate.articleNameEnglish")}
                     value={field.value}
                     onChange={field.onChange}
                     required
@@ -128,86 +134,101 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                 )}
               />
             </div>
+            {/* Kalit so'zlar bu qatordan chiqarilgach, ikkilangan grid keraksiz
+                qoldi — til va fan yo'nalishlari endi to'liq kenglikni bo'lishadi. */}
             <div className="grid w-full grid-cols-1 items-start gap-6 sm:grid-cols-2">
-              <div className="grid w-full grid-cols-1 items-start gap-6 sm:grid-cols-2">
-                <FormField
-                  control={form.control}
-                  name={"language_id" as any}
-                  render={({ field }) => (
-                    <FormSelect
-                      label="Til"
-                      placeholder="Til"
-                      value={field.value}
-                      onChange={field.onChange}
-                      options={
-                        languagesData?.data?.map((language) => ({
-                          label: language?.name?.uz ?? "",
-                          value: language?.id,
-                        })) || []
-                      }
-                      loading={isLanguagesLoading}
-                      required
-                      disabled={isLanguagesLoading}
-                    />
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name={"study_fields_ids" as any}
-                  render={({ field }) => {
-                    const childrenIds = new Set<number | string>();
-                    studyFieldsData?.data?.forEach((studyField) => {
-                      studyField?.children?.forEach((child) => {
-                        childrenIds.add(child?.id);
-                      });
-                    });
-
-                    return (
-                      <FormMultiSelect
-                        label="Fan yo'nalishlari"
-                        placeholder="Fan yo'nalishlari"
-                        value={field.value}
-                        onChange={(selectedIds) => {
-                          const filteredIds = selectedIds.filter((id) => childrenIds.has(id));
-                          field.onChange(filteredIds);
-                        }}
-                        loading={isStudyFieldsLoading}
-                        disabled={isStudyFieldsLoading}
-                        treeData={
-                          studyFieldsData?.data?.map((studyField) => ({
-                            title: studyField?.name?.uz || "",
-                            value: studyField?.id,
-                            key: studyField?.id,
-                            children: studyField?.children?.map((child) => ({
-                              title: child?.name?.uz || "",
-                              value: child?.id,
-                              key: child?.id,
-                            })),
-                          })) || ([] as StudyFieldTreeItem[])
-                        }
-                        required
-                      />
-                    );
-                  }}
-                />
-              </div>
               <FormField
                 control={form.control}
-                name={"tags" as any}
+                name={"language_id" as any}
                 render={({ field }) => (
-                  <FormTag
-                    label="Kalit so'zlar"
+                  <FormSelect
+                    label={t("articleCreate.language")}
+                    placeholder={t("articleCreate.language")}
                     value={field.value}
                     onChange={field.onChange}
+                    options={
+                      languagesData?.data?.map((language) => ({
+                        label: language?.name?.[locale] ?? language?.name?.uz ?? "",
+                        value: language?.id,
+                      })) || []
+                    }
+                    loading={isLanguagesLoading}
                     required
+                    disabled={isLanguagesLoading}
                   />
                 )}
               />
+              <FormField
+                control={form.control}
+                name={"study_fields_ids" as any}
+                render={({ field }) => {
+                  const childrenIds = new Set<number | string>();
+                  studyFieldsData?.data?.forEach((studyField) => {
+                    studyField?.children?.forEach((child) => {
+                      childrenIds.add(child?.id);
+                    });
+                  });
+
+                  return (
+                    <FormMultiSelect
+                      label={t("articleCreate.studyFields")}
+                      placeholder={t("articleCreate.studyFields")}
+                      value={field.value}
+                      onChange={(selectedIds) => {
+                        const filteredIds = selectedIds.filter((id) => childrenIds.has(id));
+                        field.onChange(filteredIds);
+                      }}
+                      loading={isStudyFieldsLoading}
+                      disabled={isStudyFieldsLoading}
+                      treeData={
+                        studyFieldsData?.data?.map((studyField) => ({
+                          title: studyField?.name?.[locale] || studyField?.name?.uz || "",
+                          value: studyField?.id,
+                          key: studyField?.id,
+                          children: studyField?.children?.map((child) => ({
+                            title: child?.name?.[locale] || child?.name?.uz || "",
+                            value: child?.id,
+                            key: child?.id,
+                          })),
+                        })) || ([] as StudyFieldTreeItem[])
+                      }
+                      required
+                    />
+                  );
+                }}
+              />
+            </div>
+            {/* Kalit so'zlar maqola nomi va annotatsiya kabi uchala tilda
+                to'ldiriladi. Teglar ustma-ust: ro'yxat uzun bo'ladi va tor
+                ustunda ko'rinmay qolardi. */}
+            <div className="w-full space-y-4">
+              {(
+                [
+                  ["tags.uz", "articleCreate.keywordsUzbek"],
+                  ["tags.ru", "articleCreate.keywordsRussian"],
+                  ["tags.en", "articleCreate.keywordsEnglish"],
+                ] as const
+              ).map(([fieldName, labelKey]) => (
+                <FormField
+                  key={fieldName}
+                  control={form.control}
+                  name={fieldName as Path<T>}
+                  render={({ field }) => (
+                    <FormTag
+                      label={t(labelKey)}
+                      value={field.value}
+                      onChange={field.onChange}
+                      required
+                      className="w-full"
+                    />
+                  )}
+                />
+              ))}
             </div>
             <div className="w-full">
               <FormItem>
                 <FormLabel className="text-gray-light-6 mb-2 block text-base font-normal">
-                  Sizning ish yoki o‘qish joyingiz
+                  {t("articleCreate.yourWorkplace")}
                 </FormLabel>
                 <AuthorWorkplaceSection />
               </FormItem>
@@ -219,7 +240,7 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                 render={({ field }) => (
                   <FormItem className="w-full">
                     <FormLabel className="mb-2 block text-lg font-medium text-black">
-                      Muallif qo&apos;shish
+                      {t("articleCreate.addAuthor")}
                     </FormLabel>
                     <FormControl>
                       <AddedAuthorField
@@ -249,11 +270,11 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                 name={"references" as any}
                 render={({ field }) => (
                   <FormReferences
-                    label="Adabiyotlar"
+                    label={t("articleCreate.references")}
                     value={field.value}
                     onChange={field.onChange}
-                    placeholder="Adabiyot manbasini kiriting"
-                    addButtonText="Adabiyot qo'shish"
+                    placeholder={t("articleCreate.referencePlaceholder")}
+                    addButtonText={t("articleCreate.addReference")}
                     required
                   />
                 )}
@@ -265,8 +286,8 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                 name={"annotation.uz" as any}
                 render={({ field }) => (
                   <FormTextarea
-                    label="Annotatsiya (uzbek)"
-                    placeholder="Annotatsiya kiriting"
+                    label={t("articleCreate.annotationUzbek")}
+                    placeholder={t("articleCreate.annotationPlaceholder")}
                     value={field.value}
                     onChange={field.onChange}
                     required
@@ -280,8 +301,8 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                 name={"annotation.ru" as any}
                 render={({ field }) => (
                   <FormTextarea
-                    label="Annotatsiya (russian)"
-                    placeholder="Annotatsiya kiriting"
+                    label={t("articleCreate.annotationRussian")}
+                    placeholder={t("articleCreate.annotationPlaceholder")}
                     value={field.value}
                     onChange={field.onChange}
                     required
@@ -295,8 +316,8 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                 name={"annotation.en" as any}
                 render={({ field }) => (
                   <FormTextarea
-                    label="Annotatsiya (english)"
-                    placeholder="Annotatsiya kiriting"
+                    label={t("articleCreate.annotationEnglish")}
+                    placeholder={t("articleCreate.annotationPlaceholder")}
                     value={field.value}
                     onChange={field.onChange}
                     required
@@ -313,7 +334,7 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                 render={({ field: { onChange, value } }) => (
                   <FormItem>
                     <FormLabel className="mb-2 block text-base font-normal text-black">
-                      Maqola fayli
+                      {t("articleCreate.articleFile")}
                       <span className="text-destructive ml-1">*</span>
                     </FormLabel>
                     <FormControl>
@@ -329,8 +350,8 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                         filename="article"
                         helperText={
                           mode === "edit"
-                            ? `${articleFileHelperText} Yangi fayl yuklamasangiz, joriy fayl saqlanadi.`
-                            : articleFileHelperText
+                            ? `${articleFileHelper} ${t("articleCreate.keepCurrentFileNote")}`
+                            : articleFileHelper
                         }
                         accept=".docx"
                         maxSizeMB={20}
@@ -350,7 +371,7 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                 render={({ field: { onChange, value } }) => (
                   <FormItem>
                     <FormLabel className="mb-2 block text-base font-normal text-black">
-                      Ekspert xulosasi fayli
+                      {t("articleCreate.expertConclusionFile")}
                     </FormLabel>
                     <FormControl>
                       <FileUpload
@@ -365,8 +386,8 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                         filename="expert-conclusion"
                         helperText={
                           mode === "edit"
-                            ? "Ekspert xulosasi fayli formati: (.pdf 20mb) Yangi fayl yuklamasangiz, joriy fayl saqlanadi."
-                            : "Ekspert xulosasi fayli formati: (.pdf 20mb)"
+                            ? `${t("articleCreate.expertConclusionHelper")} ${t("articleCreate.keepCurrentFileNote")}`
+                            : t("articleCreate.expertConclusionHelper")
                         }
                         accept=".pdf"
                         maxSizeMB={20}
@@ -387,7 +408,7 @@ export function ArticleSubmissionForm<T extends FieldValues>({
                 disabled={isSubmitting || !isValidJournalId}
                 className="bg-primary h-auto rounded-md px-8 py-3 font-medium transition-all duration-200 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
               >
-                {isSubmitting ? "Yuklanmoqda..." : submitLabel}
+                {isSubmitting ? t("articleCreate.submitting") : submitLabel}
               </GradientButton>
             </div>
           </div>

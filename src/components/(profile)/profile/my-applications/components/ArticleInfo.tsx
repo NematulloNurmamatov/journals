@@ -3,51 +3,68 @@
 import type { ReactNode } from "react";
 import { ProfilePageTitle } from "@/components/layouts/profile/profile-page-title";
 import { ArticleData } from "@/types";
+import { normalizeArticleTags } from "@/utils";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface ArticleInfoProps {
   article: ArticleData;
 }
 
 export function ArticleInfo({ article }: ArticleInfoProps) {
+  const { t } = useTranslation();
+
+  // Kalit so'zlar endi tilga ajratilgan — nom va annotatsiya kabi ular ham
+  // uchala tilda alohida qator bo'lib ko'rsatiladi.
+  const tags = normalizeArticleTags(article?.tags);
+  const tagsRow = (list: string[]) => (list.length ? list.map((tag) => `#${tag}`).join(", ") : "-");
+
   const articleDetails: { label: string; value: ReactNode }[] = [
     {
-      label: "Maqola nomi (Uzbek)",
+      label: t("applications.articleNameUzbek"),
       value: article?.name?.uz || "-",
     },
     {
-      label: "Maqola nomi (Russian)",
+      label: t("applications.articleNameRussian"),
       value: article?.name?.ru || "-",
     },
     {
-      label: "Maqola nomi (English)",
+      label: t("applications.articleNameEnglish"),
       value: article?.name?.en || "-",
     },
     {
-      label: "Fan yunalishi",
+      label: t("applications.studyField"),
       value: article?.study_fields?.map((field) => field?.name?.uz).join(", ") || "-",
     },
     {
-      label: "Tili",
+      label: t("applications.language"),
       value: article?.language?.name?.uz || "-",
     },
     {
-      label: "Kalit so'zlar",
-      value: article?.tags?.join(", ") || "-",
+      label: t("articleCreate.keywordsUzbek"),
+      value: tagsRow(tags.uz),
     },
     {
-      label: "Maqola annotatsiyasi (Uzbek)",
+      label: t("articleCreate.keywordsRussian"),
+      value: tagsRow(tags.ru),
+    },
+    {
+      label: t("articleCreate.keywordsEnglish"),
+      value: tagsRow(tags.en),
+    },
+    {
+      label: t("applications.annotationUzbek"),
       value: article?.annotation?.uz || "-",
     },
     {
-      label: "Maqola annotatsiyasi (Russian)",
+      label: t("applications.annotationRussian"),
       value: article?.annotation?.ru || "-",
     },
     {
-      label: "Maqola annotatsiyasi (English)",
+      label: t("applications.annotationEnglish"),
       value: article?.annotation?.en || "-",
     },
     {
-      label: "Foydalanilgan adabiyotlar",
+      label: t("applications.usedReferences"),
       value: article?.references?.length ? (
         <div className="space-y-2">
           {article.references.map((reference, index) => (
@@ -63,7 +80,7 @@ export function ArticleInfo({ article }: ArticleInfoProps) {
   ];
   return (
     <div className="space-y-2 md:space-y-4">
-      <ProfilePageTitle title="Maqola ma'lumotlari" />
+      <ProfilePageTitle title={t("applications.articleDetailsTitle")} />
       <div className="overflow-hidden">
         {articleDetails.map((item, index) => (
           <div

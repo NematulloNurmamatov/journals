@@ -28,7 +28,8 @@ import { ArticleSubmissionForm } from "@/components/(profile)/article-create/Art
 import { Skeleton } from "@/components/shared";
 import type { Article } from "@/types/article-type/articleType";
 import type { ResubmitApplicationType } from "@/types";
-import { buildAffiliationIds } from "@/utils";
+import { buildAffiliationIds, normalizeArticleTags } from "@/utils";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 type AppAuthor = Article["co_authors"] extends (infer A)[] | null ? A : never;
 
@@ -60,6 +61,7 @@ interface ArticleEditProps {
 }
 
 const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
+  const { t } = useTranslation();
   const router = useRouter();
   const {
     data: detailResponse,
@@ -107,7 +109,7 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
       study_fields_ids: [],
       language_id: undefined,
       name: { uz: "", ru: "", en: "" },
-      tags: [],
+      tags: { uz: [], ru: [], en: [] },
       co_authors_count: 0,
       co_authors_ids: [],
       article_author_affiliation_ids: [],
@@ -155,7 +157,7 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
         ru: article.name?.ru ?? "",
         en: article.name?.en ?? "",
       },
-      tags: article.tags ?? [],
+      tags: normalizeArticleTags(article.tags),
       co_authors_count: coAuthorsFromApi.length + 1,
       co_authors_ids: coAuthorsFromApi.map((a) => a.id),
       article_author_affiliation_ids: [],
@@ -177,19 +179,17 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
   const onSubmit = async (data: z.infer<typeof schema>) => {
     try {
       if (!mainAuthor?.data?.job?.id) {
-        message.error("Iltimos ish joyingizni qo'shing");
+        message.error(t("articleCreate.addWorkplaceFirst"));
         return;
       }
 
       if (!isValidJournalId) {
-        message.error("Journal mavjud emas");
+        message.error(t("articleCreate.journalNotFound"));
         return;
       }
 
       if (!isSubmitterReadyForAffiliation()) {
-        message.warning(
-          "Ish joyi ma'lumotlari to'liq emas. Iltimos, tashkilot va lavozimni to'ldiring.",
-        );
+        message.warning(t("articleCreate.workplaceIncomplete"));
         return;
       }
 
@@ -200,7 +200,7 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
           : null);
 
       if (!contentFile) {
-        form.setError("file", { type: "manual", message: "Maqola faylini yuklang" });
+        form.setError("file", { type: "manual", message: t("articleCreate.fileRequired") });
         return;
       }
 
@@ -260,6 +260,8 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
         language_id: data.language_id,
         name: data.name,
         study_fields_ids: data.study_fields_ids,
+        tags: data.tags,
+        references: data.references.filter((ref) => ref && ref.trim() !== ""),
       };
 
       updateArticle(
@@ -274,7 +276,7 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
             setIsSubmissionError(true);
             const axiosError = error as { response?: { data?: { message?: string } } };
             setSubmissionErrorMessage(
-              axiosError?.response?.data?.message || "Maqolani yangilashda xatolik yuz berdi",
+              axiosError?.response?.data?.message || t("articleCreate.updateError"),
             );
           },
         },
@@ -289,7 +291,7 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
   const article = application?.article;
 
   const handleFormError = () => {
-    message.error("Iltimos barcha majburiy maydonlarni to'ldiring");
+    message.error(t("articleCreate.fillRequiredFields"));
   };
 
   const handleModalOk = () => {
@@ -337,8 +339,8 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
         onSubmit={onSubmit}
         onInvalid={handleFormError}
         isSubmitting={isUpdating || isPreparingAffiliations}
-        submitLabel="O'zgarishlarni saqlash"
-        title="Maqolani tahrirlash"
+        submitLabel={t("articleCreate.saveChanges")}
+        title={t("articleCreate.editArticle")}
         articleIdForPresignedPreview={article.id}
       />
 

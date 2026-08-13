@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef, useCallback, UIEvent, ChangeEvent } from "react";
+import { useTranslation } from "@/contexts/TranslationContext";
 import { Modal, Input, Button, Spin, message, Alert } from "antd";
 import { LoadingOutlined } from "@ant-design/icons";
 import trueIcon from "@/assets/image/icon/true.svg";
@@ -28,6 +29,7 @@ const AuthorOrganizationModal: React.FC<AuthorOrganizationModalProps> = ({
   authorScienceId,
   onComplete,
 }) => {
+  const { t } = useTranslation();
   const dispatch = useAppDispatch();
   const { mutate: createAuthorAffiliationMutate, isPending: isSaving } =
     useAuthorAffiliationMutate();
@@ -75,12 +77,12 @@ const AuthorOrganizationModal: React.FC<AuthorOrganizationModalProps> = ({
 
   const handleSave = () => {
     if (!selectedOrganizationId) {
-      message.warning("Select an organization");
+      message.warning(t("components.workplaceModal.selectOrganization"));
       return;
     }
 
     if (!positionName.trim()) {
-      message.warning("Enter a position");
+      message.warning(t("components.workplaceModal.enterPosition"));
       return;
     }
 
@@ -106,12 +108,12 @@ const AuthorOrganizationModal: React.FC<AuthorOrganizationModalProps> = ({
                 affiliation_id: response?.data?.id,
               }),
             );
-            message.success("Author affiliation created successfully");
+            message.success(t("components.workplaceModal.createdSuccess"));
             onComplete();
           },
           onError: (error) => {
             console.error("Error creating author affiliation:", error);
-            message.error("Error creating author affiliation");
+            message.error(t("components.workplaceModal.createError"));
           },
         },
       );
@@ -129,7 +131,7 @@ const AuthorOrganizationModal: React.FC<AuthorOrganizationModalProps> = ({
 
   return (
     <Modal
-      title="Ish joyi va lavozimni kiriting"
+      title={t("components.workplaceModal.titleAuthor")}
       open={open}
       onCancel={handleClose}
       width={600}
@@ -150,7 +152,7 @@ const AuthorOrganizationModal: React.FC<AuthorOrganizationModalProps> = ({
 
       <div className="mb-6">
         <Input
-          placeholder="Search for an organization"
+          placeholder={t("components.workplaceModal.searchOrganization")}
           value={searchTerm}
           onChange={handleSearch}
           prefix={<Image src={searchIcon} alt="search" width={20} height={20} />}
@@ -175,7 +177,7 @@ const AuthorOrganizationModal: React.FC<AuthorOrganizationModalProps> = ({
             </div>
           ) : organizations.length === 0 ? (
             <div className="py-6 text-center text-gray-500">
-              {searchTerm ? "No organizations found" : "No organizations found"}
+              {t("components.workplaceModal.organizationsNotFound")}
             </div>
           ) : (
             <>
@@ -209,7 +211,7 @@ const AuthorOrganizationModal: React.FC<AuthorOrganizationModalProps> = ({
               )}
               {!hasNextPage && organizations.length > 10 && (
                 <div className="py-3 text-center text-xs text-gray-400">
-                  Hamma tashkilotlar yuklandi
+                  {t("components.workplaceModal.allLoaded")}
                 </div>
               )}
             </>
@@ -220,7 +222,7 @@ const AuthorOrganizationModal: React.FC<AuthorOrganizationModalProps> = ({
       <div className="mb-6">
         <label className="mb-2 block text-sm font-medium text-gray-900">Lavozim</label>
         <Input
-          placeholder="Lavozimni kiriting"
+          placeholder={t("components.workplaceModal.enterPosition")}
           value={positionName}
           onChange={(e) => setPositionName(e.target.value)}
           size="large"
@@ -259,7 +261,7 @@ const AuthorOrganizationModal: React.FC<AuthorOrganizationModalProps> = ({
         className="mt-2 h-12 w-full rounded-lg bg-blue-600 text-base font-medium hover:bg-blue-700"
         size="large"
       >
-        {isSaving ? "Saqlanmoqda..." : "Saqlash"}
+        {isSaving ? t("components.workplaceModal.saving") : t("common.save")}
       </Button>
     </Modal>
   );

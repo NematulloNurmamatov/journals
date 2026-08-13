@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { useTranslation } from "@/contexts/TranslationContext";
 import { formatScienceIdUz, validateScienceIdUz } from "@/utils/scienceIdMask";
 import { formatFullNameInput } from "@/utils/formatters";
 import {
@@ -50,6 +51,7 @@ interface LoginModalByPhoneProps {
 // ─── Component ────────────────────────────────────────────────────────────────
 
 const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, title }) => {
+  const { t } = useTranslation();
   const [step, setStep] = useState<Step>("phone");
   const [phone, setPhone] = useState("");
   const [scienceId, setScienceId] = useState("");
@@ -109,7 +111,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
   const handlePhoneSubmit = () => {
     const digits = phone.replace(/\D/g, "");
     if (digits.length < 9) {
-      setApiError("Telefon raqamini to'liq kiriting");
+      setApiError(t("auth.phoneIncomplete"));
       return;
     }
     setApiError("");
@@ -125,7 +127,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
               onSuccess: (otpResult) => {
                 const sid = otpResult?.data?.session_id;
                 if (!sid) {
-                  setApiError("SMS yuborishda xatolik yuz berdi");
+                  setApiError(t("auth.smsSendError"));
                   return;
                 }
                 setSessionId(sid);
@@ -150,11 +152,11 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
     const trimmedName = fullName.trim();
     const scienceIdValidation = validateScienceIdUz(trimmedId);
     if (!scienceIdValidation.valid) {
-      setApiError(scienceIdValidation.message || "Science ID noto'g'ri");
+      setApiError(scienceIdValidation.message || t("auth.scienceIdInvalid"));
       return;
     }
     if (trimmedName.split(/\s+/).filter(Boolean).length < 3) {
-      setApiError("Familiya, ism va otasining ismini kiriting (kamida 3 ta so'z)");
+      setApiError(t("auth.fullNameRequired"));
       return;
     }
     setApiError("");
@@ -166,7 +168,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
         onSuccess: (otpResult) => {
           const sid = otpResult?.data?.session_id;
           if (!sid) {
-            setApiError("SMS yuborishda xatolik yuz berdi");
+            setApiError(t("auth.smsSendError"));
             return;
           }
           setSessionId(sid);
@@ -183,11 +185,11 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
   const handleOtpSubmit = () => {
     const digitsOnly = code.replace(/\D/g, "");
     if (digitsOnly.length !== 6) {
-      setApiError("Kod 6 ta raqamdan iborat bo'lishi kerak");
+      setApiError(t("auth.codeLength"));
       return;
     }
     if (!sessionId) {
-      setApiError("Sessiya topilmadi. Qaytadan urinib ko'ring.");
+      setApiError(t("auth.sessionNotFound"));
       return;
     }
     setApiError("");
@@ -206,7 +208,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
         if (data?.data?.access_token) {
           handleClose();
         } else {
-          setApiError("Kirishda xatolik yuz berdi");
+          setApiError(t("auth.signInError"));
         }
       },
       onError: (err) => setApiError(getLoginErrorMessage(err)),
@@ -222,7 +224,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
         onSuccess: (otpResult) => {
           const sid = otpResult?.data?.session_id;
           if (!sid) {
-            setApiError("SMS yuborishda xatolik yuz berdi");
+            setApiError(t("auth.smsSendError"));
             return;
           }
           setSessionId(sid);
@@ -248,7 +250,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
       onCancel={handleClose}
       footer={null}
       width={520}
-      title={title || "Tizimga kirish"}
+      title={title || t("auth.signInTitle")}
       centered
       zIndex={2000}
       styles={{
@@ -267,7 +269,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
         {step === "phone" && (
           <>
             <p className="text-sm text-gray-600">
-              Iltimos{" "}
+              {t("auth.phoneIntroBefore")}{" "}
               <a
                 href="https://id.ilmiy.uz"
                 target="_blank"
@@ -276,11 +278,11 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
               >
                 id.ilmiy.uz
               </a>{" "}
-              dagi raqamingizni kiriting.
+              {t("auth.phoneIntroAfter")}
             </p>
             <div>
               <label className="mb-1 block text-sm font-medium text-gray-700">
-                Telefon raqami <span className="text-red-500">*</span>
+                {t("auth.phoneLabel")} <span className="text-red-500">*</span>
               </label>
               <div className="flex items-center overflow-hidden border border-gray-300 focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500">
                 <span className="border-r border-gray-300 bg-gray-50 px-3 py-2.5 text-sm text-gray-600 select-none">
@@ -307,7 +309,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
         {step === "register" && (
           <>
             <p className="text-sm text-gray-600">
-              Iltimos{" "}
+              {t("auth.phoneIntroBefore")}{" "}
               <a
                 href="https://id.ilmiy.uz"
                 target="_blank"
@@ -316,12 +318,11 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
               >
                 id.ilmiy.uz
               </a>{" "}
-              dagi Science ID va to&apos;liq ismingizni kiriting. So&apos;ng SMS orqali kod
-              yuboriladi.
+              {t("auth.registerIntroAfter")}
             </p>
             <div>
               <label className="mb-1 block text-sm font-medium text-gray-700">
-                Science ID <span className="text-red-500">*</span>
+                {t("auth.scienceIdLabel")} <span className="text-red-500">*</span>
               </label>
               <input
                 type="text"
@@ -346,7 +347,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
                   setFullName(formatFullNameInput(e.target.value));
                   if (apiError) setApiError("");
                 }}
-                placeholder="FAMILIYA ISM OTASINING ISMI"
+                placeholder={t("auth.fullNamePlaceholder")}
                 className="w-full border border-gray-300 px-3 py-2.5 text-sm uppercase outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
               />
               <p className="mt-1 text-xs text-gray-400">
@@ -360,12 +361,12 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
         {step === "otp" && (
           <>
             <p className="text-sm text-gray-600">
-              <span className="font-medium text-gray-800">+998 {phone}</span> raqamiga SMS orqali
-              yuborilgan 6 xonali kodni kiriting.
+              <span className="font-medium text-gray-800">+998 {phone}</span>{" "}
+              {t("auth.otpIntroAfter")}
             </p>
             <div>
               <label className="mb-1 block text-sm font-medium text-gray-700">
-                Kod <span className="text-red-500">*</span>
+                {t("auth.codeLabel")} <span className="text-red-500">*</span>
               </label>
               <input
                 ref={codeInputRef}
@@ -386,20 +387,20 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
             <div className="flex items-center justify-between text-sm">
               {codeExpiresIn > 0 ? (
                 <span className="text-gray-500">
-                  Kod amal qilish muddati:{" "}
+                  {t("auth.codeExpiresIn")}{" "}
                   <span className="font-medium text-gray-800">
                     {formatCountdown(codeExpiresIn)}
                   </span>
                 </span>
               ) : (
-                <span className="text-gray-400">Kod muddati tugadi</span>
+                <span className="text-gray-400">{t("auth.codeExpired")}</span>
               )}
               <button
                 onClick={handleResendCode}
                 disabled={codeExpiresIn > 0 || isSendOtpPending}
                 className="font-medium text-blue-600 transition-colors hover:text-blue-700 disabled:cursor-not-allowed disabled:text-gray-400"
               >
-                {isSendOtpPending ? "Yuborilmoqda..." : "Qayta yuborish"}
+                {isSendOtpPending ? t("auth.sending") : t("auth.resend")}
               </button>
             </div>
           </>
@@ -415,7 +416,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
           onClick={handleClose}
           className="px-4 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:text-gray-800"
         >
-          Bekor qilish
+          {t("common.cancel")}
         </GradientButton>
 
         {step === "phone" && (
@@ -425,7 +426,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
             isLoading={isPhoneStepLoading}
             className="px-5 py-2.5"
           >
-            Davom etish
+            {t("auth.continue")}
           </GradientButton>
         )}
 
@@ -439,7 +440,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
               }}
               className="px-4 py-2.5"
             >
-              Orqaga
+              {t("auth.back")}
             </GradientButton>
             <GradientButton
               onClick={handleRegisterSubmit}
@@ -447,7 +448,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
               isLoading={isSendOtpPending}
               className="px-5 py-2.5"
             >
-              SMS yuborish
+              {t("auth.sendSms")}
             </GradientButton>
           </>
         )}
@@ -459,7 +460,7 @@ const LoginModalByPhone: React.FC<LoginModalByPhoneProps> = ({ open, onClose, ti
             isLoading={isLoginPending}
             className="px-5 py-2.5"
           >
-            {isRegistered ? "Kirish" : "Ro'yxatdan o'tish"}
+            {isRegistered ? t("auth.signIn") : t("auth.register")}
           </GradientButton>
         )}
       </div>

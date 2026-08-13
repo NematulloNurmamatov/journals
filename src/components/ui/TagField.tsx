@@ -2,6 +2,7 @@
 
 import React, { useState, KeyboardEvent, ChangeEvent, useEffect } from "react";
 import { X } from "lucide-react";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface TagFieldProps {
   value?: string[];
@@ -9,13 +10,18 @@ interface TagFieldProps {
 }
 
 const TagField: React.FC<TagFieldProps> = ({ value = [], onChange }) => {
+  const { t } = useTranslation();
   const [inputValue, setInputValue] = useState("");
   const [tags, setTags] = useState<string[]>(value);
 
+  // Katta-kichik harf saqlanadi: kalit so'zlar orasida atoqli nomlar va
+  // qisqartmalar bor ("Big Data", "DOI") — ularni majburan kichik harfga
+  // o'tkazish maqola sahifasida xunuk ko'rinardi. Takrorlanish esa baribir
+  // registrga qaramay tekshiriladi.
   const normalizeTag = (tagText: string) =>
     tagText
+      .replace(/\s+/g, " ")
       .trim()
-      .toLowerCase()
       .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
 
   useEffect(() => {
@@ -30,7 +36,7 @@ const TagField: React.FC<TagFieldProps> = ({ value = [], onChange }) => {
     if (!normalizedTag) return sourceTags;
     if (normalizedTag.length < 2 || normalizedTag.length > 50) return sourceTags;
 
-    const isDuplicate = sourceTags.some((tag) => tag.toLowerCase() === normalizedTag);
+    const isDuplicate = sourceTags.some((tag) => tag.toLowerCase() === normalizedTag.toLowerCase());
     if (isDuplicate) return sourceTags;
 
     return [...sourceTags, normalizedTag];
@@ -48,8 +54,11 @@ const TagField: React.FC<TagFieldProps> = ({ value = [], onChange }) => {
     setInputValue(e.target.value);
   };
 
+  // Probel emas, Enter yoki vergul tegni yakunlaydi — kalit so'zlar ko'pincha
+  // ko'p so'zli bo'ladi ("innovatsion marketing", "artificial intelligence"),
+  // probelda bo'linsa ularni umuman kiritib bo'lmasdi.
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === " " || e.key === "Enter") {
+    if (e.key === "," || e.key === "Enter") {
       e.preventDefault();
       if (inputValue.trim()) {
         addTag(inputValue);
@@ -74,9 +83,9 @@ const TagField: React.FC<TagFieldProps> = ({ value = [], onChange }) => {
     e.preventDefault();
     const pastedText = e.clipboardData.getData("text");
 
-    const words = pastedText
-      .split(/[\s,.;:!?(){}[\]"'`]+/)
-      .filter((word) => word.trim().length > 0);
+    // Faqat ajratgich belgilar bo'yicha bo'linadi — probel bo'yicha emas,
+    // aks holda ko'p so'zli kalit so'z bo'laklarga parchalanardi.
+    const words = pastedText.split(/[,;\n\r]+/).filter((word) => word.trim().length > 0);
 
     if (words.length > 0) {
       const nextTags = words.reduce((acc, word) => appendTagIfValid(acc, word), tags);
@@ -95,10 +104,18 @@ const TagField: React.FC<TagFieldProps> = ({ value = [], onChange }) => {
   };
 
   return (
-    <div className="border-gray-input flex w-full items-center gap-2 overflow-x-auto rounded-[1px] border bg-white px-3.5 py-2.75">
+    // Teglar gorizontal aylanmaydi, balki yangi qatorga o'tadi — uchta til
+    // maydoni yonma-yon turganda ustun tor bo'ladi va aylantirishda teglar
+    // ko'rinmay qolardi.
+    <div className="border-gray-input flex min-h-11.5 w-full flex-wrap items-center gap-2 rounded-[1px] border bg-white px-3.5 py-2.75">
       {tags.map((tag, index) => (
-        <div key={index} className="bg-input flex shrink-0 items-center gap-2 rounded px-3 py-px">
-          <span className="text-sm font-semibold whitespace-nowrap text-black">{tag}</span>
+        <div
+          key={`${tag}-${index}`}
+          className="bg-input flex max-w-full items-center gap-2 rounded px-3 py-px"
+        >
+          <span className="truncate text-sm font-semibold text-black" title={tag}>
+            {tag}
+          </span>
           <button
             type="button"
             onClick={() => removeTag(index)}
@@ -116,8 +133,8 @@ const TagField: React.FC<TagFieldProps> = ({ value = [], onChange }) => {
         onKeyDown={handleKeyDown}
         onBlur={handleBlur}
         onPaste={handlePaste}
-        placeholder={tags.length === 0 ? "Kalit so'zlarni kiriting (space yoki enter bosing)" : ""}
-        className="mr-2 min-w-50 flex-1 border-none text-base outline-none focus:ring-0"
+        placeholder={tags.length === 0 ? t("articleCreate.enterKeywords") : ""}
+        className="min-w-30 flex-1 border-none text-base outline-none focus:ring-0"
       />
     </div>
   );

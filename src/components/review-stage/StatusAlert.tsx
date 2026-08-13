@@ -3,61 +3,63 @@
 import React from "react";
 import { Alert } from "antd";
 import { PeerReviewStatus } from "@/types/article-type/userApplicationType";
-import { getStatusLabel } from "./ReviewResponse";
+import { getStatusLabelKey } from "./ReviewResponse";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface StatusAlertProps {
   status: number;
 }
 
 export const StatusAlert: React.FC<StatusAlertProps> = ({ status }) => {
+  const { t } = useTranslation();
   let alertType: "info" | "success" | "warning" | "error" = "info";
   let message = "";
 
   switch (status) {
     case PeerReviewStatus.StatusPending:
       alertType = "warning";
-      message = "Arizangiz yuborildi.";
+      message = t("reviewStage.alertPending");
       break;
     case PeerReviewStatus.StatusRejected:
       alertType = "error";
-      message = "Arizangiz rad etildi.";
+      message = t("reviewStage.alertRejected");
       break;
     case PeerReviewStatus.StatusDeadlineMissed:
       alertType = "error";
-      message = "Arizangiz ko'rib chiqilmadi va ko'rib chiqish muddati tugagan.";
+      message = t("reviewStage.alertDeadlineMissed");
       break;
     case PeerReviewStatus.StatusAccepted:
       alertType = "info";
-      message = "Arizangiz qabul qilindi va jarayonda.";
+      message = t("reviewStage.alertAccepted");
       break;
     case PeerReviewStatus.StatusReviewDeadlineExpired:
       alertType = "warning";
-      message = "Taqriz berish muddati tugagan.";
+      message = t("reviewStage.alertReviewExpired");
       break;
     case PeerReviewStatus.StatusRecommended:
       alertType = "success";
-      message = "Tabriklaymiz! Maqolangiz qabul qilindi.";
+      message = t("reviewStage.alertRecommended");
       break;
     case PeerReviewStatus.StatusMinorRevision:
       alertType = "warning";
-      message = "Maqolangizga kichik tuzatishlar kiritish talab qilinadi.";
+      message = t("reviewStage.alertMinorRevision");
       break;
     case PeerReviewStatus.StatusMajorRevision:
       alertType = "error";
-      message = "Maqolangizni qayta ishlash kerak.";
+      message = t("reviewStage.alertMajorRevision");
       break;
     case PeerReviewStatus.StatusNotRecommended:
       alertType = "error";
-      message = "Maqolangiz rad etildi.";
+      message = t("reviewStage.alertNotRecommended");
       break;
     default:
       alertType = "info";
-      message = "Status ma'lumoti mavjud emas.";
+      message = t("reviewStage.alertUnknown");
   }
 
   return (
     <Alert
-      message={getStatusLabel(status)}
+      message={t(getStatusLabelKey(status)).toUpperCase()}
       description={message}
       type={alertType}
       showIcon

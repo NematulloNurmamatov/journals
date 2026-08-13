@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Tag } from "antd";
+import { useTranslation } from "@/contexts/TranslationContext";
 import { PeerReviewStatus as PeerReviewStatusEnum } from "@/types/article-type/userApplicationType";
 
 interface PeerReviewStatusProps {
@@ -22,22 +23,26 @@ const STATUS_COLORS: Record<number, string> = {
   [PeerReviewStatusEnum.StatusNotRecommended]: "red",
 };
 
-const STATUS_LABELS: Record<number, string> = {
-  [PeerReviewStatusEnum.StatusPending]: "Kutilmoqda",
-  [PeerReviewStatusEnum.StatusAccepted]: "Taqrizchi qabul qildi",
-  [PeerReviewStatusEnum.StatusResubmitted]: "Qayta yuborildi",
-  [PeerReviewStatusEnum.StatusRejected]: "Rad etildi",
-  [PeerReviewStatusEnum.StatusDeadlineMissed]: "Muddati o'tib ketdi",
-  [PeerReviewStatusEnum.StatusReviewDeadlineExpired]: "Taqriz muddati o'tib ketdi",
-  [PeerReviewStatusEnum.StatusMinorRevision]: "Kichik tuzatish kiritilsin",
-  [PeerReviewStatusEnum.StatusMajorRevision]: "Katta tuzatish kiritilsin",
-  [PeerReviewStatusEnum.StatusRecommended]: "Qabul qilinsin",
-  [PeerReviewStatusEnum.StatusNotRecommended]: "Qabul qilinmasin",
+/** Modul darajasida hook chaqirib bo'lmaydi — shu sabab tarjima kalitlari. */
+const STATUS_LABEL_KEYS: Record<number, string> = {
+  [PeerReviewStatusEnum.StatusPending]: "reviewStage.statusPending",
+  [PeerReviewStatusEnum.StatusAccepted]: "reviewStage.statusAccepted",
+  [PeerReviewStatusEnum.StatusResubmitted]: "reviewStage.statusResubmitted",
+  [PeerReviewStatusEnum.StatusRejected]: "reviewStage.statusRejected",
+  [PeerReviewStatusEnum.StatusDeadlineMissed]: "reviewStage.statusDeadlineMissed",
+  [PeerReviewStatusEnum.StatusReviewDeadlineExpired]: "reviewStage.statusReviewExpired",
+  [PeerReviewStatusEnum.StatusMinorRevision]: "reviewStage.statusMinorRevision",
+  [PeerReviewStatusEnum.StatusMajorRevision]: "reviewStage.statusMajorRevision",
+  [PeerReviewStatusEnum.StatusRecommended]: "reviewStage.statusRecommended",
+  [PeerReviewStatusEnum.StatusNotRecommended]: "reviewStage.statusNotRecommended",
 };
 
 export const PeerReviewStatus: React.FC<PeerReviewStatusProps> = ({ status, className = "" }) => {
+  const { t } = useTranslation();
   const color = STATUS_COLORS[status] ?? "default";
-  const label = STATUS_LABELS[status] ?? STATUS_LABELS[PeerReviewStatusEnum.StatusPending];
+  const label = t(
+    STATUS_LABEL_KEYS[status] ?? STATUS_LABEL_KEYS[PeerReviewStatusEnum.StatusPending],
+  );
 
   return (
     <Tag color={color} className={className}>

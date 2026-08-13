@@ -1,5 +1,6 @@
 import { LocalizedString } from "../common-type";
 import { StudyField } from "../journal-type";
+import { ArticleTagsType } from "@/utils/articleTags";
 
 export interface Author {
   id: number;
@@ -72,7 +73,7 @@ export interface Article {
   } | null;
   annotation: LocalizedString | null;
   content_file: string | null;
-  tags: string[] | null;
+  tags: ArticleTagsType | null;
   doi: string | null;
   roi: string | null;
   journal_id: number;

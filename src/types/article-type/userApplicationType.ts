@@ -1,5 +1,6 @@
 import { LocalizedString } from "@/types/common-type/commonType";
 import { Article, ArticleJournal } from "./articleType";
+import { ArticleTagsType } from "@/utils/articleTags";
 
 export enum StageType {
   Submission = 0,
@@ -99,7 +100,7 @@ export interface ArticleData {
   language: Language;
   annotation: LocalizedString;
   content_file: string;
-  tags: string[];
+  tags: ArticleTagsType | null;
   doi: any;
   roi: any;
   journal_id: number;

@@ -5,28 +5,34 @@ import { BanIcon, CheckIcon, Clock3Icon, Download } from "lucide-react";
 import { PeerReviewerResultsReview } from "@/types/article-type/peerReviewType";
 import { PeerReviewStatus } from "@/types/article-type/userApplicationType";
 import { buildFileUrl } from "@/utils";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface ReviewResponseProps {
   reviews: PeerReviewerResultsReview[];
 }
 
-export const getStatusLabel = (status: number): string => {
+/**
+ * Tarjima kalitini qaytaradi — matnning o'zini emas. Bu funksiya modul
+ * darajasida, ya'ni hook chaqira olmaydi; chaqiruv joyi `t()` bilan tarjima
+ * qilib, ko'rinishni saqlash uchun bosh harfga o'tkazadi.
+ */
+export const getStatusLabelKey = (status: number): string => {
   switch (status) {
     case PeerReviewStatus.StatusAccepted:
-      return "TAQRIZCHI QABUL QILDI";
+      return "reviewStage.statusAccepted";
     case PeerReviewStatus.StatusRejected:
     case PeerReviewStatus.StatusNotRecommended:
-      return "QABUL QILINMASIN";
+      return "reviewStage.statusNotRecommended";
     case PeerReviewStatus.StatusMinorRevision:
-      return "KICHIK TUZATISH KIRITILSIN";
+      return "reviewStage.statusMinorRevision";
     case PeerReviewStatus.StatusMajorRevision:
-      return "KATTA TUZATISH KIRITILSIN";
+      return "reviewStage.statusMajorRevision";
     case PeerReviewStatus.StatusRecommended:
-      return "QABUL QILINSIN";
+      return "reviewStage.statusRecommended";
     case PeerReviewStatus.StatusPending:
-      return "KUTILMOQDA";
+      return "reviewStage.statusPending";
     default:
-      return "NOMA'LUM";
+      return "reviewStage.statusUnknown";
   }
 };
 
@@ -61,6 +67,7 @@ const getStatusIcon = (status: number) => {
 const getFileName = (url: string | null | undefined): string => url?.split("/").pop() || "";
 
 export const ReviewResponse: React.FC<ReviewResponseProps> = ({ reviews }) => {
+  const { t } = useTranslation();
   if (!reviews || reviews.length === 0) {
     return null;
   }
@@ -89,7 +96,7 @@ export const ReviewResponse: React.FC<ReviewResponseProps> = ({ reviews }) => {
             </div>
             <div className="flex-1 space-y-1.5">
               <h4 className="text-xs font-medium text-gray-700 uppercase sm:text-base">
-                {getStatusLabel(item.status)}
+                {t(getStatusLabelKey(item.status)).toUpperCase()}
               </h4>
               {item.report_file_link && (
                 <a

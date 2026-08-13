@@ -4,6 +4,7 @@ import { LoadingOutlined } from "@ant-design/icons";
 import successIcon from "@/assets/image/img/success.svg";
 import Image from "next/image";
 import { GradientButton } from "../ui";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface ArticleSubmissionModalProps {
   open: boolean;
@@ -27,6 +28,7 @@ const ArticleSubmissionModal: React.FC<ArticleSubmissionModalProps> = ({
   onErrorOk,
   variant = "create",
 }) => {
+  const { t } = useTranslation();
   const isEdit = variant === "edit";
 
   const renderContent = () => {
@@ -39,12 +41,10 @@ const ArticleSubmissionModal: React.FC<ArticleSubmissionModalProps> = ({
           />
           <div className="mt-2 text-center">
             <p className="mb-2 text-base font-medium text-black">
-              {isEdit ? "Maqola yangilanmoqda..." : "Maqola topshirish..."}
+              {isEdit ? t("submissionModal.updatingTitle") : t("submissionModal.submittingTitle")}
             </p>
             <p className="text-sm text-gray-600">
-              {isEdit
-                ? "O'zgarishlarni saqlash jarayoni yakunlanmoqda..."
-                : "Maqola topshirish jarayoni yakunlanmoqda..."}
+              {isEdit ? t("submissionModal.updatingDesc") : t("submissionModal.submittingDesc")}
             </p>
           </div>
         </div>
@@ -68,9 +68,7 @@ const ArticleSubmissionModal: React.FC<ArticleSubmissionModalProps> = ({
             </div>
             <div className="flex-1">
               <p className="text-base font-medium text-black">
-                {isEdit
-                  ? "O'zgarishlar muvaffaqiyatli saqlandi"
-                  : "Maqola topshirish muvaffaqiyatli yakunlandi"}
+                {isEdit ? t("submissionModal.updateSuccess") : t("submissionModal.submitSuccess")}
               </p>
             </div>
           </div>
@@ -108,15 +106,11 @@ const ArticleSubmissionModal: React.FC<ArticleSubmissionModalProps> = ({
             </div>
             <div className="flex-1">
               <p className="mb-2 text-base font-medium text-red-600">
-                {isEdit
-                  ? "Maqolani yangilashda xatolik yuz berdi"
-                  : "Maqola topshirishda xatolik yuz berdi"}
+                {isEdit ? t("submissionModal.updateError") : t("submissionModal.submitError")}
               </p>
               <p className="text-sm text-gray-600">
                 {errorMessage ||
-                  (isEdit
-                    ? "Maqolani yangilashda xatolik yuz berdi"
-                    : "Maqola topshirishda xatolik yuz berdi")}
+                  (isEdit ? t("submissionModal.updateError") : t("submissionModal.submitError"))}
               </p>
             </div>
           </div>
@@ -134,13 +128,13 @@ const ArticleSubmissionModal: React.FC<ArticleSubmissionModalProps> = ({
 
   const getTitle = () => {
     if (isLoading) {
-      return isEdit ? "Maqola yangilanmoqda..." : "Maqola topshirish...";
+      return isEdit ? t("submissionModal.updatingTitle") : t("submissionModal.submittingTitle");
     }
     if (isSuccess) {
-      return isEdit ? "O'zgarishlar saqlandi" : "Maqola topshirish muvaffaqiyatli yakunlandi";
+      return isEdit ? t("submissionModal.updateSuccessShort") : t("submissionModal.submitSuccess");
     }
     if (isError) {
-      return isEdit ? "Yangilashda xatolik" : "Maqola topshirishda xatolik yuz berdi";
+      return isEdit ? t("submissionModal.updateErrorShort") : t("submissionModal.submitError");
     }
     return "";
   };

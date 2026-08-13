@@ -26,12 +26,14 @@ import { ArticleSubmissionModal } from "@/components/modals";
 import { ArticleSubmissionForm } from "@/components/(profile)/article-create/ArticleSubmissionForm";
 import { PageLoading } from "@/components/shared";
 import { buildAffiliationIds } from "@/utils";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface ArticleCreateProps {
   id: number;
 }
 
 const ArticleCreate = ({ id }: ArticleCreateProps) => {
+  const { t } = useTranslation();
   const router = useRouter();
   const reduxJournalId = useAppSelector(getJournalId);
   const journalId = id || reduxJournalId || undefined;
@@ -93,7 +95,7 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
         ru: "",
         en: "",
       },
-      tags: [],
+      tags: { uz: [], ru: [], en: [] },
       co_authors_count: 0,
       co_authors_ids: [],
       article_author_affiliation_ids: [],
@@ -112,24 +114,22 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
   const onSubmit = async (data: z.infer<typeof schema>) => {
     try {
       if (!mainAuthor?.data?.job?.id) {
-        message.error("Iltimos ish joyingizni qo'shing");
+        message.error(t("articleCreate.addWorkplaceFirst"));
         return;
       }
 
       if (!isValidJournalId) {
-        message.error("Journal mavjud emas");
+        message.error(t("articleCreate.journalNotFound"));
         return;
       }
 
       if (journalDetail?.data && journalDetail.data.submission_access !== 10) {
-        message.warning("Bu jurnalga hozircha maqola topshirish mumkin emas");
+        message.warning(t("articleCreate.submissionNotAllowed"));
         return;
       }
 
       if (!isSubmitterReadyForAffiliation()) {
-        message.warning(
-          "Ish joyi ma'lumotlari to'liq emas. Iltimos, tashkilot va lavozimni to'ldiring.",
-        );
+        message.warning(t("articleCreate.workplaceIncomplete"));
         return;
       }
 
@@ -192,7 +192,7 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
             setIsSubmissionError(true);
             const axiosError = error as { response?: { data?: { message?: string } } };
             setSubmissionErrorMessage(
-              axiosError?.response?.data?.message || "Maqola topshirishda xatolik yuz berdi",
+              axiosError?.response?.data?.message || t("articleCreate.submitError"),
             );
           },
         },
@@ -205,7 +205,7 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
   };
 
   const handleFormError = () => {
-    message.error("Iltimos barcha majburiy maydonlarni to'ldiring");
+    message.error(t("articleCreate.fillRequiredFields"));
   };
 
   const handleModalOk = () => {
@@ -244,8 +244,8 @@ const ArticleCreate = ({ id }: ArticleCreateProps) => {
         onSubmit={onSubmit}
         onInvalid={handleFormError}
         isSubmitting={isCreatingArticle || isPreparingAffiliations}
-        submitLabel="Maqola topshirish"
-        title="Maqola topshirish"
+        submitLabel={t("articleCreate.submitArticle")}
+        title={t("articleCreate.submitArticle")}
       />
       <ArticleSubmissionModal
         open={

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useCallback } from "react";
+import { useTranslation } from "@/contexts/TranslationContext";
 import { Modal, Input, Button, Spin, message } from "antd";
 import { LoadingOutlined } from "@ant-design/icons";
 import trueIcon from "@/assets/image/icon/true.svg";
@@ -16,6 +17,7 @@ interface WorkplaceModalProps {
 }
 
 const WorkplaceModal: React.FC<WorkplaceModalProps> = ({ isOpen, onClose, onSuccess, refetch }) => {
+  const { t } = useTranslation();
   const {
     resData: organizations,
     setName,
@@ -43,7 +45,7 @@ const WorkplaceModal: React.FC<WorkplaceModalProps> = ({ isOpen, onClose, onSucc
         },
         {
           onSuccess: () => {
-            message.success("Muvaffaqiyatli saqlandi");
+            message.success(t("components.workplaceModal.savedSuccess"));
             handleClose();
             onSuccess();
             refetch();
@@ -53,7 +55,9 @@ const WorkplaceModal: React.FC<WorkplaceModalProps> = ({ isOpen, onClose, onSucc
               response?: { data?: { message?: string } };
             },
           ) => {
-            message.error(error?.response?.data?.message || "Xatolik yuz berdi");
+            message.error(
+              error?.response?.data?.message || t("components.workplaceModal.genericError"),
+            );
           },
         },
       );
@@ -91,7 +95,7 @@ const WorkplaceModal: React.FC<WorkplaceModalProps> = ({ isOpen, onClose, onSucc
 
   return (
     <Modal
-      title="Ish joyi"
+      title={t("components.workplaceModal.title")}
       open={isOpen}
       onCancel={handleClose}
       width={600}
@@ -105,13 +109,13 @@ const WorkplaceModal: React.FC<WorkplaceModalProps> = ({ isOpen, onClose, onSucc
           className="bg-bright-blue hover:bg-bright-blue w-full"
           size="large"
         >
-          {isCreating ? "Saqlash" : "Saqlash"}
+          {t("common.save")}
         </Button>,
       ]}
     >
       <div className="mb-6 rounded border border-gray-200 p-3">
         <Input
-          placeholder="Ish joyini qidirish"
+          placeholder={t("components.workplaceModal.searchWorkplace")}
           value={searchTerm}
           onChange={handleSearch}
           prefix={<Image src={searchIcon} alt="search" className="h-4 w-4" />}
@@ -136,7 +140,9 @@ const WorkplaceModal: React.FC<WorkplaceModalProps> = ({ isOpen, onClose, onSucc
             </div>
           ) : organizations.length === 0 ? (
             <div className="py-6 text-center text-gray-500">
-              {searchTerm ? "Ma'lumot topilmadi" : "Ish joyi topilmadi"}
+              {searchTerm
+                ? t("components.workplaceModal.notFound")
+                : t("components.workplaceModal.workplaceNotFound")}
             </div>
           ) : (
             <>
@@ -180,11 +186,11 @@ const WorkplaceModal: React.FC<WorkplaceModalProps> = ({ isOpen, onClose, onSucc
 
       <div>
         <label className="mb-2 block text-sm font-medium text-gray-700">
-          Lavozasi
+          {t("components.workplaceModal.position")}
           <span className="ml-1 text-red-500">*</span>
         </label>
         <Input
-          placeholder="Lavozasi"
+          placeholder={t("components.workplaceModal.position")}
           value={position}
           onChange={(e) => setPosition(e.target.value)}
           size="large"

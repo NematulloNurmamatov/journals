@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { useTranslation } from "@/contexts/TranslationContext";
 import { Modal, message } from "antd";
 import { FileUpload } from "@/components/shared/FileUpload";
 import { GradientButton } from "@/components/ui";
@@ -20,6 +21,7 @@ const ResubmitPeerReviewModal: React.FC<ResubmitPeerReviewModalProps> = ({
   applicationDetail,
   onSuccess,
 }) => {
+  const { t } = useTranslation();
   const article = applicationDetail?.article;
   const initialFileUrl = article?.content_file?.trim() ?? "";
 
@@ -48,14 +50,12 @@ const ResubmitPeerReviewModal: React.FC<ResubmitPeerReviewModalProps> = ({
 
   const handleSubmit = () => {
     if (!fileUrl) {
-      message.error("Iltimos, faylni yuklang");
+      message.error(t("components.resubmitPeerReview.uploadFileError"));
       return;
     }
 
     if (!hasNewFile) {
-      message.error(
-        "Taqriz uchun yangi maqola faylini yuklang (joriy fayl bilan bir xil bo‘lmasligi kerak)",
-      );
+      message.error(t("components.resubmitPeerReview.newFileError"));
       return;
     }
 
@@ -66,13 +66,14 @@ const ResubmitPeerReviewModal: React.FC<ResubmitPeerReviewModalProps> = ({
       },
       {
         onSuccess: () => {
-          message.success("Fayl muvaffaqiyatli yuborildi");
+          message.success(t("components.resubmitPeerReview.successMessage"));
           onClose();
           onSuccess?.();
         },
         onError: (error: unknown) => {
           const err = error as { response?: { data?: { message?: string } } };
-          const errorMsg = err?.response?.data?.message ?? "Xatolik yuz berdi";
+          const errorMsg =
+            err?.response?.data?.message ?? t("components.workplaceModal.genericError");
           message.error(errorMsg);
         },
       },
@@ -92,11 +93,11 @@ const ResubmitPeerReviewModal: React.FC<ResubmitPeerReviewModalProps> = ({
   return (
     <Modal
       open={open}
-      title="Taqriz uchun maqolani qayta yuborish"
+      title={t("components.resubmitPeerReview.title")}
       onCancel={handleCancel}
       footer={[
         <GradientButton key="cancel" variant="outline" onClick={handleCancel} disabled={isPending}>
-          Bekor qilish
+          {t("common.cancel")}
         </GradientButton>,
         <GradientButton
           key="submit"
@@ -105,7 +106,7 @@ const ResubmitPeerReviewModal: React.FC<ResubmitPeerReviewModalProps> = ({
           isLoading={isPending}
           disabled={!hasNewFile || isPending}
         >
-          Yuborish
+          {t("components.resubmitPeerReview.submit")}
         </GradientButton>,
       ]}
       closable={!isPending}
@@ -130,7 +131,7 @@ const ResubmitPeerReviewModal: React.FC<ResubmitPeerReviewModalProps> = ({
             onChange={handleFileChange}
             bucket="PRIVATE"
             filename="article"
-            helperText="Faylni shu yerga tashlang yoki «Faylni yuklash» ni bosing (.docx, 20 MB gacha)"
+            helperText={t("components.resubmitPeerReview.helperText")}
             accept=".docx"
             maxSizeMB={20}
             preferLocalPreview={true}

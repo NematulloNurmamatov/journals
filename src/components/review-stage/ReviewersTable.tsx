@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useTranslation } from "@/contexts/TranslationContext";
 import { Table } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import { useArticleReviewersList } from "@/lib/api/hooks/useArticle";
@@ -37,6 +38,7 @@ const useWindowWidth = () => {
 };
 
 export const ReviewersTable: React.FC<ReviewersTableProps> = ({ applicationId }) => {
+  const { t } = useTranslation();
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [selectedReviewer, setSelectedReviewer] = useState<ReviewerResult | undefined>(undefined);
 
@@ -49,7 +51,7 @@ export const ReviewersTable: React.FC<ReviewersTableProps> = ({ applicationId })
 
   const columns: ColumnsType<ReviewerResult> = [
     {
-      title: <TableHeaderText text="F.I.O" />,
+      title: <TableHeaderText text={t("reviewStage.colFullName")} />,
       dataIndex: "fullName",
       width: isMobile ? 130 : isTablet ? 150 : 200,
       render: (_: unknown, record: ReviewerResult) => (
@@ -59,7 +61,7 @@ export const ReviewersTable: React.FC<ReviewersTableProps> = ({ applicationId })
       ),
     },
     {
-      title: <TableHeaderText text="Yuborilgan sana" />,
+      title: <TableHeaderText text={t("reviewStage.colSentDate")} />,
       dataIndex: "created_at",
       width: isMobile ? 120 : isTablet ? 140 : 200,
       render: (_: unknown, record: ReviewerResult) => (
@@ -69,7 +71,7 @@ export const ReviewersTable: React.FC<ReviewersTableProps> = ({ applicationId })
       ),
     },
     {
-      title: <TableHeaderText text="Muddat" />,
+      title: <TableHeaderText text={t("reviewStage.colDeadline")} />,
       dataIndex: "deadline",
       width: isMobile ? 120 : isTablet ? 140 : 200,
       render: (_: unknown, record: ReviewerResult) => (
@@ -79,19 +81,19 @@ export const ReviewersTable: React.FC<ReviewersTableProps> = ({ applicationId })
       ),
     },
     {
-      title: <TableHeaderText text="Holati" />,
+      title: <TableHeaderText text={t("reviewStage.colStatus")} />,
       dataIndex: "status",
       width: isMobile ? 110 : isTablet ? 140 : 180,
       render: (_: unknown, record: ReviewerResult) => <PeerReviewStatus status={record?.status} />,
     },
     {
-      title: <TableHeaderText text="Bayon" />,
+      title: <TableHeaderText text={t("reviewStage.colStatement")} />,
       width: isMobile ? 80 : isTablet ? 100 : 120,
       align: "center",
       fixed: isMobile || isTablet ? "right" : undefined,
       render: (_: unknown, record: ReviewerResult) => (
         <TableText
-          text="Ko'rish"
+          text={t("reviewStage.view")}
           onClick={() => {
             setSelectedReviewer(record);
             setDrawerOpen(true);
@@ -118,7 +120,7 @@ export const ReviewersTable: React.FC<ReviewersTableProps> = ({ applicationId })
             size={isMobile || isTablet ? "small" : "middle"}
             className="rounded-lg border"
             loading={isLoadingReviewersList}
-            locale={{ emptyText: "Ma'lumot topilmadi" }}
+            locale={{ emptyText: t("reviewStage.noData") }}
           />
         </div>
       </div>

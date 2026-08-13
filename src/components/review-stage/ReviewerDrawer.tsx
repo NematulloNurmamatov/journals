@@ -10,6 +10,7 @@ import { ReviewerResult } from "@/types/article-type/peerReviewType";
 import { TimerDisplay } from "./TimerDisplay";
 import { ReviewResponse } from "./ReviewResponse";
 import { StatusAlert } from "./StatusAlert";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface ReviewerDrawerProps {
   open: boolean;
@@ -17,19 +18,21 @@ interface ReviewerDrawerProps {
   reviewer?: ReviewerResult;
 }
 
-const REVIEW_METHOD_LABELS: Record<number, string> = {
-  [ReviewMethod.BirTomonlamaAnonim]: "Bir tomonlama anonim",
-  [ReviewMethod.IkkiTomonlamaAnonim]: "Ikki tomonlama anonim",
-  [ReviewMethod.UchTomonlamaAnonim]: "Uch tomonlama anonim",
-  [ReviewMethod.OchiqTaqriz]: "Ochiq taqriz",
+/** Modul darajasida hook chaqirib bo'lmaydi — shu sabab tarjima kalitlari. */
+const REVIEW_METHOD_LABEL_KEYS: Record<number, string> = {
+  [ReviewMethod.BirTomonlamaAnonim]: "reviewStage.methodOneSidedAnonymous",
+  [ReviewMethod.IkkiTomonlamaAnonim]: "reviewStage.methodTwoSidedAnonymous",
+  [ReviewMethod.UchTomonlamaAnonim]: "reviewStage.methodThreeSidedAnonymous",
+  [ReviewMethod.OchiqTaqriz]: "reviewStage.methodOpenReview",
 };
 
-const getReviewMethodLabel = (method?: number): string => {
-  if (method === undefined || method === null) return "Noma'lum";
-  return REVIEW_METHOD_LABELS[method] ?? "Noma'lum";
+const getReviewMethodLabelKey = (method?: number): string => {
+  if (method === undefined || method === null) return "reviewStage.statusUnknown";
+  return REVIEW_METHOD_LABEL_KEYS[method] ?? "reviewStage.statusUnknown";
 };
 
 export const ReviewerDrawer: React.FC<ReviewerDrawerProps> = ({ open, onClose, reviewer }) => {
+  const { t } = useTranslation();
   const externalId = reviewer?.external_id ?? 0;
   const subjects = reviewer?.reviewer?.subjects ?? [];
 
@@ -85,7 +88,9 @@ export const ReviewerDrawer: React.FC<ReviewerDrawerProps> = ({ open, onClose, r
 
   return (
     <Drawer
-      title={<span className="text-base font-medium text-white">TAQRIZ NATIJALARI</span>}
+      title={
+        <span className="text-base font-medium text-white">{t("reviewStage.drawerTitle")}</span>
+      }
       placement="right"
       onClose={onClose}
       open={open}
@@ -109,7 +114,7 @@ export const ReviewerDrawer: React.FC<ReviewerDrawerProps> = ({ open, onClose, r
     >
       {isLoading ? (
         <div className="flex items-center justify-center py-12">
-          <div className="text-gray-500">Yuklanmoqda...</div>
+          <div className="text-gray-500">{t("common.loading")}</div>
         </div>
       ) : reviewerData ? (
         <div className="space-y-4 md:space-y-8 lg:space-y-10">
@@ -119,25 +124,25 @@ export const ReviewerDrawer: React.FC<ReviewerDrawerProps> = ({ open, onClose, r
               <div className="space-y-2 md:space-y-4">
                 <div>
                   <h3 className="text-xs leading-5 font-medium text-black sm:text-base">
-                    TAQRIZLASH MODELI
+                    {t("reviewStage.reviewModel")}
                   </h3>
                   <p className="leading-5 font-normal text-[#292D39]">
-                    {getReviewMethodLabel(reviewerData?.review_method)}
+                    {t(getReviewMethodLabelKey(reviewerData?.review_method))}
                   </p>
                 </div>
 
                 <div>
                   <h3 className="text-xs leading-5 font-medium text-black sm:text-base">
-                    TAQRIZCHI
+                    {t("reviewStage.reviewer")}
                   </h3>
                   <p className="leading-5 font-normal text-[#292D39]">
-                    {reviewer?.reviewer?.full_name || "Anonim"}
+                    {reviewer?.reviewer?.full_name || t("reviewStage.anonymous")}
                   </p>
                 </div>
 
                 <div>
                   <h3 className="text-xs leading-5 font-medium text-black sm:text-base">
-                    IXTISOSLIK
+                    {t("reviewStage.speciality")}
                   </h3>
                   <p className="leading-5 font-normal text-[#292D39]">
                     {subjects && subjects.length > 0
@@ -155,7 +160,7 @@ export const ReviewerDrawer: React.FC<ReviewerDrawerProps> = ({ open, onClose, r
               <div className="flex items-center justify-between gap-4 md:gap-6">
                 <div>
                   <h3 className="text-xs leading-5 font-medium text-black sm:text-base">
-                    KELIB TUSHGAN SANA
+                    {t("reviewStage.receivedDate")}
                   </h3>
                   <p className="text-xs leading-5 font-normal text-[#292D39] sm:text-base">
                     {reviewerData?.created_at ? fullDateTimeFormat(reviewerData.created_at) : "-"}
@@ -163,7 +168,9 @@ export const ReviewerDrawer: React.FC<ReviewerDrawerProps> = ({ open, onClose, r
                 </div>
                 <div className="h-10 w-px bg-[#2C3E50] opacity-20 md:h-12"></div>
                 <div>
-                  <h3 className="text-xs leading-5 font-medium text-black sm:text-base">MUDDATI</h3>
+                  <h3 className="text-xs leading-5 font-medium text-black sm:text-base">
+                    {t("reviewStage.deadline")}
+                  </h3>
                   <p className="text-xs leading-5 font-normal text-[#292D39] sm:text-base">
                     {reviewerData?.deadline ? fullDateTimeFormat(reviewerData.deadline) : "-"}
                   </p>

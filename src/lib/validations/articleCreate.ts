@@ -1,5 +1,16 @@
 import * as z from "zod";
 
+/** Bitta tildagi kalit so'zlar ro'yxati — har bir til uchun kamida bitta teg. */
+const tagListSchema = z
+  .array(
+    z.string().min(1, {
+      message: "components.forms.article-validation.keyword-min-length",
+    }),
+  )
+  .min(1, {
+    message: "components.forms.article-validation.add-at-least-one-keyword",
+  });
+
 export const articleCreateFormSchema = z.object({
   journalId: z.number({
     message: "components.forms.article-validation.journal-id-number",
@@ -30,15 +41,12 @@ export const articleCreateFormSchema = z.object({
       })
       .trim(),
   }),
-  tags: z
-    .array(
-      z.string().min(1, {
-        message: "components.forms.article-validation.keyword-min-length",
-      }),
-    )
-    .min(1, {
-      message: "components.forms.article-validation.add-at-least-one-keyword",
-    }),
+  // Kalit so'zlar `name`/`annotation` kabi uchala tilda to'ldiriladi.
+  tags: z.object({
+    uz: tagListSchema,
+    ru: tagListSchema,
+    en: tagListSchema,
+  }),
   article_author_affiliation_ids: z.array(z.number()),
   co_authors_count: z.number(),
   co_authors_ids: z.array(z.number()),

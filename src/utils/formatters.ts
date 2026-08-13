@@ -94,6 +94,32 @@ export const formatFileSize = (bytes: number): string => {
 };
 
 /**
+ * Familiya + ism + eng ko'pi bilan ikki so'zli sharif ("OTABEK O'G'LI").
+ */
+export const MAX_FULL_NAME_WORDS = 4;
+
+/**
+ * Normalise the "full name" registration field as it is typed: collapses runs
+ * of whitespace, forbids a leading space, caps the word count and upper-cases
+ * the result to match how Science ID stores names.
+ *
+ * A word past the limit is never accepted rather than silently trimmed on
+ * submit, so the user sees the limit immediately.
+ */
+export const formatFullNameInput = (value: string): string => {
+  const collapsed = value.replace(/\s+/g, " ").replace(/^\s/, "");
+  if (!collapsed) return "";
+
+  const endsWithSpace = collapsed.endsWith(" ");
+  const words = collapsed.trim().split(" ").filter(Boolean).slice(0, MAX_FULL_NAME_WORDS);
+
+  // Keep the space just typed only while another word may still follow.
+  const keepTrailingSpace = endsWithSpace && words.length < MAX_FULL_NAME_WORDS;
+
+  return words.join(" ").toLocaleUpperCase() + (keepTrailingSpace ? " " : "");
+};
+
+/**
  * Format number with leading zeros
  */
 export const padNumber = (num: number, length: number = 2): string => {

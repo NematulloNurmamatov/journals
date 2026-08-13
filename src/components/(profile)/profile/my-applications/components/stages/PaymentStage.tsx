@@ -6,26 +6,37 @@ import { ApplicationDetailType, StageStatus } from "@/types/article-type/userApp
 import { fullDateTimeFormat } from "@/utils";
 import { PaymentAlert } from "@/components/alert-component";
 import { usePaymentMutation } from "@/lib/api/hooks/usePaymentMutation";
+import { useTranslation } from "@/contexts/TranslationContext";
+import { useRouter } from "next/navigation";
 
 interface PaymentStageProps {
   applicationDetail: ApplicationDetailType;
 }
 
 export function PaymentStage({ applicationDetail }: PaymentStageProps) {
+  const { t, locale } = useTranslation();
+  const router = useRouter();
   const applicationId = applicationDetail?.number;
   const { mutate: payment, isPending } = usePaymentMutation();
 
-  const handleGuideClick = () => {};
+  const handleGuideClick = () => {
+    router.push("/author-guidelines");
+  };
 
   const handlePaymentClick = async () => {
     const redirectUrl = `${window.location.origin}/my-applications/${applicationDetail?.id}`;
-    await payment({
-      application_id: Number(applicationDetail?.id),
-      article_id: Number(applicationDetail?.article_id),
-      journal_id: Number(applicationDetail?.journal_id),
-      amount: Number(applicationDetail?.journal?.publishing_price ?? 0),
-      redirect_url: redirectUrl,
-    });
+    try {
+      await payment({
+        application_id: Number(applicationDetail?.id),
+        article_id: Number(applicationDetail?.article_id),
+        journal_id: Number(applicationDetail?.journal_id),
+        amount: Number(applicationDetail?.journal?.publishing_price ?? 0),
+        redirect_url: redirectUrl,
+      });
+    } catch {
+      // usePaymentMutation's onError already surfaces the failure to the user;
+      // swallowing here only keeps the awaited rejection from going unhandled.
+    }
   };
 
   const paymentStage = applicationDetail?.review_stages?.find(
@@ -56,34 +67,34 @@ export function PaymentStage({ applicationDetail }: PaymentStageProps) {
           approvedDate={
             paymentStage?.reviewed_at ? fullDateTimeFormat(paymentStage.reviewed_at) : undefined
           }
-          receivedDateLabel="Yuborilgan sana"
-          approvedDateLabel="Qabul qilingan sana"
-          guideLabel="Qo'llanma"
-          guideLinkText="Qo'llanma"
+          receivedDateLabel={t("applications.paymentReceivedDate")}
+          approvedDateLabel={t("applications.paymentApprovedDate")}
+          guideLabel={t("applications.paymentGuideLabel")}
+          guideLinkText={t("applications.guideSuffix")}
           onGuideClick={handleGuideClick}
         />
       </div>
       <div className="my-6 space-y-4">
         {isFreeJournal && isReviewCompleted ? (
           <PaymentAlert
-            message="To'lov talab etilmaydi"
-            description="To'lov talab etilmaydi"
+            message={t("alerts.payment.notRequiredMessage")}
+            description={t("alerts.payment.notRequiredDescription")}
             type="success"
           />
         ) : isPaymentCompleted ? (
           <PaymentAlert
-            message="To'lov muvaffaqiyatli amalga oshirildi"
-            description="To'lov muvaffaqiyatli amalga oshirildi"
+            message={t("alerts.payment.successMessage")}
+            description={t("alerts.payment.successDescription")}
             type="success"
           />
         ) : isPaymentPending ? (
           <PaymentAlert
-            message="To'lov jarayonda"
-            description={`To'lov jarayonda ${
+            message={t("alerts.payment.pendingMessage")}
+            description={`${t("alerts.payment.pendingDescription")} ${
               applicationDetail?.journal?.publishing_price
                 ? applicationDetail?.journal?.publishing_price / 100
                 : 0
-            } ${"UZS"}`}
+            } ${t("alerts.payment.pendingDescriptionSuffix")}`}
             type="warning"
             paymentAmount={
               applicationDetail?.journal?.publishing_price
@@ -92,7 +103,7 @@ export function PaymentStage({ applicationDetail }: PaymentStageProps) {
             }
             paymentButton={[
               {
-                label: "To'lov qilish",
+                label: t("alerts.payment.paymentButton"),
                 onClick: handlePaymentClick,
                 loading: isPending,
               },
@@ -107,7 +118,7 @@ export function PaymentStage({ applicationDetail }: PaymentStageProps) {
           applicationDetail?.invoices?.ticket_data && (
             <PaymentReceipt
               ticketData={applicationDetail?.invoices?.ticket_data}
-              journalName={applicationDetail?.journal?.name?.["uz"]}
+              journalName={applicationDetail?.journal?.name?.[locale]}
             />
           )}
       </div>

@@ -5,9 +5,11 @@ import { QRCode } from "antd";
 import Image from "next/image";
 import { Download } from "lucide-react";
 import { GradientButton } from "@/components/ui";
-import paymeLogo from "@/assets/image/img/slib.svg";
+import paymeLogo from "@/assets/image/img/paymeuz_logo.svg";
 import publicLogo from "@/assets/image/img/slib.svg";
 import { TicketData } from "@/types/article-type/userApplicationType";
+import { convertFirstTwoParts } from "@/utils";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface PaymentReceiptProps {
   ticketData?: TicketData;
@@ -16,6 +18,7 @@ interface PaymentReceiptProps {
 }
 
 const PaymentReceipt: React.FC<PaymentReceiptProps> = ({ ticketData, journalName, onDownload }) => {
+  const { t } = useTranslation();
   const receiptId = ticketData?.invoice_id || "";
   const fullName = ticketData?.user_full_name || "";
   const articleName = ticketData?.article_name || "";
@@ -69,14 +72,15 @@ const PaymentReceipt: React.FC<PaymentReceiptProps> = ({ ticketData, journalName
               {journalName}
             </h2>
             <p className="mb-1 px-2 text-sm font-normal text-black sm:text-base">
-              Publisher: {publisher}
+              {t("components.paymentReceipt.publisher")} {publisher}
             </p>
             <p className="text-gray px-2 text-xs sm:text-sm">
-              {publisherYear} <span className="mx-1 sm:mx-2">|</span> {issn && `ISSN: ${issn}`}
+              {publisherYear} <span className="mx-1 sm:mx-2">|</span>{" "}
+              {issn && `${t("components.paymentReceipt.issn")} ${issn}`}
             </p>
             <div className="my-4 sm:my-6">
               <h3 className="text-blue-light-9 mb-4 text-sm font-semibold sm:mb-6 sm:text-base">
-                Payment for article
+                {t("components.paymentReceipt.paymentForArticle")}
               </h3>
             </div>
           </div>
@@ -85,14 +89,16 @@ const PaymentReceipt: React.FC<PaymentReceiptProps> = ({ ticketData, journalName
         <div className="">
           <div className="grid grid-cols-1 gap-4 sm:gap-0 md:grid-cols-2">
             <div>
-              <p className="mb-1 text-xs font-medium text-gray-600">Receipt ID:</p>
+              <p className="mb-1 text-xs font-medium text-gray-600">
+                {t("components.paymentReceipt.receiptId")}
+              </p>
               <p className="text-dark-gray-2 text-sm font-semibold wrap-break-word sm:text-base">
                 {receiptId}
               </p>
             </div>
             <div>
               <p className="mb-1 text-start text-xs font-medium text-gray-600 md:text-end">
-                Payment date:
+                {t("components.paymentReceipt.paymentDate")}
               </p>
               <p className="text-dark-gray-2 text-start text-sm font-semibold sm:text-base md:text-end">
                 {paymentDate}
@@ -101,29 +107,33 @@ const PaymentReceipt: React.FC<PaymentReceiptProps> = ({ ticketData, journalName
           </div>
 
           <div className="my-4 sm:my-6">
-            <p className="mb-2 text-xs font-medium text-gray-600">Payment info:</p>
+            <p className="mb-2 text-xs font-medium text-gray-600">
+              {t("components.paymentReceipt.paymentInfo")}
+            </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:gap-0 md:grid-cols-2">
             <div>
-              <p className="mb-1 text-xs text-gray-500">Full name:</p>
+              <p className="mb-1 text-xs text-gray-500">
+                {t("components.paymentReceipt.fullName")}
+              </p>
               <p className="text-dark-gray-2 text-sm font-semibold wrap-break-word sm:text-base">
-                {fullName}
+                {convertFirstTwoParts(fullName)}
               </p>
             </div>
             <div>
               <p className="mb-1 text-start text-xs font-medium text-gray-600 md:text-end">
-                Paid amount:
+                {t("components.paymentReceipt.paidAmount")}
               </p>
               <p className="text-dark-gray-2 text-start text-sm font-bold sm:text-base md:text-end md:text-base">
-                {paidAmount} UZS
+                {paidAmount} {t("components.paymentReceipt.sum")}
               </p>
             </div>
           </div>
         </div>
 
         <div className="my-4 sm:my-6">
-          <p className="mb-1 text-xs text-gray-500">Article name:</p>
+          <p className="mb-1 text-xs text-gray-500">{t("components.paymentReceipt.articleName")}</p>
           <p className="text-dark-gray-2 text-sm font-semibold wrap-break-word sm:text-base">
             {articleName}
           </p>
@@ -138,7 +148,9 @@ const PaymentReceipt: React.FC<PaymentReceiptProps> = ({ ticketData, journalName
               width={100}
               height={100}
             />
-            <p className="text-blue mt-2 text-sm font-semibold sm:text-base">Operation completed</p>
+            <p className="text-blue mt-2 text-sm font-semibold sm:text-base">
+              {t("components.paymentReceipt.operationCompleted")}
+            </p>
           </div>
         </div>
       </div>
@@ -149,7 +161,7 @@ const PaymentReceipt: React.FC<PaymentReceiptProps> = ({ ticketData, journalName
           leftIcon={<Download className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />}
           className="w-full justify-center text-sm sm:w-auto sm:text-base"
         >
-          Yuklab olish
+          {t("common.download")}
         </GradientButton>
       </div>
     </>

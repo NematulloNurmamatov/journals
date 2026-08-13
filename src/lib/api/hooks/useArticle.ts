@@ -1,11 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { articleService } from "../services/article.service";
-import {
-  ArticleCreateRequest,
-  ArticleListParams,
-  ResubmitApplicationType,
-  InvoiceCreateBody,
-} from "@/types";
+import { ArticleCreateRequest, ArticleListParams, ResubmitApplicationType } from "@/types";
 
 export const articleKeys = {
   all: ["articles"] as const,
@@ -184,17 +179,6 @@ export const useArticleResubmitPeerReview = () => {
     },
     onSuccess: (_, { submission_id }) => {
       queryClient.invalidateQueries({ queryKey: articleKeys.myApplicationDetail(submission_id) });
-      queryClient.invalidateQueries({ queryKey: [...articleKeys.all, "myApplications"] });
-    },
-  });
-};
-
-export const useInvoiceCreate = () => {
-  const queryClient = useQueryClient();
-  return useMutation({
-    mutationFn: (body: InvoiceCreateBody) => articleService.invoiceCreate(body),
-    onSuccess: (_, { application_id }) => {
-      queryClient.invalidateQueries({ queryKey: articleKeys.myApplicationDetail(application_id) });
       queryClient.invalidateQueries({ queryKey: [...articleKeys.all, "myApplications"] });
     },
   });

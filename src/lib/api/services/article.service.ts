@@ -7,8 +7,6 @@ import {
   MyApplicationsResponse,
   MyApplicationDetailResponse,
   ResubmitApplicationType,
-  InvoiceCreateBody,
-  InvoiceCreateResponse,
   GetRoiResultResponseType,
   ArticleListOnlyNameResponse,
   ArticleCommentListResponse,
@@ -30,7 +28,6 @@ const url = {
   resubmitApplication: (applicationId: number) =>
     `/my-application/resubmit-for-technical-review/${applicationId}`,
   resubmitArticlePeerReview: "/my-application/resubmit-for-peer-review",
-  invoiceCreate: "/invoice/create",
   getRoiResult: (app_id: number) => `/roi/article/search/${app_id}`,
   getArticleOnlyName: "/articles/list-only-name",
   articleComments: (articleId: number) => `/comment/article/${articleId}/list`,
@@ -94,11 +91,6 @@ export const articleService = {
 
   resubmitArticlePeerReview: async (body: { file: string; submission_id: number }) => {
     const response = await apiClient.post<any>(url.resubmitArticlePeerReview, body);
-    return response.data;
-  },
-
-  invoiceCreate: async (body: InvoiceCreateBody): Promise<InvoiceCreateResponse> => {
-    const response = await apiClient.post<InvoiceCreateResponse>(url.invoiceCreate, body);
     return response.data;
   },
 

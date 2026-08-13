@@ -31,8 +31,34 @@ export function getFirebaseWebConfig(): FirebaseOptions {
   };
 }
 
+// A VAPID public key is an uncompressed P-256 point: 65 bytes, which is 87 base64url
+// characters unpadded (88 with the single `=`). Firebase feeds this straight to `atob()`
+// after swapping only `-`/`_`, so any stray character — an unbalanced quote left behind by
+// dotenv, a trailing shell redirect, a smart quote — surfaces as an opaque
+// "Failed to execute 'atob'" InvalidCharacterError from inside the SDK. Reject it here
+// instead, where we can say what is actually wrong.
+const VAPID_KEY_PATTERN = /^[A-Za-z0-9_-]{86,88}={0,2}$/;
+
 export function getFirebaseVapidKey(): string | undefined {
-  return normalize(FIREBASE_ENV.vapidKey);
+  const raw = normalize(FIREBASE_ENV.vapidKey);
+  if (!raw) return undefined;
+
+  // Tolerate the common .env slips: surrounding whitespace, and quotes that dotenv only
+  // strips when they are balanced.
+  const key = raw.trim().replace(/^(["'])(.*)\1$/, "$2");
+
+  if (!VAPID_KEY_PATTERN.test(key)) {
+    const badChars = Array.from(new Set(key.replace(/[A-Za-z0-9_\-=]/g, ""))).join("");
+    console.warn(
+      "[firebase] NEXT_PUBLIC_FIREBASE_VAPID_KEY is malformed; push notifications are disabled. " +
+        `Expected 87 base64url characters, got ${key.length}` +
+        (badChars ? `, including invalid character(s): ${JSON.stringify(badChars)}` : "") +
+        ". Re-copy it unquoted from Firebase Console > Project Settings > Cloud Messaging > Web Push certificates.",
+    );
+    return undefined;
+  }
+
+  return key;
 }
 
 export function getNotificationFcmSegment(): number {

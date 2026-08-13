@@ -15,7 +15,8 @@
     "readMore": "Read more",
     "readLess": "Read less",
     "no": "№",
-    "fullName": "F.I.O"
+    "fullName": "F.I.O",
+    "download": "Download"
   },
   "alerts": {
     "finalStage": {
@@ -85,6 +86,17 @@
         "title": "Approved at technical review stage",
         "desc": "The technical review was completed positively. Subsequent stages (e.g., review) will continue according to the journal's procedures."
       }
+    },
+    "payment": {
+      "notRequiredMessage": "Payment Not Required",
+      "notRequiredDescription": "This journal publishes articles free of charge. Therefore, your article will be moved to the next stage of the publication process.",
+      "successMessage": "Payment Successfully Completed",
+      "successDescription": "Payment for your article has been successfully completed. The article has now been moved to the final stage.",
+      "pendingMessage": "In Progress at Payment Stage",
+      "pendingDescription": "Your article is currently at the payment stage. To publish the article",
+      "pendingDescriptionSuffix": "payment in the amount of som must be made. Once payment is successfully completed, your article will move to the final stage. You can view and download the receipt for the payment made from the \"Payment Stage\" section above.",
+      "paymentButton": "Make Payment",
+      "error": "Could not start the payment"
     }
   },
   "header": {
@@ -551,7 +563,11 @@
     "similarityTooHigh": "Similarity is too high, this article cannot be published",
     "sentDate": "Sent date",
     "acceptedDate": "Accepted date",
-    "guide": "Guide"
+    "guide": "Guide",
+    "paymentReceivedDate": "Received for Payment Stage",
+    "paymentApprovedDate": "Payment Date",
+    "paymentGuideLabel": "Payment Stage Guide",
+    "guideSuffix": "guide"
   },
   "articleCreate": {
     "enterScienceId": "Enter Science ID",
@@ -586,6 +602,19 @@
         "reference-min-length": "Reference cannot be empty",
         "add-at-least-one-reference": "Add at least one reference"
       }
+    },
+    "paymentReceipt": {
+      "publisher": "Publisher:",
+      "issn": "ISSN:",
+      "paymentForArticle": "PAYMENT FOR ARTICLE",
+      "receiptId": "Receipt ID",
+      "paymentDate": "Payment Date",
+      "paymentInfo": "Payment Information",
+      "fullName": "Full Name",
+      "paidAmount": "PAID AMOUNT",
+      "sum": "som",
+      "articleName": "ARTICLE NAME",
+      "operationCompleted": "OPERATION COMPLETED"
     }
   }
 }

@@ -1,8 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
+import { message } from "antd";
 import { paymentService } from "../services/payment.service";
 import { PaymentMethodEnum, PublishArticleBody } from "@/types";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 export const usePaymentMutation = () => {
+  const { t } = useTranslation();
+
   const mutation = useMutation({
     mutationFn: async (body: PublishArticleBody & { amount: number; redirect_url: string }) => {
       const accountResponse = await paymentService.getUserAccount();
@@ -40,6 +44,7 @@ export const usePaymentMutation = () => {
       }
     },
     onError: (error) => {
+      message.error(t("alerts.payment.error"));
       console.error("Payment error:", error);
     },
   });

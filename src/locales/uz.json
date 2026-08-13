@@ -15,7 +15,8 @@
     "readMore": "Batafsil",
     "readLess": "Qisqartirish",
     "no": "№",
-    "fullName": "F.I.O"
+    "fullName": "F.I.O",
+    "download": "Yuklab olish"
   },
   "alerts": {
     "finalStage": {
@@ -85,6 +86,17 @@
         "title": "Texnik ekspertiza bosqichida tasdiqlandi",
         "desc": "Texnik ekspertiza ijobiy yakunlandi. Keyingi bosqichlar (masalan, taqriz) jurnal tartibiga muvofiq davom etadi."
       }
+    },
+    "payment": {
+      "notRequiredMessage": "To'lov talab etilmaydi",
+      "notRequiredDescription": "Ushbu jurnal maqolalarni bepul asosda nashr etadi. Shu sababli maqolangiz nashr jarayonining keyingi bosqichiga o'tkaziladi.",
+      "successMessage": "To'lov muvaffaqiyatli amalga oshirildi",
+      "successDescription": "Sizning maqolangiz uchun to'lov muvaffaqiyatli amalga oshirildi. Maqola endi yakuniy bosqichga o'tkazildi.",
+      "pendingMessage": "To'lov bosqichida jarayonda",
+      "pendingDescription": "Hozirda sizning maqolangiz to'lov bosqichida. Maqolani nashr etish uchun",
+      "pendingDescriptionSuffix": "so'm miqdorida to'lov amalga oshirilishi lozim. To'lov muvaffaqiyatli yakunlangach, maqolangiz yakuniy bosqichga o'tadi. Amalga oshirilgan to'lov bo'yicha kvitansiyani yuqoridagi \"To'lov bosqichi\" bo'limidan ko'rishingiz va yuklab olishingiz mumkin.",
+      "paymentButton": "To'lov qilish",
+      "error": "To'lovni boshlashda xatolik yuz berdi"
     }
   },
   "header": {
@@ -551,7 +563,11 @@
     "similarityTooHigh": "O'xshashlik juda yuqori, bu maqolani chop etib bo'lmaydi",
     "sentDate": "Yuborilgan sana",
     "acceptedDate": "Qabul qilingan sana",
-    "guide": "Qo'llanma"
+    "guide": "Qo'llanma",
+    "paymentReceivedDate": "To'lov bosqichiga kelib tushgan",
+    "paymentApprovedDate": "To'lov qilingan sana",
+    "paymentGuideLabel": "To'lov bosqichi bo'yicha",
+    "guideSuffix": "qo'llanma"
   },
   "articleCreate": {
     "enterScienceId": "Science ID ni kiriting",
@@ -586,6 +602,19 @@
         "reference-min-length": "Adabiyot manbasi bo'sh bo'lishi mumkin emas",
         "add-at-least-one-reference": "Kamida bitta adabiyot qo'shing"
       }
+    },
+    "paymentReceipt": {
+      "publisher": "Nashriyot:",
+      "issn": "ISSN:",
+      "paymentForArticle": "MAQOLA UCHUN TO'LOV",
+      "receiptId": "Kvitansiya ID",
+      "paymentDate": "To'lov sanasi",
+      "paymentInfo": "To'lov ma'lumoti",
+      "fullName": "F.I.O",
+      "paidAmount": "TO'LANGAN SUMMA",
+      "sum": "so'm",
+      "articleName": "MAQOLA NOMI",
+      "operationCompleted": "AMALYOT BAJARILDI"
     }
   }
 }

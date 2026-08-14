@@ -11,6 +11,7 @@ export * from "./TopLoader";
 export * from "./ConnectedSystems";
 export * from "./PageBanner";
 export * from "./SectionHeader";
+export * from "./SectionCard";
 export * from "./Skeleton";
 export * from "./HeroTitle";
 export * from "./LogoutConfirmationModal";

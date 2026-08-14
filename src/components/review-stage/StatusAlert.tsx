@@ -59,7 +59,7 @@ export const StatusAlert: React.FC<StatusAlertProps> = ({ status }) => {
 
   return (
     <Alert
-      message={t(getStatusLabelKey(status)).toUpperCase()}
+      title={t(getStatusLabelKey(status)).toUpperCase()}
       description={message}
       type={alertType}
       showIcon

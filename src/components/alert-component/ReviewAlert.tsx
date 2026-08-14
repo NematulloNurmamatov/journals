@@ -22,7 +22,7 @@ const ReviewAlert: React.FC<ReviewAlertProps> = ({ status, onEditApplication }) 
       case StageStatus.Pending:
         return {
           type: "warning" as const,
-          message: t("alerts.review.pending.title"),
+          title: t("alerts.review.pending.title"),
           description: (
             <div className="mb-3">
               {t("alerts.review.pending.descBefore")}
@@ -35,7 +35,7 @@ const ReviewAlert: React.FC<ReviewAlertProps> = ({ status, onEditApplication }) 
       case StageStatus.Rejected:
         return {
           type: "error" as const,
-          message: <div className="text-destructive">{t("alerts.review.rejected.title")}</div>,
+          title: <div className="text-destructive">{t("alerts.review.rejected.title")}</div>,
           description: (
             <div>
               <div className="mb-3">
@@ -58,7 +58,7 @@ const ReviewAlert: React.FC<ReviewAlertProps> = ({ status, onEditApplication }) 
       case StageStatus.Completed:
         return {
           type: "success" as const,
-          message: t("alerts.review.completed.title"),
+          title: t("alerts.review.completed.title"),
           description: <div>{t("alerts.review.completed.desc")}</div>,
         };
 
@@ -75,7 +75,7 @@ const ReviewAlert: React.FC<ReviewAlertProps> = ({ status, onEditApplication }) 
 
   return (
     <Alert
-      message={alertContent.message}
+      title={alertContent.title}
       type={alertContent.type}
       description={alertContent.description}
       showIcon

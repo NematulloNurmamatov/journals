@@ -42,7 +42,7 @@ const TechnicalReviewAlert: React.FC<TechnicalReviewAlertProps> = ({
       case StageStatus.Pending:
         return {
           type: "warning" as const,
-          message: t("alerts.technicalReview.pending.title"),
+          title: t("alerts.technicalReview.pending.title"),
           description: (
             <div className="mb-3">
               {t("alerts.technicalReview.pending.descBefore")}
@@ -57,7 +57,7 @@ const TechnicalReviewAlert: React.FC<TechnicalReviewAlertProps> = ({
       case StageStatus.Rejected:
         return {
           type: "error" as const,
-          message: (
+          title: (
             <div className="text-destructive">{t("alerts.technicalReview.rejected.title")}</div>
           ),
           description: (
@@ -89,7 +89,7 @@ const TechnicalReviewAlert: React.FC<TechnicalReviewAlertProps> = ({
       case StageStatus.Completed:
         return {
           type: "success" as const,
-          message: t("alerts.technicalReview.completed.title"),
+          title: t("alerts.technicalReview.completed.title"),
           description: <div>{t("alerts.technicalReview.completed.desc")}</div>,
         };
 
@@ -106,7 +106,7 @@ const TechnicalReviewAlert: React.FC<TechnicalReviewAlertProps> = ({
 
   return (
     <Alert
-      message={alertContent.message}
+      title={alertContent.title}
       type={alertContent.type}
       description={alertContent.description}
       showIcon

@@ -50,7 +50,7 @@ export function FinalStage({ applicationDetail }: FinalStageProps) {
       return (
         <Alert
           type="warning"
-          message={t("applications.roiResult")}
+          title={t("applications.roiResult")}
           description={
             <div>
               <div className="mb-2">{t("applications.similarityWarning")}</div>
@@ -82,7 +82,7 @@ export function FinalStage({ applicationDetail }: FinalStageProps) {
       return (
         <Alert
           type="error"
-          message={t("applications.roiResult")}
+          title={t("applications.roiResult")}
           description={
             <div>
               <div className="mb-2">{t("applications.similarityTooHigh")}</div>

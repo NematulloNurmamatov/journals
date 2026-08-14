@@ -172,11 +172,7 @@ export const AppErrorFallback: React.FC<AppErrorFallbackProps> = ({ error, onRes
         className="border-border bg-card relative z-10 flex w-full max-w-2xl overflow-hidden rounded-lg border shadow-lg"
       >
         {/* Holat chizig'i — yagona rangli element, butun holatni tashiydi. */}
-        <div
-          aria-hidden="true"
-          className="w-1 shrink-0"
-          style={{ backgroundColor: railColor }}
-        />
+        <div aria-hidden="true" className="w-1 shrink-0" style={{ backgroundColor: railColor }} />
 
         <div className="min-w-0 flex-1">
           <header className="border-border flex items-center justify-between gap-4 border-b px-6 py-4 sm:px-8">

@@ -64,11 +64,22 @@ export const useArticles = (params?: ArticleListParams) => {
   });
 };
 
+/**
+ * Bu so'rov ko'rishlar sonini oshiradi — backend `GET /articles/detail/:id`
+ * ni tashrif deb hisoblaydi. Shuning uchun maqola sessiya davomida bir marta
+ * olinadi: qayta render, orqaga qaytish yoki komponentning qayta ulanishi
+ * yangi ko'rish yozmasligi kerak.
+ *
+ * `gcTime` (30 daqiqa) o'tgach kesh tozalanadi va haqiqatan yangi tashrif
+ * yana hisoblanadi — bu kutilgan xatti-harakat.
+ */
 export const useArticleDetail = (id: string | number) => {
   return useQuery({
     queryKey: articleKeys.detail(id),
     queryFn: () => articleService.getArticleDetail(id),
     enabled: !!id,
+    staleTime: Infinity,
+    refetchOnMount: false,
   });
 };
 

@@ -325,6 +325,15 @@
     "hostnameLabel": "Sayt manzili"
   },
   "error": {
+    "offlineTitle": "Internet aloqasi yo'q",
+    "offlineDescription": "Qurilmangiz tarmoqqa ulanmagan. Aloqa tiklangach, qayta urinib ko'ring.",
+    "staleTitle": "Sayt yangilangan",
+    "staleDescription": "Brauzeringizda saytning eski nusxasi qolib ketgan. Keshni tozalasangiz, eng so'nggi versiya yuklanadi.",
+    "technicalDetails": "Texnik ma'lumot",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi",
+    "clearCache": "Keshni tozalash",
+    "cacheHint": "Muammo takrorlanaversa, brauzer keshi eskirgan bo'lishi mumkin. Keshni tozalash saqlangan ma'lumotlarni o'chiradi va sahifani qayta yuklaydi.",
     "title": "Xatolik yuz berdi",
     "description": "Kutilmagan xatolik yuz berdi. Iltimos, qayta urinib ko'ring.",
     "retry": "Qayta urinish",

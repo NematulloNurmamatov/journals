@@ -8,3 +8,4 @@ export * from "./formatScienceId";
 export * from "./buildFileUrl";
 export * from "./buildAffiliationIds";
 export * from "./identifierUrl";
+export * from "./clearSiteCache";

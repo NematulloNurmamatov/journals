@@ -297,6 +297,12 @@ the in-place markers remain where they were found.
   vs. 57 files) with no sign either is being phased out — is there an agreed migration direction
   between the two, and which library is preferred for new components going forward? (same
   question, asked in both `docs/STYLEGUIDE.md` and `docs/COMPONENTS.md`)
+- ❗ BACKEND WORK NEEDED: an expired journal is blocked in the UI only. `/journal-config` reports
+  `is_active: false` (or `code: 4004`) and `SubscriptionGate` swaps the site for
+  `SubscriptionExpiredPage`, but the content endpoints — article list/detail, editions, authors —
+  still serve that journal's data. Anyone calling the API directly, or clearing the client state,
+  gets the content of a journal that has not paid. The durable fix belongs in the backend: refuse
+  content for a journal whose config is inactive. (`src/lib/api/services/journal.service.ts`)
 
 ## More documentation
 

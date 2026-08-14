@@ -32,7 +32,67 @@ const urls = {
   editorialBoard: (id: number | string) => `/journal-editorial/${id}/list`,
 };
 
+const JOURNAL_CONFIG_KEY = "journal_config";
+const JOURNAL_CONFIG_AT_KEY = "journal_config_at";
+const JOURNAL_ID_KEY = "journal_id";
+
+/**
+ * Tarmoq uzilganda eski konfigga qancha vaqt tayanamiz.
+ *
+ * Bu fallback qisqa uzilishdan omon qolish uchun — u soniyalar/daqiqalar
+ * masalasi. Cheklovsiz qoldirilsa, obunasi tugagan sayt eski nusxa hisobiga
+ * cheksiz ochilib turaveradi.
+ */
+const STALE_CONFIG_TTL_MS = 60 * 60 * 1000;
+
 let cachedJournalResponse: JournalDetailResponse | null = null;
+
+/** Obuna tugagani aniqlanganda chaqiriladi — eski konfig hech qayerda qolmasligi kerak. */
+function clearJournalConfigCache(): void {
+  cachedJournalResponse = null;
+  if (typeof window === "undefined") {
+    return;
+  }
+  localStorage.removeItem(JOURNAL_CONFIG_KEY);
+  localStorage.removeItem(JOURNAL_CONFIG_AT_KEY);
+  localStorage.removeItem(JOURNAL_ID_KEY);
+}
+
+function storeJournalConfig(response: JournalDetailResponse): void {
+  cachedJournalResponse = { ...response };
+  if (typeof window === "undefined") {
+    return;
+  }
+  localStorage.setItem(JOURNAL_CONFIG_KEY, JSON.stringify(response));
+  localStorage.setItem(JOURNAL_CONFIG_AT_KEY, String(Date.now()));
+  localStorage.setItem(JOURNAL_ID_KEY, String(response.data.journal_id));
+}
+
+/** Saqlangan konfig hali TTL ichidami. Vaqt belgisi yo'q bo'lsa — eskirgan deb hisoblaymiz. */
+function readFreshStoredConfig(): JournalDetailResponse | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
+  const saved = localStorage.getItem(JOURNAL_CONFIG_KEY);
+  if (!saved) {
+    return null;
+  }
+  const savedAt = Number(localStorage.getItem(JOURNAL_CONFIG_AT_KEY));
+  if (!savedAt || Date.now() - savedAt > STALE_CONFIG_TTL_MS) {
+    clearJournalConfigCache();
+    return null;
+  }
+  try {
+    return JSON.parse(saved) as JournalDetailResponse;
+  } catch (e) {
+    console.error("Failed to parse cached journal config", e);
+    clearJournalConfigCache();
+    return null;
+  }
+}
+
+const currentHostname = (): string =>
+  typeof window !== "undefined" ? window.location.hostname : "";
 
 export const journalService = {
   getJournalDetail: async (): Promise<JournalDetailResponse> => {
@@ -55,39 +115,42 @@ export const journalService = {
       );
       const rawResponse = response.data;
 
+      // Konfig umuman topilmadi (domen ulanmagan yoki o'chirilgan).
       if ("code" in rawResponse && rawResponse.code === 4004) {
-        throw new JournalSubscriptionExpiredError(
-          typeof window !== "undefined" ? window.location.hostname : "",
-        );
+        clearJournalConfigCache();
+        throw new JournalSubscriptionExpiredError(currentHostname());
       }
 
       finalResponse = rawResponse as JournalDetailResponse;
 
+      // Obuna tugagani shu bayroq bilan bildiriladi: javob oddiy 200 va to'liq
+      // ma'lumot bilan keladi, faqat `is_active` false bo'ladi. Tekshiruv
+      // saqlashdan OLDIN turishi shart — aks holda o'chirilgan journal konfigi
+      // keshga tushib, keyingi tarmoq uzilishida saytni qayta ochib yuboradi.
+      if (finalResponse?.data?.is_active === false) {
+        clearJournalConfigCache();
+        throw new JournalSubscriptionExpiredError(currentHostname());
+      }
+
       if (finalResponse?.data) {
-        cachedJournalResponse = { ...finalResponse };
-        if (typeof window !== "undefined") {
-          localStorage.setItem("journal_config", JSON.stringify(finalResponse));
-          localStorage.setItem("journal_id", String(finalResponse.data.journal_id));
-        }
+        storeJournalConfig(finalResponse);
       }
     } catch (error) {
       if (error instanceof JournalSubscriptionExpiredError) {
         throw error;
       }
 
-      // Network/other failure — fall back to a cached config if we have one,
-      // rather than leaving the user with nothing.
+      // Tarmoq yoki boshqa nosozlik — foydalanuvchini bo'sh ekran bilan
+      // qoldirmaslik uchun yaqinda saqlangan konfigga tayanamiz. Faqat TTL
+      // ichidagisiga: undan eskisi ishlatilsa, obunasi tugagan sayt eski nusxa
+      // hisobiga cheksiz ochilib turadi.
       if (cachedJournalResponse) {
         finalResponse = { ...cachedJournalResponse };
-      } else if (typeof window !== "undefined") {
-        const saved = localStorage.getItem("journal_config");
-        if (saved) {
-          try {
-            finalResponse = JSON.parse(saved);
-            cachedJournalResponse = { ...finalResponse! };
-          } catch (e) {
-            console.error("Failed to parse cached journal config", e);
-          }
+      } else {
+        const stored = readFreshStoredConfig();
+        if (stored) {
+          finalResponse = stored;
+          cachedJournalResponse = { ...stored };
         }
       }
 
@@ -96,8 +159,19 @@ export const journalService = {
       }
     }
 
-    // 3. ALWAYS fetch the detailed journal data using the id (as requested)
-    if (finalResponse?.data?.journal_id) {
+    // Jurnal ma'lumotini faqat hali yo'q bo'lsa olamiz.
+    //
+    // Ilgari bu har safar so'ralardi ("ALWAYS fetch"), lekin
+    // `GET /journal/detail/:id` backendda ko'rish deb hisoblanadi va bu so'rov
+    // konfig oqimining ichida — ya'ni har sahifa yuklanishida jurnalning
+    // ko'rishlar soni oshib borardi. Konfig obunani tekshirish uchun
+    // kerakligicha tez-tez yangilanaveradi; jurnal ma'lumoti esa keshdan
+    // qayta ishlatiladi.
+    const alreadyHasJournal =
+      finalResponse?.data?.journal != null &&
+      cachedJournalResponse?.data?.journal_id === finalResponse?.data?.journal_id;
+
+    if (finalResponse?.data?.journal_id && !alreadyHasJournal) {
       try {
         const detailResponse = await apiClient.get(
           urls.journalDetail(finalResponse.data.journal_id),
@@ -111,11 +185,9 @@ export const journalService = {
             },
           };
 
-          // Update cache with fresh journal details too
-          cachedJournalResponse = { ...finalResponse };
-          if (typeof window !== "undefined") {
-            localStorage.setItem("journal_config", JSON.stringify(finalResponse));
-          }
+          // Kesh yangi jurnal ma'lumoti bilan ham yangilanadi — vaqt belgisi
+          // birga yozilishi uchun o'sha yordamchi orqali.
+          storeJournalConfig(finalResponse);
         }
       } catch (error) {
         console.error("Failed to fetch journal detail:", error);

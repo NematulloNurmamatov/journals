@@ -325,6 +325,15 @@
     "hostnameLabel": "Site address"
   },
   "error": {
+    "offlineTitle": "No internet connection",
+    "offlineDescription": "Your device is not connected to the network. Try again once the connection is back.",
+    "staleTitle": "The site has been updated",
+    "staleDescription": "Your browser is holding an old copy of the site. Clearing the cache loads the latest version.",
+    "technicalDetails": "Technical details",
+    "copy": "Copy",
+    "copied": "Copied",
+    "clearCache": "Clear cache",
+    "cacheHint": "If the problem keeps happening, the browser cache may be out of date. Clearing it discards stored data and reloads the page.",
     "title": "An error occurred",
     "description": "An unexpected error occurred. Please try again.",
     "retry": "Retry",

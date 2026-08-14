@@ -75,11 +75,17 @@ export function useJournalConfig() {
   };
 }
 
+/**
+ * `GET /journal/detail/:id` ham ko'rish deb hisoblanadi, shuning uchun
+ * maqola detali kabi sessiya davomida bir marta olinadi.
+ */
 export function useJournalById(id?: number | string) {
   return useQuery({
     queryKey: journalKeys.detail(id as number | string),
     queryFn: () => journalService.getJournalById(id as number | string),
     enabled: !!id,
+    staleTime: Infinity,
+    refetchOnMount: false,
   });
 }
 

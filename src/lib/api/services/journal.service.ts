@@ -159,8 +159,19 @@ export const journalService = {
       }
     }
 
-    // 3. ALWAYS fetch the detailed journal data using the id (as requested)
-    if (finalResponse?.data?.journal_id) {
+    // Jurnal ma'lumotini faqat hali yo'q bo'lsa olamiz.
+    //
+    // Ilgari bu har safar so'ralardi ("ALWAYS fetch"), lekin
+    // `GET /journal/detail/:id` backendda ko'rish deb hisoblanadi va bu so'rov
+    // konfig oqimining ichida — ya'ni har sahifa yuklanishida jurnalning
+    // ko'rishlar soni oshib borardi. Konfig obunani tekshirish uchun
+    // kerakligicha tez-tez yangilanaveradi; jurnal ma'lumoti esa keshdan
+    // qayta ishlatiladi.
+    const alreadyHasJournal =
+      finalResponse?.data?.journal != null &&
+      cachedJournalResponse?.data?.journal_id === finalResponse?.data?.journal_id;
+
+    if (finalResponse?.data?.journal_id && !alreadyHasJournal) {
       try {
         const detailResponse = await apiClient.get(
           urls.journalDetail(finalResponse.data.journal_id),

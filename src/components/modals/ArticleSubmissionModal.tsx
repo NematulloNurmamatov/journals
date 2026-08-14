@@ -6,6 +6,17 @@ import Image from "next/image";
 import { GradientButton } from "../ui";
 import { useTranslation } from "@/contexts/TranslationContext";
 
+/**
+ * Tasdiqlash tugmalari slib-ui dagidek status rangida: yashil — muvaffaqiyat,
+ * qizil — xato. Bular ma'noni bildiradi, brendni emas, shuning uchun journal
+ * rangiga bog'lanmaydi va literal qiymatda qoladi.
+ *
+ * `GradientButton` gradientni tashqi konteynerga qo'yadi, ichki tugma esa
+ * shaffof — shuning uchun rang `containerClassName` orqali beriladi.
+ */
+const successButtonClass = "bg-[#00A706] hover:bg-[#00A706]/50";
+const errorButtonClass = "bg-[#FE5B5B] hover:bg-[#FE5B5B]/50";
+
 interface ArticleSubmissionModalProps {
   open: boolean;
   isLoading: boolean;
@@ -73,7 +84,12 @@ const ArticleSubmissionModal: React.FC<ArticleSubmissionModalProps> = ({
             </div>
           </div>
           <div className="mt-6 flex justify-end gap-3">
-            <GradientButton onClick={onOk} variant="solid">
+            <GradientButton
+              onClick={onOk}
+              variant="solid"
+              containerClassName={successButtonClass}
+              className="px-6 font-medium"
+            >
               OK
             </GradientButton>
           </div>
@@ -115,7 +131,12 @@ const ArticleSubmissionModal: React.FC<ArticleSubmissionModalProps> = ({
             </div>
           </div>
           <div className="mt-6 flex justify-end gap-3">
-            <GradientButton onClick={onErrorOk} variant="solid">
+            <GradientButton
+              onClick={onErrorOk}
+              variant="solid"
+              containerClassName={errorButtonClass}
+              className="px-6 font-medium"
+            >
               OK
             </GradientButton>
           </div>

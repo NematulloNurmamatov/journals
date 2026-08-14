@@ -60,7 +60,7 @@ export const AuthorWorkplaceSection: React.FC<AuthorWorkplaceSectionProps> = ({ 
                   <div className="text-base font-medium text-black">
                     {mainAuthor?.data?.full_name}
                   </div>
-                  <div className="text-gray-light-6 text-base font-normal">
+                  <div className="text-foreground text-base font-normal">
                     Science ID:{" "}
                     <span className="font-medium text-black">{mainAuthor?.data?.science_id}</span>
                   </div>
@@ -69,15 +69,15 @@ export const AuthorWorkplaceSection: React.FC<AuthorWorkplaceSectionProps> = ({ 
             </div>
             <div className="mt-2 flex max-w-[320px] flex-col gap-2 sm:mt-0">
               <div className="flex items-center gap-2">
-                <span className="text-gray-light-6 text-sm font-normal">Tashkilot:</span>
-                <span className="text-gray-light-6 line-clamp-1 text-sm font-medium">
+                <span className="text-foreground text-sm font-normal">Tashkilot:</span>
+                <span className="text-foreground line-clamp-1 text-sm font-medium">
                   {organizationName}
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-gray-light-6 text-sm font-normal">Lavozasi:</span>
+                <span className="text-foreground text-sm font-normal">Lavozasi:</span>
                 <div className="flex w-full min-w-0 items-center justify-between gap-2">
-                  <span className="text-gray-light-6 line-clamp-1 text-sm font-medium">
+                  <span className="text-foreground line-clamp-1 text-sm font-medium">
                     {positionName}
                   </span>
                   <button

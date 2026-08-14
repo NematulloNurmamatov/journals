@@ -1,17 +1,28 @@
 "use client";
 
+import { useMemo } from "react";
 import { ProfilePageTitle } from "@/components/layouts/profile/profile-page-title";
 import TableComponent from "@/components/table/TableComponent";
-import { CoAuthor } from "@/types";
+import { CoAuthor, CoAuthorWithAffiliation } from "@/types";
 import { ColumnsType } from "antd/es/table";
 import { useTranslation } from "@/contexts/TranslationContext";
 
 export interface CoAuthorsTableProps {
   coAuthors: CoAuthor[];
+  /** Tashkilot va lavozim shu ro'yxatdan olinadi — `co_authors` da `job` yo'q. */
+  affiliations?: CoAuthorWithAffiliation[];
 }
 
-export function CoAuthorsTable({ coAuthors }: CoAuthorsTableProps) {
+export function CoAuthorsTable({ coAuthors, affiliations }: CoAuthorsTableProps) {
   const { t } = useTranslation();
+
+  // author_id bo'yicha tashkilot + lavozim.
+  const affiliationByAuthorId = useMemo(() => {
+    const map = new Map<number, CoAuthorWithAffiliation>();
+    (affiliations || []).forEach((aff) => map.set(aff.author_id, aff));
+    return map;
+  }, [affiliations]);
+
   const columns: ColumnsType<CoAuthor> = [
     {
       title: t("common.no"),
@@ -37,20 +48,16 @@ export function CoAuthorsTable({ coAuthors }: CoAuthorsTableProps) {
       title: t("applicant.organization"),
       key: "organization",
       render: (_, record) => (
-        <span className="uppercase">{record.job?.organization_name ?? "—"}</span>
+        <span className="uppercase">
+          {affiliationByAuthorId.get(record.id)?.organization_name ?? "—"}
+        </span>
       ),
     },
     {
       title: t("applicant.position"),
       key: "position",
       width: 150,
-      render: (_, record) => record.job?.position_name ?? "—",
-    },
-    {
-      title: t("applicant.educationLevel"),
-      key: "degree",
-      width: 150,
-      render: (_, record) => record.user?.academic_degree ?? "—",
+      render: (_, record) => affiliationByAuthorId.get(record.id)?.position_name ?? "—",
     },
   ];
 
@@ -76,9 +83,6 @@ export function CoAuthorsTable({ coAuthors }: CoAuthorsTableProps) {
                 <span className="rounded bg-zinc-100 px-2 py-1 text-xs text-zinc-500">
                   #{author.id}
                 </span>
-                <span className="text-brand text-sm font-semibold">
-                  {author.user?.academic_degree ?? "—"}
-                </span>
               </div>
 
               <div>
@@ -95,12 +99,14 @@ export function CoAuthorsTable({ coAuthors }: CoAuthorsTableProps) {
                 <div>
                   <p className="text-xs text-zinc-400">{t("applicant.organization")}</p>
                   <p className="text-sm text-zinc-700 uppercase">
-                    {author.job?.organization_name ?? "—"}
+                    {affiliationByAuthorId.get(author.id)?.organization_name ?? "—"}
                   </p>
                 </div>
                 <div>
                   <p className="text-xs text-zinc-400">{t("applicant.position")}</p>
-                  <p className="text-sm text-zinc-700">{author.job?.position_name ?? "—"}</p>
+                  <p className="text-sm text-zinc-700">
+                    {affiliationByAuthorId.get(author.id)?.position_name ?? "—"}
+                  </p>
                 </div>
               </div>
             </div>

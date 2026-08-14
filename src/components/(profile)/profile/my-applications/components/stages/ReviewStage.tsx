@@ -2,22 +2,19 @@
 
 import { useState } from "react";
 import ApplicationInfoCard from "../ApplicationInfoCard";
-import {
-  ReviewPending,
-  ReviewSuccess,
-  ReviewRejected,
-  ReviewersTable,
-} from "@/components/review-stage";
+import { ReviewersTable } from "@/components/review-stage";
 import { ApplicationDetailType, StageStatus } from "@/types/article-type/userApplicationType";
 import { fullDateTimeFormat } from "@/utils";
 import { ReviewAlert } from "@/components/alert-component";
 import { ResubmitPeerReviewModal } from "@/components/modals";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface ReviewStageProps {
   applicationDetail: ApplicationDetailType;
 }
 
 export function ReviewStage({ applicationDetail }: ReviewStageProps) {
+  const { t } = useTranslation();
   const [isResubmitModalOpen, setIsResubmitModalOpen] = useState(false);
   const applicationNumber = applicationDetail?.number;
 
@@ -45,10 +42,10 @@ export function ReviewStage({ applicationDetail }: ReviewStageProps) {
         approvedDate={
           reviewStage?.reviewed_at ? fullDateTimeFormat(reviewStage?.reviewed_at) : undefined
         }
-        receivedDateLabel="Yuborilgan sana"
-        approvedDateLabel="Qabul qilingan sana"
-        guideLabel="Qo'llanma"
-        guideLinkText="Qo'llanma"
+        receivedDateLabel={t("myApplications.sentDate")}
+        approvedDateLabel={t("myApplications.acceptedDate")}
+        guideLabel={t("myApplications.guide")}
+        guideLinkText={t("myApplications.guide")}
         onGuideClick={handleGuideClick}
       />
 
@@ -57,13 +54,8 @@ export function ReviewStage({ applicationDetail }: ReviewStageProps) {
           status={reviewStage?.status as StageStatus}
           onEditApplication={handleEditApplication}
         />
+        <ReviewersTable applicationId={applicationDetail.id} />
       </div>
-
-      {reviewStage?.status === StageStatus.Pending && <ReviewPending />}
-      {reviewStage?.status === StageStatus.Completed && <ReviewSuccess />}
-      {reviewStage?.status === StageStatus.Rejected && <ReviewRejected />}
-
-      <ReviewersTable applicationId={applicationDetail.id} />
 
       <ResubmitPeerReviewModal
         open={isResubmitModalOpen}

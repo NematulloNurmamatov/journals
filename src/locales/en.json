@@ -16,7 +16,8 @@
     "readLess": "Read less",
     "no": "№",
     "fullName": "F.I.O",
-    "download": "Download"
+    "download": "Download",
+    "back": "Back"
   },
   "alerts": {
     "finalStage": {
@@ -453,6 +454,9 @@
     }
   },
   "myApplications": {
+    "sentDate": "Sent date",
+    "acceptedDate": "Accepted date",
+    "guide": "Guide",
     "title": "My Applications",
     "searchPlaceholder": "Search...",
     "table": {
@@ -659,7 +663,14 @@
     "fileRequired": "Upload the article file",
     "updateError": "Something went wrong while updating the article",
     "workplaceIncomplete": "Workplace details are incomplete. Please fill in the organization and position.",
-    "fillRequiredFields": "Please fill in all required fields"
+    "fillRequiredFields": "Please fill in all required fields",
+    "sectionMain": "Main details",
+    "sectionKeywords": "Keywords",
+    "sectionKeywordsHint": "Enter at least one keyword in each language",
+    "sectionAuthors": "Authors",
+    "sectionReferences": "References",
+    "sectionAnnotation": "Annotation",
+    "sectionFiles": "Files"
   },
   "applicant": {
     "scienceId": "Science ID:",
@@ -724,6 +735,9 @@
     }
   },
   "reviewStage": {
+    "reviewersTitle": "Reviewers",
+    "responseTitle": "REVIEWER RESPONSE",
+    "commentLabel": "COMMENT",
     "alertPending": "Your application has been submitted.",
     "alertRejected": "Your application was rejected.",
     "alertDeadlineMissed": "Your application was not reviewed and the review period has expired.",

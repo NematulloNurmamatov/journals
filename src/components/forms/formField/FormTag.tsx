@@ -16,7 +16,7 @@ interface FormTagProps {
 const FormTag: React.FC<FormTagProps> = ({ label, required, value = [], onChange, className }) => {
   return (
     <FormItem className={className || "w-full"}>
-      <FormLabel className="text-gray-light-6 mb-2 block text-base font-normal">
+      <FormLabel className="text-foreground mb-2 block text-base font-normal">
         {label}
         {required && <span className="ml-1 text-red-500">*</span>}
       </FormLabel>

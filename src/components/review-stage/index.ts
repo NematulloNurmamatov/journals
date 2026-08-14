@@ -1,7 +1,3 @@
-export { default as ReviewPending } from "./ReviewPending";
-export { default as ReviewSuccess } from "./ReviewSuccess";
-export { default as ReviewRejected } from "./ReviewRejected";
-
 export { default as PeerReviewStatus } from "./PeerReviewStatus";
 export { default as TimerDisplay } from "./TimerDisplay";
 export { default as StatusAlert } from "./StatusAlert";

@@ -1,6 +1,7 @@
 import React from "react";
 import { Article } from "@/types";
 import { useTranslation } from "@/contexts/TranslationContext";
+import { buildDoiUrl, buildRoiUrl } from "@/utils";
 
 interface IssnItemProps {
   label: string;
@@ -45,31 +46,22 @@ interface DetailSidebarIssnProps {
   article: Article;
 }
 
-function getRoiDisplayValue(roi: string): string {
-  // Format 1: https://roi.sciencelib.uz/roi/detail?code=11.0001/A0126-0003
-  if (roi.includes("?code=")) {
-    return roi.split("?code=")[1] || roi;
-  }
-  // Format 2: https://roi.sciencelib.uz/11.0001/A0126-0013
-  try {
-    const url = new URL(roi);
-    return url.pathname.replace(/^\//, ""); // leading slash ni olib tashlash
-  } catch {
-    return roi;
-  }
-}
-
 export const DetailSidebarIssn: React.FC<DetailSidebarIssnProps> = ({ article }) => {
+  // slib-ui dagidek: API bo'sh kod ham, to'liq URL ham qaytarishi mumkin —
+  // `build*Url` ikkalasini ham to'liq havolaga keltiradi va o'shani ko'rsatadi.
+  const roiUrl = buildRoiUrl(article.roi);
+  const doiUrl = buildDoiUrl(article.doi);
+
   const issnData: IssnItemProps[] = [
     {
       label: "ROI",
-      value: article.roi ? getRoiDisplayValue(article.roi) : null,
-      href: article.roi ?? undefined,
+      value: roiUrl || null,
+      href: roiUrl || undefined,
     },
     {
       label: "DOI",
-      value: article.doi ?? null,
-      href: article.doi ? `https://doi.org/${article.doi}` : undefined,
+      value: doiUrl || null,
+      href: doiUrl || undefined,
     },
     {
       label: "ISSN",

@@ -204,7 +204,7 @@ const AddedAuthorField: React.FC<AddedAuthorFieldProps> = ({
           onClick={handleSearch}
           loading={isPending}
           size="large"
-          className="bg-blue hover:bg-blue-light-2 text-white"
+          className="bg-primary hover:bg-primary/90 text-primary-foreground"
           style={{
             height: "48px",
             width: "48px",
@@ -237,12 +237,12 @@ const AddedAuthorField: React.FC<AddedAuthorFieldProps> = ({
                       >
                         {author.full_name}
                       </div>
-                      <div className="text-gray-light-6 text-sm font-normal">
+                      <div className="text-foreground text-sm font-normal">
                         {t("applicant.scienceId")}{" "}
                         <span className="font-medium text-black">{author.science_id}</span>
                       </div>
                       {author.organization && (
-                        <div className="text-gray-light-6 mt-1 truncate text-sm font-normal">
+                        <div className="text-foreground mt-1 truncate text-sm font-normal">
                           {author.organization.name}
                         </div>
                       )}

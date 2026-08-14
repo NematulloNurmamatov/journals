@@ -48,7 +48,7 @@ const FormReferences: React.FC<FormReferencesProps> = ({
   return (
     <FormItem className={`w-full ${className || ""}`}>
       {label && (
-        <FormLabel className="text-gray-light-6 mb-2 block text-base font-normal">
+        <FormLabel className="text-foreground mb-2 block text-base font-normal">
           {label}
           {required && <span className="text-destructive ml-1">*</span>}
         </FormLabel>

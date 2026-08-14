@@ -117,7 +117,7 @@ export const ReviewerDrawer: React.FC<ReviewerDrawerProps> = ({ open, onClose, r
           <div className="text-gray-500">{t("common.loading")}</div>
         </div>
       ) : reviewerData ? (
-        <div className="space-y-4 md:space-y-8 lg:space-y-10">
+        <div className="space-y-4 md:space-y-8 lg:space-y-10.5">
           <div className="space-y-2 md:space-y-4">
             {/* Taqrizlash modeli, Taqrizchi, Ixtisoslik */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">

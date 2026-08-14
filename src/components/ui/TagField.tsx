@@ -121,7 +121,7 @@ const TagField: React.FC<TagFieldProps> = ({ value = [], onChange }) => {
             onClick={() => removeTag(index)}
             className="shrink-0 transition-opacity hover:opacity-70"
           >
-            <X size={16} className="text-gray-light-6" />
+            <X size={16} className="text-foreground" />
           </button>
         </div>
       ))}

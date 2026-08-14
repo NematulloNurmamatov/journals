@@ -74,7 +74,9 @@ export const ReviewResponse: React.FC<ReviewResponseProps> = ({ reviews }) => {
 
   return (
     <div className="space-y-3 md:space-y-5">
-      <h3 className="text-xs font-medium text-black uppercase sm:text-base">TAQRIZCHI JAVOBI</h3>
+      <h3 className="text-xs font-medium text-black uppercase sm:text-base">
+        {t("reviewStage.responseTitle")}
+      </h3>
       <div className="relative">
         {reviews.map((item, index) => (
           <div key={item.id ?? index} className="flex items-start gap-2 pb-3 sm:gap-3 sm:pb-4">
@@ -103,14 +105,14 @@ export const ReviewResponse: React.FC<ReviewResponseProps> = ({ reviews }) => {
                   href={buildFileUrl(item.report_file_link)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary-blue flex w-full items-center gap-2 rounded border border-gray-200 px-3 py-2 text-xs hover:underline sm:w-96 sm:text-sm"
+                  className="text-muted-foreground flex w-full items-center gap-2 rounded border border-gray-200 px-3 py-2 text-xs hover:underline sm:text-sm md:w-96"
                 >
                   <Download className="h-4 w-4 shrink-0" />
                   <span className="truncate">{getFileName(item.report_file_link)}</span>
                 </a>
               )}
               <p className="text-xs font-normal text-gray-500 sm:text-sm">
-                <span className="font-medium">IZOH:</span> {item.comment}
+                <span className="font-medium">{t("reviewStage.commentLabel")}:</span> {item.comment}
               </p>
             </div>
           </div>

@@ -24,3 +24,4 @@ export * from "./SubmitArticleButton";
 export * from "./StatusBadge";
 export * from "./ErrorBoundary";
 export * from "./SubscriptionExpiredPage";
+export * from "./SubscriptionGate";

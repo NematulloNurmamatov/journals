@@ -454,6 +454,9 @@
     }
   },
   "myApplications": {
+    "sentDate": "Sent date",
+    "acceptedDate": "Accepted date",
+    "guide": "Guide",
     "title": "My Applications",
     "searchPlaceholder": "Search...",
     "table": {

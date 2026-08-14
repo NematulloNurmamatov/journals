@@ -454,6 +454,9 @@
     }
   },
   "myApplications": {
+    "sentDate": "Дата отправки",
+    "acceptedDate": "Дата принятия",
+    "guide": "Руководство",
     "title": "Мои заявки",
     "searchPlaceholder": "Поиск...",
     "table": {

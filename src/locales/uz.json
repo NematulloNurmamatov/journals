@@ -454,6 +454,9 @@
     }
   },
   "myApplications": {
+    "sentDate": "Yuborilgan sana",
+    "acceptedDate": "Qabul qilingan sana",
+    "guide": "Qo'llanma",
     "title": "Mening arizalarim",
     "searchPlaceholder": "Izlash...",
     "table": {

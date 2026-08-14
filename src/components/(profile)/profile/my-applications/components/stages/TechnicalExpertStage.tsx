@@ -11,12 +11,14 @@ import { fullDateTimeFormat } from "@/utils";
 import { TechnicalReviewAlert } from "@/components/alert-component";
 import { Waiting, Accepted, Rejected } from "@/components/technical-stage";
 import { useParams, useRouter } from "next/navigation";
+import { useTranslation } from "@/contexts/TranslationContext";
 
 interface TechnicalExpertStageProps {
   applicationDetail?: ApplicationDetailType | null;
 }
 
 export function TechnicalExpertStage({ applicationDetail }: TechnicalExpertStageProps) {
+  const { t } = useTranslation();
   const applicationId = applicationDetail?.number;
   const { id } = useParams<{ id: string }>();
   const router = useRouter();
@@ -54,10 +56,10 @@ export function TechnicalExpertStage({ applicationDetail }: TechnicalExpertStage
         approvedDate={
           technicalStage?.reviewed_at ? fullDateTimeFormat(technicalStage?.reviewed_at) : undefined
         }
-        receivedDateLabel="Yuborilgan sana"
-        approvedDateLabel="Qabul qilingan sana"
-        guideLabel="Qo'llanma"
-        guideLinkText="Qo'llanma"
+        receivedDateLabel={t("myApplications.sentDate")}
+        approvedDateLabel={t("myApplications.acceptedDate")}
+        guideLabel={t("myApplications.guide")}
+        guideLinkText={t("myApplications.guide")}
         onGuideClick={handleGuideClick}
       />
       <TechnicalReviewAlert

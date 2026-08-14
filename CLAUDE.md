@@ -270,11 +270,15 @@ src/
 | `NEXT_PUBLIC_FIREBASE_VAPID_KEY`           | Firebase Cloud Messaging VAPID key for push notifications | `src/lib/firebase/config.ts` (`getFirebaseVapidKey()`)                                                     |
 | `NEXT_PUBLIC_NOTIFICATION_FCM_SEGMENT`     | Firebase Cloud Messaging segment identifier               | `src/lib/firebase/config.ts` (`getNotificationFcmSegment()`)                                               |
 | `NEXT_PUBLIC_REDIRECT_URL`                 | Redirect target URL used by the journal flow              | `src/constants/envUrl.ts` (exported as `REDIRECT_URL_JOURNAL`; no consumers found elsewhere in `src/`)     |
+| `NEXT_PUBLIC_ROI_URI`                      | ROI resolver base URL, used to link a bare ROI code        | `src/constants/envUrl.ts` (as `ROI_URI`), consumed by `src/utils/identifierUrl.ts`                        |
+| `NEXT_PUBLIC_DOI_URI`                      | DOI resolver base URL; falls back to `https://doi.org/`    | `src/constants/envUrl.ts` (as `DOI_URI`), consumed by `src/utils/identifierUrl.ts`                        |
 | `NODE_ENV`                                 | Standard Node environment flag (dev/production checks)    | `src/app/api/auth/cookies.ts`, `src/providers/QueryProvider.tsx`, `src/lib/api/queryClient.ts`, and others |
 
-Names only — no values are recorded here or should ever be committed. `Dockerfile` forwards all 13
-`NEXT_PUBLIC_*` variables as build args, and `docker-compose.yml` passes the same 13 through from
-the host (`Dockerfile`, `docker-compose.yml`).
+Names only — no values are recorded here or should ever be committed. `Dockerfile` forwards all 16
+`NEXT_PUBLIC_*` variables as build args, and `docker-compose.yml` passes the same 16 through from
+the host (`Dockerfile`, `docker-compose.yml`). Verified by counting `^ARG NEXT_PUBLIC` /
+`^ENV NEXT_PUBLIC` in `Dockerfile` and the `args:` entries in `docker-compose.yml` — the previous
+count of 13 recorded here was already understated before `ROI`/`DOI` were added.
 
 ## Open questions
 

@@ -18,6 +18,13 @@ interface ApplicationInfoCardProps {
 const labelClass = "text-sm font-medium text-muted-foreground";
 const valueClass = "text-base font-semibold text-foreground";
 
+/**
+ * Karta foni slib-ui dagidek: och tint va chapdan aksent chizig'i, to'liq
+ * chegara va soyasiz. Tint brend tokeni orqali berilgani uchun qorong'i
+ * mavzuda ham, journal rangi almashganda ham to'g'ri ishlaydi.
+ */
+const cardClass = "bg-primary/5 border-l-primary mb-6 rounded-xl border-l-4 p-6";
+
 const ApplicationInfoCard: React.FC<ApplicationInfoCardProps> = ({
   applicationId,
   receivedDate,
@@ -58,11 +65,7 @@ const ApplicationInfoCard: React.FC<ApplicationInfoCardProps> = ({
 
   return (
     <div
-      className={cn(
-        "border-border/80 bg-muted/40 dark:bg-muted/25 mb-6 rounded-xl border p-6 shadow-sm",
-        "border-l-brand border-l-4",
-        className,
-      )}
+      className={cn(cardClass, className)}
     >
       <div className={cn("grid grid-cols-1 gap-6", gridColsClass)}>
         {applicationId && (
@@ -89,17 +92,17 @@ const ApplicationInfoCard: React.FC<ApplicationInfoCardProps> = ({
         {showGuide && guideLabel && (
           <div>
             <div className={labelClass}>{guideLabel}</div>
-            <div className={cn(labelClass, "mt-1 mb-2")}>
+            <div className={cn(labelClass, "mb-2")}>
               {onGuideClick ? (
                 <button
                   type="button"
                   onClick={onGuideClick}
-                  className="text-blue hover:text-blue text-base font-semibold underline-offset-4 transition-colors hover:underline"
+                  className="text-primary hover:text-primary text-base font-semibold underline-offset-4 transition-colors hover:underline"
                 >
                   {defaultGuideLinkText}
                 </button>
               ) : (
-                <span className="text-blue text-base font-semibold">{defaultGuideLinkText}</span>
+                <span className="text-primary text-base font-semibold">{defaultGuideLinkText}</span>
               )}{" "}
               <span className="text-muted-foreground">{t("applications.readGuide")}</span>
             </div>

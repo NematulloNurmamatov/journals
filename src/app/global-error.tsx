@@ -1,5 +1,13 @@
 "use client";
 
+/**
+ * Ataylab o'z-o'ziga yetarli: inline uslublar, tarjimasiz, umumiy komponentsiz.
+ *
+ * `global-error` root layout qulagandan keyin uning o'rniga chiziladi — ya'ni
+ * `TranslationContext` ham, tema provayderi ham mavjud emas. `AppErrorFallback`
+ * bu yerda `useTranslation` ustida yiqilardi, shuning uchun qolgan xato
+ * sahifalaridan farqli o'laroq bu fayl o'z ko'rinishini saqlab qoladi.
+ */
 export default function GlobalError({
   error,
   reset,

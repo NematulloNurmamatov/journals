@@ -341,6 +341,7 @@ const ArticleEdit = ({ applicationId }: ArticleEditProps) => {
         isSubmitting={isUpdating || isPreparingAffiliations}
         submitLabel={t("articleCreate.saveChanges")}
         title={t("articleCreate.editArticle")}
+        onBack={() => router.push(`/my-applications/${applicationId}`)}
         articleIdForPresignedPreview={article.id}
       />
 

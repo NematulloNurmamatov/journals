@@ -53,23 +53,22 @@ Bularning har biri **har bir task**ga tegishli:
 
 ## Fayl xaritasi
 
-| Fayl | Nima bo'ladi | Task |
-| --- | --- | --- |
-| `src/components/shared/SectionCard.tsx` | **yangi** — bo'lim kartasi | 1 |
-| `src/components/shared/index.ts` | eksport qo'shiladi | 1 |
-| `src/app/globals.css` | `--container-lg` qo'shiladi | 2 |
-| `src/components/(profile)/article-create/ArticleSubmissionForm.tsx` | kartalarga bo'linadi, sarlavha + "Orqaga" | 2 |
-| `src/components/(profile)/article-create/ArticleEdit.tsx` | `applicationId` prop uzatadi | 2 |
-| `src/locales/{uz,ru,en}.json` | yangi kalitlar | 2, 3, 4 |
-| `src/components/alert-component/TechnicalReviewAlert.tsx` | antd `Alert` ga | 3 |
-| `src/components/(profile)/.../stages/TechnicalExpertStage.tsx` | hardcode matnlar → kalit | 3 |
-| `src/components/alert-component/ReviewAlert.tsx` | antd `Alert` ga | 4 |
-| `src/components/(profile)/.../stages/ReviewStage.tsx` | ortiqcha bloklar olib tashlanadi | 4 |
-| `src/components/review-stage/Review{Pending,Success,Rejected}.tsx` | **o'chiriladi** | 4 |
-| `src/components/review-stage/index.ts` | eksportlar olib tashlanadi | 4 |
-| `src/components/(profile)/.../ApplicationInfoCard.tsx` | stillanadi | 5 |
-| `src/components/review-stage/{ReviewersTable,ReviewResponse,ReviewerDrawer,TimerDisplay}.tsx` | stillanadi | 6 |
-| `src/components/modals/ArticleSubmissionModal.tsx` | tugmalar rangi | 7 |
+| Fayl                                                                                          | Nima bo'ladi                              | Task    |
+| --------------------------------------------------------------------------------------------- | ----------------------------------------- | ------- |
+| `src/components/shared/SectionCard.tsx`                                                       | **yangi** — bo'lim kartasi                | 1       |
+| `src/components/shared/index.ts`                                                              | eksport qo'shiladi                        | 1       |
+| `src/components/(profile)/article-create/ArticleSubmissionForm.tsx`                           | kartalarga bo'linadi, sarlavha + "Orqaga" | 2       |
+| `src/components/(profile)/article-create/ArticleEdit.tsx`                                     | `applicationId` prop uzatadi              | 2       |
+| `src/locales/{uz,ru,en}.json`                                                                 | yangi kalitlar                            | 2, 3, 4 |
+| `src/components/alert-component/TechnicalReviewAlert.tsx`                                     | antd `Alert` ga                           | 3       |
+| `src/components/(profile)/.../stages/TechnicalExpertStage.tsx`                                | hardcode matnlar → kalit                  | 3       |
+| `src/components/alert-component/ReviewAlert.tsx`                                              | antd `Alert` ga                           | 4       |
+| `src/components/(profile)/.../stages/ReviewStage.tsx`                                         | ortiqcha bloklar olib tashlanadi          | 4       |
+| `src/components/review-stage/Review{Pending,Success,Rejected}.tsx`                            | **o'chiriladi**                           | 4       |
+| `src/components/review-stage/index.ts`                                                        | eksportlar olib tashlanadi                | 4       |
+| `src/components/(profile)/.../ApplicationInfoCard.tsx`                                        | stillanadi                                | 5       |
+| `src/components/review-stage/{ReviewersTable,ReviewResponse,ReviewerDrawer,TimerDisplay}.tsx` | stillanadi                                | 6       |
+| `src/components/modals/ArticleSubmissionModal.tsx`                                            | tugmalar rangi                            | 7       |
 
 **Tegilmaydi** (tekshirilgan, allaqachon mos): `technical-stage/Waiting.tsx`,
 `Accepted.tsx`, `Rejected.tsx`, `review-stage/PeerReviewStatus.tsx`,
@@ -85,10 +84,12 @@ o'zgarmaydi — bu task'dan keyin ilova ko'rinishi bir xil qoladi, faqat yangi
 komponent mavjud bo'ladi.
 
 **Files:**
+
 - Create: `src/components/shared/SectionCard.tsx`
 - Modify: `src/components/shared/index.ts`
 
 **Interfaces:**
+
 - Consumes: `cn` from `@/utils`
 - Produces: `SectionCard` (default va nomli eksport), `SectionCardProps` tipi —
   Task 2 uni ishlatadi.
@@ -129,12 +130,7 @@ export const SectionCard: React.FC<SectionCardProps> = ({
   headerClassName,
 }) => {
   return (
-    <div
-      className={cn(
-        "border-border bg-card rounded-2xl border p-5 shadow-sm md:p-6",
-        className,
-      )}
-    >
+    <div className={cn("border-border bg-card rounded-2xl border p-5 shadow-sm md:p-6", className)}>
       <div
         className={cn(
           "mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between",
@@ -204,12 +200,13 @@ yerda bajarilgan — uni takrorlash **shart emas**. Faqat shu bitta forma faylin
 ichki tuzilishi o'zgaradi.
 
 **Files:**
-- Modify: `src/app/globals.css`
+
 - Modify: `src/components/(profile)/article-create/ArticleSubmissionForm.tsx`
 - Modify: `src/components/(profile)/article-create/ArticleEdit.tsx`
 - Modify: `src/locales/uz.json`, `src/locales/ru.json`, `src/locales/en.json`
 
 **Interfaces:**
+
 - Consumes: `SectionCard` (Task 1)
 - Produces: `ArticleSubmissionFormProps` ga bitta yangi ixtiyoriy prop
   qo'shiladi: `onBack?: () => void`. Keyingi tasklar unga tayanmaydi.
@@ -221,14 +218,22 @@ ichki tuzilishi o'zgaradi.
 - [ ] **Step 1: Konteyner kengligini qo'shish**
 
 `slib-ui` formani `max-w-container-lg` (1440px) ichiga oladi; `journals-ui` da
-bunday utility yo'q. `src/app/globals.css` dagi `@theme` blokiga qo'shing —
-`--radius-*` qatorlari qayerda bo'lsa, o'sha yaqinga:
+bunday utility yo'q.
 
-```css
-  --container-lg: 1440px;
+**`globals.css` ga `--container-lg` QO'SHMANG.** Tailwind 4 da `--container-*`
+maxsus namespace: `--container-lg` yangi `max-w-container-lg` klassini emas,
+mavjud **`max-w-lg`** ni qayta belgilaydi. Uni `src/components/ui/dialog.tsx`
+`sm:max-w-lg` orqali ishlatadi, ya'ni ilovadagi hamma dialog 1440px ga
+cho'zilib ketadi. (Tekshirilgan: build'dan keyin CSS'da
+`max-w-lg{max-width:1440px}` chiqdi.)
+
+O'rniga formaning konteyner `div` iga bevosita qiymat yozing:
+
+```tsx
+<div className="mx-auto max-w-[1440px]">
 ```
 
-Tailwind 4 bundan `max-w-container-lg` klassini avtomatik hosil qiladi.
+Bu task'da `globals.css` ga umuman tegilmaydi.
 
 - [ ] **Step 2: Tarjima kalitlarini qo'shish**
 
@@ -322,104 +327,104 @@ Hozirgi `return ( ... )` (fayl oxirigacha) o'rniga quyidagini qo'ying. Maydon
 mantiqi — `FormField`, `name`, `render` — o'zgarmagan; faqat o'ram o'zgargan.
 
 ```tsx
-  return (
-    <div className="px-4 py-6 sm:px-6">
-      <div className="mx-auto max-w-container-lg">
-        <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="text-foreground text-2xl font-semibold">{title}</h2>
-          {mode === "edit" && onBack && (
-            <button
-              type="button"
-              onClick={onBack}
-              className="text-muted-foreground hover:text-foreground self-start text-sm font-medium transition-colors sm:self-auto"
-            >
-              <ArrowLeft className="mr-2 inline h-4 w-4" />
-              {t("common.back")}
-            </button>
-          )}
-        </div>
-        <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit, onInvalid)} className="mt-6 w-full" noValidate>
-            {/* Maydonlar maqola qanday tasvirlanishiga qarab bo'limlarga
+return (
+  <div className="px-4 py-6 sm:px-6">
+    <div className="mx-auto max-w-[1440px]">
+      <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h2 className="text-foreground text-2xl font-semibold">{title}</h2>
+        {mode === "edit" && onBack && (
+          <button
+            type="button"
+            onClick={onBack}
+            className="text-muted-foreground hover:text-foreground self-start text-sm font-medium transition-colors sm:self-auto"
+          >
+            <ArrowLeft className="mr-2 inline h-4 w-4" />
+            {t("common.back")}
+          </button>
+        )}
+      </div>
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit, onInvalid)} className="mt-6 w-full" noValidate>
+          {/* Maydonlar maqola qanday tasvirlanishiga qarab bo'limlarga
                 ajratilgan: nima, qanday indekslanadi, kim yozgan, nimaga
                 tayangan, nima deydi va fayllar. */}
-            <div className="w-full space-y-5">
-              <SectionCard icon={FileText} title={t("articleCreate.sectionMain")}>
-                <div className="space-y-6">
-                  <div className="grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-3">
-                    {/* ⬇︎ Mavjud uchta `name.uz` / `name.ru` / `name.en`
+          <div className="w-full space-y-5">
+            <SectionCard icon={FileText} title={t("articleCreate.sectionMain")}>
+              <div className="space-y-6">
+                <div className="grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-3">
+                  {/* ⬇︎ Mavjud uchta `name.uz` / `name.ru` / `name.en`
                         FormField blokini shu yerga o'zgartirmasdan ko'chiring. */}
-                  </div>
-                  <div className="grid w-full grid-cols-1 items-start gap-6 sm:grid-cols-2">
-                    {/* ⬇︎ Mavjud `language_id` va `study_fields_ids`
+                </div>
+                <div className="grid w-full grid-cols-1 items-start gap-6 sm:grid-cols-2">
+                  {/* ⬇︎ Mavjud `language_id` va `study_fields_ids`
                         FormField bloklarini shu yerga ko'chiring. */}
-                  </div>
                 </div>
-              </SectionCard>
+              </div>
+            </SectionCard>
 
-              <SectionCard
-                icon={Tags}
-                title={t("articleCreate.sectionKeywords")}
-                subtitle={t("articleCreate.sectionKeywordsHint")}
-              >
-                {/* Teglar ustma-ust: ro'yxat uzun bo'ladi va tor ustunda
+            <SectionCard
+              icon={Tags}
+              title={t("articleCreate.sectionKeywords")}
+              subtitle={t("articleCreate.sectionKeywordsHint")}
+            >
+              {/* Teglar ustma-ust: ro'yxat uzun bo'ladi va tor ustunda
                     ko'rinmay qolardi. */}
-                <div className="w-full space-y-4">
-                  {/* ⬇︎ Mavjud `tags.*` map blokini shu yerga ko'chiring. */}
-                </div>
-              </SectionCard>
+              <div className="w-full space-y-4">
+                {/* ⬇︎ Mavjud `tags.*` map blokini shu yerga ko'chiring. */}
+              </div>
+            </SectionCard>
 
-              <SectionCard icon={Users} title={t("articleCreate.sectionAuthors")}>
-                <div className="space-y-6">
-                  <div className="w-full">
-                    <FormItem>
-                      <FieldLabel required>{t("articleCreate.yourWorkplace")}</FieldLabel>
-                      <AuthorWorkplaceSection />
-                    </FormItem>
-                  </div>
-                  {/* ⬇︎ Mavjud `co_authors_ids` FormField blokini shu yerga
+            <SectionCard icon={Users} title={t("articleCreate.sectionAuthors")}>
+              <div className="space-y-6">
+                <div className="w-full">
+                  <FormItem>
+                    <FieldLabel required>{t("articleCreate.yourWorkplace")}</FieldLabel>
+                    <AuthorWorkplaceSection />
+                  </FormItem>
+                </div>
+                {/* ⬇︎ Mavjud `co_authors_ids` FormField blokini shu yerga
                       ko'chiring; ichidagi `FormLabel` ni `FieldLabel` ga
                       almashtiring. */}
-                </div>
-              </SectionCard>
+              </div>
+            </SectionCard>
 
-              <SectionCard icon={BookOpen} title={t("articleCreate.sectionReferences")}>
-                {/* ⬇︎ Mavjud `references` FormField blokini shu yerga ko'chiring. */}
-              </SectionCard>
+            <SectionCard icon={BookOpen} title={t("articleCreate.sectionReferences")}>
+              {/* ⬇︎ Mavjud `references` FormField blokini shu yerga ko'chiring. */}
+            </SectionCard>
 
-              <SectionCard icon={AlignLeft} title={t("articleCreate.sectionAnnotation")}>
-                <div className="space-y-4">
-                  {/* ⬇︎ Mavjud uchta `annotation.*` FormField blokini shu yerga
+            <SectionCard icon={AlignLeft} title={t("articleCreate.sectionAnnotation")}>
+              <div className="space-y-4">
+                {/* ⬇︎ Mavjud uchta `annotation.*` FormField blokini shu yerga
                       ko'chiring. */}
-                </div>
-              </SectionCard>
+              </div>
+            </SectionCard>
 
-              <SectionCard icon={Paperclip} title={t("articleCreate.sectionFiles")}>
-                <div className="grid w-full items-start gap-6 lg:grid-cols-2">
-                  {/* ⬇︎ Mavjud `file` va `expert_conclusion_file` FormField
+            <SectionCard icon={Paperclip} title={t("articleCreate.sectionFiles")}>
+              <div className="grid w-full items-start gap-6 lg:grid-cols-2">
+                {/* ⬇︎ Mavjud `file` va `expert_conclusion_file` FormField
                       bloklarini shu yerga ko'chiring; ichidagi `FormLabel`
                       larni `FieldLabel` ga almashtiring (`file` uchun
                       `required`). */}
-                </div>
-              </SectionCard>
-            </div>
-            <div className="pt-6">
-              <div className="flex justify-start gap-4">
-                <GradientButton
-                  type="submit"
-                  isLoading={isSubmitting}
-                  disabled={isSubmitting || !isValidJournalId}
-                  className="bg-primary h-auto rounded-md px-8 py-3 font-medium transition-all duration-200 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
-                >
-                  {isSubmitting ? t("articleCreate.submitting") : submitLabel}
-                </GradientButton>
               </div>
+            </SectionCard>
+          </div>
+          <div className="pt-6">
+            <div className="flex justify-start gap-4">
+              <GradientButton
+                type="submit"
+                isLoading={isSubmitting}
+                disabled={isSubmitting || !isValidJournalId}
+                className="bg-primary h-auto rounded-md px-8 py-3 font-medium transition-all duration-200 hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isSubmitting ? t("articleCreate.submitting") : submitLabel}
+              </GradientButton>
             </div>
-          </form>
-        </Form>
-      </div>
+          </div>
+        </form>
+      </Form>
     </div>
-  );
+  </div>
+);
 ```
 
 **Diqqat:** yuqoridagi `{/* ⬇︎ ... */}` izohlar — ko'chirish ko'rsatmasi, kod
@@ -431,15 +436,15 @@ Hozirgi `ArticleSubmissionForm.tsx` dagi aniq satr oraliqlari (o'zgartirishdan
 oldingi holat bo'yicha — ishni yuqoridan pastga qilsangiz raqamlar suriladi,
 shuning uchun blokni mazmuni bo'yicha toping):
 
-| Karta | Ko'chiriladigan blok | Satrlar |
-| --- | --- | --- |
-| Asosiy — nomlar | uchta `name.uz` / `name.ru` / `name.en` `FormField` | 95–135 |
-| Asosiy — til/yo'nalish | `language_id` va `study_fields_ids` `FormField` | 140–199 |
-| Kalit so'zlar | `tags.*` map bloki | 205–226 |
-| Mualliflar | `co_authors_ids` `FormField` | 237–265 |
-| Adabiyotlar | `references` `FormField` | 268–281 |
-| Annotatsiya | uchta `annotation.*` `FormField` | 284–328 |
-| Fayllar | `file` va `expert_conclusion_file` `FormField` | 331–400 |
+| Karta                  | Ko'chiriladigan blok                                | Satrlar |
+| ---------------------- | --------------------------------------------------- | ------- |
+| Asosiy — nomlar        | uchta `name.uz` / `name.ru` / `name.en` `FormField` | 95–135  |
+| Asosiy — til/yo'nalish | `language_id` va `study_fields_ids` `FormField`     | 140–199 |
+| Kalit so'zlar          | `tags.*` map bloki                                  | 205–226 |
+| Mualliflar             | `co_authors_ids` `FormField`                        | 237–265 |
+| Adabiyotlar            | `references` `FormField`                            | 268–281 |
+| Annotatsiya            | uchta `annotation.*` `FormField`                    | 284–328 |
+| Fayllar                | `file` va `expert_conclusion_file` `FormField`      | 331–400 |
 
 228–235-satrlardagi ish joyi bloki ko'chirilmaydi — yuqoridagi yangi kodda
 `FieldLabel` bilan qayta yozilgan.
@@ -466,8 +471,7 @@ atrofida ishlatilgan).
 npm run lint && npm run build
 ```
 
-Kutilgan: xatosiz. Agar `max-w-container-lg` klassi ishlamasa, Step 1 dagi
-`@theme` blokiga to'g'ri joyga qo'yilganini tekshiring.
+Kutilgan: xatosiz.
 
 - [ ] **Step 9: Vizual tekshiruv**
 
@@ -493,8 +497,7 @@ oching. Tekshiring:
 - [ ] **Step 10: Commit**
 
 ```bash
-git add src/app/globals.css \
-  "src/components/(profile)/article-create/ArticleSubmissionForm.tsx" \
+git add "src/components/(profile)/article-create/ArticleSubmissionForm.tsx" \
   "src/components/(profile)/article-create/ArticleEdit.tsx" \
   src/locales/uz.json src/locales/ru.json src/locales/en.json
 git commit -m "refactor(article): group the submission form into section cards"
@@ -509,11 +512,13 @@ ikonkasi); `journals-ui` esa `AlertBox` (chapdan 4px aksent chizig'i). Faqat shu
 fayl o'zgaradi — `AlertBox` ning o'zi va qolgan 6 ta ishlatuvchisi tegilmaydi.
 
 **Files:**
+
 - Modify: `src/components/alert-component/TechnicalReviewAlert.tsx`
 - Modify: `src/components/(profile)/profile/my-applications/components/stages/TechnicalExpertStage.tsx`
 - Modify: `src/locales/uz.json`, `src/locales/ru.json`, `src/locales/en.json`
 
 **Interfaces:**
+
 - Consumes: `Alert` from `antd`, `StageStatus` from
   `@/types/article-type/userApplicationType`
 - Produces: `TechnicalReviewAlert` — proplari o'zgarmaydi
@@ -667,7 +672,7 @@ import { useTranslation } from "@/contexts/TranslationContext";
 ```
 
 ```tsx
-  const { t } = useTranslation();
+const { t } = useTranslation();
 ```
 
 - [ ] **Step 3: Kalitlarni uchala locale'ga qo'shish**
@@ -709,6 +714,7 @@ Ikkita ish: alert'ni Task 3 dagidek o'tkazish, va `ReviewStage` dan
 `slib-ui` da mavjud bo'lmagan uchta blokni olib tashlash.
 
 **Files:**
+
 - Modify: `src/components/alert-component/ReviewAlert.tsx`
 - Modify: `src/components/(profile)/profile/my-applications/components/stages/ReviewStage.tsx`
 - Delete: `src/components/review-stage/ReviewPending.tsx`,
@@ -716,6 +722,7 @@ Ikkita ish: alert'ni Task 3 dagidek o'tkazish, va `ReviewStage` dan
 - Modify: `src/components/review-stage/index.ts`
 
 **Interfaces:**
+
 - Consumes: `Alert` from `antd`, `myApplications.*` kalitlari (Task 3 da
   qo'shilgan)
 - Produces: `ReviewAlert` — proplari o'zgarmaydi (`status`, `onEditApplication`)
@@ -941,9 +948,11 @@ Ariza raqami va sanalar ko'rsatiladigan karta — texnik ekspertiza va taqriz
 bosqichlarida ham ishlatiladi.
 
 **Files:**
+
 - Modify: `src/components/(profile)/profile/my-applications/components/ApplicationInfoCard.tsx`
 
 **Interfaces:**
+
 - Consumes: yo'q (proplar o'zgarmaydi)
 - Produces: `ApplicationInfoCard` — proplari o'zgarmaydi
 
@@ -958,11 +967,11 @@ sed -n '1,130p' /Users/mymac/Desktop/library/slib-ui/src/features/article/compon
 `slib-ui` da bor, `journals-ui` da yo'q: `text-sm`, `mb-2`, `font-medium`,
 `cursor-pointer`, va matn ranglari. Mapping bo'yicha qo'ying:
 
-| `slib-ui` | `journals-ui` da yoziladi |
-| --- | --- |
-| `text-gray-600` | `text-muted-foreground` |
-| `text-gray-light-10` | `text-muted-foreground` |
-| `text-dark-gray-2` | `text-foreground` |
+| `slib-ui`                                          | `journals-ui` da yoziladi |
+| -------------------------------------------------- | ------------------------- |
+| `text-gray-600`                                    | `text-muted-foreground`   |
+| `text-gray-light-10`                               | `text-muted-foreground`   |
+| `text-dark-gray-2`                                 | `text-foreground`         |
 | `text-sm`, `mb-2`, `font-medium`, `cursor-pointer` | o'zgarishsiz ko'chiriladi |
 
 `journals-ui` dagi `transition-colors` va `underline-offset-4` qoladi —
@@ -993,12 +1002,14 @@ git commit -m "style(my-applications): align application info card with slib-ui"
 To'rtta fayl, hammasi kichik. Eng kattasi `ReviewResponse`.
 
 **Files:**
+
 - Modify: `src/components/review-stage/ReviewResponse.tsx`
 - Modify: `src/components/review-stage/ReviewersTable.tsx`
 - Modify: `src/components/review-stage/ReviewerDrawer.tsx`
 - Modify: `src/components/review-stage/TimerDisplay.tsx`
 
 **Interfaces:**
+
 - Consumes: yo'q
 - Produces: to'rtala komponentning proplari o'zgarmaydi
 
@@ -1072,9 +1083,11 @@ git commit -m "style(review-stage): align reviewer table, drawer and response wi
 qizil (bekor qilish). `journals-ui` da bu yo'q.
 
 **Files:**
+
 - Modify: `src/components/modals/ArticleSubmissionModal.tsx`
 
 **Interfaces:**
+
 - Consumes: yo'q
 - Produces: proplari o'zgarmaydi
 
@@ -1162,4 +1175,4 @@ taqriz bosqichi. Har birini `slib-ui` (`npm run dev` alohida portda) bilan
 yonma-yon solishtiring. Kutilgan yagona farq — brend rangi.
 
 - [ ] **Mobil kenglikda tekshirish** — `sm` dan tor ekranda kartalar, sarlavha
-  qatori va modal tugmalari to'g'ri yig'ilishi kerak.
+      qatori va modal tugmalari to'g'ri yig'ilishi kerak.

@@ -38,26 +38,26 @@ qilmaydi.
 
 Mapping jadvali:
 
-| `slib-ui` klassi | Hex | `journals-ui` klassi | Izoh |
-| --- | --- | --- | --- |
-| `text-blue` | `#0C57A6` | `text-primary` | brend |
-| `bg-blue` | `#0C57A6` | `bg-primary` | brend |
-| `bg-blue/10`, `bg-blue/20` | — | `bg-primary/10`, `bg-primary/20` | ikonka / badge foni |
-| `bg-blue-light`, `hover:bg-blue-light` | `#1A62F8` | `bg-primary`, `hover:bg-primary/90` | **to'ldirilgan tugma foni**, matni `text-primary-foreground` |
-| `text-primary-blue` | `#537590` | `text-muted-foreground` | **jadval matni** — o'chirilgan ko'k-kulrang, brend emas |
-| `text-blue-light-7`, `border-blue-light-7`, `bg-blue-light-7/10` | `#008DFF` | `text-primary`, `border-primary`, `bg-primary/10` | brend |
-| `text-gray-light-6` | `text-foreground` | asosiy matn |
-| `text-dark-gray`, `text-dark-gray-2` | `text-muted-foreground` | ikkilamchi matn |
-| `text-gray-light-10` | `text-muted-foreground` | ikkilamchi matn |
-| `border-gray-light-5` | `border-border` | chegara |
-| `border-gray-input` | `border-input` | input chegarasi |
-| `bg-gray-light` | `bg-muted` | neytral fon |
-| `text-red`, `text-red-light` | `text-destructive` | xato / majburiy |
-| `bg-red`, `hover:bg-red/50` | `bg-destructive`, `hover:bg-destructive/50` | xato |
-| `bg-green`, `text-green`, `hover:bg-green/50` | literal `#00A706` saqlanadi | status rangi, brendga bog'liq emas |
-| `bg-yellow-light` | literal `#FFF9DF` saqlanadi | status rangi |
-| `text-black`, `text-white`, `bg-white` | o'zgarmaydi | ikkalasida bir xil |
-| standart Tailwind (`text-gray-600`, `bg-red-50`, `text-blue-600`, …) | o'zgarmaydi | ikkalasida bir xil ishlaydi |
+| `slib-ui` klassi                                                     | Hex                  | `journals-ui` klassi                              | Izoh                                                         |
+| -------------------------------------------------------------------- | -------------------- | ------------------------------------------------- | ------------------------------------------------------------ |
+| `text-blue`                                                          | `#0C57A6`            | `text-primary`                                    | brend                                                        |
+| `bg-blue`                                                            | `#0C57A6`            | `bg-primary`                                      | brend                                                        |
+| `bg-blue/10`, `bg-blue/20`                                           | —                    | `bg-primary/10`, `bg-primary/20`                  | ikonka / badge foni                                          |
+| `bg-blue-light`, `hover:bg-blue-light`                               | `#1A62F8`            | `bg-primary`, `hover:bg-primary/90`               | **to'ldirilgan tugma foni**, matni `text-primary-foreground` |
+| `text-primary-blue`                                                  | `#537590`            | `text-muted-foreground`                           | **jadval matni** — o'chirilgan ko'k-kulrang, brend emas      |
+| `text-blue-light-7`, `border-blue-light-7`, `bg-blue-light-7/10`     | `#008DFF`            | `text-primary`, `border-primary`, `bg-primary/10` | brend                                                        |
+| `text-gray-light-6`                                                  | `#2F343A`            | `text-foreground`                                 | asosiy matn                                                  |
+| `text-dark-gray`, `text-dark-gray-2`                                 | `#595B66`, `#191C1F` | `text-muted-foreground`                           | ikkilamchi matn                                              |
+| `text-gray-light-10`                                                 | `#64748B`            | `text-muted-foreground`                           | ikkilamchi matn                                              |
+| `border-gray-light-5`                                                | `#DCDCDC`            | `border-border`                                   | chegara                                                      |
+| `border-gray-input`                                                  | `#98A4AE`            | `border-input`                                    | input chegarasi                                              |
+| `bg-gray-light`                                                      | `#EDF2F7`            | `bg-muted`                                        | neytral fon                                                  |
+| `text-red`, `text-red-light`                                         | `#FE5B5B`, `#D92D20` | `text-destructive`                                | xato / majburiy                                              |
+| `bg-red`, `hover:bg-red/50`                                          | `#FE5B5B`            | `bg-destructive`, `hover:bg-destructive/50`       | xato                                                         |
+| `bg-green`, `text-green`, `hover:bg-green/50`                        | `#00A706`            | literal `bg-[#00A706]` saqlanadi                  | status rangi, brendga bog'liq emas                           |
+| `bg-yellow-light`                                                    | `#FFF9DF`            | literal `bg-[#FFF9DF]` saqlanadi                  | status rangi                                                 |
+| `text-black`, `text-white`, `bg-white`                               | —                    | o'zgarmaydi                                       | ikkalasida bir xil                                           |
+| standart Tailwind (`text-gray-600`, `bg-red-50`, `text-blue-600`, …) | —                    | o'zgarmaydi                                       | ikkalasida bir xil ishlaydi                                  |
 
 Status ranglari (yashil = qabul qilindi, sariq = kutilmoqda, qizil = rad etildi)
 brend rangiga bog'lanmaydi — ular ma'noni bildiradi, brendni emas.
@@ -68,11 +68,11 @@ Shu 18 faylda `slib-ui` dan qolib ketgan uchta rang klassi bor, lekin
 `journals-ui` ularni token sifatida **aniqlamagan** (`globals.css` da faqat
 `--blue` bor):
 
-| Klass | Nechta | Hozirgi holati |
-| --- | --- | --- |
-| `text-gray-light-6` | 3 | Tailwind CSS generatsiya qilmaydi — rang berilmayapti |
-| `text-primary-blue` | 1 | shu holat |
-| `bg-blue-light-2` | 1 | shu holat |
+| Klass               | Nechta | Hozirgi holati                                        |
+| ------------------- | ------ | ----------------------------------------------------- |
+| `text-gray-light-6` | 3      | Tailwind CSS generatsiya qilmaydi — rang berilmayapti |
+| `text-primary-blue` | 1      | shu holat                                             |
+| `bg-blue-light-2`   | 1      | shu holat                                             |
 
 Ular yuqoridagi mapping bo'yicha haqiqiy tokenlarga o'giriladi — ya'ni bu ish
 mavjud jimgina nuqsonni ham yopadi.
@@ -132,10 +132,10 @@ Interfeys `slib-ui` dagi bilan bir xil:
 
 ```ts
 interface SectionCardProps {
-  icon?: React.ElementType;      // lucide ikonka, brend fonli nishon ichida
+  icon?: React.ElementType; // lucide ikonka, brend fonli nishon ichida
   title: React.ReactNode;
   subtitle?: React.ReactNode;
-  action?: React.ReactNode;      // sarlavha qatorining o'ng tomoni
+  action?: React.ReactNode; // sarlavha qatorining o'ng tomoni
   children?: React.ReactNode;
   className?: string;
   headerClassName?: string;
@@ -172,14 +172,14 @@ refaktori bu yerda bajarilgan, takrorlash shart emas.
 Maydonlar oltita `SectionCard` ga bo'linadi (tartib va ikonkalar `slib-ui`
 dagidek):
 
-| Karta | Ikonka (lucide) | Ichidagi maydonlar |
-| --- | --- | --- |
-| Asosiy ma'lumotlar | `FileText` | `name.uz/ru/en` (3 ustun), `language_id`, `study_fields_ids` (2 ustun) |
-| Kalit so'zlar | `Tags` | `tags.uz/ru/en` (ustma-ust) — izohli |
-| Mualliflar | `Users` | `AuthorWorkplaceSection`, `co_authors_ids` |
-| Foydalanilgan adabiyotlar | `BookOpen` | `references` |
-| Annotatsiya | `AlignLeft` | `annotation.uz/ru/en` |
-| Fayllar | `Paperclip` | `file`, `expert_conclusion_file` |
+| Karta                     | Ikonka (lucide) | Ichidagi maydonlar                                                     |
+| ------------------------- | --------------- | ---------------------------------------------------------------------- |
+| Asosiy ma'lumotlar        | `FileText`      | `name.uz/ru/en` (3 ustun), `language_id`, `study_fields_ids` (2 ustun) |
+| Kalit so'zlar             | `Tags`          | `tags.uz/ru/en` (ustma-ust) — izohli                                   |
+| Mualliflar                | `Users`         | `AuthorWorkplaceSection`, `co_authors_ids`                             |
+| Foydalanilgan adabiyotlar | `BookOpen`      | `references`                                                           |
+| Annotatsiya               | `AlignLeft`     | `annotation.uz/ru/en`                                                  |
+| Fayllar                   | `Paperclip`     | `file`, `expert_conclusion_file`                                       |
 
 Boshqa o'zgarishlar:
 
@@ -232,13 +232,13 @@ teng. Yagona farq `<img>` vs Next `<Image>`, bu framework talabi.
 
 Qayta stillanadigan leaf'lar (har biri uchun aniq farq):
 
-| Fayl | Ish hajmi | Aniq farq |
-| --- | --- | --- |
-| `alert-component/ReviewAlert.tsx` | katta | `AlertBox` → antd `<Alert>` (3-qaror) |
-| `review-stage/ReviewResponse.tsx` | o'rtacha | `journals-ui` da fayl havolasi boyroq bezatilgan (`border border-gray-200 px-3 py-2 rounded truncate hover:underline sm:w-96`); `slib-ui` da sodda, `md:w-96`. Bu yerdagi `text-primary-blue` — **o'lik klass**, `text-muted-foreground` ga o'giriladi |
-| `review-stage/ReviewersTable.tsx` | kichik | `slib-ui` dagi havola stillari yetishmaydi: `font-medium`, `hover:underline`, `transition-colors`, `hover:text-blue-800`, `text-primary-blue` → `text-muted-foreground` |
-| `review-stage/ReviewerDrawer.tsx` | kichik | faqat `lg:space-y-10` → `lg:space-y-10.5` |
-| `review-stage/TimerDisplay.tsx` | juda kichik | faqat `lg:h-6` → `lg:h-5.5` |
+| Fayl                              | Ish hajmi   | Aniq farq                                                                                                                                                                                                                                              |
+| --------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `alert-component/ReviewAlert.tsx` | katta       | `AlertBox` → antd `<Alert>` (3-qaror)                                                                                                                                                                                                                  |
+| `review-stage/ReviewResponse.tsx` | o'rtacha    | `journals-ui` da fayl havolasi boyroq bezatilgan (`border border-gray-200 px-3 py-2 rounded truncate hover:underline sm:w-96`); `slib-ui` da sodda, `md:w-96`. Bu yerdagi `text-primary-blue` — **o'lik klass**, `text-muted-foreground` ga o'giriladi |
+| `review-stage/ReviewersTable.tsx` | kichik      | `slib-ui` dagi havola stillari yetishmaydi: `font-medium`, `hover:underline`, `transition-colors`, `hover:text-blue-800`, `text-primary-blue` → `text-muted-foreground`                                                                                |
+| `review-stage/ReviewerDrawer.tsx` | kichik      | faqat `lg:space-y-10` → `lg:space-y-10.5`                                                                                                                                                                                                              |
+| `review-stage/TimerDisplay.tsx`   | juda kichik | faqat `lg:h-6` → `lg:h-5.5`                                                                                                                                                                                                                            |
 
 **Tegilmaydi:** `review-stage/PeerReviewStatus.tsx` va `review-stage/StatusAlert.tsx`
 — className farqi yo'q, `StatusAlert` allaqachon antd `Alert` ishlatadi.
@@ -265,16 +265,16 @@ tarjima kalitlariga o'tkaziladi.
 
 Yangi kalitlar `journals-ui` ning camelCase uslubida, `articleCreate` ostiga:
 
-| Kalit | uz | ru | en |
-| --- | --- | --- | --- |
-| `sectionMain` | Asosiy ma'lumotlar | Основные сведения | Main details |
-| `sectionKeywords` | Kalit so'zlar | Ключевые слова | Keywords |
+| Kalit                 | uz                                             | ru                                                  | en                                          |
+| --------------------- | ---------------------------------------------- | --------------------------------------------------- | ------------------------------------------- |
+| `sectionMain`         | Asosiy ma'lumotlar                             | Основные сведения                                   | Main details                                |
+| `sectionKeywords`     | Kalit so'zlar                                  | Ключевые слова                                      | Keywords                                    |
 | `sectionKeywordsHint` | Har bir tilda kamida bitta kalit so'z kiriting | Введите хотя бы одно ключевое слово на каждом языке | Enter at least one keyword in each language |
-| `sectionAuthors` | Mualliflar | Авторы | Authors |
-| `sectionReferences` | Foydalanilgan adabiyotlar | Список литературы | References |
-| `sectionAnnotation` | Annotatsiya | Аннотация | Annotation |
-| `sectionFiles` | Fayllar | Файлы | Files |
-| `editTitle` | Maqolani tahrirlash | Редактировать статью | Edit article |
+| `sectionAuthors`      | Mualliflar                                     | Авторы                                              | Authors                                     |
+| `sectionReferences`   | Foydalanilgan adabiyotlar                      | Список литературы                                   | References                                  |
+| `sectionAnnotation`   | Annotatsiya                                    | Аннотация                                           | Annotation                                  |
+| `sectionFiles`        | Fayllar                                        | Файлы                                               | Files                                       |
+| `editTitle`           | Maqolani tahrirlash                            | Редактировать статью                                | Edit article                                |
 
 Bosqich sanalari uchun `myApplications` ostiga: `sentDate`, `acceptedDate`,
 `guide`. "Orqaga" uchun mavjud `common` kaliti qayta ishlatiladi (bo'lmasa

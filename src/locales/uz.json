@@ -16,7 +16,8 @@
     "readLess": "Qisqartirish",
     "no": "№",
     "fullName": "F.I.O",
-    "download": "Yuklab olish"
+    "download": "Yuklab olish",
+    "back": "Orqaga"
   },
   "alerts": {
     "finalStage": {
@@ -659,7 +660,14 @@
     "fileRequired": "Maqola faylini yuklang",
     "updateError": "Maqolani yangilashda xatolik yuz berdi",
     "workplaceIncomplete": "Ish joyi ma'lumotlari to'liq emas. Iltimos, tashkilot va lavozimni to'ldiring.",
-    "fillRequiredFields": "Iltimos barcha majburiy maydonlarni to'ldiring"
+    "fillRequiredFields": "Iltimos barcha majburiy maydonlarni to'ldiring",
+    "sectionMain": "Asosiy ma'lumotlar",
+    "sectionKeywords": "Kalit so'zlar",
+    "sectionKeywordsHint": "Har bir tilda kamida bitta kalit so'z kiriting",
+    "sectionAuthors": "Mualliflar",
+    "sectionReferences": "Foydalanilgan adabiyotlar",
+    "sectionAnnotation": "Annotatsiya",
+    "sectionFiles": "Fayllar"
   },
   "applicant": {
     "scienceId": "Science ID:",

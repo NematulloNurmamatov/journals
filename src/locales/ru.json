@@ -16,7 +16,8 @@
     "readLess": "Свернуть",
     "no": "№",
     "fullName": "Ф.И.О",
-    "download": "Скачать"
+    "download": "Скачать",
+    "back": "Назад"
   },
   "alerts": {
     "finalStage": {
@@ -659,7 +660,14 @@
     "fileRequired": "Загрузите файл статьи",
     "updateError": "Произошла ошибка при обновлении статьи",
     "workplaceIncomplete": "Данные о месте работы неполные. Пожалуйста, укажите организацию и должность.",
-    "fillRequiredFields": "Пожалуйста, заполните все обязательные поля"
+    "fillRequiredFields": "Пожалуйста, заполните все обязательные поля",
+    "sectionMain": "Основные сведения",
+    "sectionKeywords": "Ключевые слова",
+    "sectionKeywordsHint": "Введите хотя бы одно ключевое слово на каждом языке",
+    "sectionAuthors": "Авторы",
+    "sectionReferences": "Список литературы",
+    "sectionAnnotation": "Аннотация",
+    "sectionFiles": "Файлы"
   },
   "applicant": {
     "scienceId": "Science ID:",

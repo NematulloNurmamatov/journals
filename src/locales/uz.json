@@ -735,6 +735,9 @@
     }
   },
   "reviewStage": {
+    "reviewersTitle": "Taqrizchilar",
+    "responseTitle": "TAQRIZCHI JAVOBI",
+    "commentLabel": "IZOH",
     "alertPending": "Arizangiz yuborildi.",
     "alertRejected": "Arizangiz rad etildi.",
     "alertDeadlineMissed": "Arizangiz ko'rib chiqilmadi va ko'rib chiqish muddati tugagan.",

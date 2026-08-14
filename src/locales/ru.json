@@ -735,6 +735,9 @@
     }
   },
   "reviewStage": {
+    "reviewersTitle": "Рецензенты",
+    "responseTitle": "ОТВЕТ РЕЦЕНЗЕНТА",
+    "commentLabel": "КОММЕНТАРИЙ",
     "alertPending": "Ваша заявка отправлена.",
     "alertRejected": "Ваша заявка отклонена.",
     "alertDeadlineMissed": "Ваша заявка не была рассмотрена, срок рассмотрения истёк.",

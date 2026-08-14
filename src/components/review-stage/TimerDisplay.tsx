@@ -23,7 +23,7 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({ timeLeft }) => {
         <div className="text-xs font-normal text-[#2C3E50] md:text-sm">Kun</div>
       </div>
 
-      <div className="h-3 w-px bg-[#2C3E50] md:h-4 lg:h-6"></div>
+      <div className="h-3 w-px bg-[#2C3E50] md:h-4 lg:h-5.5"></div>
 
       <div className="text-center">
         <div className="text-base leading-none font-semibold text-[#273B4A] md:text-lg">
@@ -32,7 +32,7 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({ timeLeft }) => {
         <div className="text-xs font-normal text-[#2C3E50] md:text-sm">Soat</div>
       </div>
 
-      <div className="h-3 w-px bg-[#2C3E50] md:h-4 lg:h-6"></div>
+      <div className="h-3 w-px bg-[#2C3E50] md:h-4 lg:h-5.5"></div>
 
       <div className="text-center">
         <div className="text-base leading-none font-semibold text-[#273B4A] md:text-lg">
@@ -41,7 +41,7 @@ export const TimerDisplay: React.FC<TimerDisplayProps> = ({ timeLeft }) => {
         <div className="text-xs font-normal text-[#2C3E50] md:text-sm">Minut</div>
       </div>
 
-      <div className="h-3 w-px bg-[#2C3E50] md:h-4 lg:h-6"></div>
+      <div className="h-3 w-px bg-[#2C3E50] md:h-4 lg:h-5.5"></div>
 
       <div className="text-center">
         <div className="text-base leading-none font-semibold text-[#273B4A] md:text-lg">

@@ -735,6 +735,9 @@
     }
   },
   "reviewStage": {
+    "reviewersTitle": "Reviewers",
+    "responseTitle": "REVIEWER RESPONSE",
+    "commentLabel": "COMMENT",
     "alertPending": "Your application has been submitted.",
     "alertRejected": "Your application was rejected.",
     "alertDeadlineMissed": "Your application was not reviewed and the review period has expired.",

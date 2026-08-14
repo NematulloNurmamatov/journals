@@ -107,7 +107,9 @@ export const ReviewersTable: React.FC<ReviewersTableProps> = ({ applicationId })
     <>
       <div className="overflow-hidden rounded-lg bg-white">
         <div className="mt-2 mb-5 flex items-center justify-between">
-          <h2 className="text-xl font-semibold text-gray-900">Taqrizchilar</h2>
+          <h2 className="text-xl font-semibold text-gray-900">
+            {t("reviewStage.reviewersTitle")}
+          </h2>
         </div>
 
         <div className="w-full overflow-x-auto">

@@ -2,6 +2,15 @@ import { LocalizedString } from "@/types/common-type/commonType";
 import { Article, ArticleJournal } from "./articleType";
 import { ArticleTagsType } from "@/utils/articleTags";
 
+/**
+ * Bosqich raqamlari. `/my-application/detail` javobidagi haqiqiy qiymatlar
+ * bilan tekshirilgan: 10, 20, 30, 40.
+ *
+ * Diqqat: `slib-ui` dagi shu nomli enum boshqacha yozilgan
+ * (`Review = 30, Payment = 40, Publish = 50`) va u **noto'g'ri** — o'sha
+ * loyihaning o'z komponentlari ham taqriz uchun `stage === 20` ni tekshiradi.
+ * Shuning uchun bu yerdagi qiymatlar saqlab qolindi.
+ */
 export enum StageType {
   Submission = 0,
   TechnicalReview = 10,
@@ -73,19 +82,33 @@ export interface MyApplicationDetailResponse {
   data: ApplicationDetailType;
 }
 
+/**
+ * `GET /my-application/detail/{id}` javobi.
+ *
+ * Shakl `/my-application/detail` ning 9 ta arizasidagi haqiqiy javobdan
+ * olingan — public maqola javobidan (`Article`) farq qiladi, shuning uchun
+ * `article` bu yerda `ArticleData`.
+ */
 export interface ApplicationDetailType {
   id: number;
   number: string;
   article_id: number;
-  article: Article;
+  article: ArticleData;
   journal_id: number;
   journal: ArticleJournal;
   user_id: number;
-  user: any;
+  /** Kuzatilgan javoblarda doim `null` (9/9) — shakli noma'lum. */
+  user: unknown;
   review_stages: ReviewStage[];
   created_at: string;
   updated_at: string;
-  invoices: Invoices;
+  /**
+   * Bu endpoint invoice qaytarmaydi — 9 ta arizaning hech birida maydon
+   * mavjud emas. `PaymentStage` uni optional chaining bilan o'qiydi, ya'ni
+   * kvitansiya bloki hech qachon chizilmaydi. To'lov ma'lumoti kerak bo'lsa
+   * alohida billing endpoint'idan olinishi kerak.
+   */
+  invoices?: Invoices;
 }
 
 export interface ArticleData {
@@ -94,6 +117,12 @@ export interface ArticleData {
   publication_date: string;
   co_authors_count: number;
   co_authors: CoAuthor[];
+  /**
+   * Hammualliflarning tashkilot va lavozimi **shu yerda** keladi — `co_authors`
+   * elementlarida `job` yo'q. Ro'yxatni `author_id` bo'yicha `co_authors` bilan
+   * bog'lash kerak.
+   */
+  co_authors_with_affiliation: CoAuthorWithAffiliation[];
   access_type: number;
   study_fields: ApplicationStudyField[];
   language_id: number;
@@ -101,55 +130,69 @@ export interface ArticleData {
   annotation: LocalizedString;
   content_file: string;
   tags: ArticleTagsType | null;
-  doi: any;
-  roi: any;
+  doi: string | null;
+  roi: string | null;
   journal_id: number;
-  journal: any;
-  expert_conclusion_file: string;
+  /** Ariza javobida doim `null` — jurnal ma'lumoti yuqoridagi `journal` da. */
+  journal: null;
+  expert_conclusion_file: string | null;
   views_count: number;
   rating_count: number;
   rating_sum: number;
   rating_avg: number;
   references: ApplicationReference[];
+  /** Tizimda ro'yxatdan o'tmagan mualliflar; ko'pincha `null` yoki bo'sh. */
+  unconfirmed_authors: UnconfirmedAuthor[] | null;
 }
 
 export interface ApplicationReference {
   id: number;
   name: string;
   article_id: number;
-  article: any;
+  article: null;
 }
 
+/**
+ * `co_authors` elementi. Bu endpoint faqat shaxsni qaytaradi — tashkilot,
+ * lavozim va ilmiy daraja bu yerda **yo'q**, ular
+ * `co_authors_with_affiliation` da.
+ */
 export interface CoAuthor {
   id: number;
   full_name: string;
   science_id: string;
-  job: CoAuthorJob;
-  user: CoAuthorUser;
+  orcid_id?: string | null;
 }
 
-export interface CoAuthorJob {
+/** `article-author-affiliation` yozuvi: kim, qaysi tashkilotda, qanday lavozimda. */
+export interface CoAuthorWithAffiliation {
+  /** affiliation yozuvining id si — resubmit'da qayta yuborilsa yangisi yaratilmaydi. */
   id: number;
-  organization_tin: string;
+  article_id: number;
+  author_id: number;
+  science_id: string;
+  /** Muallifning o'zi — yuqori darajada `full_name` yo'q, u shu ichida. */
+  author: CoAuthor;
   organization_id: number;
   organization_name: string;
-  user_id: number;
+  organization_tin: string;
   position_name: string;
 }
 
-export interface CoAuthorUser {
-  id: number;
-  science_id: string;
-  full_name: string;
-  academic_title: string;
-  academic_degree: string;
+export interface UnconfirmedAuthor {
+  position: string;
+  last_name: string;
+  first_name: string;
+  organization_name: string;
 }
 
 export interface ApplicationStudyField {
   id: number;
   name: LocalizedString;
   parent_id: number;
-  children: any;
+  code: number;
+  parent: ApplicationStudyField | null;
+  children: ApplicationStudyField[] | null;
 }
 
 export interface Language {
@@ -158,22 +201,28 @@ export interface Language {
   code: string;
 }
 
+/**
+ * Bosqich yozuvi. Bo'sh maydonlar `undefined` emas, **`null`** bo'lib keladi —
+ * shuning uchun ular `| null`. Ilgari `?:` deb yozilgani sababli TypeScript
+ * `null` holatini ko'rmasdi.
+ */
 export interface ReviewStage {
   id: number;
   application_id: number;
-  application: any;
+  application: null;
+  /** 10 texnik, 20 taqriz, 30 to'lov, 40 yakuniy — `StageType` ga qarang. */
   stage: number;
   status: number;
-  reason?: string;
-  reviewer_id?: number;
-  reviewer: any;
-  reviewed_at?: string;
+  reason: string | null;
+  reviewer_id: number | null;
+  reviewer: null;
+  reviewed_at: string | null;
   created_at: string;
-  previous_id: any;
-  previous: any;
-  anti_plag_result?: AntiPlagResult;
-  ai_detect_result?: AiDetectResult;
-  spell_check_result?: SpellCheckResult;
+  previous_id: number | null;
+  previous: null;
+  anti_plag_result: AntiPlagResult | null;
+  ai_detect_result: AiDetectResult | null;
+  spell_check_result: SpellCheckResult | null;
   is_old: boolean;
   deadline: string;
 }

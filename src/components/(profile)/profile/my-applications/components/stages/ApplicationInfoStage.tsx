@@ -1,4 +1,4 @@
-import { ApplicationDetailType, ArticleData, CoAuthor } from "@/types";
+import { ApplicationDetailType } from "@/types";
 // import { ApplicationStatusAlert } from "../ApplicationStatusAlert";
 import { ApplicantInfo } from "../ApplicantInfo";
 import { CoAuthorsTable } from "../CoAuthorsTable";
@@ -16,9 +16,12 @@ export function ApplicationInfoStage({ applicationDetail }: ApplicationInfoStage
         <ApplicationStatusAlert applicationId={applicationDetail.id} />
       ) : null} */}
       <ApplicantInfo />
-      <CoAuthorsTable coAuthors={applicationDetail?.article?.co_authors as CoAuthor[]} />
-      <ArticleInfo article={applicationDetail?.article as unknown as ArticleData} />
-      <ArticleFiles article={applicationDetail?.article as unknown as ArticleData} />
+      <CoAuthorsTable
+        coAuthors={applicationDetail?.article?.co_authors ?? []}
+        affiliations={applicationDetail?.article?.co_authors_with_affiliation ?? []}
+      />
+      <ArticleInfo article={applicationDetail?.article} />
+      <ArticleFiles article={applicationDetail?.article} />
     </div>
   );
 }

@@ -112,8 +112,7 @@ export const ReviewResponse: React.FC<ReviewResponseProps> = ({ reviews }) => {
                 </a>
               )}
               <p className="text-xs font-normal text-gray-500 sm:text-sm">
-                <span className="font-medium">{t("reviewStage.commentLabel")}:</span>{" "}
-                {item.comment}
+                <span className="font-medium">{t("reviewStage.commentLabel")}:</span> {item.comment}
               </p>
             </div>
           </div>

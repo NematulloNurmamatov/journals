@@ -119,7 +119,11 @@ export function ArticleSubmissionForm<T extends FieldValues>({
           )}
         </div>
         <Form {...form}>
-          <form onSubmit={form.handleSubmit(onSubmit, onInvalid)} className="mt-6 w-full" noValidate>
+          <form
+            onSubmit={form.handleSubmit(onSubmit, onInvalid)}
+            className="mt-6 w-full"
+            noValidate
+          >
             {/* Maydonlar maqola qanday tasvirlanishiga qarab bo'limlarga
                 ajratilgan: nima, qanday indekslanadi, kim yozgan, nimaga
                 tayangan, nima deydi va fayllar. */}

@@ -72,7 +72,7 @@ const FormMultiSelect: React.FC<FormMultiSelectProps> = ({
 
   return (
     <FormItem className={`flex-1 ${className || ""}`}>
-      <FormLabel className="text-gray-light-6 mb-2 block text-base font-normal">
+      <FormLabel className="text-foreground mb-2 block text-base font-normal">
         {label}
         {required && <span className="text-destructive">*</span>}
       </FormLabel>

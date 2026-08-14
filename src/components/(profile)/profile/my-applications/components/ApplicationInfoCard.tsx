@@ -64,9 +64,7 @@ const ApplicationInfoCard: React.FC<ApplicationInfoCardProps> = ({
     }[columnsCount] || "md:grid-cols-4";
 
   return (
-    <div
-      className={cn(cardClass, className)}
-    >
+    <div className={cn(cardClass, className)}>
       <div className={cn("grid grid-cols-1 gap-6", gridColsClass)}>
         {applicationId && (
           <div>

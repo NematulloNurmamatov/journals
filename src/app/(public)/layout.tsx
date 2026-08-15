@@ -1,15 +1,15 @@
 "use client";
 
-import { Header, Footer } from "@/components/layouts/public";
+import { VariantHeader, VariantFooter } from "@/components/(public)/variants";
 import { SubscriptionGate } from "@/components/shared";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <SubscriptionGate>
       <div className="bg-[#F4F4F4]">
-        <Header />
+        <VariantHeader />
         <main className="min-h-screen">{children}</main>
-        <Footer />
+        <VariantFooter />
       </div>
     </SubscriptionGate>
   );

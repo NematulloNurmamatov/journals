@@ -14,6 +14,18 @@
   /* Primary — dinamik rang */
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+
+  /* Pro variant palette — fixed, unlike --primary which follows the journal's own colour */
+  --color-pro-bg: var(--pro-bg);
+  --color-pro-layer: var(--pro-layer);
+  --color-pro-layer-01: var(--pro-layer-01);
+  --color-pro-layer-03: var(--pro-layer-03);
+  --color-pro-action: var(--pro-action);
+  --color-pro-primary: var(--pro-primary);
+  --color-pro-text-primary: var(--pro-text-primary);
+  --color-pro-text-secondary: var(--pro-text-secondary);
+  --color-pro-text-placeholder: var(--pro-text-placeholder);
+  --color-pro-border-subtle: var(--pro-border-subtle);
   --color-gray-foreground: var(--gray-foreground);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -145,6 +157,52 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/*
+ * Design variants.
+ *
+ * `data-journal-type` is written on <html> by the inline script in src/app/layout.tsx
+ * (before first paint, from the cached journal config) and kept in sync afterwards by
+ * JournalTypeTheme. Token overrides for a whole variant belong here; one-off differences
+ * are better expressed inline with Tailwind's `data-[journal-type=pro]:` variant.
+ *
+ * `--primary` cannot be overridden here: ThemeContext writes it as an inline style on
+ * <html>, and an inline style always beats a stylesheet rule. Change the primary colour
+ * through ThemeContext instead.
+ */
+:root[data-journal-type="pro"] {
+  --radius: 0.625rem;
+}
+
+/*
+ * Pro palette. Fixed values, not the journal's dynamic --primary: the pro design is
+ * specified with these exact colours.
+ *   bg             — page background behind every section
+ *   layer          — cards and panels on top of it
+ *   layer-01       — the header band
+ *   layer-03       — quieter surfaces: chips, badges
+ *   action         — buttons, links, headings
+ *   primary        — Brand/$Primary: the deep navy of the footer and section titles
+ *   text-primary   — main text on light surfaces
+ *   text-secondary — supporting text on light surfaces
+ *   text-placeholder — input placeholders
+ *   border-subtle  — hairlines around inputs and controls
+ * Available as Tailwind utilities (bg-pro-bg, text-pro-action, …) through the @theme
+ * block above.
+ */
+:root {
+  --pro-bg: #f2f6fd;
+  --pro-layer: #ffffff;
+  --pro-layer-01: #f7f8fa;
+  --pro-layer-03: #dadde8;
+  --pro-action: #143a6c;
+  --pro-primary: #0f2b50;
+  --pro-text-primary: #161616;
+  --pro-text-secondary: #525252;
+  --pro-text-placeholder: #a8a8a8;
+  --pro-border-subtle: #e0e0e0;
+  --pro-highlight: linear-gradient(90deg, #143a6c 0%, #0b78c4 100%);
+}
+
 .container {
   max-width: 1440px;
   margin: 0 auto;
@@ -209,4 +267,15 @@
   button {
     @apply cursor-pointer;
   }
+}
+
+/*
+ * Pro primary button: two inset highlights and a hairline ring, per the design spec.
+ * Applied as the GradientButton container class so the shared button keeps its behaviour.
+ */
+.pro-button-primary {
+  box-shadow:
+    inset -1.5px -1.5px 0 0 #0000001a,
+    inset 1.5px 1.5px 2px 0 #ffffff26,
+    0 0 0 1px #0f2b50;
 }

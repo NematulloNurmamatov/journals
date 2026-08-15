@@ -13,13 +13,11 @@ import { useTranslation } from '@/contexts/TranslationContext';
 import { getLocalizedContent } from '@/utils/formatters';
 import { ArticleAccess } from '@/constants/enums';
 import { SearchOverlay } from './SearchOverlay';
-import { getAboutNavItems } from '@/components/(public)/about/aboutNav';
-
-type NavChild = { href: string; label: string };
-type NavItem = { href: string; label: string; children?: NavChild[] };
-
-const isChildActive = (children: NavChild[], pathname: string) =>
-  children.some((c) => pathname.startsWith(c.href));
+import {
+  usePublicNavLinks,
+  isNavChildActive as isChildActive,
+  type PublicNavItem as NavItem,
+} from './usePublicNavLinks';
 
 export function HeaderMainNav() {
   const pathname = usePathname();
@@ -28,18 +26,7 @@ export function HeaderMainNav() {
   const { t, locale } = useTranslation();
   const [isSearchOpen, setIsSearchOpen] = React.useState(false);
 
-  const navLinks: NavItem[] = [
-    { href: '/', label: t('header.nav.home') },
-    {
-      href: '/about',
-      label: t('header.nav.aboutJournal'),
-      children: getAboutNavItems(t),
-    },
-    { href: '/articles', label: t('header.nav.articles') },
-    { href: '/editions', label: t('header.nav.editions') },
-    { href: '/authors', label: t('header.nav.authors') },
-    { href: '/news', label: t('header.nav.news') },
-  ];
+  const navLinks = usePublicNavLinks();
 
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {

@@ -8,6 +8,8 @@
     "edit": "Edit",
     "delete": "Delete",
     "search": "Search",
+    "menu": "Menu",
+    "close": "Close",
     "loading": "Loading...",
     "or": "or",
     "noData": "Information not available",
@@ -786,5 +788,179 @@
     "receivedDate": "RECEIVED ON",
     "drawerTitle": "REVIEW RESULTS",
     "deadline": "DEADLINE"
+  },
+  "pro": {
+    "topBar": {
+      "onlineIssn": "Online ISSN",
+      "printIssn": "Print ISSN",
+      "login": "Sign in"
+    },
+    "hero": {
+      "currentIssue": "Current issue",
+      "submissionAccess": "Article submission",
+      "accessOpen": "Open",
+      "accessClosed": "Closed",
+      "searchPlaceholder": "Search the journal..."
+    },
+    "articles": {
+      "title": "Articles",
+      "viewAll": "All articles",
+      "coAuthors": "Co-authors",
+      "annotation": "Abstract",
+      "viewPdf": "View PDF",
+      "empty": "No articles yet"
+    },
+    "stats": {
+      "articles": "Total articles",
+      "authors": "Active authors",
+      "views": "Total views",
+      "rating": "Ratings",
+      "editions": "Issues published"
+    },
+    "news": {
+      "label": "News",
+      "title": "Journal news and announcements",
+      "viewAll": "All news",
+      "empty": "No news yet"
+    },
+    "about": {
+      "title": "Abstract",
+      "keywords": "Keywords"
+    },
+    "board": {
+      "title": "Editorial board",
+      "chiefEditor": "Editor-in-chief",
+      "secretary": "Managing secretary",
+      "member": "Board member",
+      "empty": "No editorial board data yet"
+    },
+    "flow": {
+      "title": "How an article gets published",
+      "subtitle": "Five stages from submission to publication. Open a tab to see each stage's timing, who owns it and how it looks in the author's cabinet.",
+      "stageLabel": "STAGE",
+      "cabinet": "Author cabinet",
+      "overall": "Overall progress",
+      "statusInProgress": "In progress",
+      "statusWaiting": "Waiting",
+      "statusDone": "Done",
+      "steps": [
+        {
+          "tab": "Submission",
+          "title": "Submit the manuscript online",
+          "description": "The author uploads the article file, its metadata and the co-author list from the cabinet. Every submission gets an MS number and is tracked in real time.",
+          "owner": "Author",
+          "points": [
+            "ORCID and affiliation are filled in from the profile",
+            "Template, guidelines and licence terms in one place",
+            "Version history of uploaded files is kept"
+          ],
+          "chips": ["1 working day", "DOCX · PDF · LaTeX"]
+        },
+        {
+          "tab": "Technical review",
+          "title": "Technical review and similarity check",
+          "description": "The managing secretary checks formatting, metadata completeness and the similarity report.",
+          "owner": "Managing secretary · similarity check",
+          "points": [
+            "Template and reference formatting are checked",
+            "A similarity report is produced",
+            "Anything missing is sent back for correction"
+          ],
+          "chips": ["3-5 working days", "Similarity ≤ 15 %"]
+        },
+        {
+          "tab": "Peer review",
+          "title": "Independent peer review",
+          "description": "The manuscript goes anonymously to subject specialists. Reviewer conclusions appear in the author's cabinet.",
+          "owner": "2 reviewers · anonymous",
+          "points": [
+            "Double-blind review",
+            "Reviewer comments are visible in full in the cabinet",
+            "A revised version can be submitted when required"
+          ],
+          "chips": ["10-20 working days", "Anonymous review"]
+        },
+        {
+          "tab": "Editorial decision",
+          "title": "Editorial decision",
+          "description": "The editor-in-chief decides on the basis of the reviews: accept, revise or reject.",
+          "owner": "Editor-in-chief",
+          "points": [
+            "The decision follows the reviewers' conclusions",
+            "The author is notified with the reason",
+            "Revised manuscripts are reconsidered"
+          ],
+          "chips": ["3-7 working days", "Editor-in-chief"]
+        },
+        {
+          "tab": "Publication and DOI",
+          "title": "Publication and DOI assignment",
+          "description": "The article is placed in an issue, receives a permanent DOI and its metadata is sent to international databases.",
+          "owner": "Crossref · open access",
+          "points": [
+            "Permanent DOI and ROI are assigned",
+            "Metadata is submitted to Crossref",
+            "The article is open access in PDF and HTML"
+          ],
+          "chips": ["1-3 working days", "Crossref · DOI"]
+        }
+      ]
+    },
+    "ecosystem": {
+      "title": "Connected to the international publishing ecosystem",
+      "subtitle": "Editorial work, author profiles, DOI and indexing run in one system. Open a node or a card to see what each integration gives you.",
+      "nodes": {
+        "orcid": "ORCID",
+        "crossref": "Crossref",
+        "antiplagiat": "Similarity check",
+        "indexing": "Indexing"
+      },
+      "cards": [
+        {
+          "title": "DOI and Crossref",
+          "description": "Every article gets a permanent DOI, its metadata goes to Crossref and citations are counted.",
+          "chip": "Crossref · DOI"
+        },
+        {
+          "title": "ORCID connection",
+          "description": "The author profile links to an ORCID iD — publications appear automatically in the author's international profile.",
+          "chip": "ORCID iD"
+        },
+        {
+          "title": "Similarity check",
+          "description": "Every manuscript passes a similarity report; anything above the threshold goes back for correction.",
+          "chip": "Similarity ≤ 15 %"
+        },
+        {
+          "title": "Indexing and statistics",
+          "description": "Metadata is exported for international databases; views and downloads are counted automatically.",
+          "chip": "Scopus · DOAJ · OAI-PMH"
+        }
+      ]
+    },
+    "links": {
+      "label": "Useful links",
+      "title": "Connected systems and useful links",
+      "subtitle": "Direct access to the editorial platform, identifier and indexing services. Page through the list with the arrows.",
+      "website": "Journal website",
+      "websiteSubtitle": "Editorial and author cabinet",
+      "more": "Open",
+      "empty": "No links yet",
+      "services": {
+        "crossref": "DOI registration",
+        "orcid": "Author identifier",
+        "doaj": "Open access directory",
+        "scopus": "Citation database",
+        "wos": "Citation index",
+        "scholar": "Academic search engine",
+        "openaire": "Open science infrastructure",
+        "issn": "ISSN portal",
+        "semanticscholar": "Scientific search service",
+        "lens": "Publication and patent database"
+      },
+      "prev": "Previous",
+      "next": "Next",
+      "all": "All"
+    }
   }
 }

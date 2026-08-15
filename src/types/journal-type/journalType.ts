@@ -92,6 +92,16 @@ export interface JournalDetail {
   application_id: number;
 }
 
+/**
+ * Public design variant a journal is served with.
+ *
+ * The backend sends this as a free-form string in `JournalConfig.conf.type`, so never
+ * cast a raw config value to this type — narrow it with `resolveJournalType()` from
+ * `src/lib/journal-variant.ts`, which falls back to the default variant for values this
+ * frontend does not know about.
+ */
+export type JournalType = "classic" | "pro";
+
 export interface JournalConfig {
   id: number;
   journal_id: number;

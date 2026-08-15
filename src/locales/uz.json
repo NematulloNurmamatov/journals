@@ -8,6 +8,8 @@
     "edit": "Tahrirlash",
     "delete": "O'chirish",
     "search": "Qidirish",
+    "menu": "Menyu",
+    "close": "Yopish",
     "loading": "Yuklanmoqda...",
     "or": "yoki",
     "noData": "Ma'lumot mavjud emas",
@@ -786,5 +788,179 @@
     "receivedDate": "KELIB TUSHGAN SANA",
     "drawerTitle": "TAQRIZ NATIJALARI",
     "deadline": "MUDDATI"
+  },
+  "pro": {
+    "topBar": {
+      "onlineIssn": "Online ISSN",
+      "printIssn": "Print ISSN",
+      "login": "Kirish"
+    },
+    "hero": {
+      "currentIssue": "Joriy son",
+      "submissionAccess": "Maqola qabul qilish",
+      "accessOpen": "Ochiq",
+      "accessClosed": "Yopiq",
+      "searchPlaceholder": "Jurnaldan qidirish..."
+    },
+    "articles": {
+      "title": "Maqolalar",
+      "viewAll": "Barcha maqolalar",
+      "coAuthors": "Hammualliflar",
+      "annotation": "Anotatsiya",
+      "viewPdf": "PDF ko'rish",
+      "empty": "Hozircha maqolalar yo'q"
+    },
+    "stats": {
+      "articles": "Jami maqolalar",
+      "authors": "Faol mualliflar",
+      "views": "Ko'rishlar soni",
+      "rating": "Reytinglar",
+      "editions": "Nashrlar soni"
+    },
+    "news": {
+      "label": "Yangiliklar",
+      "title": "Jurnal yangiliklari va e'lonlari",
+      "viewAll": "Barcha yangiliklar",
+      "empty": "Hozircha yangiliklar yo'q"
+    },
+    "about": {
+      "title": "Annotatsiya",
+      "keywords": "Kalit so'zlar"
+    },
+    "board": {
+      "title": "Tahririyat kengashi",
+      "chiefEditor": "Bosh muharrir",
+      "secretary": "Ma'sul kotib",
+      "member": "Tahririyat a'zosi",
+      "empty": "Tahririyat kengashi ma'lumotlari kiritilmagan"
+    },
+    "flow": {
+      "title": "Maqola qanday nashr etiladi?",
+      "subtitle": "Qo'lyozma yuborilgandan nashr etilgunga qadar — beshta bosqich. Tabni bosib har bir bosqichning muddati, mas'ul shaxsi va muallif kabinetida qanday ko'rinishini ko'rishingiz mumkin.",
+      "stageLabel": "BOSQICH",
+      "cabinet": "Muallif kabineti",
+      "overall": "Umumiy jarayon",
+      "statusInProgress": "Jarayonda",
+      "statusWaiting": "Kutilmoqda",
+      "statusDone": "Yakunlandi",
+      "steps": [
+        {
+          "tab": "Yuborish",
+          "title": "Qo'lyozmani onlayn yuborish",
+          "description": "Muallif kabinet orqali maqola faylini, metama'lumotlarni va hammualliflar ro'yxatini yuklaydi. Har bir yuborishga MS raqami beriladi va holat real vaqtda kuzatiladi.",
+          "owner": "Muallif",
+          "points": [
+            "ORCID va muassasa ma'lumotlari profildan to'ldiriladi",
+            "Shablon, yo'riqnoma va litsenziya shartlari bir joyda",
+            "Yuklangan fayl versiyalari tarixi saqlanadi"
+          ],
+          "chips": ["1 ish kuni", "DOCX · PDF · LaTeX"]
+        },
+        {
+          "tab": "Texnik ekspertiza",
+          "title": "Texnik ekspertiza va antiplagiat",
+          "description": "Mas'ul kotib qo'lyozmaning rasmiylashtirilishini, metama'lumotlar to'liqligini va o'xshashlik hisobotini tekshiradi.",
+          "owner": "Mas'ul kotib · antiplagiat",
+          "points": [
+            "Shablon va havolalar rasmiylashtirilishi tekshiriladi",
+            "O'xshashlik hisoboti tayyorlanadi",
+            "Kamchilik bo'lsa qo'lyozma tuzatishga qaytariladi"
+          ],
+          "chips": ["3-5 ish kuni", "O'xshashlik ≤ 15 %"]
+        },
+        {
+          "tab": "Taqrizlash",
+          "title": "Mustaqil taqrizlash",
+          "description": "Qo'lyozma soha mutaxassislariga anonim tarzda yuboriladi. Taqrizchilar xulosasi muallif kabinetida ko'rinadi.",
+          "owner": "2 taqrizchi · anonim",
+          "points": [
+            "Ikki tomonlama anonim taqriz",
+            "Taqrizchi izohlari kabinetda to'liq ko'rinadi",
+            "Zarur bo'lsa qayta ishlangan versiya yuboriladi"
+          ],
+          "chips": ["10-20 ish kuni", "Anonim taqriz"]
+        },
+        {
+          "tab": "Tahririyat qarori",
+          "title": "Tahririyat qarori",
+          "description": "Bosh muharrir taqrizlar asosida qarorni qabul qiladi: nashrga tavsiya, tuzatish yoki rad etish.",
+          "owner": "Bosh muharrir",
+          "points": [
+            "Qaror taqrizchilar xulosasi asosida chiqariladi",
+            "Muallifga sabab bilan xabar beriladi",
+            "Tuzatishdan keyin qayta ko'rib chiqiladi"
+          ],
+          "chips": ["3-7 ish kuni", "Bosh muharrir"]
+        },
+        {
+          "tab": "Nashr va DOI",
+          "title": "Nashr va DOI berish",
+          "description": "Maqola tegishli songa joylanadi, doimiy DOI beriladi va metama'lumotlar xalqaro bazalarga uzatiladi.",
+          "owner": "Crossref · ochiq kirish",
+          "points": [
+            "Doimiy DOI va ROI raqami beriladi",
+            "Metama'lumotlar Crossref'ga yuboriladi",
+            "Maqola PDF va HTML ko'rinishida ochiq kirishda"
+          ],
+          "chips": ["1-3 ish kuni", "Crossref · DOI"]
+        }
+      ]
+    },
+    "ecosystem": {
+      "title": "Jurnal xalqaro nashriyot ekotizimiga bog'langan",
+      "subtitle": "Tahririyat ishlari, muallif profili, DOI va indekslash bir tizimda ishlaydi. Diagrammadagi belgini yoki kartani bosib har bir integratsiya nima berishini ko'ring.",
+      "nodes": {
+        "orcid": "ORCID",
+        "crossref": "Crossref",
+        "antiplagiat": "Antiplagiat",
+        "indexing": "Indekslash"
+      },
+      "cards": [
+        {
+          "title": "DOI va Crossref",
+          "description": "Har bir maqolaga doimiy DOI beriladi, metama'lumotlar Crossref'ga yuboriladi va havolalar hisobga olinadi.",
+          "chip": "Crossref · DOI"
+        },
+        {
+          "title": "ORCID bilan bog'lanish",
+          "description": "Muallif profili ORCID iD bilan bog'lanadi — nashrlar muallifning xalqaro profilida avtomatik ko'rinadi.",
+          "chip": "ORCID iD"
+        },
+        {
+          "title": "Antiplagiat tekshiruvi",
+          "description": "Har bir qo'lyozma o'xshashlik hisobotidan o'tadi; belgilangan chegaradan yuqori natija tuzatishga qaytariladi.",
+          "chip": "O'xshashlik ≤ 15 %"
+        },
+        {
+          "title": "Indekslash va statistika",
+          "description": "Metama'lumotlar xalqaro bazalar uchun eksport qilinadi, ko'rishlar va yuklab olishlar avtomatik hisoblanadi.",
+          "chip": "Scopus · DOAJ · OAI-PMH"
+        }
+      ]
+    },
+    "links": {
+      "label": "Foydali havolalar",
+      "title": "Jurnal bog'langan tizimlar va foydali havolalar",
+      "subtitle": "Tahririyat platformasi, identifikator va indekslash xizmatlariga to'g'ridan-to'g'ri o'tish. Strelkalar bilan ro'yxatni varaqlang.",
+      "website": "Jurnal sayti",
+      "websiteSubtitle": "Tahririyat va muallif kabineti",
+      "more": "Batafsil",
+      "empty": "Havolalar kiritilmagan",
+      "services": {
+        "crossref": "DOI ro'yxatga olish",
+        "orcid": "Muallif identifikatori",
+        "doaj": "Ochiq kirish katalogi",
+        "scopus": "Iqtiboslar bazasi",
+        "wos": "Iqtiboslar indeksi",
+        "scholar": "Akademik qidiruv tizimi",
+        "openaire": "Ochiq fan infratuzilmasi",
+        "issn": "ISSN portali",
+        "semanticscholar": "Ilmiy qidiruv xizmati",
+        "lens": "Nashr va patent bazasi"
+      },
+      "prev": "Oldingi",
+      "next": "Keyingi",
+      "all": "Barchasi"
+    }
   }
 }

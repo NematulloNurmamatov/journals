@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { IBM_Plex_Sans, IBM_Plex_Sans_Condensed, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/providers";
+import { DEFAULT_JOURNAL_TYPE, JOURNAL_TYPES, JOURNAL_TYPE_OVERRIDE } from "@/lib/journal-variant";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -64,6 +65,24 @@ export default function RootLayout({
                   if (color && color.startsWith('#')) {
                     document.documentElement.style.setProperty('--primary', color);
                   }
+                } catch (e) {}
+
+                // Design variant, applied before first paint so a pro journal does not
+                // flash classic tokens. Read from the config journal.service.ts cached on
+                // the last visit; JournalTypeTheme corrects it once the live config lands.
+                try {
+                  var type = ${JSON.stringify(JOURNAL_TYPE_OVERRIDE ?? null)};
+                  if (!type) {
+                    var saved = localStorage.getItem('journal_config');
+                    var parsed = saved ? JSON.parse(saved) : null;
+                    type = parsed && parsed.data && parsed.data.conf
+                      ? parsed.data.conf.type
+                      : null;
+                  }
+                  document.documentElement.dataset.journalType =
+                    ${JSON.stringify(JOURNAL_TYPES)}.indexOf(type) !== -1
+                      ? type
+                      : ${JSON.stringify(DEFAULT_JOURNAL_TYPE)};
                 } catch (e) {}
               })();
             `,

@@ -10,6 +10,7 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import { TopLoader } from "@/components/shared";
 import { FirebaseNotificationRoot } from "@/components/system/FirebaseNotificationRoot";
 import { DynamicTitle } from "@/components/system/DynamicTitle";
+import { JournalTypeTheme } from "@/components/system/JournalTypeTheme";
 import { ErrorBoundary } from "@/components/shared";
 
 interface ProvidersProps {
@@ -27,6 +28,7 @@ export function Providers({ children }: ProvidersProps) {
               <ErrorBoundary>
                 <FirebaseNotificationRoot />
                 <DynamicTitle />
+                <JournalTypeTheme />
                 {children}
               </ErrorBoundary>
             </AuthProvider>

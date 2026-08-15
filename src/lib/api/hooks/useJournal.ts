@@ -16,6 +16,8 @@ import {
   getJournalConfigUpdatedAt,
 } from "@/redux/selectors/useJournalSelector";
 import { journalService, JournalSubscriptionExpiredError } from "../services/journal.service";
+import { resolveJournalType } from "@/lib/journal-variant";
+import type { JournalType } from "@/types";
 
 export const journalKeys = {
   all: ["journal"] as const,
@@ -73,6 +75,18 @@ export function useJournalConfig() {
     createdAt: useAppSelector(getJournalConfigCreatedAt),
     updatedAt: useAppSelector(getJournalConfigUpdatedAt),
   };
+}
+
+/**
+ * The design variant the current journal should be rendered with.
+ *
+ * Always returns a variant this build can render — `DEFAULT_JOURNAL_TYPE` while the config
+ * request is still in flight, or when the backend names a variant this build does not know.
+ * Prefer the `variants` registry (`@/components/(public)/variants`) over branching on this
+ * value inside a component; reach for the hook directly only for one-off tweaks.
+ */
+export function useJournalVariant(): JournalType {
+  return resolveJournalType(useAppSelector(getJournalConfigType));
 }
 
 /**

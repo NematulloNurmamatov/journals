@@ -142,18 +142,41 @@ src/
 
 ## Where to change what
 
-| I want to change…                 | Go to…                                                  |
-| --------------------------------- | ------------------------------------------------------- |
-| A backend call                    | `src/lib/api/services/<domain>.service.ts`              |
-| How a call is cached/refetched    | `src/lib/api/hooks/use<Domain>.ts`                      |
-| Global request/response behaviour | `src/lib/api/client.ts`                                 |
-| React Query defaults              | `src/lib/api/queryClient.ts`                            |
-| A URL/route                       | `src/app/(public)/…` or `src/app/(profile)/…`           |
-| Provider order                    | `src/providers/index.tsx`                               |
-| Any user-facing text              | `src/locales/uz.json`, `ru.json`, `en.json` (all three) |
-| A reusable component              | `src/components/ui/` or `src/components/shared/`        |
-| Design tokens                     | `src/app/globals.css`                                   |
-| Shared types                      | `src/types/<domain>/`                                   |
+| I want to change…                        | Go to…                                                  |
+| ---------------------------------------- | ------------------------------------------------------- |
+| A backend call                           | `src/lib/api/services/<domain>.service.ts`              |
+| How a call is cached/refetched           | `src/lib/api/hooks/use<Domain>.ts`                      |
+| Global request/response behaviour        | `src/lib/api/client.ts`                                 |
+| React Query defaults                     | `src/lib/api/queryClient.ts`                            |
+| A URL/route                              | `src/app/(public)/…` or `src/app/(profile)/…`           |
+| Provider order                           | `src/providers/index.tsx`                               |
+| Any user-facing text                     | `src/locales/uz.json`, `ru.json`, `en.json` (all three) |
+| A reusable component                     | `src/components/ui/` or `src/components/shared/`        |
+| Design tokens                            | `src/app/globals.css`                                   |
+| Shared types                             | `src/types/<domain>/`                                   |
+| Which component a design variant renders | `src/components/(public)/variants/registry.ts`          |
+
+## Design variants (`classic` / `pro`)
+
+One build serves every journal: `journal.service.ts` resolves the config from the request's
+hostname, so `conf.type` is a **runtime** value and a variant can never be a separate app or
+build. The public site therefore picks its components at render time:
+
+- `JournalType` (`src/types/journal-type/journalType.ts`) lists the variants; `conf.type`
+  itself stays a plain `string`, because the backend may send anything.
+- `resolveJournalType()` (`src/lib/journal-variant.ts`) narrows it, honours the dev-only
+  `NEXT_PUBLIC_JOURNAL_TYPE` override, and falls back to `classic`.
+- `variantRegistry` (`src/components/(public)/variants/registry.ts`) maps each variant to its
+  components; routes render `VariantHeader` / `VariantFooter` / `VariantHome` instead of
+  importing a design directly.
+- Data stays out of variant components — shared hooks (`useHomeData`) and shared sections are
+  used by both designs, so a fix lands once. Only markup lives under `src/components/(public)/pro/`.
+- Token-level differences go through `<html data-journal-type>` (`globals.css`, or Tailwind's
+  `data-[journal-type=pro]:` variant) rather than a second component.
+
+Known gap: the variant resolves client-side, so a pro domain paints the classic shell briefly on
+a cold load. Resolve the config server-side from the request Host before pro ships on its own
+domain.
 
 ## Conventions
 
@@ -256,7 +279,8 @@ src/
 
 | Name                                       | Purpose                                                   | Where read                                                                                                 |
 | ------------------------------------------ | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `NEXT_PUBLIC_JOURNAL_ID`                   | Journal to load outside production; falls back to `91`    | `src/constants/common.ts` (exported as `GLOBAL_JOURNAL_ID`)                                                |
+| `NEXT_PUBLIC_JOURNAL_ID`                   | Journal to load outside production; falls back to `115`   | `src/constants/common.ts` (exported as `GLOBAL_JOURNAL_ID`)                                                |
+| `NEXT_PUBLIC_JOURNAL_TYPE`                 | Design variant override (`classic`/`pro`), dev-only       | `src/lib/journal-variant.ts` (exported as `JOURNAL_TYPE_OVERRIDE`)                                         |
 | `NEXT_PUBLIC_API_URL`                      | Base URL for backend API calls                            | `src/lib/api/client.ts`, `src/constants/envUrl.ts`, and others                                             |
 | `NEXT_PUBLIC_BILLING_URL`                  | Base URL for the payment/billing service                  | `src/lib/api/services/payment.service.ts`                                                                  |
 | `NEXT_PUBLIC_FILE_URL`                     | Base URL for file/asset storage                           | `src/constants/envUrl.ts`                                                                                  |

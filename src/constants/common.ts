@@ -13,7 +13,7 @@ export const PRICE_DIVISOR = 100;
  * read (`process.env[key]`) is left untouched and evaluates to undefined in the
  * browser — do not refactor this into a helper keyed by a string variable.
  */
-const DEFAULT_JOURNAL_ID = 91;
+const DEFAULT_JOURNAL_ID = 202;
 
 function readJournalId(): number {
   const raw = process.env.NEXT_PUBLIC_JOURNAL_ID;

@@ -67,18 +67,18 @@ export function ProArticleCard({ article }: { article: Article }) {
       <div className="mt-auto pt-4">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-zinc-100 pt-3 text-xs text-zinc-500 dark:border-zinc-800">
           {article.publication_date && (
-            <span className="flex items-center text-sm gap-1.5">
+            <span className="flex items-center gap-1.5 text-sm">
               <Icon name="calendar" size={24} className="text-black" />
               {shortDateFormat(article.publication_date)}
             </span>
           )}
           {article.language?.name && (
-            <span className="flex items-center text-sm gap-1.5">
+            <span className="flex items-center gap-1.5 text-sm">
               <Icon name="earth" size={24} />
               {getLocalizedContent(article.language.name, locale)}
             </span>
           )}
-          <span className="flex items-center text-sm gap-1.5">
+          <span className="flex items-center gap-1.5 text-sm">
             <Icon name="eye" size={24} className="text-black" />
             {article.views_count ?? 0}
           </span>

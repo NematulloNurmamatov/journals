@@ -82,7 +82,7 @@ export interface IconProps {
  * single-colour glyphs; anything that must keep its own palette (a logo, a flag) belongs in
  * `next/image`, not here.
  */
-export function Icon({ name, size = 24, className, label}: IconProps) {
+export function Icon({ name, size = 24, className, label }: IconProps) {
   const maskUrl = `url(${ICONS[name].src})`;
 
   return (

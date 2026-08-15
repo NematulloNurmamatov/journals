@@ -26,7 +26,7 @@ export function ProTopBar({ onSearchOpen }: { onSearchOpen: () => void }) {
   ].filter(Boolean) as { label: string; value: string }[];
 
   return (
-    <div className=" hidden  bg-white md:block">
+    <div className="hidden bg-white md:block">
       <div className="container mx-auto px-4 lg:px-8">
         <div className="flex h-15 items-center justify-between gap-4">
           <div className="flex items-center gap-2">
